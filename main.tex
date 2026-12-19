@@ -1,0 +1,196 @@
+% John David Jackson
+% CLASSICAL ELECTRODYNAMICS (Third edition)
+% LaTeX transcription. Compile with: tectonic main.tex
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,patterns,shapes,positioning,angles,quotes,3d,shadings,intersections,through}
+% Bodies, fields, charges and construction lines.
+\definecolor{BodyBlue}{HTML}{145580}
+\definecolor{ForceRed}{HTML}{B33C18}
+\definecolor{FieldTeal}{HTML}{00736D}
+\definecolor{Guide}{HTML}{586778}
+\definecolor{AngleInk}{HTML}{713B82}
+\definecolor{Shade}{HTML}{D9DEE4}
+\tikzset{
+  profile/.style={color=BodyBlue,line width=.95pt},
+  axis/.style={color=black,thin,-{Latex[length=1.6mm]}},
+  vector/.style={color=black,line width=.95pt,-{Latex[length=2.2mm]}},
+  load arrow/.style={color=ForceRed,line width=.95pt,-{Latex[length=2.2mm]}},
+  direction/.style={color=FieldTeal,line width=.95pt,-{Latex[length=2.2mm]}},
+  construction/.style={color=Guide,thin,dashed},
+  angle arc/.style={color=AngleInk,semithick},
+  shaded region/.style={fill=Shade,draw=none},
+  section hatch/.style={pattern=north east lines,pattern color=Guide,draw=Guide,thin},
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace,multicol}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[perpage,symbol*]{footmisc}
+\usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[2]
+
+% Running heads as in the book: "24  Chapter 1  Introduction to Electrostatics"
+% on the left, "Sect. 1.2  Electric Field  25" on the right.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\textbf{\thepage}\quad\footnotesize\bfseries\leftmark}
+\fancyhead[RO]{\footnotesize\bfseries\rightmark\quad\normalsize\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{Sect.\ \thesection\quad #1}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Headings ----------
+% "CHAPTER 1" flush left, then the italic title, as in the book.
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright}
+  {\Large\bfseries\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {2ex}
+  {\fontsize{26}{32}\selectfont\itshape}
+\titlespacing*{\chapter}{0pt}{30pt}{40pt}
+\titleformat{\section}
+  {\normalfont\large\bfseries\itshape}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{4ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+% Lettered subsections "A. Title" as printed.
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{1ex}
+\setcounter{secnumdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}
+\makeatother
+
+% Equation numbers are given explicitly with \tag{1.2}, \tag{I.3}, ...
+% exactly as printed; unnumbered displays use \[ \] or starred environments.
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+% Figures are numbered as in the book ("Figure 1.2"); the number is passed
+% explicitly to \figcaption so each figure keeps its printed label.
+\captionsetup{font=small,labelfont=bf,labelsep=space,justification=raggedright,singlelinecheck=false}
+\renewcommand{\figurename}{Figure}
+\newcommand{\figcaption}[2]{%
+  \renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
+\newcommand{\tabcaption}[2]{%
+  \renewcommand{\thetable}{#1}\caption{#2}\label{tab:#1}}
+
+% ---------- References and Suggested Reading / Problems ----------
+\newcommand{\readings}{\par\Needspace{6\baselineskip}\bigskip
+  \section*{References and Suggested Reading}\markright{References and Suggested Reading}}
+% \problems opens the end-of-chapter list; \problem{1.1} starts each problem.
+\newcommand{\problems}{\par\Needspace{6\baselineskip}\bigskip
+  \section*{Problems}\markright{Problems}}
+\newcommand{\problem}[1]{\par\medskip\noindent\hangindent=3.4em\hangafter=0
+  \llap{\makebox[3.4em][l]{\textbf{#1}}}\ignorespaces}
+
+% ---------- Notation macros ----------
+\newcommand{\vect}[1]{\mathbf{#1}}                         % vectors: E, B, x
+\newcommand{\bvec}[1]{\bm{#1}}                             % bold Greek: \bvec{\epsilon}
+\newcommand{\uvec}[1]{\hat{\mathbf{#1}}}                   % unit vectors
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\od}[2]{\frac{d #1}{d #2}}
+\newcommand{\odd}[2]{\frac{d^2 #1}{d #2^2}}
+\newcommand{\fn}[1]{\footnote{#1}}
+% Keep editorial notes distinct from the book's own footnotes.
+\newcommand{\ednote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\ensuremath{\dagger}}%
+  \footnote[0]{\emph{Transcription note.} #1}%
+  \endgroup}
+% Anchors at the folios of the printed edition.
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Tr}{Tr}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\title{\Huge\bfseries CLASSICAL ELECTRODYNAMICS}
+\author{John David JACKSON}
+
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+\hypersetup{pageanchor=false}
+\newcommand{\coverpage}[1]{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{#1}};
+  \end{tikzpicture}%
+  \null\clearpage}
+\coverpage{cover/cover.pdf}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \raggedright
+  \vspace*{2cm}
+  {\fontsize{36}{42}\selectfont\bfseries Classical\\ Electrodynamics\par}
+  \vspace{1ex}
+  {\Large Third Edition\par}
+  \vspace{4cm}
+  {\LARGE\bfseries John David Jackson\par}
+  {\normalsize Professor Emeritus of Physics,\\ University of California, Berkeley\par}
+  \vfill
+  {\large\scshape John Wiley \& Sons, Inc.\par}
+  \vspace{1cm}
+  {\footnotesize This \LaTeX{} transcription was prepared for readability; the text follows the third edition (1999).\par}
+\end{titlepage}
+
+% Dedication
+\thispagestyle{empty}
+\vspace*{4cm}
+{\large\bfseries To the memory of my father,\\ Walter David Jackson\par}
+\clearpage
+
+\setcounter{page}{7}
+\input{preface}
+
+\tableofcontents
+
+% ================= Main matter =================
+\mainmatter
+\input{chapter0}% Introduction and Survey (equations I.1, ...)
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+\input{chapter6}
+\input{chapter7}
+\input{chapter8}
+\input{chapter9}
+\input{chapter10}
+\input{chapter11}
+\input{chapter12}
+\input{chapter13}
+\input{chapter14}
+\input{chapter15}
+\input{chapter16}
+\backmatter
+\input{appendix}
+\input{bibliography}
+\input{index}
+
+\end{document}
