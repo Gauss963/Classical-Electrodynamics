@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line cap=round,>={Latex[length=1.6mm]}]
+  % radius a = 22.3, height L = 74, end faces seen as ellipses with semi-axes 22.3 and 8
+  \draw[profile] (0,-74) ellipse[x radius=22.3,y radius=8];
+  \draw[profile] (-22.3,-74) -- (-22.3,0) (22.3,-74) -- (22.3,0);
+  \draw[profile] plot[domain=0:180,samples=61] ({22.3*cos(\x)},{8*sin(\x)});
+  \draw[profile,thin,dashed] plot[domain=180:360,samples=61] ({22.3*cos(\x)},{8*sin(\x)});
+  % axes
+  \draw[thin] (0,0) -- (0,-109.5) node[left=1pt] {$z$};
+  \draw[thin] (0,0) -- (94.5,0) node[right=1pt] {$y$};
+  \draw[thin] (0,0) -- (-55,34.5) node[below left=-2pt] {$x$};
+  % dimensions
+  \draw[thin,<->] (0,-34) -- node[above=0pt] {$a$} (22.3,-34);
+  \draw[construction] (22.3,-74) -- (48.5,-74);
+  \draw[thin,<->] (43.5,-74) -- node[fill=white,inner sep=1.5pt] {$L$} (43.5,0);
+  % boundary values
+  \draw[white,line width=3.5pt,line cap=butt] (6.6,-86) -- (4.7,-80.2);
+  \draw[semithick,->] (15,-97) .. controls (9.5,-96.5) and (8.5,-90) .. (4.2,-79.6);
+  \node[right,inner sep=1pt] at (16,-97) {$\Phi = V(\rho, \phi)$};
+  \draw[semithick,->] (-29,-46.8) .. controls (-24,-47.2) and (-20,-45.3) .. (-13.4,-43);
+  \node[left,inner sep=1pt] at (-30,-46.4) {$\Phi = 0$};
+  \draw[semithick] (15,14.6) .. controls (8.5,14.2) and (4.5,11) .. (0,8);
+  \draw[semithick,densely dashed,->] (0,8) -- (-11,-1.8);
+  \node[right,inner sep=1pt] at (16,14.6) {$\Phi = 0$};
+\end{tikzpicture}

@@ -1,0 +1,1974 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 3: Boundary-Value Problems in Electrostatics: II (book pages 95--144, source PDF 120--169)
+% Source PDF 120
+\chapter{Boundary-Value Problems in Electrostatics: II}
+\origpage{95}%
+In this chapter the discussion of boundary-value problems is continued. Spherical and cylindrical geometries are first considered, and solutions of the Laplace equation are represented by expansions in series of the appropriate orthonormal functions. Only an outline is given of the solution of the various ordinary differential equations obtained from the Laplace equation by separation of variables, but the properties of the different functions are summarized.
+
+The problem of construction of Green functions in terms of orthonormal functions arises naturally in the attempt to solve the Poisson equation in the various geometries. Explicit examples of Green functions are obtained and applied to specific problems, and the equivalence of the various approaches to potential problems is discussed.
+
+\section{Laplace Equation in Spherical Coordinates}
+
+In spherical coordinates $(r,\theta,\phi)$, shown in Fig.~3.1, the Laplace equation can be written in the form:
+\begin{equation}
+\frac{1}{r}\pdd{}{r}(r\Phi)+\frac{1}{r^2\sin\theta}\pd{}{\theta}\left(\sin\theta\,\pd{\Phi}{\theta}\right)+\frac{1}{r^2\sin^2\theta}\pdd{\Phi}{\phi}=0
+\tag{3.1}
+\end{equation}
+If a product form for the potential is assumed, then it can be written:
+\begin{equation}
+\Phi=\frac{U(r)}{r}\,P(\theta)Q(\phi)
+\tag{3.2}
+\end{equation}
+When this is substituted into (3.1), there results the equation:
+\[
+PQ\,\odd{U}{r}+\frac{UQ}{r^2\sin\theta}\od{}{\theta}\left(\sin\theta\,\od{P}{\theta}\right)+\frac{UP}{r^2\sin^2\theta}\odd{Q}{\phi}=0
+\]
+If we multiply by $r^2\sin^2\theta/UPQ$, we obtain:
+\begin{equation}
+r^2\sin^2\theta\left[\frac{1}{U}\odd{U}{r}+\frac{1}{Pr^2\sin\theta}\od{}{\theta}\left(\sin\theta\,\od{P}{\theta}\right)\right]+\frac{1}{Q}\odd{Q}{\phi}=0
+\tag{3.3}
+\end{equation}
+The $\phi$ dependence of the equation has now been isolated in the last term. Consequently that term must be a constant which we call $(-m^2)$:
+\begin{equation}
+\frac{1}{Q}\odd{Q}{\phi}=-m^2
+\tag{3.4}
+\end{equation}
+% Source PDF 121
+\origpage{96}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-01}
+  \figcaption{3.1}{}
+\end{figure}%
+This has solutions
+\begin{equation}
+Q=e^{\pm im\phi}
+\tag{3.5}
+\end{equation}
+For $Q$ to be single valued, $m$ must be an integer if the full azimuthal range is allowed. By similar considerations we find separate equations for $P(\theta)$ and $U(r)$:
+\begin{align}
+\frac{1}{\sin\theta}\od{}{\theta}\left(\sin\theta\,\od{P}{\theta}\right)+\left[l(l+1)-\frac{m^2}{\sin^2\theta}\right]P&=0
+\tag{3.6}\\
+\odd{U}{r}-\frac{l(l+1)}{r^2}\,U&=0
+\tag{3.7}
+\end{align}
+where $l(l+1)$ is another real constant.
+
+From the form of the radial equation it is apparent that a single power of $r$ (rather than a power series) will satisfy it. The solution is found to be:
+\begin{equation}
+U=Ar^{l+1}+Br^{-l}
+\tag{3.8}
+\end{equation}
+but $l$ is as yet undetermined.
+
+\section{Legendre Equation and Legendre Polynomials}
+
+The $\theta$ equation for $P(\theta)$ is customarily expressed in terms of $x=\cos\theta$, instead of $\theta$ itself. Then it takes the form:
+\begin{equation}
+\od{}{x}\left[(1-x^2)\,\od{P}{x}\right]+\left[l(l+1)-\frac{m^2}{1-x^2}\right]P=0
+\tag{3.9}
+\end{equation}
+This equation is called the generalized Legendre equation, and its solutions are the associated Legendre functions. Before considering (3.9) we outline the solution by power series of the ordinary Legendre differential equation with $m^2=0$;
+\begin{equation}
+\od{}{x}\left[(1-x^2)\,\od{P}{x}\right]+l(l+1)P=0
+\tag{3.10}
+\end{equation}
+We assume that the whole range of $\cos\theta$, including the north and south poles, is in the region of interest. The desired solution should then be single valued, finite, and continuous on the interval $-1\le x\le 1$ in order that it represent a physical
+% Source PDF 122
+\origpage{97}%
+potential. The solution will be assumed to be represented by a power series of the form:
+\begin{equation}
+P(x)=x^\alpha\sum_{j=0}^{\infty}a_jx^j
+\tag{3.11}
+\end{equation}
+where $\alpha$ is a parameter to be determined. When this is substituted into (3.10), there results the series:
+\begin{equation}
+\sum_{j=0}^{\infty}\{(\alpha+j)(\alpha+j-1)a_jx^{\alpha+j-2}-[(\alpha+j)(\alpha+j+1)-l(l+1)]a_jx^{\alpha+j}\}=0
+\tag{3.12}
+\end{equation}
+In this expansion the coefficient of each power of $x$ must vanish separately. For $j=0,1$ we find that
+\begin{equation}
+\left.\begin{aligned}
+\text{if } a_0\ne 0,\text{ then }\alpha(\alpha-1)&=0\\
+\text{if } a_1\ne 0,\text{ then }\alpha(\alpha+1)&=0
+\end{aligned}\right\}
+\tag{3.13}
+\end{equation}
+while for a general $j$ value
+\begin{equation}
+a_{j+2}=\left[\frac{(\alpha+j)(\alpha+j+1)-l(l+1)}{(\alpha+j+1)(\alpha+j+2)}\right]a_j
+\tag{3.14}
+\end{equation}
+A moment's thought shows that the two relations (3.13) are equivalent and that it is sufficient to choose \emph{either} $a_0$ or $a_1$ different from zero, but not both. Making the former choice, we have $\alpha=0$ or $\alpha=1$. From (3.14) we see that the power series has only even powers of $x$ $(\alpha=0)$ or only odd powers of $x$ $(\alpha=1)$.
+
+For either of the series $\alpha=0$ or $\alpha=1$ it is possible to prove the following properties:
+\begin{itemize}[label={},leftmargin=0pt,topsep=.6ex,itemsep=.2ex,parsep=0pt]
+\item the series converges for $x^2<1$, regardless of the value of $l$;
+\item the series diverges at $x=\pm1$, unless it terminates.
+\end{itemize}
+Since we want a solution that is finite at $x=\pm1$, as well as for $x^2<1$, we demand that the series terminate. Since $\alpha$ and $j$ are positive integers or zero, the recurrence relation (3.14) will terminate only if \emph{$l$ is zero or a positive integer}. Even then only one of the two series converges at $x=\pm1$. If $l$ is even (odd), then only the $\alpha=0$ $(\alpha=1)$ series terminates.\fn{For example, if $l=0$ the $\alpha=1$ series has a general coefficient $a_j=a_0/(j+1)$ for $j=0,2,4,\ldots\,$. Thus the series is $a_0(x+\frac{1}{3}x^3+\frac{1}{5}x^5+\cdots)$. This is just $a_0$ times the power series expansion of a function $Q_0(x)=\frac{1}{2}\ln(1+x)/(1-x)$, which clearly diverges at $x=\pm1$. For each $l$ value there is a similar function $Q_l(x)$ with logarithms in it as the partner to the well-behaved polynomial solution. See \emph{Magnus et al.}\ (pp.~151~ff). \emph{Whittaker and Watson} (Chapter XV) give a treatment using analytic functions.} The polynomials in each case have $x^l$ as their highest power of $x$, the next highest being $x^{l-2}$, and so on, down to $x^0(x)$ for $l$ even (odd). By convention these polynomials are normalized to have the value unity at $x=+1$ and are called the \emph{Legendre polynomials} of order $l$, $P_l(x)$. The first few Legendre polynomials are:
+\begin{equation}
+\left.\begin{aligned}
+P_0(x)&=1\\
+P_1(x)&=x\\
+P_2(x)&=\tfrac{1}{2}(3x^2-1)\\
+P_3(x)&=\tfrac{1}{2}(5x^3-3x)\\
+P_4(x)&=\tfrac{1}{8}(35x^4-30x^2+3)
+\end{aligned}\right\}
+\tag{3.15}
+\end{equation}
+% Source PDF 123
+\origpage{98}%
+By manipulation of the power series solutions (3.11) and (3.14) it is possible to obtain a compact representation of the Legendre polynomials, known as \emph{Rodrigues' formula}:
+\begin{equation}
+P_l(x)=\frac{1}{2^l\,l!}\frac{d^l}{dx^l}(x^2-1)^l
+\tag{3.16}
+\end{equation}
+[See, for example, \emph{Arfken.}]
+
+The Legendre polynomials form a complete orthogonal set of functions on the interval $-1\le x\le1$. To prove the orthogonality we can appeal directly to the differential equation (3.10). We write down the differential equation for $P_l(x)$, multiply by $P_{l'}(x)$, and then integrate over the interval:
+\begin{equation}
+\int_{-1}^{1}P_{l'}(x)\left\{\od{}{x}\left[(1-x^2)\,\od{P_l}{x}\right]+l(l+1)P_l(x)\right\}dx=0
+\tag{3.17}
+\end{equation}
+Integrating the first term by parts, we obtain
+\begin{equation}
+\int_{-1}^{1}\left[(x^2-1)\,\od{P_l}{x}\od{P_{l'}}{x}+l(l+1)(P_{l'}(x)P_l(x)\right]dx=0
+\tag{3.18}
+\end{equation}
+If we now write down (3.18)\ednote{In (3.18) the opening parenthesis before $P_{l'}(x)P_l(x)$ is printed without a closing one; it is superfluous.} with $l$ and $l'$ interchanged and subtract it from (3.18), the result is the orthogonality condition:
+\begin{equation}
+[l(l+1)-l'(l'+1)]\int_{-1}^{1}P_{l'}(x)P_l(x)\,dx=0
+\tag{3.19}
+\end{equation}
+For $l\ne l'$, the integral must vanish. For $l=l'$, the integral is finite. To determine its value it is necessary to use an explicit representation of the Legendre polynomials, e.g., Rodrigues' formula. Then the integral is explicitly:
+\[
+N_l\equiv\int_{-1}^{1}[P_l(x)]^2\,dx=\frac{1}{2^{2l}(l!)^2}\int_{-1}^{1}\frac{d^l}{dx^l}(x^2-1)^l\,\frac{d^l}{dx^l}(x^2-1)^l\,dx
+\]
+Integration by parts $l$ times yields the result:
+\[
+N_l=\frac{(-1)^l}{2^{2l}(l!)^2}\int_{-1}^{1}(x^2-1)^l\,\frac{d^{2l}}{dx^{2l}}(x^2-1)^l\,dx
+\]
+The differentiation $2l$ times of $(x^2-1)^l$ yields the constant $(2l)!$, so that
+\[
+N_l=\frac{(2l)!}{2^{2l}(l!)^2}\int_{-1}^{1}(1-x^2)^l\,dx
+\]
+The remaining integral can be done by brute force, but also by induction. We write the integrand as
+\[
+(1-x^2)^l=(1-x^2)(1-x^2)^{l-1}=(1-x^2)^{l-1}+\frac{x}{2l}\od{}{x}(1-x^2)^l
+\]
+Thus we have
+\[
+N_l=\left(\frac{2l-1}{2l}\right)N_{l-1}+\frac{(2l-1)!}{2^{2l}(l!)^2}\int_{-1}^{1}x\,d[(1-x^2)^l]
+\]
+% Source PDF 124
+\origpage{99}%
+Integration by parts in the last integral yields
+\[
+N_l=\left(\frac{2l-1}{2l}\right)N_{l-1}-\frac{1}{2l}\,N_l
+\]
+or
+\begin{equation}
+(2l+1)N_l=(2l-1)N_{l-1}
+\tag{3.20}
+\end{equation}
+This shows that $(2l+1)N_l$ is independent of $l$. For $l=0$, with $P_0(x)=1$, we have $N_0=2$. Thus $N_l=2/(2l+1)$ and the orthogonality condition can be written:
+\begin{equation}
+\int_{-1}^{1}P_{l'}(x)P_l(x)\,dx=\frac{2}{2l+1}\,\delta_{l'l}
+\tag{3.21}
+\end{equation}
+and the orthonormal functions in the sense of Section 2.8 are
+\begin{equation}
+U_l(x)=\sqrt{\frac{2l+1}{2}}\,P_l(x)
+\tag{3.22}
+\end{equation}
+
+Since the Legendre polynomials form a complete set of orthogonal functions, any function $f(x)$ on the interval $-1\le x\le1$ can be expanded in terms of them. The Legendre series representation is:
+\begin{equation}
+f(x)=\sum_{l=0}^{\infty}A_lP_l(x)
+\tag{3.23}
+\end{equation}
+where
+\begin{equation}
+A_l=\frac{2l+1}{2}\int_{-1}^{1}f(x)P_l(x)\,dx
+\tag{3.24}
+\end{equation}
+As an example, consider the function shown in Fig.~3.2:
+\begin{align*}
+f(x)&=+1\qquad\text{for }x>0\\
+&=-1\qquad\text{for }x<0
+\end{align*}
+Then
+\[
+A_l=\frac{2l+1}{2}\left[\int_{0}^{1}P_l(x)\,dx-\int_{-1}^{0}P_l(x)\,dx\right]
+\]
+
+Since $P_l(x)$ is odd (even) about $x=0$ if $l$ is odd (even), only the odd $l$ coefficients are different from zero. Thus, for $l$ odd,
+\begin{equation}
+A_l=(2l+1)\int_{0}^{1}P_l(x)\,dx
+\tag{3.25}
+\end{equation}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-02}
+  \figcaption{3.2}{}
+\end{figure}%
+% Source PDF 125
+\origpage{100}%
+By means of Rodrigues' formula the integral can be evaluated, yielding
+\begin{equation}
+A_l=\left(-\tfrac{1}{2}\right)^{(l-1)/2}\,\frac{(2l+1)(l-2)!!}{2\left(\dfrac{l+1}{2}\right)!}
+\tag{3.26}
+\end{equation}
+where $(2n+1)!!\equiv(2n+1)(2n-1)(2n-3)\cdots\times5\times3\times1$. Thus the series for $f(x)$ is:
+\begin{equation}
+f(x)=\tfrac{3}{2}P_1(x)-\tfrac{7}{8}P_3(x)+\tfrac{11}{16}P_5(x)-\cdots
+\tag{3.27}
+\end{equation}
+
+Certain recurrence relations among Legendre polynomials of different order are useful in evaluating integrals, generating higher order polynomials from lower order ones, etc. From Rodrigues' formula it is a straightforward matter to show that
+\begin{equation}
+\od{P_{l+1}}{x}-\od{P_{l-1}}{x}-(2l+1)P_l=0
+\tag{3.28}
+\end{equation}
+This result, combined with differential equation (3.10), can be made to yield various recurrence formulas, some of which are:
+\begin{equation}
+\begin{aligned}
+(l+1)P_{l+1}-(2l+1)xP_l+lP_{l-1}&=0\\
+\od{P_{l+1}}{x}-x\,\od{P_l}{x}-(l+1)P_l&=0\\
+(x^2-1)\,\od{P_l}{x}-lxP_l+lP_{l-1}&=0
+\end{aligned}
+\tag{3.29}
+\end{equation}
+As an illustration of the use of these recurrence formulas, consider the evaluation of the integral:
+\begin{equation}
+I_1=\int_{-1}^{1}xP_l(x)P_{l'}(x)\,dx
+\tag{3.30}
+\end{equation}
+From the first of the recurrence formulas (3.29) we obtain an expression for $xP_l(x)$. Therefore (3.30) becomes
+\[
+I_1=\frac{1}{2l+1}\int_{-1}^{1}P_{l'}(x)[(l+1)P_{l+1}(x)+lP_{l-1}(x)]\,dx
+\]
+The orthogonality integral (3.21) can now be employed to show that the integral vanishes unless $l'=l\pm1$, and that, for those values,
+\begin{equation}
+\int_{-1}^{1}xP_l(x)P_{l'}(x)\,dx=
+\begin{cases}
+\dfrac{2(l+1)}{(2l+1)(2l+3)},&\quad l'=l+1\\[2.5ex]
+\dfrac{2l}{(2l-1)(2l+1)},&\quad l'=l-1
+\end{cases}
+\tag{3.31}
+\end{equation}
+% Source PDF 126
+\origpage{101}%
+These are really the same result with the roles of $l$ and $l'$ interchanged. In a similar manner it is easy to show that
+\begin{equation}
+\int_{-1}^{1}x^2P_l(x)P_{l'}(x)\,dx=
+\begin{cases}
+\dfrac{2(l+1)(l+2)}{(2l+1)(2l+3)(2l+5)},&\quad l'=l+2\\[2.5ex]
+\dfrac{2(2l^2+2l-1)}{(2l-1)(2l+1)(2l+3)},&\quad l'=l
+\end{cases}
+\tag{3.32}
+\end{equation}
+where it is assumed that $l'\ge l$.
+
+\section{Boundary-Value Problems with Azimuthal Symmetry}
+
+From the form of the solution of the Laplace equation in spherical coordinates (3.2), it will be seen that for a problem possessing azimuthal symmetry $m=0$ in (3.5). This means that the general solution for such a problem is:
+\begin{equation}
+\Phi(r,\theta)=\sum_{l=0}^{\infty}[A_lr^l+B_lr^{-(l+1)}]P_l(\cos\theta)
+\tag{3.33}
+\end{equation}
+The coefficients $A_l$ and $B_l$ can be determined from the boundary conditions. Suppose that the potential is specified to be $V(\theta)$ on the surface of a sphere of radius $a$, and it is required to find the potential inside the sphere. If there are no charges at the origin, the potential must be finite there. Consequently $B_l=0$ for all $l$. The coefficients $A_l$ are found by evaluating (3.33) on the surface of the sphere:
+\begin{equation}
+V(\theta)=\sum_{l=0}^{\infty}A_la^lP_l(\cos\theta)
+\tag{3.34}
+\end{equation}
+This is just a Legendre series of the form (3.23), so that the coefficients $A_l$ are:
+\begin{equation}
+A_l=\frac{2l+1}{2a^l}\int_{0}^{\pi}V(\theta)P_l(\cos\theta)\sin\theta\,d\theta
+\tag{3.35}
+\end{equation}
+If, for example, $V(\theta)$ is that of Section 2.7, with two hemispheres at equal and opposite potentials,
+\[
+V(\theta)=
+\begin{cases}
++V,&\quad(0\le\theta<\pi/2)\\
+-V,&\quad(\pi/2<\theta\le\pi)
+\end{cases}
+\]
+then the coefficients are proportional to those in (3.27). Thus the potential inside the sphere is
+\begin{equation}
+\Phi(r,\theta)=V\left[\frac{3}{2}\frac{r}{a}\,P_1(\cos\theta)-\frac{7}{8}\left(\frac{r}{a}\right)^3P_3(\cos\theta)+\frac{11}{16}\left(\frac{r}{a}\right)^5P_5(\cos\theta)\cdots\right]
+\tag{3.36}
+\end{equation}
+To find the potential outside the sphere we merely replace $(r/a)^l$ by $(a/r)^{l+1}$. The resulting potential can be seen to be the same as (2.27), obtained by another means.
+
+Series (3.33), with its coefficients determined by the boundary conditions, is a unique expansion of the potential. This uniqueness provides a means of ob\-%
+% Source PDF 127
+\origpage{102}%
+taining the solution of potential problems from a knowledge of the potential in a limited domain, namely on the symmetry axis. On the symmetry axis (3.33) becomes (with $z=r$):
+\begin{equation}
+\Phi(z=r)=\sum_{l=0}^{\infty}[A_lr^l+B_lr^{-(l+1)}]
+\tag{3.37}
+\end{equation}
+valid for positive $z$. For negative $z$ each term must be multiplied by $(-1)^l$. Suppose that, by some means, we can evaluate the potential $\Phi(z)$ on the symmetry axis. If this potential function can be expanded in a power series in $z=r$ of the form (3.37), with known coefficients, then the solution for the potential at any point in space is obtained by multiplying each power of $r^l$ and $r^{-(l+1)}$ by $P_l(\cos\theta)$.
+
+At the risk of boring the reader, we return to the problem of the hemispheres at equal and opposite potentials. We have already obtained the series solution in two different ways, (2.27) and (3.36). The method just stated gives a third way. For a point on the axis we have found the closed form (2.22):
+\[
+\Phi(z=r)=V\left[1-\frac{r^2-a^2}{r\sqrt{r^2+a^2}}\right]
+\]
+This can be expanded in powers of $a^2/r^2$:
+\[
+\Phi(z=r)=\frac{V}{\sqrt{\pi}}\sum_{j=1}^{\infty}(-1)^{j-1}\,\frac{(2j-\frac{1}{2})\Gamma(j-\frac{1}{2})}{j!}\left(\frac{a}{r}\right)^{2j}
+\]
+Comparison with expansion (3.37) shows that only odd $l$ values $(l=2j-1)$ enter. The solution, valid for all points outside the sphere, is consequently:
+\[
+\Phi(r,\theta)=\frac{V}{\sqrt{\pi}}\sum_{j=1}^{\infty}(-1)^{j-1}\,\frac{(2j-\frac{1}{2})\Gamma(j-\frac{1}{2})}{j!}\left(\frac{a}{r}\right)^{2j}P_{2j-1}(\cos\theta)
+\]
+This is the same solution as already obtained, (2.27) and (3.36).
+
+An important expansion is that of the potential at $\vect{x}$ due to a unit point charge at $\vect{x}'$:
+\begin{equation}
+\frac{1}{|\vect{x}-\vect{x}'|}=\sum_{l=0}^{\infty}\frac{r_<^l}{r_>^{l+1}}\,P_l(\cos\gamma)
+\tag{3.38}
+\end{equation}
+where $r_<$ $(r_>)$ is the smaller (larger) of $|\vect{x}|$ and $|\vect{x}'|$, and $\gamma$ is the angle between $\vect{x}$ and $\vect{x}'$, as shown in Fig.~3.3. This can be proved by rotating axes so that $\vect{x}'$ lies
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-03}
+  \figcaption{3.3}{}
+\end{figure}
+% Source PDF 128
+\origpage{103}%
+along the $z$ axis. Then the potential satisfies the Laplace equation, possesses azimuthal symmetry, and can be expanded according to (3.33), except at the point $\vect{x}=\vect{x}'$:
+\[
+\frac{1}{|\vect{x}-\vect{x}'|}=\sum_{l=0}^{\infty}(A_lr^l+B_lr^{-(l+1)})P_l(\cos\gamma)
+\]
+If the point $\vect{x}$ is on the $z$ axis.\ednote{The period is as printed; a comma is meant.} the right-hand side reduces to (3.37), while the left-hand side becomes:
+\[
+\frac{1}{|\vect{x}-\vect{x}'|}\equiv\frac{1}{(r^2+r'^2-2rr'\cos\gamma)^{1/2}}\to\frac{1}{|r-r'|}
+\]
+Expanding, we find, for $\vect{x}$ on axis,
+\[
+\frac{1}{|\vect{x}-\vect{x}'|}=\frac{1}{r_>}\sum_{l=0}^{\infty}\left(\frac{r_<}{r_>}\right)^l
+\]
+For points off the axis it is only necessary, according to (3.33) and (3.37), to multiply each term by $P_l(\cos\gamma)$. This proves the general result (3.38).
+
+Another example is the potential due to a total charge $q$ uniformly distributed around a circular ring of radius $a$, located as shown in Fig.~3.4, with its axis the $z$ axis and its center at $z=b$. The potential at a point $P$ on the axis of symmetry with $z=r$ is just $q/4\pi\epsilon_0$ divided by the distance $AP$:
+\[
+\Phi(z=r)=\frac{1}{4\pi\epsilon_0}\,\frac{q}{(r^2+c^2-2cr\cos\alpha)^{1/2}}
+\]
+where $c^2=a^2+b^2$ and $\alpha=\tan^{-1}(a/b)$. The inverse distance $AP$ can be expanded using (3.38). Thus, for $r>c$,
+\[
+\Phi(z=r)=\frac{q}{4\pi\epsilon_0}\sum_{l=0}^{\infty}\frac{c^l}{r^{l+1}}\,P_l(\cos\alpha)
+\]
+For $r<c$, the corresponding form is:
+\[
+\Phi(z=r)=\frac{q}{4\pi\epsilon_0}\sum_{l=0}^{\infty}\frac{r^l}{c^{l+1}}\,P_l(\cos\alpha)
+\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-04}
+  \figcaption{3.4}{Ring of charge of radius $a$ and total charge $q$ located on the $z$ axis with center at $z=b$.}
+\end{figure}%
+% Source PDF 129
+\origpage{104}%
+The potential at \emph{any point} in space is now obtained by multiplying each member of these series by $P_l(\cos\theta)$:
+\[
+\Phi(r,\theta)=\frac{q}{4\pi\epsilon_0}\sum_{l=0}^{\infty}\frac{r_<^l}{r_>^{l+1}}\,P_l(\cos\alpha)P_l(\cos\theta)
+\]
+where $r_<$ $(r_>)$ is the smaller (larger) of $r$ and $c$.
+
+\section{Behavior of Fields in a Conical Hole or Near a Sharp Point}
+
+Before turning to more complicated boundary-value problems, we consider one with azimuthal symmetry, but with only a limited range of $\theta$. This is a three-dimensional analog of the situation discussed in Section 2.11. Suppose that the limited angular region, $0\le\theta\le\beta$, $0\le\phi\le2\pi$, is bounded by a conical conducting surface, as indicated in Fig.~3.5. For $\beta<\pi/2$, the region can be thought of as a deep conical hole bored in a conductor. For $\beta>\pi/2$, the region of space is that surrounding a pointed conical conductor.
+
+The treatment of Section 3.2 for the Legendre differential equation needs modification. With the assumption of azimuth symmetry, (3.10) is still applicable, but we now seek solutions finite and single-valued on the range of $x=\cos\theta$ of $\cos\beta\le x\le1$. Furthermore, since the conducting surface $\theta=\beta$ is at fixed potential, which we can take to be zero, the solution in $\cos\theta$ must vanish at $\theta=\beta$ to satisfy the boundary conditions. Since we demand regularity at $x=1$ it is convenient to make a series expansion around $x=1$ instead of $x=0$, as was done with (3.11). With the introduction of the variable
+\[
+\xi=\tfrac{1}{2}(1-x)
+\]
+the Legendre equation (3.10) becomes
+\begin{equation}
+\od{}{\xi}\left[\xi(1-\xi)\,\od{P}{\xi}\right]+\nu(\nu+1)P=0
+\tag{3.39}
+\end{equation}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-05}
+  \figcaption{3.5}{}
+\end{figure}%
+% Source PDF 130
+\origpage{105}%
+where $l$ has been replaced by $\nu$ to avoid confusion. The corresponding radial solutions for $U(r)/r$ in (3.2) are $r^\nu$ and $r^{-\nu-1}$. With a power series solution,
+\[
+P(\xi)=\xi^\alpha\sum_{j=0}^{\infty}a_j\xi^j
+\]
+substituted into (3.39), the vanishing of the coefficient of the lowest power of $\xi$ requires $\alpha=0$. The recursion relation between successive coefficients in the series is then
+\begin{equation}
+\frac{a_{j+1}}{a_j}=\frac{(j-\nu)(j+\nu+1)}{(j+1)^2}
+\tag{3.40}
+\end{equation}
+Choosing $a_0=1$ to normalize the solution to unity at $\xi=0$ $(\cos\theta=1)$, we have the series representation
+\begin{equation}
+P_\nu(\xi)=1+\frac{(-\nu)(\nu+1)}{1!\,1!}\,\xi+\frac{(-\nu)(-\nu+1)(\nu+1)(\nu+2)}{2!\,2!}\,\xi^2+\cdots
+\tag{3.41}
+\end{equation}
+We first observe that if $\nu$ is zero or a positive integer the series terminates. The reader can verify that for $\nu=l=0,1,2,\ldots,$ the series (3.41) is exactly the Legendre \emph{polynomials} (3.15). For $\nu$ not equal to an integer, (3.41) represents a generalization and is called a \emph{Legendre function of the first kind and order $\nu$}. The series (3.41) is an example of a hypergeometric function ${}_2F_1(a,b;c;z)$ whose series expansion is
+\[
+{}_2F_1(a,b;c;z)=1+\frac{ab}{c}\frac{z}{1!}+\frac{a(a+1)b(b+1)}{c(c+1)}\frac{z^2}{2!}+\cdots
+\]
+Comparison with (3.41) shows that the Legendre function can be written
+\begin{equation}
+P_\nu(x)={}_2F_1\left(-\nu,\nu+1;1;\frac{1-x}{2}\right)
+\tag{3.42}
+\end{equation}
+Here we have returned to our customary variable $x=\cos\theta$. The properties of the hypergeometric functions are well known (see \emph{Morse and Feshbach}, Chapter 5, \emph{Dennery and Krzywicki}, Sections IV.16--18, \emph{Whittaker and Watson}, Chapter XIV). The Legendre function $P_\nu(x)$ is regular at $x=1$ and for $|x|<1$, but is singular at $x=-1$ unless $\nu$ is an integer. Depending on the value of $\nu$, it has a certain number of zeros on the range $|x|<1$. Since the polynomial $P_l(x)$ has $l$ zeros for $|x|<1$, we anticipate that for real $\nu$ more and more zeros occur as $\nu$ gets larger and larger. Furthermore, the zeros are distributed more or less uniformly on the interval. In particular, the first zero moves closer and closer to $x=1$ as $\nu$ increases.
+
+The basic solution to the Laplace boundary-value problem of Fig.~3.5 is
+\[
+Ar^\nu P_\nu(\cos\theta)
+\]
+where $\nu>0$ is required for a finite potential at the origin. Since the potential must vanish at $\theta=\beta$ for all $r$, it is necessary that
+\begin{equation}
+P_\nu(\cos\beta)=0
+\tag{3.43}
+\end{equation}
+This is an eigenvalue condition on $\nu$. From what was just stated about the zeros of $P_\nu$ it is evident that (3.43) has an infinite number of solutions, $\nu=\nu_k$
+% Source PDF 131
+\origpage{106}%
+$(k=1,2,\ldots)$, which we arrange in order of increasing magnitude. For $\nu=\nu_1$, $x=\cos\beta$ is the first zero of $P_{\nu_1}(x)$. For $\nu=\nu_2$, $x=\cos\beta$ is the second zero of $P_{\nu_2}(x)$, and so on. The complete solution for the azimuthally symmetric potential in the region $0\le\theta\le\beta$ is\fn{The orthogonality of the functions $P_{\nu_k}(\cos\theta)$ on the interval $\cos\beta\le x\le1$ can be shown in the same way as for $P_l(\cos\theta)$---see (3.17)--(3.19). Completeness can also be shown.}
+\begin{equation}
+\Phi(r,\theta)=\sum_{k=1}^{\infty}A_kr^{\nu_k}P_{\nu_k}(\cos\theta)
+\tag{3.44}
+\end{equation}
+
+In the spirit of Section 2.11 we are interested in the general behavior of the potential and fields in the neighborhood of $r=0$ and not in the full solution with specific boundary conditions imposed at large $r$. Thus we approximate the behavior of the potential near $r=0$ by the first term in (3.44) and write
+\begin{equation}
+\Phi(r,\theta)\simeq Ar^\nu P_\nu(\cos\theta)
+\tag{3.45}
+\end{equation}
+where now $\nu$ is the \emph{smallest root} of (3.43). The components of electric field and the surface-charge density on the conical conductor are
+\begin{equation}
+\left.\begin{aligned}
+E_r&=-\pd{\Phi}{r}\simeq-\nu Ar^{\nu-1}P_\nu(\cos\theta)\\
+E_\theta&=-\frac{1}{r}\pd{\Phi}{\theta}\simeq Ar^{\nu-1}\sin\theta\,P_\nu'(\cos\theta)\\
+\sigma(r)&=-\frac{1}{4\pi}\,E_\theta\big|_{\theta=\beta}\simeq-\frac{A}{4\pi}\,r^{\nu-1}\sin\beta\,P_\nu'(\cos\beta)
+\end{aligned}\right\}
+\tag{3.46}
+\end{equation}
+Here\ednote{The factors $1/4\pi$ in the third line of (3.46) are printed so; they are the Gaussian form. In the SI units of this chapter $1/4\pi$ should read $\epsilon_0$ in both places.} the prime on $P_\nu$ denotes differential with respect to its argument. The fields and charge density all vary as $r^{\nu-1}$ as $r\to0$.
+
+The order $\nu$ for the first zero of $P_\nu(\cos\beta)$ is plotted as a function of $\beta$ in Fig.~3.6. Obviously, for $\beta\ll1$, $\nu\gg1$. An approximate expression for $\nu$ in this domain can be obtained from the Bessel function approximation,\fn{Bessel functions are discussed in Section 3.7.}
+\begin{equation}
+P_\nu(\cos\theta)\simeq J_0\left((2\nu+1)\sin\frac{\theta}{2}\right)
+\tag{3.47}
+\end{equation}
+valid for large $\nu$ and $\theta<1$. The first zero of $J_0(x)$ is at $x=2.405$. This gives
+\begin{equation}
+\nu\simeq\frac{2.405}{\beta}-\frac{1}{2}
+\tag{3.48a}
+\end{equation}
+Since $|\vect{E}|$ and $\sigma$ vary as $r^{\nu-1}$ there are evidently very small fields and very little charge deep in a conical hole as $\beta\to0$. For $\beta=\pi/2$, the conical conductor becomes a plane. There $\nu=1$ and $\sigma\propto1$, as expected. For $\beta>\pi/2$, the geometry is that of a conical point. Then $\nu<1$ and the field is singular at $r=0$. For $\beta\to\pi$, $\nu\to0$, but rather slowly. An approximation for $(\pi-\beta)$ small is
+\begin{equation}
+\nu\simeq\left[2\ln\left(\frac{2}{\pi-\beta}\right)\right]^{-1}
+\tag{3.48b}
+\end{equation}
+This shows that for $(\pi-\beta)\simeq10^\circ$, $\nu\simeq0.2$ and even for $(\pi-\beta)\simeq1^\circ$, $\nu\simeq0.1$. In any event, for a narrow conical point the fields near the point vary as $r^{-1+\epsilon}$
+% Source PDF 132
+\origpage{107}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-06}
+  \figcaption{3.6}{The order parameter $\nu$ for the first zero of $P_\nu(\cos\beta)$ versus $\beta$. The range $0<\beta<90^\circ$ corresponds to a conical hole, while $90^\circ<\beta<180^\circ$ represents a conical point. Near $r=0$ the fields and surface-charge density are proportional to $r^{\nu-1}$. The dashed curves are the approximate expressions, (3.48a) and (3.48b).}
+\end{figure}
+where $\epsilon\ll1$. Very high fields exist around the point. The efficacy of such points in lightning rods is discussed in Section 2.11.
+
+An extended discussion of potential problems of this general kind by R.~N. Hall [\emph{J. Appl.\ Phys.}\ \textbf{20,} 925 (1949)] includes graphs for a number of the roots $\nu_k$ of (3.43) as functions of $\beta$.
+
+\section[Associated Legendre Functions and the Spherical Harmonics \texorpdfstring{$Y_{lm}(\theta,\phi)$}{Ylm(theta, phi)}]{Associated Legendre Functions and the Spherical Harmonics \texorpdfstring{$\bm{Y_{lm}(\theta,\phi)}$}{Ylm(theta, phi)}}
+
+So far we have dealt with potential problems possessing azimuthal symmetry with solutions of the form (3.33). Unless the range in $\theta$ is restricted, as in Section 3.4, these involve only ordinary Legendre polynomials. The general potential problem can, however, have azimuthal variations so that $m\ne0$ in (3.5) and (3.9). Then we need the generalization of $P_l(\cos\theta)$, namely, the solution of (3.9) with $l$ and $m$ both arbitrary. In essentially the same manner as for the ordinary Legendre functions it can be shown that to have finite solutions on the interval $-1\le x\le1$, the parameter \emph{$l$ must be zero or a positive integer} and the \emph{integer $m$} can take on only the values $-l$, $-(l-1),\ldots,0,\ldots,(l-1)$, $l$. The solution
+% Source PDF 133
+\origpage{108}%
+having these properties is called an associated Legendre function $P_l^m(x)$. For positive $m$ it is defined by the formula\fn{The choice of phase for $P_l^m(x)$ is that of \emph{Magnus et al.}\ and E. U. Condon and G. H. Shortley in \emph{Theory of Atomic Spectra}, Cambridge University Press (1953). For explicit expressions and recursion formulas, see \emph{Magnus et al.}, Section 4.3.}:
+\begin{equation}
+P_l^m(x)=(-1)^m(1-x^2)^{m/2}\,\frac{d^m}{dx^m}\,P_l(x)
+\tag{3.49}
+\end{equation}
+If Rodrigues' formula is used to represent $P_l(x)$, a definition valid for both positive and negative $m$ is obtained:
+\begin{equation}
+P_l^m(x)=\frac{(-1)^m}{2^l\,l!}\,(1-x^2)^{m/2}\,\frac{d^{l+m}}{dx^{l+m}}\,(x^2-1)^l
+\tag{3.50}
+\end{equation}
+$P_l^{-m}(x)$ and $P_l^m(x)$ are proportional, since the differential equation (3.9) depends only on $m^2$ and $m$ is an integer. It can be shown that
+\begin{equation}
+P_l^{-m}(x)=(-1)^m\,\frac{(l-m)!}{(l+m)!}\,P_l^m(x)
+\tag{3.51}
+\end{equation}
+
+For fixed $m$ the functions $P_l^m(x)$ form an orthogonal set in the index $l$ on the interval $-1\le x\le1$. By the same means as for the Legendre functions the orthogonality relation can be obtained:
+\begin{equation}
+\int_{-1}^{1}P_{l'}^m(x)P_l^m(x)\,dx=\frac{2}{2l+1}\,\frac{(l+m)!}{(l-m)!}\,\delta_{l'l}
+\tag{3.52}
+\end{equation}
+
+The solution of the Laplace equation was decomposed into a product of factors for the three variables $r$, $\theta$, and $\phi$. It is convenient to combine the angular factors and construct orthonormal functions over the unit sphere. We will call these functions \emph{spherical harmonics}, although this terminology is often reserved for solutions of the generalized Legendre equation (3.9). Our spherical harmonics are sometimes called ``tesseral harmonics'' in older books. The functions $Q_m(\phi)=e^{im\phi}$ form a complete set of orthogonal functions in the index $m$ on the interval $0\le\phi\le2\pi$. The functions $P_l^m(\cos\theta)$ form a similar set in the index $l$ for each $m$ value on the interval $-1\le\cos\theta\le1$. Therefore their product $P_l^mQ_m$ will form a complete orthogonal set on the surface of the unit sphere in the two indices $l$, $m$. From the normalization condition (3.52) it is clear that the suitably normalized functions, denoted by $Y_{lm}(\theta,\phi)$, are
+\begin{equation}
+Y_{lm}(\theta,\phi)=\sqrt{\frac{2l+1}{4\pi}\,\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)e^{im\phi}
+\tag{3.53}
+\end{equation}
+From (3.51) it can be seen that
+\begin{equation}
+Y_{l,-m}(\theta,\phi)=(-1)^mY_{lm}^*(\theta,\phi)
+\tag{3.54}
+\end{equation}
+The normalization and orthogonality conditions are
+\begin{equation}
+\int_{0}^{2\pi}d\phi\int_{0}^{\pi}\sin\theta\,d\theta\,Y_{l'm'}^*(\theta,\phi)Y_{lm}(\theta,\phi)=\delta_{l'l}\delta_{m'm}
+\tag{3.55}
+\end{equation}
+The completeness relation, equivalent to (2.35), is
+\begin{equation}
+\sum_{l=0}^{\infty}\sum_{m=-l}^{l}Y_{lm}^*(\theta',\phi')Y_{lm}(\theta,\phi)=\delta(\phi-\phi')\delta(\cos\theta-\cos\theta')
+\tag{3.56}
+\end{equation}
+% Source PDF 134
+\origpage{109}%
+For a few small $l$ values and $m\ge0$ the list below shows the explicit form of the $Y_{lm}(\theta,\phi)$. For negative $m$ values (3.54) can be used.
+
+\Needspace{8\baselineskip}\medskip
+\noindent\textsc{Spherical Harmonics} $Y_{lm}(\theta,\phi)$
+\begin{align*}
+l=0\quad&\hphantom{\Bigg\{\,}Y_{00}=\frac{1}{\sqrt{4\pi}}\\[1ex]
+l=1\quad&\left\{\,\begin{aligned}
+Y_{11}&=-\sqrt{\frac{3}{8\pi}}\,\sin\theta e^{i\phi}\\
+Y_{10}&=\sqrt{\frac{3}{4\pi}}\,\cos\theta
+\end{aligned}\right.\\[1ex]
+l=2\quad&\left\{\,\begin{aligned}
+Y_{22}&=\frac{1}{4}\sqrt{\frac{15}{2\pi}}\,\sin^2\theta e^{2i\phi}\\
+Y_{21}&=-\sqrt{\frac{15}{8\pi}}\,\sin\theta\cos\theta e^{i\phi}\\
+Y_{20}&=\sqrt{\frac{5}{4\pi}}\,(\tfrac{3}{2}\cos^2\theta-\tfrac{1}{2})
+\end{aligned}\right.\\[1ex]
+l=3\quad&\left\{\,\begin{aligned}
+Y_{33}&=-\frac{1}{4}\sqrt{\frac{35}{4\pi}}\,\sin^3\theta e^{3i\phi}\\
+Y_{32}&=\frac{1}{4}\sqrt{\frac{105}{2\pi}}\,\sin^2\theta\cos\theta e^{2i\phi}\\
+Y_{31}&=-\frac{1}{4}\sqrt{\frac{21}{4\pi}}\,\sin\theta\,(5\cos^2\theta-1)e^{i\phi}\\
+Y_{30}&=\sqrt{\frac{7}{4\pi}}\,(\tfrac{5}{2}\cos^3\theta-\tfrac{3}{2}\cos\theta)
+\end{aligned}\right.
+\end{align*}
+Note that, for $m=0$,
+\begin{equation}
+Y_{l0}(\theta,\phi)=\sqrt{\frac{2l+1}{4\pi}}\,P_l(\cos\theta)
+\tag{3.57}
+\end{equation}
+
+An arbitrary function $g(\theta,\phi)$ can be expanded in spherical harmonics:
+\begin{equation}
+g(\theta,\phi)=\sum_{l=0}^{\infty}\sum_{m=-l}^{l}A_{lm}Y_{lm}(\theta,\phi)
+\tag{3.58}
+\end{equation}
+where the coefficients are
+\[
+A_{lm}=\int d\Omega\,Y_{lm}^*(\theta,\phi)g(\theta,\phi)
+\]
+A point of interest to us in the next section is the form of the expansion for $\theta=0$. With definition (3.57), we find:
+\begin{equation}
+[g(\theta,\phi)]_{\theta=0}=\sum_{l=0}^{\infty}\sqrt{\frac{2l+1}{4\pi}}\,A_{l0}
+\tag{3.59}
+\end{equation}
+% Source PDF 135
+\origpage{110}%
+where
+\begin{equation}
+A_{l0}=\sqrt{\frac{2l+1}{4\pi}}\int d\Omega\,P_l(\cos\theta)g(\theta,\phi)
+\tag{3.60}
+\end{equation}
+All terms in the series with $m\ne0$ vanish at $\theta=0$.
+
+The general solution for a boundary-value problem in spherical coordinates can be written in terms of spherical harmonics and powers of $r$ in a generalization of (3.33):
+\begin{equation}
+\Phi(r,\theta,\phi)=\sum_{l=0}^{\infty}\sum_{m=-l}^{l}[A_{lm}r^l+B_{lm}r^{-(l+1)}]Y_{lm}(\theta,\phi)
+\tag{3.61}
+\end{equation}
+If the potential is specified on a spherical surface, the coefficients can be determined by evaluating (3.61) on the surface and using (3.58).
+
+\section{Addition Theorem for Spherical Harmonics}
+A mathematical result of considerable interest and use is called the \emph{addition theorem} for spherical harmonics. Two coordinate vectors $\vect{x}$ and $\vect{x}'$, with spherical coordinates $(r, \theta, \phi)$ and $(r', \theta', \phi')$, respectively, have an angle $\gamma$ between them, as shown in Fig.~3.7. The addition theorem expresses a Legendre polynomial of order $l$ in the angle $\gamma$ in terms of products of the spherical harmonics of the angles $\theta$, $\phi$ and $\theta'$, $\phi'$:
+\begin{equation}
+  P_l(\cos\gamma) = \frac{4\pi}{2l+1} \sum_{m=-l}^{l} Y^*_{lm}(\theta', \phi') Y_{lm}(\theta, \phi)
+  \tag{3.62}
+\end{equation}
+where $\cos\gamma = \cos\theta \cos\theta' + \sin\theta \sin\theta' \cos(\phi - \phi')$. To prove this theorem we consider the vector $\vect{x}'$ as fixed in space. Then $P_l(\cos\gamma)$ is a function of the angles $\theta$, $\phi$, with the angles $\theta'$, $\phi'$ as parameters. It may be expanded in a series (3.58):
+\begin{equation}
+  P_l(\cos\gamma) = \sum_{l'=0}^{\infty} \sum_{m=-l'}^{l'} A_{l'm}(\theta', \phi') Y_{l'm}(\theta, \phi)
+  \tag{3.63}
+\end{equation}
+Comparison with (3.62) shows that only terms with $l' = l$ appear. To see why this is so, note that if coordinate axes are chosen so that $\vect{x}'$ is on the $z$ axis, then $\gamma$ becomes the usual polar angle and $P_l(\cos\gamma)$ satisfies the equation:
+\begin{equation}
+  \nabla'^2 P_l(\cos\gamma) + \frac{l(l+1)}{r^2} P_l(\cos\gamma) = 0
+  \tag{3.64}
+\end{equation}
+where $\nabla'^2$ is the Laplacian referred to these new axes. If the axes are now rotated to the position shown in Fig.~3.7, $\nabla'^2 = \nabla^2$ and $r$ is unchanged.\fn{The proof that $\nabla'^2 = \nabla^2$ under rotations follows most easily from noting that $\nabla^2\psi = \del\cdot\del\psi$ is an operator scalar product and that all scalar products are invariant under rotations.} Consequently $P_l(\cos\gamma)$ still satisfies an equation of the form (3.64); i.e., it is a spherical harmonic of order $l$. This means that it is a linear combination of $Y_{lm}$'s of that order only:
+\begin{equation}
+  P_l(\cos\gamma) = \sum_{m=-l}^{l} A_m(\theta', \phi') Y_{lm}(\theta, \phi)
+  \tag{3.65}
+\end{equation}
+The coefficients $A_m(\theta', \phi')$ are given by
+\begin{equation}
+  A_m(\theta', \phi') = \int Y^*_{lm}(\theta, \phi) P_l(\cos\gamma) \, d\Omega
+  \tag{3.66}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-07}
+  \figcaption{3.7}{}
+\end{figure}
+
+% Source PDF 136
+\origpage{111}%
+\noindent To evaluate this coefficient we note that it may be viewed, according to (3.60), as the $m' = 0$ coefficient in an expansion of the function $\sqrt{4\pi/(2l+1)}\; Y^*_{lm}(\theta, \phi)$ in a series of $Y_{lm'}(\gamma, \beta)$ referred to the primed axis of (3.64). From (3.59) it is then found that, since only one $l$ value is present, coefficient (3.66) is
+\begin{equation}
+  A_m(\theta', \phi') = \frac{4\pi}{2l+1} \{Y^*_{lm}[\theta(\gamma, \beta), \phi(\gamma, \beta)]\}_{\gamma=0}
+  \tag{3.67}
+\end{equation}
+In the limit $\gamma \to 0$, the angles $(\theta, \phi)$, as functions of $(\gamma, \beta)$, go over into $(\theta', \phi')$. Thus addition theorem (3.62) is proved. Sometimes the theorem is written in terms of $P_l^m(\cos\theta)$ rather than $Y_{lm}$. Then it has the form:
+\begin{align}
+  P_l(\cos\gamma) &= P_l(\cos\theta) P_l(\cos\theta') \tag{3.68}\\
+  &\quad + 2 \sum_{m=1}^{l} \frac{(l-m)!}{(l+m)!}\, P_l^m(\cos\theta) P_l^m(\cos\theta') \cos[m(\phi - \phi')] \notag
+\end{align}
+
+If the angle $\gamma$ goes to zero, there results a ``sum rule'' for the squares of $Y_{lm}$'s:
+\begin{equation}
+  \sum_{m=-l}^{l} |Y_{lm}(\theta, \phi)|^2 = \frac{2l+1}{4\pi}
+  \tag{3.69}
+\end{equation}
+
+The addition theorem can be used to put expansion (3.38) of the potential at $\vect{x}$ due to a unit charge at $\vect{x}'$ into its most explicit form. Substituting (3.62) for $P_l(\cos\gamma)$ into (3.38), we obtain
+\begin{equation}
+  \frac{1}{|\vect{x} - \vect{x}'|} = 4\pi \sum_{l=0}^{\infty} \sum_{m=-l}^{l} \frac{1}{2l+1} \frac{r_<^l}{r_>^{l+1}}\, Y^*_{lm}(\theta', \phi') Y_{lm}(\theta, \phi)
+  \tag{3.70}
+\end{equation}
+Equation (3.70) gives the potential in a completely factorized form in the coordinates $\vect{x}$ and $\vect{x}'$. This is useful in any integrations over charge densities, etc., where one variable is the variable of integration and the other is the coordinate of the observation point. The price paid is that there is a double sum rather than a single term.
+
+\section{Laplace Equation in Cylindrical Coordinates; Bessel Functions}
+In cylindrical coordinates $(\rho, \phi, z)$, as shown in Fig.~3.8, the Laplace equation takes the form:
+\begin{equation}
+  \pdd{\Phi}{\rho} + \frac{1}{\rho} \pd{\Phi}{\rho} + \frac{1}{\rho^2} \pdd{\Phi}{\phi} + \pdd{\Phi}{z} = 0
+  \tag{3.71}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-08}
+  \figcaption{3.8}{}
+\end{figure}
+
+% Source PDF 137
+\origpage{112}%
+\noindent The separation of variables is accomplished by the substitution:
+\begin{equation}
+  \Phi(\rho, \phi, z) = R(\rho) Q(\phi) Z(z)
+  \tag{3.72}
+\end{equation}
+In the usual way this leads to the three ordinary differential equations:
+\begin{align}
+  \odd{Z}{z} - k^2 Z &= 0 \tag{3.73}\\
+  \odd{Q}{\phi} + \nu^2 Q &= 0 \tag{3.74}\\
+  \odd{R}{\rho} + \frac{1}{\rho} \od{R}{\rho} + \left(k^2 - \frac{\nu^2}{\rho^2}\right) R &= 0 \tag{3.75}
+\end{align}
+The solutions of the first two equations are elementary:
+\begin{equation}
+  \begin{aligned}
+    Z(z) &= e^{\pm kz}\\
+    Q(\phi) &= e^{\pm i\nu\phi}
+  \end{aligned}
+  \tag{3.76}
+\end{equation}
+For the potential to be single-valued when the full azimuth is allowed, $\nu$ must be an integer. But barring some boundary-condition requirement in the $z$ direction, the parameter $k$ is arbitrary. For the present we assume that $k$ is real and positive.
+
+The radial equation can be put in a standard form by the change of variable $x = k\rho$. Then it becomes
+\begin{equation}
+  \odd{R}{x} + \frac{1}{x} \od{R}{x} + \left(1 - \frac{\nu^2}{x^2}\right) R = 0
+  \tag{3.77}
+\end{equation}
+This is the Bessel equation, and the solutions are called \emph{Bessel functions} of order $\nu$. If a power series solution of the form
+\begin{equation}
+  R(x) = x^\alpha \sum_{j=0}^{\infty} a_j x^j
+  \tag{3.78}
+\end{equation}
+is assumed, then it is found that
+\begin{equation}
+  \alpha = \pm\nu
+  \tag{3.79}
+\end{equation}
+and
+\begin{equation}
+  a_{2j} = -\frac{1}{4j(j+\alpha)}\, a_{2j-2}
+  \tag{3.80}
+\end{equation}
+% Source PDF 138
+\origpage{113}%
+for $j = 1, 2, 3, \ldots\,$. All odd powers of $x^j$ have vanishing coefficients. The recursion formula can be iterated to obtain
+\begin{equation}
+  a_{2j} = \frac{(-1)^j \Gamma(\alpha+1)}{2^{2j} j!\, \Gamma(j+\alpha+1)}\, a_0
+  \tag{3.81}
+\end{equation}
+It is conventional to choose the constant $a_0 = [2^\alpha \Gamma(\alpha+1)]^{-1}$. Then the two solutions are
+\begin{align}
+  J_\nu(x) &= \left(\frac{x}{2}\right)^{\nu} \sum_{j=0}^{\infty} \frac{(-1)^j}{j!\, \Gamma(j+\nu+1)} \left(\frac{x}{2}\right)^{2j} \tag{3.82}\\
+  J_{-\nu}(x) &= \left(\frac{x}{2}\right)^{-\nu} \sum_{j=0}^{\infty} \frac{(-1)^j}{j!\, \Gamma(j-\nu+1)} \left(\frac{x}{2}\right)^{2j} \tag{3.83}
+\end{align}
+These solutions are called Bessel functions of the first kind of order $\pm\nu$. The series converge for all finite values of $x$. If $\nu$ \emph{is not an integer}, these two solutions $J_{\pm\nu}(x)$ form a pair of linearly independent solutions to the second-order Bessel equation. However, if $\nu$ is an integer, it is well known that the solutions are linearly dependent. In fact, for $\nu = m$, an integer, it can be seen from the series representation that
+\begin{equation}
+  J_{-m}(x) = (-1)^m J_m(x)
+  \tag{3.84}
+\end{equation}
+Consequently it is necessary to find another linearly independent solution when $\nu$ is an integer. It is customary, even if $\nu$ is not an integer, to replace the pair $J_{\pm\nu}(x)$ by $J_\nu(x)$ and $N_\nu(x)$, the Neumann function (or Bessel function of the second kind):
+\begin{equation}
+  N_\nu(x) = \frac{J_\nu(x) \cos\nu\pi - J_{-\nu}(x)}{\sin\nu\pi}
+  \tag{3.85}
+\end{equation}
+For $\nu$ not an integer, $N_\nu(x)$ is clearly linearly independent of $J_\nu(x)$. In the limit $\nu \to$ integer, it can be shown that $N_\nu(x)$ is still linearly independent of $J_\nu(x)$. As expected, it involves $\log x$. Its series representation is given in the reference books.
+
+The Bessel functions of the third kind, called \emph{Hankel functions}, are defined as linear combinations of $J_\nu(x)$ and $N_\nu(x)$:
+\begin{equation}
+  \left.\begin{aligned}
+    H_\nu^{(1)}(x) &= J_\nu(x) + iN_\nu(x)\\
+    H_\nu^{(2)}(x) &= J_\nu(x) - iN_\nu(x)
+  \end{aligned}\right\}
+  \tag{3.86}
+\end{equation}
+The Hankel functions form a fundamental set of solutions to the Bessel equation, just as do $J_\nu(x)$ and $N_\nu(x)$.
+
+The functions $J_\nu$, $N_\nu$, $H_\nu^{(1)}$, $H_\nu^{(2)}$ all satisfy the recursion formulas
+\begin{align}
+  \Omega_{\nu-1}(x) + \Omega_{\nu+1}(x) &= \frac{2\nu}{x}\, \Omega_\nu(x) \tag{3.87}\\
+  \Omega_{\nu-1}(x) - \Omega_{\nu+1}(x) &= 2\, \frac{d\Omega_\nu(x)}{dx} \tag{3.88}
+\end{align}
+where $\Omega_\nu(x)$ is any one of the cylinder functions of order $\nu$. These may be verified directly from the series representation (3.82).
+
+% Source PDF 139
+\origpage{114}%
+For reference purposes, the limiting forms of the various kinds of Bessel function are given for small and large values of their argument. For simplicity, we show only the leading terms:
+\begin{alignat}{2}
+  x \ll 1 &\qquad& J_\nu(x) &\to \frac{1}{\Gamma(\nu+1)} \left(\frac{x}{2}\right)^{\nu} \tag{3.89}\\
+  && N_\nu(x) &\to
+  \begin{dcases}
+    \frac{2}{\pi} \left[\ln\left(\frac{x}{2}\right) + 0.5772 \cdots\right], &\quad \nu = 0\\
+    -\frac{\Gamma(\nu)}{\pi} \left(\frac{2}{x}\right)^{\nu} &\quad \nu \neq 0
+  \end{dcases} \tag{3.90}
+\end{alignat}
+In these formulas $\nu$ is assumed to be real and nonnegative.
+\begin{equation}
+  \begin{alignedat}{2}
+    x \gg 1,\, \nu &\qquad& J_\nu(x) &\to \sqrt{\frac{2}{\pi x}} \cos\left(x - \frac{\nu\pi}{2} - \frac{\pi}{4}\right)\\
+    && N_\nu(x) &\to \sqrt{\frac{2}{\pi x}} \sin\left(x - \frac{\nu\pi}{2} - \frac{\pi}{4}\right)
+  \end{alignedat}
+  \tag{3.91}
+\end{equation}
+The transition from the small $x$ behavior to the large $x$ asymptotic form occurs in the region of $x \sim \nu$.
+
+From the asymptotic forms (3.91) it is clear that each Bessel function has an infinite number of roots. We will be chiefly concerned with the roots of $J_\nu(x)$:
+\begin{equation}
+  J_\nu(x_{\nu n}) = 0 \qquad (n = 1, 2, 3, \ldots)
+  \tag{3.92}
+\end{equation}
+$x_{\nu n}$ is the $n$th root of $J_\nu(x)$. For the first few integer values of $\nu$, the first three roots are:
+\begin{alignat*}{2}
+  \nu &= 0, &\qquad x_{0n} &= 2.405, 5.520, \phantom{1}8.654, \ldots\\
+  \nu &= 1, & x_{1n} &= 3.832, 7.016, 10.173, \ldots\\
+  \nu &= 2, & x_{2n} &= 5.136, 8.417, 11.620, \ldots
+\end{alignat*}
+For higher roots, the asymptotic formula
+\[
+  x_{\nu n} \simeq n\pi + (\nu - \tfrac{1}{2})\, \frac{\pi}{2}
+\]
+gives adequate accuracy (to at least three figures). Tables of roots are given in \emph{Jahnke, Emde, and L\"osch} (p.~194) and \emph{Abramowitz and Stegun} (p.~409).
+
+Having found the solution of the radial part of the Laplace equation in terms of Bessel functions, we can now ask in what sense the Bessel functions form an orthogonal, complete set of functions. We consider only Bessel functions of the first kind, and we show that $\sqrt{\rho}\, J_\nu(x_{\nu n}\rho/a)$, for fixed $\nu \geq 0$, $n = 1, 2, \ldots\,$, form an orthogonal set on the interval $0 \leq \rho \leq a$. The demonstration starts with the differential equation satisfied by $J_\nu(x_{\nu n}\rho/a)$:
+\begin{equation}
+  \frac{1}{\rho} \frac{d}{d\rho} \left[\rho\, \frac{dJ_\nu\left(x_{\nu n}\, \dfrac{\rho}{a}\right)}{d\rho}\right] + \left(\frac{x_{\nu n}^2}{a^2} - \frac{\nu^2}{\rho^2}\right) J_\nu\left(x_{\nu n}\, \frac{\rho}{a}\right) = 0
+  \tag{3.93}
+\end{equation}
+% Source PDF 140
+\origpage{115}%
+If we multiply the equation by $\rho J_\nu(x_{\nu n'}\rho/a)$ and integrate from 0 to $a$, we obtain
+\begin{multline*}
+  \int_0^a J_\nu\left(x_{\nu n'}\, \frac{\rho}{a}\right) \frac{d}{d\rho} \left[\rho\, \frac{dJ_\nu\left(x_{\nu n}\, \dfrac{\rho}{a}\right)}{d\rho}\right] d\rho \; +\\
+  \int_0^a \left(\frac{x_{\nu n}^2}{a^2} - \frac{\nu^2}{\rho^2}\right) \rho J_\nu\left(x_{\nu n'}\, \frac{\rho}{a}\right) J_\nu\left(x_{\nu n}\, \frac{\rho}{a}\right) d\rho = 0
+\end{multline*}
+Integration by parts, combined with the vanishing of $(\rho J_\nu J'_\nu)$ at $\rho = 0$ (for $\nu \geq 0$) and $\rho = a$, leads to the result:
+\[
+  -\int_0^a \rho\, \frac{dJ_\nu\left(x_{\nu n'}\, \dfrac{\rho}{a}\right)}{d\rho}\, \frac{dJ_\nu\left(x_{\nu n}\, \dfrac{\rho}{a}\right)}{d\rho}\, d\rho + \int_0^a \left(\frac{x_{\nu n}^2}{a^2} - \frac{\nu^2}{\rho^2}\right) \rho J_\nu\left(x_{\nu n'}\, \frac{\rho}{a}\right) J_\nu\left(x_{\nu n}\, \frac{\rho}{a}\right) d\rho = 0
+\]
+If we now write down the same expression, with $n$ and $n'$ interchanged, and subtract, we obtain the orthogonality condition:
+\begin{equation}
+  (x_{\nu n}^2 - x_{\nu n'}^2) \int_0^a \rho J_\nu\left(x_{\nu n'}\, \frac{\rho}{a}\right) J_\nu\left(x_{\nu n}\, \frac{\rho}{a}\right) d\rho = 0
+  \tag{3.94}
+\end{equation}
+Adroit use of the differential equation, and the recursion formulas (3.87) and (3.88) leads to the normalization integral:
+\begin{equation}
+  \int_0^a \rho J_\nu\left(x_{\nu n'}\, \frac{\rho}{a}\right) J_\nu\left(x_{\nu n}\, \frac{\rho}{a}\right) d\rho = \frac{a^2}{2} [J_{\nu+1}(x_{\nu n})]^2 \delta_{n'n}
+  \tag{3.95}
+\end{equation}
+Assuming that the set of Bessel functions is complete, we can expand an arbitrary function of $\rho$ on the interval $0 \leq \rho \leq a$ in a Fourier--Bessel series:
+\begin{equation}
+  f(\rho) = \sum_{n=1}^{\infty} A_{\nu n} J_\nu\left(x_{\nu n}\, \frac{\rho}{a}\right)
+  \tag{3.96}
+\end{equation}
+where
+\begin{equation}
+  A_{\nu n} = \frac{2}{a^2 J_{\nu+1}^2(x_{\nu n})} \int_0^a \rho f(\rho) J_\nu\left(\frac{x_{\nu n}\rho}{a}\right) d\rho
+  \tag{3.97}
+\end{equation}
+Our derivation of (3.96) involved the restriction $\nu \geq 0$. Actually it can be proved to hold for all $\nu \geq -1$.
+
+Expansion (3.96) and (3.97) is the conventional Fourier--Bessel series and is particularly appropriate to functions that vanish at $\rho = a$ (e.g., homogeneous Dirichlet boundary conditions on a cylinder; see the following section). But it will be noted that an alternative expansion is possible in a series of functions $\sqrt{\rho}\, J_\nu(y_{\nu n}\rho/a)$ where $y_{\nu n}$ is the $n$th root of the equation $[dJ_\nu(x)]/dx = 0$. The reason is that, in proving the orthogonality of the functions, all that is demanded is that the quantity $[\rho J_\nu(k\rho)(d/d\rho)J_\nu(k'\rho) - \rho J_\nu(k'\rho)(d/d\rho)J_\nu(k\rho)]$ vanish at the end points $\rho = 0$ and $\rho = a$. The requirement is met by $\lambda = x_{\nu n}/a$ \emph{or} $\lambda = y_{\nu n}/a$,\ednote{So printed; the two values $x_{\nu n}/a$ and $y_{\nu n}/a$ are values of $k$, not of the constant $\lambda$ introduced later in the sentence.} where $J_\nu(x_{\nu n}) = 0$ and $J'_\nu(y_{\nu n}) = 0$, or, more generally, by $\rho(d/d\rho)J_\nu(k\rho) + \lambda J_\nu(k\rho) = 0$ at the end points, with $\lambda$ a constant independent of $k$. The expansion in terms of the set $\sqrt{\rho}\, J_\nu(y_{\nu n}\rho/a)$ is especially useful for functions with vanishing slope at $\rho = a$. (See Problem 3.11.)
+
+% Source PDF 141
+\origpage{116}%
+A Fourier--Bessel series is only one type of expansion involving Bessel functions. Some of the other possibilities are:
+\begin{flalign*}
+  &\text{Neumann series: } \sum_{n=0}^{\infty} a_n J_{\nu+n}(z) &\\
+  &\text{Kapteyn series: } \sum_{n=0}^{\infty} a_n J_{\nu+n}((\nu+n)z) &\\
+  &\text{Schl\"omilch series: } \sum_{n=1}^{\infty} a_n J_\nu(nx) &
+\end{flalign*}
+The reader may refer to \emph{Watson} (Chapters XVI--XIX) for a detailed discussion of the properties of these series. Kapteyn series occur in the discussion of the Kepler motion of planets and of radiation by rapidly moving charges (see Problems 14.14 and 14.15).
+
+Before leaving the properties of Bessel functions, we note that if, in the separation of the Laplace equation, the separation constant $k^2$ in (3.73) had been taken as $-k^2$, then $Z(z)$ would have been $\sin kz$ or $\cos kz$ and the equation for $R(\rho)$ would have been:
+\begin{equation}
+  \odd{R}{\rho} + \frac{1}{\rho} \od{R}{\rho} - \left(k^2 + \frac{\nu^2}{\rho^2}\right) R = 0
+  \tag{3.98}
+\end{equation}
+With $k\rho = x$, this becomes
+\begin{equation}
+  \odd{R}{x} + \frac{1}{x} \od{R}{x} - \left(1 + \frac{\nu^2}{x^2}\right) R = 0
+  \tag{3.99}
+\end{equation}
+The solutions of this equation are called \emph{modified Bessel functions}. It is evident that they are just Bessel functions of pure imaginary argument. The usual choices of linearly independent solutions are denoted by $I_\nu(x)$ and $K_\nu(x)$. They are defined by
+\begin{align}
+  I_\nu(x) &= i^{-\nu} J_\nu(ix) \tag{3.100}\\
+  K_\nu(x) &= \frac{\pi}{2}\, i^{\nu+1} H_\nu^{(1)}(ix) \tag{3.101}
+\end{align}
+and are real functions for real $x$ and $\nu$. Their limiting forms for small and large $x$ are, assuming real $\nu \geq 0$:
+\begin{alignat}{2}
+  x \ll 1 &\qquad& I_\nu(x) &\to \frac{1}{\Gamma(\nu+1)} \left(\frac{x}{2}\right)^{\nu} \tag{3.102}\\
+  && K_\nu(x) &\to
+  \begin{dcases}
+    -\left[\ln\left(\frac{x}{2}\right) + 0.5772 \cdots\right], &\quad \nu = 0\\
+    \frac{\Gamma(\nu)}{2} \left(\frac{2}{x}\right)^{\nu}, &\quad \nu \neq 0
+  \end{dcases} \tag{3.103}\\
+  x \gg 1,\, \nu && I_\nu(x) &\to \frac{1}{\sqrt{2\pi x}}\, e^x \left[1 + 0\left(\frac{1}{x}\right)\right] \tag{3.104}\\
+  && K_\nu(x) &\to \sqrt{\frac{\pi}{2x}}\, e^{-x} \left[1 + 0\left(\frac{1}{x}\right)\right] \notag
+\end{alignat}
+
+% Source PDF 142
+\origpage{117}%
+\section{Boundary-Value Problems in Cylindrical Coordinates}
+The solution of the Laplace equation in cylindrical coordinates is $\Phi = R(\rho)Q(\phi)Z(z)$, where the separate factors are given in the previous section. Consider now the specific boundary-value problem shown in Fig.~3.9. The cylinder has a radius $a$ and a height $L$, the top and bottom surfaces being at $z = L$ and $z = 0$. The potential on the side and the bottom of the cylinder is zero, while the top has a potential $\Phi = V(\rho, \phi)$. We want to find the potential at any point inside the cylinder. In order that $\Phi$ be single valued and vanish at $z = 0$,
+\begin{align*}
+  Q(\phi) &= A \sin m\phi + B \cos m\phi\\
+  Z(z) &= \sinh kz
+\end{align*}
+where $\nu = m$ is an integer and $k$ is a constant to be determined. The radial factor is
+\[
+  R(\rho) = CJ_m(k\rho) + DN_m(k\rho)
+\]
+If the potential is finite at $\rho = 0$, $D = 0$. The requirement that the potential vanish at $\rho = a$ means that $k$ can take on only those special values:
+\[
+  k_{mn} = \frac{x_{mn}}{a} \qquad (n = 1, 2, 3, \ldots)
+\]
+where $x_{mn}$ are the roots of $J_m(x_{mn}) = 0$.
+
+Combining all these conditions, we find that the general form of the solution is
+\begin{equation}
+  \Phi(\rho, \phi, z) = \sum_{m=0}^{\infty} \sum_{n=1}^{\infty} J_m(k_{mn}\rho) \sinh(k_{mn}z) (A_{mn} \sin m\phi + B_{mn} \cos m\phi)
+  \tag{3.105a}
+\end{equation}
+At $z = L$, we are given the potential as $V(\rho, \phi)$. Therefore we have
+\[
+  V(\rho, \phi) = \sum_{m,n} \sinh(k_{mn}L) J_m(k_{mn}\rho) (A_{mn} \sin m\phi + B_{mn} \cos m\phi)
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-09}
+  \figcaption{3.9}{}
+\end{figure}
+
+% Source PDF 143
+\origpage{118}%
+\noindent This is a Fourier series in $\phi$ and a Fourier--Bessel series in $\rho$. The coefficients are, from (2.37) and (3.97),
+\begin{gather}
+  A_{mn} = \frac{2 \operatorname{cosech}(k_{mn}L)}{\pi a^2 J_{m+1}^2(k_{mn}a)} \int_0^{2\pi} d\phi \int_0^a d\rho\, \rho V(\rho, \phi) J_m(k_{mn}\rho) \sin m\phi \notag\\
+  \makebox[\dimexpr\linewidth-10em\relax][l]{\hspace*{-3.35em}and} \tag{3.105b}\\
+  B_{mn} = \frac{2 \operatorname{cosech}(k_{mn}L)}{\pi a^2 J_{m+1}^2(k_{mn}a)} \int_0^{2\pi} d\phi \int_0^a d\rho\, \rho V(\rho, \phi) J_m(k_{mn}\rho) \cos m\phi \notag
+\end{gather}
+with the proviso that, for $m = 0$, we use $\frac{1}{2}B_{0n}$ in the series.
+
+The particular form of expansion (3.105a) is dictated by the requirement that the potential vanish at $z = 0$ for arbitrary $\rho$ and at $\rho = a$ for arbitrary $z$. For different boundary conditions the expansion would take a different form. An example where the potential is zero on the end faces and equal to $V(\phi, z)$ on the side surface is left as Problem 3.9 for the reader.
+
+The Fourier--Bessel series (3.105) is appropriate for a finite interval in $\rho$, $0 \leq \rho \leq a$. If $a \to \infty$, the series goes over into an integral in a manner entirely analogous to the transition from a trigonometric Fourier series to a Fourier integral. Thus, for example, if the potential in charge-free space is finite for $z \geq 0$ and vanishes for $z \to \infty$, the general form of the solution for $z \geq 0$ must be
+\begin{equation}
+  \Phi(\rho, \phi, z) = \sum_{m=0}^{\infty} \int_0^\infty dk\, e^{-kz} J_m(k\rho) [A_m(k) \sin m\phi + B_m(k) \cos m\phi]
+  \tag{3.106}
+\end{equation}
+If the potential is specified over the whole plane $z = 0$ to be $V(\rho, \phi)$ the coefficients are determined by
+\[
+  V(\rho, \phi) = \sum_{m=0}^{\infty} \int_0^\infty dk\, J_m(k\rho) [A_m(k) \sin m\phi + B_m(k) \cos m\phi]
+\]
+The variation in $\phi$ is just a Fourier series. Consequently the coefficients $A_m(k)$ and $B_m(k)$ are separately specified by the integral relations:
+\begin{equation}
+  \frac{1}{\pi} \int_0^{2\pi} V(\rho, \phi) \begin{Bmatrix} \sin m\phi\\ \cos m\phi \end{Bmatrix} d\phi = \int_0^\infty J_m(k'\rho) \begin{Bmatrix} A_m(k')\\ B_m(k') \end{Bmatrix} dk'
+  \tag{3.107}
+\end{equation}
+These radial integral equations of the first kind can be easily solved, since they are \emph{Hankel transforms}. For our purposes, the integral relation,
+\begin{equation}
+  \int_0^\infty x J_m(kx) J_m(k'x) \, dx = \frac{1}{k}\, \delta(k' - k)
+  \tag{3.108}
+\end{equation}
+can be exploited to invert equations (3.107). Multiplying both sides by $\rho J_m(k\rho)$ and integrating over $\rho$, we find with the help of (3.108) that the coefficients are determined by integrals over the whole area of the plane $z = 0$:
+\begin{equation}
+  \left.\begin{matrix} A_m(k)\\ B_m(k) \end{matrix}\right\} = \frac{k}{\pi} \int_0^\infty d\rho\, \rho \int_0^{2\pi} d\phi\, V(\rho, \phi) J_m(k\rho) \left\{\begin{matrix} \sin m\phi\\ \cos m\phi \end{matrix}\right.
+  \tag{3.109}
+\end{equation}
+As usual, for $m = 0$, we must use $\frac{1}{2}B_0(k)$ in series (3.106).
+
+While on the subject of expansions in terms of Bessel functions, we observe that the functions $J_\nu(kx)$ for fixed $\nu$, $\Real(\nu) > -1$, form a complete, orthogonal
+% Source PDF 144
+\origpage{119}%
+(in $k$) set of functions on the interval, $0 < x < \infty$. For each $m$ value (and fixed $\phi$ and $z$), the expansion in $k$ in (3.106) is a special case of the expansion,
+\begin{equation}
+  A(x) = \int_0^\infty \tilde{A}(k) J_\nu(kx) \, dk\text{, where } \tilde{A}(k) = k \int_0^\infty x A(x) J_\nu(kx) \, dx
+  \tag{3.110}
+\end{equation}
+An important example of these expansions occurs in spherical coordinates, with spherical Bessel functions, $j_l(kr)$, $l = 0, 1, 2, \ldots\,$. For present purposes we merely note the definition,
+\begin{equation}
+  j_l(z) = \sqrt{\frac{\pi}{2z}}\, J_{l+1/2}(z)
+  \tag{3.111}
+\end{equation}
+[Details of spherical Bessel functions may be found in Chapter 9.] The orthogonality relation (3.108) evidently becomes
+\begin{equation}
+  \int_0^\infty r^2 j_l(kr) j_l(k'r) \, dr = \frac{\pi}{2k^2}\, \delta(k - k')
+  \tag{3.112}
+\end{equation}
+The completeness relation has the same form, with $r \to k$, $k \to r$, $k' \to r'$. The Fourier--spherical Bessel expansion for a given $l$ is then
+\begin{equation}
+  A(r) = \int_0^\infty \tilde{A}(k) j_l(kr) \, dk\text{, where } \tilde{A}(k) = \frac{2k^2}{\pi} \int_0^\infty r^2 A(r) j_l(kr) \, dr
+  \tag{3.113}
+\end{equation}
+Such expansions are useful for current decay in conducting media or time-dependent magnetic diffusion for which angular symmetry reduces consideration to one or a few $l$ values. See Problems 5.35 and 5.36.
+
+\section{Expansion of Green Functions in Spherical Coordinates}
+To handle problems involving distributions of charge as well as boundary values for the potential (i.e., solutions of the Poisson equation), it is necessary to determine the Green function $G(\vect{x}, \vect{x}')$ that satisfies the appropriate boundary conditions. Often these boundary conditions are specified on surfaces of some separable coordinate system (e.g., spherical or cylindrical boundaries). Then it is convenient to express the Green function as a series of products of the functions appropriate to the coordinates in question. We first illustrate the type of expansion involved by considering spherical coordinates.
+
+For the case of no boundary surfaces, except at infinity, we already have the expansion of the Green function, namely (3.70):
+\[
+  \frac{1}{|\vect{x} - \vect{x}'|} = 4\pi \sum_{l=0}^{\infty} \sum_{m=-l}^{l} \frac{1}{2l+1} \frac{r_<^l}{r_>^{l+1}}\, Y^*_{lm}(\theta', \phi') Y_{lm}(\theta, \phi)
+\]
+Suppose that we wish to obtain a similar expansion for the Green function appropriate for the ``exterior'' problem with a spherical boundary at $r = a$. The result is readily found from the image form of the Green function (2.16). Using expansion (3.70) for both terms in (2.16), we obtain:
+\begin{equation}
+  G(\vect{x}, \vect{x}') = 4\pi \sum_{l,m} \frac{1}{2l+1} \left[\frac{r_<^l}{r_>^{l+1}} - \frac{1}{a} \left(\frac{a^2}{rr'}\right)^{l+1}\right] Y^*_{lm}(\theta', \phi') Y_{lm}(\theta, \phi)
+  \tag{3.114}
+\end{equation}
+% Source PDF 145
+\origpage{120}%
+To see clearly the structure of (3.114) and to verify that it satisfies the boundary conditions, we exhibit the radial factors separately for $r < r'$ and for $r > r'$:
+\begin{equation}
+  \left[\frac{r_>^l}{r_>^{l+1}} - \frac{1}{a} \left(\frac{a^2}{rr'}\right)^{l+1}\right] =
+  \begin{dcases}
+    \frac{1}{r'^{\,l+1}} \left[r^l - \frac{a^{2l+1}}{r^{l+1}}\right], &\quad r < r'\\
+    \left[r'^{\,l} - \frac{a^{2l+1}}{r'^{\,l+1}}\right] \frac{1}{r^{l+1}}, &\quad r > r'
+  \end{dcases}
+  \tag{3.115}
+\end{equation}
+First of all,\ednote{In (3.115) the numerator of the first term is printed $r_>^l$; it should be $r_<^l$, as in (3.114).} we note that for either $r$ or $r'$ equal to $a$ the radial factor vanishes, as required. Similarly, as $r$ or $r' \to \infty$, the radial factor vanishes. It is symmetric in $r$ and $r'$. Viewed as a function of $r$, for fixed $r'$, the radial factor is just a linear combination of the solutions $r^l$ and $r^{-(l+1)}$ of the radial part (3.7) of the Laplace equation. It is admittedly a different linear combination for $r < r'$ and for $r > r'$. The reason for this, which will become apparent below, is connected with the fact that the Green function is a solution of the Poisson equation with a delta function inhomogeneity.
+
+Now that we have seen the general structure of the expansion of a Green function in separable coordinates we turn to the systematic construction of such expansions from first principles. A Green function for a Dirichlet potential problem satisfies the equation
+\begin{equation}
+  \nabla_x^2 G(\vect{x}, \vect{x}') = -4\pi\delta(\vect{x} - \vect{x}')
+  \tag{3.116}
+\end{equation}
+subject to the boundary conditions $G(\vect{x}, \vect{x}') = 0$ for either $\vect{x}$ or $\vect{x}'$ on the boundary surface $S$. For spherical boundary surfaces we desire an expansion of the general form (3.114). Accordingly we exploit the fact that the delta function can be written\fn{To express $\delta(\vect{x} - \vect{x}') = \delta(x_1 - x'_1)\delta(x_2 - x'_2)\delta(x_3 - x'_3)$ in terms of the coordinates $(\xi_1, \xi_2, \xi_3)$, related to $(x_1, x_2, x_3)$ via the Jacobian $J(x_i, \xi_i)$, we note that the meaningful quantity is $\delta(\vect{x} - \vect{x}')\, d^3x$. Hence
+\[
+  \delta(\vect{x} - \vect{x}') = \frac{1}{|J(x_i, \xi_i)|}\, \delta(\xi_1 - \xi'_1)\; \delta(\xi_2 - \xi'_2)\; \delta(\xi_3 - \xi'_3)
+\]
+See Problem 1.2.}
+\[
+  \delta(\vect{x} - \vect{x}') = \frac{1}{r^2}\, \delta(r - r')\; \delta(\phi - \phi')\; \delta(\cos\theta - \cos\theta')
+\]
+and that the completeness relation (3.56) can be used to represent the angular delta functions:
+\begin{equation}
+  \delta(\vect{x} - \vect{x}') = \frac{1}{r^2}\, \delta(r - r') \sum_{l=0}^{\infty} \sum_{m=-l}^{l} Y^*_{lm}(\theta', \phi') Y_{lm}(\theta, \phi)
+  \tag{3.117}
+\end{equation}
+Then the Green function, considered as a function of $\vect{x}$, can be expanded as
+\begin{equation}
+  G(\vect{x}, \vect{x}') = \sum_{l=0}^{\infty} \sum_{m=-l}^{l} A_{lm}(r|r', \theta', \phi') Y_{lm}(\theta, \phi)
+  \tag{3.118}
+\end{equation}
+Substitution of (3.117) and (3.118) into (3.116) leads to the results
+\begin{equation}
+  A_{lm}(r|r', \theta', \phi') = g_l(r, r') Y^*_{lm}(\theta', \phi')
+  \tag{3.119}
+\end{equation}
+% Source PDF 146
+\origpage{121}%
+with
+\begin{equation}
+  \frac{1}{r} \frac{d^2}{dr^2} (rg_l(r, r')) - \frac{l(l+1)}{r^2}\, g_l(r, r') = -\frac{4\pi}{r^2}\, \delta(r - r')
+  \tag{3.120}
+\end{equation}
+The radial Green function is seen to satisfy the homogeneous radial equation (3.7) for $r \neq r'$. Thus it can be written as
+\[
+  g_l(r, r') =
+  \begin{cases}
+    Ar^l + Br^{-(l+1)} &\quad \text{for } r < r'\\
+    A'r^l + B'r^{-(l+1)} &\quad \text{for } r > r'
+  \end{cases}
+\]
+The coefficients $A$, $B$, $A'$, $B'$ are functions of $r'$ to be determined by the boundary conditions, the requirement implied by $\delta(r - r')$ in (3.120), and the symmetry of $g_l(r, r')$ in $r$ and $r'$. Suppose that the boundary surfaces are concentric spheres at $r = a$ and $r = b$. The vanishing of $G(\vect{x}, \vect{x}')$ for $\vect{x}$ on the surface implies the vanishing of $g_l(r, r')$ for $r = a$ and $r = b$. Consequently $g_l(r, r')$ becomes
+\begin{equation}
+  g_l(r, r') =
+  \begin{dcases}
+    A\left(r^l - \frac{a^{2l+1}}{r^{l+1}}\right), &\quad r < r'\\
+    B'\left(\frac{1}{r^{l+1}} - \frac{r^l}{b^{2l+1}}\right), &\quad r > r'
+  \end{dcases}
+  \tag{3.121}
+\end{equation}
+The symmetry in $r$ and $r'$ requires that the coefficients $A(r')$ and $B'(r')$ be such that $g_l(r, r')$ can be written
+\begin{equation}
+  g_l(r, r') = C\left(r_<^l - \frac{a^{2l+1}}{r_<^{l+1}}\right)\left(\frac{1}{r_>^{l+1}} - \frac{r_>^l}{b^{2l+1}}\right)
+  \tag{3.122}
+\end{equation}
+where $r_<$ $(r_>)$ is the smaller (larger) of $r$ and $r'$. To determine the constant $C$ we must consider the effect of the delta function in (3.120). If we multiply both sides of (3.120) by $r$ and integrate over the interval from $r = r' - \epsilon$ to $r = r' + \epsilon$, where $\epsilon$ is very small, we obtain
+\begin{equation}
+  \left\{\frac{d}{dr}[rg_l(r, r')]\right\}_{r'+\epsilon} - \left\{\frac{d}{dr}[rg_l(r, r')]\right\}_{r'-\epsilon} = -\frac{4\pi}{r'}
+  \tag{3.123}
+\end{equation}
+Thus there is a discontinuity in slope at $r = r'$, as indicated in Fig.~3.10.
+
+For $r = r' + \epsilon$, $r_> = r$, $r_< = r'$. Hence
+\begin{align*}
+  \left\{\frac{d}{dr}[rg_l(r, r')]\right\}_{r'+\epsilon} &= C\left(r'^{\,l} - \frac{a^{2l+1}}{r'^{\,l+1}}\right)\left[\frac{d}{dr}\left(\frac{1}{r^l} - \frac{r^{l+1}}{b^{2l+1}}\right)\right]_{r=r'}\\
+  &= -\frac{C}{r'}\left[1 - \left(\frac{a}{r'}\right)^{2l+1}\right]\left[l + (l+1)\left(\frac{r'}{b}\right)^{2l+1}\right]
+\end{align*}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-10}
+  \figcaption{3.10}{Discontinuity in slope of the radial Green function.}
+\end{figure}
+
+% Source PDF 147
+\origpage{122}%
+\noindent Similarly
+\[
+  \left\{\frac{d}{dr}[rg_l(r, r')]\right\}_{r'-\epsilon} = \frac{C}{r'}\left[l + 1 + l\left(\frac{a}{r'}\right)^{2l+1}\right]\left[1 - \left(\frac{r'}{b}\right)^{2l+1}\right]
+\]
+Substituting these derivatives into (3.123), we find:
+\begin{equation}
+  C = \frac{4\pi}{(2l+1)\left[1 - \left(\dfrac{a}{b}\right)^{2l+1}\right]}
+  \tag{3.124}
+\end{equation}
+Combination of (3.124), (3.122), (3.119), and (3.118) yields the expansion of the Green function for a spherical shell bounded by $r = a$ and $r = b$:
+\begin{equation}
+  G(\vect{x}, \vect{x}') = 4\pi \sum_{l=0}^{\infty} \sum_{m=-l}^{l} \frac{Y^*_{lm}(\theta', \phi') Y_{lm}(\theta, \phi)}{(2l+1)\left[1 - \left(\dfrac{a}{b}\right)^{2l+1}\right]} \left(r_<^l - \frac{a^{2l+1}}{r_<^{l+1}}\right)\left(\frac{1}{r_>^{l+1}} - \frac{r_>^l}{b^{2l+1}}\right)
+  \tag{3.125}
+\end{equation}
+For the special cases $a \to 0$, $b \to \infty$, and $b \to \infty$, we recover the expansions (3.70) and (3.114), respectively. For the ``interior'' problem with a sphere of radius $b$, we merely let $a \to 0$. Whereas the expansion for a single sphere is most easily obtained from the image solution, the general result (3.125) for a spherical shell is rather difficult to obtain by the method of images, since it involves an infinite set of images.
+
+\section{Solution of Potential Problems with the Spherical Green Function Expansion}
+
+The general solution to the Poisson equation with specified values of the potential on the boundary surface is (see Section 1.10):
+\begin{equation}
+\Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int_V \rho(\vect{x}')G(\vect{x},\vect{x}')\,d^3x'
+- \frac{1}{4\pi}\oint_S \Phi(\vect{x}')\,\pd{G}{n'}\,da'
+\tag{3.126}
+\end{equation}
+For purposes of illustration let us consider the potential \emph{inside} a sphere of radius $b$. First we will establish the equivalence of the surface integral in (3.126) to the method of Section 3.5, equations (3.61) and (3.58). With $a = 0$ in (3.125), the normal derivative, evaluated at $r' = b$, is:
+\begin{equation}
+\pd{G}{n'} = \left.\pd{G}{r'}\right|_{r'=b}
+= -\frac{4\pi}{b^2}\sum_{l,m}\left(\frac{r}{b}\right)^{l} Y^*_{lm}(\theta',\phi')Y_{lm}(\theta,\phi)
+\tag{3.127}
+\end{equation}
+Consequently the solution of the Laplace equation inside $r = b$ with $\Phi = V(\theta',\phi')$ on the surface is, according to (3.126):
+\begin{equation}
+\Phi(\vect{x}) = \sum_{l,m}\left[\int V(\theta',\phi')Y^*_{lm}(\theta',\phi')\,d\Omega'\right]
+\left(\frac{r}{b}\right)^{l} Y_{lm}(\theta,\phi)
+\tag{3.128}
+\end{equation}
+For the case considered, this is the same form of solution as (3.61) with (3.58). There is a \emph{third} form of solution for the sphere, the so-called Poisson integral (2.19). The equivalence of this solution to the Green function expansion solution
+% Source PDF 148
+\origpage{123}%
+is implied by the fact that both were derived from the general expression (3.126) and the image Green function. The explicit demonstration of the equivalence of (2.19) and the series solution (3.61) will be left to the problems.
+
+We now turn to the solution of problems with charge distributed in the volume, so that the volume integral in (3.126) is involved. It is sufficient to consider problems in which the potential vanishes on the boundary surfaces. By linear superposition of a solution of the Laplace equation, the general situation can be obtained. The first illustration is that of a hollow grounded sphere of radius $b$ with a concentric ring of charge of radius $a$ and total charge $Q$. The ring of charge is located in the $x$-$y$ plane, as shown in Fig.~3.11. The charge density of the ring can be written with the help of delta functions in angle and radius as
+\begin{equation}
+\rho(\vect{x}') = \frac{Q}{2\pi a^2}\,\delta(r' - a)\,\delta(\cos\theta')
+\tag{3.129}
+\end{equation}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-11}
+  \figcaption{3.11}{Ring of charge of radius $a$ and total charge $Q$ inside a grounded, conducting sphere of radius $b$.}
+\end{figure}%
+In the volume integral over the Green function only terms in (3.125) with $m = 0$ will survive because of azimuthal symmetry. Then, using (3.57) and remembering that $a \to 0$ in (3.125), we find
+\begin{equation}
+\begin{aligned}
+\Phi(\vect{x}) &= \frac{1}{4\pi\epsilon_0}\int \rho(\vect{x}')G(\vect{x},\vect{x}')\,d^3x' \\
+&= \frac{Q}{4\pi\epsilon_0}\sum_{l=0}^{\infty} P_l(0)r_<^l\left(\frac{1}{r_>^{l+1}} - \frac{r_>^l}{b^{2l+1}}\right)P_l(\cos\theta)
+\end{aligned}
+\tag{3.130}
+\end{equation}
+where now $r_<$ ($r_>$) is the smaller (larger) of $r$ and $a$. Using the fact that $P_{2n+1}(0) = 0$ and $P_{2n}(0) = [(-1)^n(2n-1)!!]/2^n n!$, (3.130) can be written as
+\begin{equation}
+\Phi(\vect{x}) = \frac{Q}{4\pi\epsilon_0}\sum_{n=0}^{\infty}\frac{(-1)^n(2n-1)!!}{2^n n!}\,
+r_<^{2n}\left(\frac{1}{r_>^{2n+1}} - \frac{r_>^{2n}}{b^{4n+1}}\right)P_{2n}(\cos\theta)
+\tag{3.131}
+\end{equation}
+In the limit $b \to \infty$, it will be seen that (3.130) or (3.131) reduces to the expression at the end of Section 3.3 for a ring of charge in free space. The present result can be obtained alternatively by using that result and the images for a sphere.
+
+A second example of charge densities, illustrated in Fig.~3.12, is that of a hollow grounded sphere with a uniform line charge of total charge $Q$ located on the $z$ axis between the north and south poles of the sphere. Again with the help of delta functions, the volume-charge density can be written:
+\begin{equation}
+\rho(\vect{x}') = \frac{Q}{2b}\,\frac{1}{2\pi r'^2}\,[\delta(\cos\theta' - 1) + \delta(\cos\theta' + 1)]
+\tag{3.132}
+\end{equation}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-12}
+  \figcaption{3.12}{Uniform line charge of length $2b$ and total charge $Q$ inside a grounded, conducting sphere of radius $b$.}
+\end{figure}%
+% Source PDF 149
+\origpage{124}%
+The two delta functions in $\cos\theta$ correspond to the two halves of the line charge, above and below the $x$-$y$ plane. The factor $2\pi r'^2$ in the denominator assures that the charge density has a constant \emph{linear} density $Q/2b$. With this density in (3.126) we obtain
+\begin{equation}
+\Phi(\vect{x}) = \frac{Q}{8\pi\epsilon_0 b}\sum_{l=0}^{\infty}[P_l(1) + P_l(-1)]P_l(\cos\theta)
+\int_0^b r_<^l\left(\frac{1}{r_>^{l+1}} - \frac{r_>^l}{b^{2l+1}}\right)dr'
+\tag{3.133}
+\end{equation}
+The integral must be broken up into the intervals $0 \le r' < r$ and $r \le r' \le b$. Then we find
+\begin{equation}
+\begin{aligned}
+\int_0^b &= \left(\frac{1}{r^{l+1}} - \frac{r^l}{b^{2l+1}}\right)\int_0^r r'^l\,dr'
++ r^l\int_r^b\left(\frac{1}{r'^{l+1}} - \frac{r'^l}{b^{2l+1}}\right)dr' \\
+&= \frac{(2l+1)}{l(l+1)}\left[1 - \left(\frac{r}{b}\right)^{l}\right]
+\end{aligned}
+\tag{3.134}
+\end{equation}
+For $l = 0$ this result is indeterminate. Applying L'Hospital's rule, we have, for $l = 0$ only,
+\begin{equation}
+\int_0^b = \lim_{l\to 0}\frac{\dfrac{d}{dl}\left[1 - \left(\dfrac{r}{b}\right)^{l}\right]}{\dfrac{d}{dl}\,(l)}
+= \lim_{l\to 0}\left[-\frac{d}{dl}\,e^{l\,\ln(r/b)}\right] = \ln\!\left(\frac{b}{r}\right)
+\tag{3.135}
+\end{equation}
+This can be verified by direct integration in (3.133) for $l = 0$. Using the fact that $P_l(-1) = (-1)^l$, the potential (3.133) can be put in the form:
+\begin{equation}
+\Phi(\vect{x}) = \frac{Q}{4\pi\epsilon_0 b}\left\{\ln\!\left(\frac{b}{r}\right)
++ \sum_{j=1}^{\infty}\frac{(4j+1)}{2j(2j+1)}\left[1 - \left(\frac{r}{b}\right)^{2j}\right]P_{2j}(\cos\theta)\right\}
+\tag{3.136}
+\end{equation}
+The presence of the logarithm for $l = 0$ reminds us that the potential diverges along the $z$ axis. This is borne out by the series in (3.136), which diverges for $\cos\theta = \pm 1$, except at $r = b$ exactly. The peculiarity that the logarithm has argument $(b/r)$ instead of $(b/r\sin\theta)$ is addressed in Problem 3.8.
+
+The surface-charge density on the grounded sphere is readily obtained from (3.136) by differentiation:
+\begin{equation}
+\sigma(\theta) = \epsilon_0\left.\pd{\Phi}{r}\right|_{r=b}
+= -\frac{Q}{4\pi b^2}\left[1 + \sum_{j=1}^{\infty}\frac{(4j+1)}{(2j+1)}\,P_{2j}(\cos\theta)\right]
+\tag{3.137}
+\end{equation}
+% Source PDF 150
+\origpage{125}%
+The leading term shows that the total charge induced on the sphere is $-Q$, the other terms integrating to zero over the surface of the sphere.
+
+\section{Expansion of Green Functions in Cylindrical Coordinates}
+
+The expansion of the potential of a unit point charge in cylindrical coordinates affords another useful example of Green function expansions. We present the initial steps in general enough fashion to permit the procedure to be readily adapted to finding Green functions for potential problems with cylindrical boundary surfaces. The starting point is the equation for the Green function:
+\begin{equation}
+\del_x^2 G(\vect{x},\vect{x}') = -\frac{4\pi}{\rho}\,\delta(\rho - \rho')\,\delta(\phi - \phi')\,\delta(z - z')
+\tag{3.138}
+\end{equation}
+where the delta function has been expressed in cylindrical coordinates. The $\phi$ and $z$ delta functions can be written in terms of orthonormal functions:
+\begin{equation}
+\left.\begin{aligned}
+\delta(z - z') &= \frac{1}{2\pi}\int_{-\infty}^{\infty} dk\,e^{ik(z-z')} = \frac{1}{\pi}\int_0^{\infty} dk\,\cos[k(z - z')] \\
+\delta(\phi - \phi') &= \frac{1}{2\pi}\sum_{m=-\infty}^{\infty} e^{im(\phi-\phi')}
+\end{aligned}\right\}
+\tag{3.139}
+\end{equation}
+We expand the Green function in similar fashion:
+\begin{equation}
+G(\vect{x},\vect{x}') = \frac{1}{2\pi^2}\sum_{m=-\infty}^{\infty}\int_0^{\infty} dk\,e^{im(\phi-\phi')}\cos[k(z - z')]g_m(k,\rho,\rho')
+\tag{3.140}
+\end{equation}
+Then substitution into (3.138) leads to an equation for the radial Green function $g_m(k,\rho,\rho')$:
+\begin{equation}
+\frac{1}{\rho}\frac{d}{d\rho}\left(\rho\,\od{g_m}{\rho}\right) - \left(k^2 + \frac{m^2}{\rho^2}\right)g_m
+= -\frac{4\pi}{\rho}\,\delta(\rho - \rho')
+\tag{3.141}
+\end{equation}
+For $\rho \ne \rho'$ this is just equation (3.98) for the modified Bessel functions, $I_m(k\rho)$ and $K_m(k\rho)$. Suppose that $\psi_1(k\rho)$ is some linear combination of $I_m$ and $K_m$ which satisfies the correct boundary conditions for $\rho < \rho'$, and that $\psi_2(k\rho)$ is a linearly independent combination that satisfies the proper boundary conditions for $\rho > \rho'$. Then the symmetry of the Green function in $\rho$ and $\rho'$ requires that
+\begin{equation}
+g_m(k,\rho,\rho') = \psi_1(k\rho_<)\psi_2(k\rho_>)
+\tag{3.142}
+\end{equation}
+The normalization of the product $\psi_1\psi_2$ is determined by the discontinuity in slope implied by the delta function in (3.141):
+\begin{equation}
+\left.\od{g_m}{\rho}\right|_+ - \left.\od{g_m}{\rho}\right|_- = -\frac{4\pi}{\rho'}
+\tag{3.143}
+\end{equation}
+where $|_\pm$ means evaluated at $\rho = \rho' \pm \epsilon$. From (3.142) it is evident that
+\begin{equation}
+\left[\left.\od{g_m}{\rho}\right|_+ - \left.\od{g_m}{\rho}\right|_-\right]
+= k(\psi_1\psi_2' - \psi_2\psi_1') = kW[\psi_1,\psi_2]
+\tag{3.144}
+\end{equation}
+% Source PDF 151
+\origpage{126}%
+where primes mean differentiation with respect to the argument, and $W[\psi_1,\psi_2]$ is the Wronskian of $\psi_1$ and $\psi_2$. Equation (3.141) is of the Sturm--Liouville type
+\begin{equation}
+\frac{d}{dx}\left[p(x)\,\od{y}{x}\right] + g(x)y = 0
+\tag{3.145}
+\end{equation}
+and it is well known that the Wronskian of two linearly independent solutions of such an equation is proportional to $[1/p(x)]$. Hence the possibility of satisfying (3.143) for all values of $\rho'$ is assured. Clearly we must demand that the normalization of the product $\psi_1\psi_2$ be such that the Wronskian has the value
+\begin{equation}
+W[\psi_1(x),\psi_2(x)] = -\frac{4\pi}{x}
+\tag{3.146}
+\end{equation}
+
+If there are no boundary surfaces, $g_m(k,\rho,\rho')$ must be finite at $\rho = 0$ and vanish at $\rho \to \infty$. Consequently $\psi_1(k\rho) = AI_m(k\rho)$ and $\psi_2(k\rho) = K_m(k\rho)$. The constant $A$ is to be determined from the Wronskian condition (3.146). Since the Wronskian is proportional to $(1/x)$ for all values of $x$, it does not matter where we evaluate it. Using the limiting forms (3.102) and (3.103) for small $x$ [or (3.104) for large $x$], we find
+\begin{equation}
+W[I_m(x),K_m(x)] = -\frac{1}{x}
+\tag{3.147}
+\end{equation}
+so that $A = 4\pi$. The expansion of $1/|\vect{x} - \vect{x}'|$ therefore becomes:
+\begin{equation}
+\frac{1}{|\vect{x} - \vect{x}'|} = \frac{2}{\pi}\sum_{m=-\infty}^{\infty}\int_0^{\infty} dk\,
+e^{im(\phi-\phi')}\cos[k(z - z')]I_m(k\rho_<)K_m(k\rho_>)
+\tag{3.148}
+\end{equation}
+This can also be written entirely in terms of real functions as:
+\begin{equation}
+\begin{aligned}
+\frac{1}{|\vect{x} - \vect{x}'|} &= \frac{4}{\pi}\int_0^{\infty} dk\,\cos[k(z - z')] \\
+&\quad\times\left\{\tfrac12 I_0(k\rho_<)K_0(k\rho_>) + \sum_{m=1}^{\infty}\cos[m(\phi - \phi')]I_m(k\rho_<)K_m k\rho_>)\right\}
+\end{aligned}
+\tag{3.149}
+\end{equation}
+
+A number of useful mathematical results can be obtained from this expansion.\ednote{In (3.149) the last factor is printed without its opening parenthesis; read $K_m(k\rho_>)$, as in (3.148).} If we let $\vect{x}' \to 0$, only the $m = 0$ term survives, and we obtain the integral representation:
+\begin{equation}
+\frac{1}{\sqrt{\rho^2 + z^2}} = \frac{2}{\pi}\int_0^{\infty}\cos kz\;K_0(k\rho)\,dk
+\tag{3.150}
+\end{equation}
+If we replace $\rho^2$ in (3.150) by $R^2 = \rho^2 + \rho'^2 - 2\rho\rho'\cos(\phi - \phi')$, then we have on the left-hand side the inverse distance $|\vect{x} - \vect{x}'|^{-1}$ with $z' = 0$, i.e., just (3.149) with $z' = 0$. Then comparison of the right-hand sides of (3.149) and (3.150) (which must hold for \emph{all} values of $z$) leads to the identification:
+\begin{equation}
+\begin{aligned}
+&K_0(k\sqrt{\rho^2 + \rho'^2 - 2\rho\rho'\cos(\phi - \phi')}) = \\
+&\qquad\qquad I_0(k\rho_<)K_0(k\rho_>) + 2\sum_{m=1}^{\infty}\cos[m(\phi - \phi')]I_m(k\rho_<)K_m(k\rho_>)
+\end{aligned}
+\tag{3.151}
+\end{equation}
+% Source PDF 152
+\origpage{127}%
+In this last result we can take the limit $k \to 0$ and obtain an expansion for the Green function for (two-dimensional) polar coordinates:
+\begin{equation}
+\begin{aligned}
+&\ln\!\left(\frac{1}{\rho^2 + \rho'^2 - 2\rho\rho'\cos(\phi - \phi')}\right) = \\
+&\qquad\qquad 2\ln\!\left(\frac{1}{\rho_>}\right) + 2\sum_{m=1}^{\infty}\frac{1}{m}\left(\frac{\rho_<}{\rho_>}\right)^{m}\cos[m(\phi - \phi')]
+\end{aligned}
+\tag{3.152}
+\end{equation}
+This representation can be verified by a systematic construction of the two-dimensional Green function for the Poisson equation along the lines leading to (3.148). See Problem 2.17.
+
+\section{Eigenfunction Expansions for Green Functions}
+
+Another technique for obtaining expansions of Green functions is the use of eigenfunctions for some related problem. This approach is intimately connected with the methods of Sections 3.9 and 3.11.
+
+To specify what we mean by eigenfunctions, we consider an elliptic differential equation of the form
+\begin{equation}
+\nabla^2\psi(\vect{x}) + [f(\vect{x}) + \lambda]\psi(\vect{x}) = 0
+\tag{3.153}
+\end{equation}
+If the solutions $\psi(\vect{x})$ are required to satisfy homogeneous boundary conditions on the surface $S$ of the volume of interest $V$, then (3.153) will not in general have well-behaved (e.g., finite and continuous) solutions, except for certain values of $\lambda$. These values of $\lambda$, denoted by $\lambda_n$, are called \emph{eigenvalues} (or \emph{characteristic values}) and the solutions $\psi_n(\vect{x})$ are called \emph{eigenfunctions}.\fn{The reader familiar with wave mechanics will recognize (3.153) as equivalent to the Schr\"odinger equation for a particle in a potential.} The eigenvalue differential equation is written:
+\begin{equation}
+\nabla^2\psi_n(\vect{x}) + [f(\vect{x}) + \lambda_n]\psi_n(\vect{x}) = 0
+\tag{3.154}
+\end{equation}
+By methods similar to those used to prove the orthogonality of the Legendre or Bessel functions, it can be shown that the eigenfunctions are orthogonal:
+\begin{equation}
+\int_V \psi_m^*(\vect{x})\psi_n(\vect{x})\,d^3x = \delta_{mn}
+\tag{3.155}
+\end{equation}
+where the eigenfunctions are assumed normalized. The spectrum of eigenvalues $\lambda_n$ may be a discrete set, or a continuum, or both. It will be assumed that the totality of eigenfunctions forms a complete set.
+
+Suppose now that we wish to find the Green function for the equation:
+\begin{equation}
+\nabla_x^2 G(\vect{x},\vect{x}') + [f(\vect{x}) + \lambda]G(\vect{x},\vect{x}') = -4\pi\delta(\vect{x} - \vect{x}')
+\tag{3.156}
+\end{equation}
+where $\lambda$ is \emph{not} equal to one of the eigenvalues $\lambda_n$ of (3.154). Furthermore, suppose that the Green function is to have the same boundary conditions as the eigenfunctions of (3.154). Then the Green function can be expanded in a series of the eigenfunctions of the form:
+\begin{equation}
+G(\vect{x},\vect{x}') = \sum_n a_n(\vect{x}')\psi_n(\vect{x})
+\tag{3.157}
+\end{equation}
+% Source PDF 153
+\origpage{128}%
+Substitution into the differential equation for the Green function leads to the result:
+\begin{equation}
+\sum_m a_m(\vect{x}')(\lambda - \lambda_m)\psi_m(\vect{x}) = -4\pi\delta(\vect{x} - \vect{x}')
+\tag{3.158}
+\end{equation}
+If we multiply both sides by $\psi_n^*(\vect{x})$ and integrate over the volume $V$, the orthogonality condition (3.155) reduces the left-hand side to one term, and we find:
+\begin{equation}
+a_n(\vect{x}') = 4\pi\,\frac{\psi_n^*(\vect{x}')}{\lambda_n - \lambda}
+\tag{3.159}
+\end{equation}
+Consequently the eigenfunction expansion of the Green function is:
+\begin{equation}
+G(\vect{x},\vect{x}') = 4\pi\sum_n\frac{\psi_n^*(\vect{x}')\psi_n(\vect{x})}{\lambda_n - \lambda}
+\tag{3.160}
+\end{equation}
+For a continuous spectrum the sum is replaced by an integral.
+
+Specializing the foregoing considerations to the Poisson equation, we place $f(\vect{x}) = 0$ and $\lambda = 0$ in (3.156). As a first, essentially trivial, illustration we let (3.154) be the wave equation over all space:
+\begin{equation}
+(\nabla^2 + k^2)\psi_{\vect{k}}(\vect{x}) = 0
+\tag{3.161}
+\end{equation}
+with the continuum of eigenvalues, $k^2$, and the eigenfunctions:
+\begin{equation}
+\psi_{\vect{k}}(\vect{x}) = \frac{1}{(2\pi)^{3/2}}\,e^{i\vect{k}\cdot\vect{x}}
+\tag{3.162}
+\end{equation}
+These eigenfunctions have delta function normalization:
+\begin{equation}
+\int \psi_{\vect{k}'}^*(\vect{x})\psi_{\vect{k}}(\vect{x})\,d^3x = \delta(\vect{k} - \vect{k}')
+\tag{3.163}
+\end{equation}
+Then, according to (3.160), the infinite space Green function has the expansion:
+\begin{equation}
+\frac{1}{|\vect{x} - \vect{x}'|} = \frac{1}{2\pi^2}\int d^3k\,\frac{e^{i\vect{k}\cdot(\vect{x}-\vect{x}')}}{k^2}
+\tag{3.164}
+\end{equation}
+This is just the three-dimensional Fourier integral representation of $1/|\vect{x} - \vect{x}'|$.
+
+As a second example, consider the Green function for a Dirichlet problem inside a rectangular box defined by the six planes, $x = 0$, $y = 0$, $z = 0$, $x = a$, $y = b$, $z = c$. The expansion is to be made in terms of eigenfunctions of the wave equation:
+\begin{equation}
+(\nabla^2 + k_{lmn}^2)\psi_{lmn}(x,y,z) = 0
+\tag{3.165}
+\end{equation}
+where the eigenfunctions which vanish on all the boundary surfaces are
+\begin{equation}
+\begin{aligned}
+& & \psi_{lmn}(x,y,z) &= \sqrt{\frac{8}{abc}}\,\sin\!\left(\frac{l\pi x}{a}\right)\sin\!\left(\frac{m\pi y}{b}\right)\sin\!\left(\frac{n\pi z}{c}\right) \\
+&\text{and}\qquad & & \\
+& & k_{lmn}^2 &= \pi^2\left(\frac{l^2}{a^2} + \frac{m^2}{b^2} + \frac{n^2}{c^2}\right)
+\end{aligned}
+\tag{3.166}
+\end{equation}
+% Source PDF 154
+\origpage{129}%
+The expansion of the Green function is therefore:
+\begin{equation}
+\begin{aligned}
+&G(\vect{x},\vect{x}') = \frac{32}{\pi abc} \\
+&\quad\times\sum_{l,m,n=1}^{\infty}
+\frac{\sin\!\left(\dfrac{l\pi x}{a}\right)\sin\!\left(\dfrac{l\pi x'}{a}\right)\sin\!\left(\dfrac{m\pi y}{b}\right)\sin\!\left(\dfrac{m\pi y'}{b}\right)\sin\!\left(\dfrac{n\pi z}{c}\right)\sin\!\left(\dfrac{n\pi z'}{c}\right)}
+{\dfrac{l^2}{a^2} + \dfrac{m^2}{b^2} + \dfrac{n^2}{c^2}}
+\end{aligned}
+\tag{3.167}
+\end{equation}
+
+To relate expansion (3.167) to the type of expansions obtained in Sections 3.9 and 3.11, namely, (3.125) for spherical coordinates and (3.148) for cylindrical coordinates, we write down the analogous expansion for the rectangular box. If the $x$ and $y$ coordinates are treated in the manner of $(\theta,\phi)$ or $(\phi,z)$ in those cases, while the $z$ coordinate is singled out for special treatment, we obtain the Green function:
+\begin{equation}
+\begin{aligned}
+G(\vect{x},\vect{x}') &= \frac{16\pi}{ab}\sum_{l,m=1}^{\infty}
+\sin\!\left(\frac{l\pi x}{a}\right)\sin\!\left(\frac{l\pi x'}{a}\right)\sin\!\left(\frac{m\pi y}{b}\right)\sin\!\left(\frac{m\pi y'}{b}\right) \\
+&\quad\times\frac{\sinh(K_{lm}z_<)\sinh[K_{lm}(c - z_>)]}{K_{lm}\sinh(K_{lm}c)}
+\end{aligned}
+\tag{3.168}
+\end{equation}
+where $K_{lm} = \pi(l^2/a^2 + m^2/b^2)^{1/2}$. If (3.167) and (3.168) are to be equal, it must be that the sum over $n$ in (3.167) is just the Fourier series representation on the interval $(0,c)$ of the one-dimensional Green function in $z$ in (3.168):
+\begin{equation}
+\frac{\sinh(K_{lm}z_<)\sinh[K_{lm}(c - z_>)]}{K_{lm}\sinh(K_{lm}c)}
+= \frac{2}{c}\sum_{n=1}^{\infty}\frac{\sin\!\left(\dfrac{n\pi z'}{c}\right)}{K_{lm}^2 + \left(\dfrac{n\pi}{c}\right)^2}\,\sin\!\left(\frac{n\pi z}{c}\right)
+\tag{3.169}
+\end{equation}
+The verification that (3.169) is the correct Fourier representation is left as an exercise for the reader.
+
+Further illustrations of this technique will be found in the problems at the end of the chapter.
+
+\section{Mixed Boundary Conditions; Conducting Plane with a Circular Hole}
+
+The potential problems discussed so far in this chapter have been of the orthodox kind in which the boundary conditions are of one type (usually Dirichlet) over the whole boundary surface. In the uniqueness proof for solutions of the Laplace or Poisson equation (Section 1.9) it was pointed out, however, that mixed boundary conditions, where the potential is specified over part of the boundary and its normal derivative is specified over the remainder, also lead to well-defined, unique boundary-value problems. Textbooks tend to mention the possibility of mixed boundary conditions when making the uniqueness proof and to ignore such problems in subsequent discussion. The reason, as we shall see, is that mixed boundary conditions are much more difficult to handle than the normal type.
+
+% Source PDF 155
+\origpage{130}%
+To illustrate the difficulties encountered with mixed boundary conditions, we consider the problem of an infinitely thin, grounded, conducting plane with a circular hole of radius $a$ cut in it, and with the electric field far from the hole being normal to the plane, constant in magnitude, and having different values on either side of the plane. The geometry is sketched in Fig.~3.13. The plane is at $z = 0$; the hole is centered on the origin of coordinates; the nonvanishing asymptotic electric field components are $E_z = -E_0$ for $z > 0$ and $E_z = -E_1$ for $z < 0$. The problem may seem contrived, but with $E_0 = 0$ or $E_1 = 0$ it has application for radiation from small holes in the walls of wave guides, where ``small'' is defined as small compared to a wavelength so that electrostatic considerations can apply (see Section 9.5).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-13}
+  \figcaption{3.13}{}
+\end{figure}
+
+Since the electric field is specified far from the hole, we write the potential as
+\begin{equation}
+\Phi = \left\{\begin{aligned}
+&E_0z + \Phi^{(1)} &\qquad &(z > 0) \\
+&E_1z + \Phi^{(1)} & &(z < 0)
+\end{aligned}\right\}
+\tag{3.170}
+\end{equation}
+If the hole were not there, $\Phi^{(1)}$ would be zero. The top surface of the sheet would have a uniform surface charge density $-\epsilon_0E_0$ and the bottom surface a charge density $\epsilon_0E_1$. The potential $\Phi^{(1)}$ can thus be thought of as resulting from a rearrangement of surface charge in the neighborhood of the hole. Since this charge density is located on the plane $z = 0$, the potential $\Phi^{(1)}$ can be represented as
+\[
+\Phi^{(1)}(x,y,z) = \frac{1}{4\pi\epsilon_0}\int\frac{\sigma^{(1)}(x',y')\,dx'\,dy'}{\sqrt{(x - x')^2 + (y - y')^2 + z^2}}
+\]
+This shows that $\Phi^{(1)}$ is \emph{even} in $z$, so that $E_x^{(1)}$ and $E_y^{(1)}$ are even in $z$, but $E_z^{(1)}$ is \emph{odd}. We note that $E_x^{(1)}$ and $E_y^{(1)}$ are the $x$ and $y$ components of the total electric field, but that, because of (3.170), $E_z^{(1)}$ is not the total $z$ component. Thus, even though it is odd in $z$, it does not vanish at $z = 0$. Rather, it is discontinuous there.
+% Source PDF 156
+\origpage{131}%
+Since the \emph{total $z$ component} of electric field must be continuous across $z = 0$ in the hole, we must have (for $\rho < a$)
+\[
+-E_0 + E_z^{(1)}|_{z=0^+} = -E_1 + E_z^{(1)}|_{z=0^-}
+\]
+Because $E_z^{(1)}$ is odd in $z$, this relation determines the normal component of the electric field to be
+\[
+E_z^{(1)}|_{z=0^+} = -E_z^{(1)}|_{z=0^-} = \tfrac12(E_0 - E_1)
+\]
+provided $(x,y)$ lie inside the opening $(0 \le \rho < a)$. For points on the conducting surface $(a \le \rho < \infty)$, the electric field is not known, but the potential is zero by hypothesis. From (3.170) this means that $\Phi^{(1)} = 0$ there. Note that in the opening we do not know the potential. We therefore have an electrostatic boundary-value problem with the following \emph{mixed boundary conditions}:
+\begin{equation}
+\begin{aligned}
+& & \left.\pd{\Phi^{(1)}}{z}\right|_{z=0^+} &= -\tfrac12(E_0 - E_1) &\qquad &\text{for } 0 \le \rho < a \\
+&\text{and}\qquad & & & & \\
+& & \Phi^{(1)}|_{z=0} &= 0 & &\text{for } a \le \rho < \infty
+\end{aligned}
+\tag{3.171}
+\end{equation}
+
+Because of the azimuthal symmetry of the geometry, the potential $\Phi^{(1)}$ can be written in terms of cylindrical coordinates [from (3.106)] as
+\begin{equation}
+\Phi^{(1)}(\rho,z) = \int_0^{\infty} dk\,A(k)e^{-k|z|}J_0(k\rho)
+\tag{3.172}
+\end{equation}
+Before proceeding to see how $A(k)$ is determined by the boundary conditions, we relate $A(k)$ and its derivatives at $k = 0$ to the asymptotic behavior of the potential. For large $\rho$ or $|z|$ the rapid oscillations of $J_0(k\rho)$ or the rapid decrease of $e^{-k|z|}$ imply that the integral in (3.172) receives its important contributions from the region around $k = 0$. The asymptotic behavior of $\Phi^{(1)}$ is therefore related to the behavior of $A(k)$ at small $k$. We assume that $A(k)$ can be expanded in a Taylor series around $k = 0$:
+\[
+A(k) = \sum_{l=0}^{\infty}\frac{k^l}{l!}\,\frac{d^lA}{dk^l}(0)
+\]
+With this series inserted into (3.172), the potential $\Phi^{(1)}$ becomes
+\begin{equation}
+\Phi^{(1)}(\rho,z) = \sum_{l=0}^{\infty}\frac{d^lA}{dk^l}(0)\,B_l(\rho,z)
+\tag{3.173}
+\end{equation}
+where
+\begin{equation}
+B_l(\rho,z) = \frac{1}{l!}\int_0^{\infty} dk\,k^le^{-k|z|}J_0(k\rho)
+\tag{3.174}
+\end{equation}
+The integral (3.174) can evidently be written
+\[
+B_l = \frac{1}{l!}\left(-\frac{d}{d\,|z|}\right)^{l}\int_0^{\infty} dk\,e^{-k|z|}J_0(k\rho)
+\]
+Using a result from Problem 3.16c, we find that $B_l$ is
+\begin{equation}
+B_l = \frac{1}{l!}\left(-\frac{d}{d\,|z|}\right)^{l}\left(\frac{1}{\sqrt{\rho^2 + z^2}}\right)
+\tag{3.175}
+\end{equation}
+% Source PDF 157
+\origpage{132}%
+The reader should not be surprised to find that explicit calculation yields
+\begin{equation}
+B_l = \frac{P_l(|\cos\theta|)}{r^{l+1}}
+\tag{3.176}
+\end{equation}
+where $\cos\theta = z/r$ and $r = \sqrt{\rho^2 + z^2}$. The asymptotic expansion (3.173) is thus an expansion of the spherical harmonic form (3.33):
+\begin{equation}
+\Phi^{(1)} = \sum_{l=0}^{\infty}\frac{d^lA}{dk^l}(0)\cdot\frac{P_l(|\cos\theta|)}{r^{l+1}}
+\tag{3.177}
+\end{equation}
+As is discussed in the next chapter, this expansion in powers of $r^{-1}$ is called a multipole expansion. The $l = 0$ coefficient, $A(0)$, is the \emph{total charge} (divided by $4\pi\epsilon_0$). The $l = 1$ coefficient, $dA(0)/dk$, is the \emph{dipole moment} in the $z$-direction, and so on. Once the function $A(k)$ is known these quantities that describe the asymptotic behavior of the potential can be evaluated without explicit construction of the potential itself.
+
+We are now ready to discuss the mixed boundary value problem. With the assumed form (3.172) for $\Phi^{(1)}$, the boundary conditions (3.171) become a pair of integral equations of the first kind for $A(k)$:
+\begin{equation}
+\begin{aligned}
+&\int_0^{\infty} dk\,kA(k)J_0(k\rho) & &= \tfrac12(E_0 - E_1) &\qquad &\text{for } 0 \le \rho < a \\
+&\int_0^{\infty} dk\,A(k)J_0(k\rho) & &= 0 & &\text{for } a \le \rho < \infty
+\end{aligned}
+\tag{3.178}
+\end{equation}
+Such pairs of integral equations, with one of the pair holding over one part of the range of the independent variable and the other over the other part of the range, are known as \emph{dual integral equations}. The general theory of such integral equations is complicated and not highly developed.\fn{One monograph, I. N. Sneddon, \emph{Mixed Boundary Value Problems in Potential Theory}, North-Holland, Amsterdam, and Wiley-Interscience, New York (1966), is devoted to our subject. See also \emph{Tranter} (Chapter VIII).} Just over a hundred years ago H. Weber solved the closely related problem of the potential of a charged circular disc by means of certain discontinuous integrals involving Bessel functions. We appeal to a generalization of Weber's formulas. Consider the dual integral equations,
+\begin{equation}
+\begin{aligned}
+&\int_0^{\infty} dy\,yg(y)J_n(yx) & &= x^n &\qquad &\text{for } 0 \le x < 1 \\
+&\int_0^{\infty} dy\,g(y)J_n(yx) & &= 0 & &\text{for } 1 \le x < \infty
+\end{aligned}
+\tag{3.179}
+\end{equation}
+Examination of the formula of Sonine and Schafheitlin for the integral of $J_\mu(at)J_\nu(bt)t^{-\lambda}$ (see \emph{Watson}, pp.\ 398 ff, or \emph{Magnus} et al., p.~99) shows that the solution for $g(y)$ is
+\begin{equation}
+g(y) = \frac{\Gamma(n+1)}{\sqrt{\pi}\,\Gamma(n+\tfrac32)}\,j_{n+1}(y)
+= \frac{\Gamma(n+1)}{\Gamma(n+\tfrac32)}\,\frac{J_{n+\frac32}(y)}{(2y)^{1/2}}
+\tag{3.180}
+\end{equation}
+In this relation $j_n(y)$ is the spherical Bessel function of order $n$ (see Section 9.6).
+
+% Source PDF 158
+\origpage{133}%
+For our pair of equations (3.178) we have $n = 0$, $x = \rho/a$, $y = ka$. Therefore $A(k)$ is
+\begin{equation}
+A(k) = \frac{(E_0 - E_1)a^2}{\pi}\,j_1(ka) = \frac{(E_0 - E_1)}{\pi}\left[\frac{\sin ka}{k^2} - \frac{a\cos ka}{k}\right]
+\tag{3.181}
+\end{equation}
+The expansion of $A(k)$ for small $k$ takes the form,
+\[
+A(k) \simeq \frac{(E_0 - E_1)a^2}{3\pi}\left[ka - \frac{(ka)^3}{10} + \cdots\right]
+\]
+This means that total charge associated with $\Phi^{(1)}$ is zero and the leading term in the asymptotic potential (3.177) is the $l = 1$ contribution,
+\begin{equation}
+\Phi^{(1)} \to \frac{(E_0 - E_1)a^3}{3\pi}\cdot\frac{|z|}{r^3}
+\tag{3.182}
+\end{equation}
+falling off with distance as $r^{-2}$ and having an \emph{effective electric dipole moment},
+\begin{equation}
+\vect{p} = \mp\frac{4\epsilon_0}{3}\,(\vect{E}_0 - \vect{E}_1)a^3 \qquad (z \gtrless 0)
+\tag{3.183}
+\end{equation}
+The reversal of the effective dipole moment depending on whether the observation point is above or below the plane is a consequence of the fact that a true dipole potential is odd in $z$, whereas (3.182) is even. The idea that a small hole in a plane conducting sheet is equivalent far from the opening to a dipole normal to the surface is important in discussing the consequences of such openings in the walls of waveguides and cavities. Figure 9.4 depicts the origin of the dipole-like field as a consequence of the penetration of the field lines through the hole to terminate on the side with the smaller constant field. The picture is given quantitative meaning through (3.182) and (3.183).
+
+The added potential $\Phi^{(1)}$ in the neighborhood of the opening must be calculated from the exact expression,
+\begin{equation}
+\Phi^{(1)}(\rho,z) = \frac{(E_0 - E_1)}{\pi}\,a^2\int_0^{\infty} dk\,j_1(ka)e^{-k|z|}J_0(k\rho)
+\tag{3.184}
+\end{equation}
+The integral,\fn{For integrals of the kind encountered here, see \emph{Watson} (Chapter 13), \emph{Gradshteyn and Ryzhik}, \emph{Magnus, Oberhettinger, and Soni}, or the \emph{Bateman Manuscript Project}.} after an integration by parts to replace $j_1$ with $j_0$, can be expressed as a sum of the imaginary parts of the Laplace transforms (for complex $p$) of $J_\nu(k\rho)/k$ for $\nu = 0$, 1. The result, after some simplifications, is
+\begin{equation}
+\Phi^{(1)}(\rho,z) = \frac{(E_0 - E_1)a}{\pi}\left[\sqrt{\frac{R - \lambda}{2}} - \frac{|z|}{a}\tan^{-1}\!\left(\sqrt{\frac{2}{R + \lambda}}\right)\right]
+\tag{3.185}
+\end{equation}
+where
+\[
+\lambda = \frac{1}{a^2}\,(z^2 + \rho^2 - a^2), \qquad R = \sqrt{\lambda^2 + 4z^2/a^2}
+\]
+Some special cases are of interest. The added potential on the axis $(\rho = 0)$ is
+\[
+\Phi^{(1)}(0,z) = \frac{(E_0 - E_1)a}{\pi}\left[1 - \frac{|z|}{a}\tan^{-1}\!\left(\frac{a}{|z|}\right)\right]
+\]
+% Source PDF 159
+\origpage{134}%
+For $|z| \gg a$ thus\ednote{Printed ``thus reduces''; apparently ``this reduces'' is meant.} reduces to (3.182) with $r = |z|$, while for $|z| \to 0$ it is approximated by the first term. In the plane of the opening $(z = 0)$ the potential $\Phi^{(1)}$ is
+\[
+\Phi^{(1)}(\rho,0) = \frac{(E_0 - E_1)}{\pi}\,\sqrt{a^2 - \rho^2}
+\]
+for $0 \le \rho < a$ (and zero, of course, for $\rho \ge a$). The \emph{tangential electric field in the opening} is a radial field,
+\begin{equation}
+\vect{E}_{\text{tan}}(\rho,0) = \frac{(E_0 - E_1)}{\pi}\,\frac{\bvec{\rho}}{\sqrt{a^2 - \rho^2}}
+\tag{3.186}
+\end{equation}
+The \emph{normal component} of electric field in the opening is, from the first equation in (3.171), just the average of the uniform fields above and below the plane, that is,
+\begin{equation}
+E_z(\rho,0) = -\tfrac12(E_0 + E_1)
+\tag{3.187}
+\end{equation}
+We note that the magnitude of the electric field has a square root singularity at the edge of the opening, in agreement with the considerations of Section 2.11. The surface-charge densities on the upper and lower sides of the conducting plane in the neighborhood of the hole can be evaluated in a straightforward manner. The explicit calculation is left to the problems.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-14}
+  \figcaption{3.14}{Equipotential contours near a circular hole in a conducting plane with a normal electric field $E_0$ far from the hole on one side and no field asymptotically on the other $(E_1 = 0)$. The numbers are the values of the potential $\Phi$ in units of $aE_0$. The distribution is rotationally symmetric about the vertical dashed line through the center of the hole.}
+\end{figure}
+
+Equipotential contours near the circular hole for the full potential (3.170) are shown in Fig.~3.14 for the situation where $E_1 = 0$. At distances more than
+% Source PDF 160
+\origpage{135}%
+two or three times the radius away from the hole, its presence is hardly discernible.
+
+The classic problem of a charged conducting disc is discussed in detail by Sneddon (\emph{op.\ cit.}). The mixed boundary conditions for the disc or hole can be avoided by separating the Laplace equation in elliptic coordinates. The disc (or hole) is then taken to be the limiting form of an oblate spheroidal surface. For this approach, see, for example, \emph{Smythe} (pp.~124, 171) or \emph{Jeans} (p.~244).
+
+\readings
+
+The subjects of the special functions of mathematical physics, the solution of ordinary differential equations, hypergeometric functions, and Sturm--Liouville theory are covered in many books. For the reader who does not already have his favorite, some of the possibilities are
+\begin{reflist}
+\item Arfken
+\item Dennery and Kryzwicki
+\item Morse and Feshbach
+\item Whittaker and Watson
+\end{reflist}
+\noindent
+A more elementary treatment, with well-chosen examples and problems, can be found in
+\begin{reflist}
+\item Hildebrand, Chapters 4, 5, and 8
+\end{reflist}
+
+A somewhat old-fashioned source of the theory and practice of Legendre polynomials and spherical harmonics, with many examples and problems, is
+\begin{reflist}
+\item Byerly
+\end{reflist}
+\noindent
+For purely mathematical properties of spherical functions one of the most useful one-volume references is
+\begin{reflist}
+\item Magnus, Oberhettinger, and Soni
+\end{reflist}
+\noindent
+For more detailed mathematical properties, see
+\begin{reflist}
+\item Watson, for Bessel functions
+\item Bateman Manuscript Project books, for all types of special functions
+\end{reflist}
+
+Electrostatic problems in cylindrical, spherical, and other coordinates are discussed extensively in
+\begin{reflist}
+\item Durand, Chapter XI
+\item Jeans, Chapter VIII
+\item Smythe, Chapter V
+\item Stratton, Chapter III
+\end{reflist}
+
+\problems
+\begin{problemlist}
+
+\problem{3.1} Two concentric spheres have radii $a$, $b$ ($b>a$) and each is divided into two hemispheres by the same horizontal plane. The upper hemisphere of the inner sphere and the lower hemisphere of the outer sphere are maintained at potential $V$. The other hemispheres are at zero potential
+
+Determine the potential in the region $a\le r\le b$ as a series in Legendre polynomials. Include terms at least up to $l=4$. Check your solution against known results in the limiting cases $b\to\infty$, and $a\to0$.
+
+\problem{3.2} A spherical surface of radius $R$ has charge uniformly distributed over its surface with a density $Q/4\pi R^2$, except for a spherical cap at the north pole, defined by the cone $\theta=\alpha$.
+\begin{parts}
+\item
+% Source PDF 161
+\origpage{136}%
+Show that the potential inside the spherical surface can be expressed as
+\[
+\Phi=\frac{Q}{8\pi\epsilon_0}\sum_{l=0}^{\infty}\frac{1}{2l+1}\,[P_{l+1}(\cos\alpha)-P_{l-1}(\cos\alpha)]\,\frac{r^l}{R^{l+1}}\,P_l(\cos\theta)
+\]
+where, for $l=0$, $P_{l-1}(\cos\alpha)=-1$. What is the potential outside?
+\item Find the magnitude and the direction of the electric field at the origin.
+\item Discuss the limiting forms of the potential (part a) and electric field (part b) as the spherical cap becomes (1) very small, and (2) so large that the area with charge on it becomes a very small cap at the south pole.
+\end{parts}
+
+\problem{3.3} A thin, flat, conducting, circular disc of radius $R$ is located in the $x$-$y$ plane with its center at the origin, and is maintained at a fixed potential $V$. With the information that the charge density on a disc at fixed potential is proportional to $(R^2-\rho^2)^{-1/2}$, where $\rho$ is the distance out from the center of the disc,
+\begin{parts}
+\item show that for $r>R$ the potential is
+\[
+\Phi(r,\theta,\phi)=\frac{2V}{\pi}\,\frac{R}{r}\sum_{l=0}^{\infty}\frac{(-1)^l}{2l+1}\left(\frac{R}{r}\right)^{2l}P_{2l}(\cos\theta)
+\]
+\item find the potential for $r<R$.
+\item What is the capacitance of the disc?
+\end{parts}
+
+\problem{3.4} The surface of a hollow conducting sphere of inner radius $a$ is divided into an \emph{even number} of equal segments by a set of planes; their common line of intersection is the $z$ axis and they are distributed uniformly in the angle $\phi$. (The segments are like the skin on wedges of an apple, or the earth's surface between successive meridians of longitude.) The segments are kept at fixed potentials $\pm V$, alternately.
+\begin{parts}
+\item Set up a series representation for the potential inside the sphere for the general case of $2n$ segments, and carry the calculation of the coefficients in the series far enough to determine exactly which coefficients are different from zero. For the nonvanishing terms, exhibit the coefficients as an integral over $\cos\theta$.
+\item For the special case of $n=1$ (two hemispheres) determine explicitly the potential up to and including all terms with $l=3$. By a coordinate transformation verify that this reduces to result (3.36) of Section 3.3.
+\end{parts}
+
+\problem{3.5} A hollow sphere of inner radius $a$ has the potential specified on its surface to be $\Phi=V(\theta,\phi)$. Prove the equivalence of the two forms of solution for the potential inside the sphere:
+\begin{parts}
+\item $\displaystyle\Phi(\vect{x})=\frac{a(a^2-r^2)}{4\pi}\int\frac{V(\theta',\phi')}{(r^2+a^2-2ar\cos\gamma)^{3/2}}\,d\Omega'$
+\par\smallskip\noindent
+where $\cos\gamma=\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\phi-\phi')$.
+\item $\displaystyle\Phi(\vect{x})=\sum_{l=0}^{\infty}\sum_{m=-l}^{l}A_{lm}\left(\frac{r}{a}\right)^{l}Y_{lm}(\theta,\phi)$
+\par\smallskip\noindent
+where $A_{lm}=\int d\Omega'\,Y^*_{lm}(\theta',\phi')V(\theta',\phi')$.
+\end{parts}
+
+\problem{3.6} Two point charges $q$ and $-q$ are located on the $z$ axis at $z=+a$ and $z=-a$, respectively.
+\begin{parts}
+\item Find the electrostatic potential as an expansion in spherical harmonics and powers of $r$ for both $r>a$ and $r<a$.
+\item
+% Source PDF 162
+\origpage{137}%
+Keeping the product $qa\equiv p/2$ constant, take the limit of $a\to0$ and find the potential for $r\ne0$. This is by definition a dipole along the $z$ axis and its potential.
+\item Suppose now that the dipole of part b is surrounded by a \emph{grounded} spherical shell of radius $b$ concentric with the origin. By linear superposition find the potential everywhere inside the shell.
+\end{parts}
+
+\problem{3.7} Three point charges ($q$, $-2q$, $q$) are located in a straight line with separation $a$ and with the middle charge ($-2q$) at the origin of a grounded conducting spherical shell of radius $b$, as indicated in the sketch.
+\probfig{figp3-07}{3.7}
+\begin{parts}
+\item Write down the potential of the three charges in the absence of the grounded sphere. Find the limiting form of the potential as $a\to0$, but the product $qa^2=Q$ remains finite. Write this latter answer in spherical coordinates.
+\item The presence of the grounded sphere of radius $b$ alters the potential for $r<b$. The added potential can be viewed as caused by the surface-charge density induced on the inner surface at $r=b$ or by image charges located at $r>b$. Use linear superposition to satisfy the boundary conditions and find the potential everywhere inside the sphere for $r<a$ and $r>a$. Show that in the limit $a\to0$,
+\[
+\Phi(r,\theta,\phi)\to\frac{Q}{2\pi\epsilon_0r^3}\left(1-\frac{r^5}{b^5}\right)P_2(\cos\theta)
+\]
+\end{parts}
+
+\problem{3.8} There is a puzzling aspect of the solution (3.136) for the potential inside a grounded sphere with a uniformly charged wire along a diameter. Very close to the wire (i.e., for $\rho=r\sin\theta\ll b$), the potential should be that of a uniformly charged wire, namely, $\Phi=(Q/4\pi\epsilon_0b)\ln(b/\rho)+\Phi_0$. The solution (3.136) does not explicitly have this behavior.
+\begin{parts}
+\item Show by use of the Legendre differential equation (3.10) and some integration by parts, that $\ln(\operatorname{cosec}\theta)$ has the appropriate expansion in spherical harmonics to permit the solution (3.136) to be written in the alternative form,
+\[
+\Phi(\vect{x})=\frac{Q}{4\pi\epsilon_0b}\left\{\ln\!\left(\frac{2b}{r\sin\theta}\right)-1-\sum_{j=1}^{\infty}\frac{4j+1}{2j(2j+1)}\left(\frac{r}{b}\right)^{2j}P_{2j}(\cos\theta)\right\}
+\]
+% Source PDF 163
+\origpage{138}%
+in which the expected behavior near the wire is manifest. Give an interpretation of the constant term $\Phi_0=-Q/4\pi\epsilon_0b$. Note that in this form, for any $r/b<1$ the Legendre polynomial series is rapidly convergent at all angles.
+\item Show by use of the expansion (3.38) that
+\[
+\frac12\left(\frac{1}{\sin\theta/2}+\frac{1}{\cos\theta/2}\right)=2\sum_{j=0}^{\infty}P_{2j}(\cos\theta)
+\]
+and that therefore the charge density on the inner surface of the sphere, Eq.\ (3.137), can be expressed alternatively as
+\[
+\sigma(\theta)=-\frac{Q}{4\pi b^2}\left\{\frac12\left(\frac{1}{\sin\theta/2}+\frac{1}{\cos\theta/2}\right)-\sum_{j=0}^{\infty}\frac{1}{2j+1}\,P_{2j}(\cos\theta)\right\}
+\]
+The (integrable) singular behavior at $\theta=0$ and $\theta=\pi$ is now exhibited explicitly. The series provides corrections in $\ln(1/\theta)$ as $\theta\to0$.
+\end{parts}
+
+\problem{3.9} A hollow right circular cylinder of radius $b$ has its axis coincident with the $z$ axis and its ends at $z=0$ and $z=L$. The potential on the end faces is zero, while the potential on the cylindrical surface is given as $V(\phi,z)$. Using the appropriate separation of variables in cylindrical coordinates, find a series solution for the potential anywhere inside the cylinder.
+
+\problem{3.10} For the cylinder in Problem 3.9 the cylindrical surface is made of two equal half-cylinders, one at potential $V$ and the other at potential $-V$, so that
+\[
+V(\phi,z)=\left\{
+\begin{array}{@{}r@{\qquad}l@{\;}r@{}l@{}}
+V&\text{for}&-\pi/2&{}<\phi<\pi/2\\[.6ex]
+-V&\text{for}&\pi/2&{}<\phi<3\pi/2
+\end{array}\right.
+\]
+\begin{parts}
+\item Find the potential inside the cylinder.
+\item Assuming $L\gg b$, consider the potential at $z=L/2$ as a function of $\rho$ and $\phi$ and compare it with two-dimensional Problem 2.13.
+\end{parts}
+
+\problem{3.11} A modified Bessel--Fourier series on the interval $0\le\rho\le a$ for an arbitrary function $f(\rho)$ can be based on the ``homogeneous'' boundary conditions:
+\begin{alignat*}{2}
+&\text{At }\rho=0,&\qquad&\rho\,J_\nu(k\rho)\,\frac{dJ_\nu(k'\rho)}{d\rho}=0\\[.6ex]
+&\text{At }\rho=a,&&\frac{d}{d\rho}\ln[J_\nu(k\rho)]=-\frac{\lambda}{a}\qquad(\lambda\text{ real})
+\end{alignat*}
+The first condition restricts $\nu$. The second condition yields eigenvalues $k=y_{\nu n}/a$, where $y_{\nu n}$ is the $n$th positive root of $x\,dJ_\nu(x)/dx+\lambda\,J_\nu(x)=0$.
+\begin{parts}
+\item Show that the Bessel functions of different eigenvalues are orthogonal in the usual way.
+\item Find the normalization integral and show that an arbitrary function $f(\rho)$ can be expanded on the interval in the modified Bessel--Fourier series
+\[
+f(\rho)=\sum_{n=1}^{\infty}A_nJ_\nu\!\left(\frac{y_{\nu n}\rho}{a}\right)
+\]
+with the coefficients $A_n$ given by
+\[
+A_n=\frac{2}{a^2}\left[\left(1-\frac{\nu^2}{y_{\nu n}^2}\right)J_\nu^2(y_{\nu n})+\left(\frac{dJ_\nu(y_{\nu n})}{dy_{\nu n}}\right)^{2}\right]^{-1}\int_0^a f(\rho)\,\rho\,J_\nu\!\left(\frac{y_{\nu n}\rho}{a}\right)d\rho
+\]
+% Source PDF 164
+\origpage{139}%
+The dependence on $\lambda$ is implicit in this form, but the square bracket has alternative forms:
+\begin{align*}
+\left[\left(1-\frac{\nu^2}{y_{\nu n}^2}\right)J_\nu^2(y_{\nu n})+\left(\frac{dJ_\nu(y_{\nu n})}{dy_{\nu n}}\right)^{2}\right]
+&=\left(1+\frac{\lambda^2-\nu^2}{y_{\nu n}^2}\right)J_\nu^2(y_{\nu n})\\
+&=\left(1+\frac{y_{\nu n}^2-\nu^2}{\lambda^2}\right)\left[\frac{dJ_\nu(y_{\nu n})}{dy_{\nu n}}\right]^2\\
+&=[J_\nu^2(y_{\nu n})-J_{\nu-1}(y_{\nu n})J_{\nu+1}(y_{\nu n})]
+\end{align*}
+For $\lambda\to\infty$ we recover the result of (3.96) and (3.97). The choice $\lambda=0$ is another simple alternative.
+\end{parts}
+
+\problem{3.12} An infinite, thin, plane sheet of conducting material has a circular hole of radius $a$ cut in it. A thin, flat disc of the same material and slightly smaller radius lies in the plane, filling the hole, but separated from the sheet by a very narrow insulating ring. The disc is maintained at a fixed potential $V$, while the infinite sheet is kept at zero potential.
+\begin{parts}
+\item Using appropriate cylindrical coordinates, find an integral expression involving Bessel functions for the potential at any point above the plane.
+\item Show that the potential a perpendicular distance $z$ above the \emph{center} of the disc is
+\[
+\Phi_0(z)=V\left(1-\frac{z}{\sqrt{a^2+z^2}}\right)
+\]
+\item Show that the potential a perpendicular distance $z$ above the \emph{edge} of the disc is
+\[
+\Phi_a(z)=\frac{V}{2}\left[1-\frac{kz}{\pi a}\,K(k)\right]
+\]
+where $k=2a/(z^2+4a^2)^{1/2}$, and $K(k)$ is the complete elliptic integral of the first kind.
+\end{parts}
+
+\problem{3.13} Solve for the potential in Problem 3.1, using the appropriate Green function obtained in the text, and verify that the answer obtained in this way agrees with the direct solution from the differential equation.
+
+\problem{3.14} A line charge of length $2d$ with a total charge $Q$ has a linear charge density varying as $(d^2-z^2)$, where $z$ is the distance from the midpoint. A grounded, conducting, spherical shell of inner radius $b>d$ is centered at the midpoint of the line charge.
+\begin{parts}
+\item Find the potential everywhere inside the spherical shell as an expansion in Legendre polynomials.
+\item Calculate the surface-charge density induced on the shell.
+\item Discuss your answers to parts a and b in the limit that $d\ll b$.
+\end{parts}
+
+\problem{3.15} Consider the following ``spherical cow'' model of a battery connected to an external circuit. A sphere of radius $a$ and conductivity $\sigma$ is embedded in a uniform medium of conductivity $\sigma'$. Inside the sphere there is a uniform (chemical) force in the $z$ direction acting on the charge carriers; its strength as an effective electric field entering Ohm's law is $F$. In the steady state, electric fields exist inside and outside the sphere and surface charge resides on its surface.
+\begin{parts}
+\item Find the electric field (in addition to $F$) and current density everywhere in space. Determine the surface-charge density and show that the electric dipole moment of the sphere is $p=4\pi\epsilon_0\sigma a^3F/(\sigma+2\sigma')$.
+\item
+% Source PDF 165
+\origpage{140}%
+Show that the total current flowing out through the upper hemisphere of the sphere is
+\[
+I=\frac{2\sigma\sigma'}{\sigma+2\sigma'}\cdot\pi a^2F
+\]
+Calculate the total power dissipation outside the sphere. Using the lumped circuit relations, $P=I^2\,R_{\text{e}}=IV_{\text{e}}$, find the effective external resistance $R_{\text{e}}$ and voltage $V_{\text{e}}$.
+\item Find the power dissipated within the sphere and deduce the effective internal resistance $R_{\text{i}}$ and voltage $V_{\text{i}}$.
+\item Define the total voltage through the relation, $V_{\text{t}}=(R_{\text{e}}+R_{\text{i}})I$ and show that $V_{\text{t}}=4aF/3$, as well as $V_{\text{e}}+V_{\text{i}}=V_{\text{t}}$. Show that $IV_{\text{t}}$ is the power supplied by the ``chemical'' force.
+\end{parts}
+\noindent Reference: W. M. Saslow, \emph{Am.\ J. Phys.}\ \textbf{62}, 495--501 (1994).
+
+\problem{3.16}
+\begin{parts}
+\item Starting from the Bessel differential equation and appropriate limiting procedures, verify the generalization of (3.108),
+\[
+\frac1k\,\delta(k-k')=\int_0^\infty\rho J_\nu(k\rho)J_\nu(k'\rho)\,d\rho
+\]
+or equivalently that
+\[
+\frac1\rho\,\delta(\rho-\rho')=\int_0^\infty kJ_\nu(k\rho)J_\nu(k\rho')\,dk
+\]
+where $\Real(\nu)>-1$.
+\item Obtain the following expansion:
+\[
+\frac{1}{|\vect{x}-\vect{x}'|}=\sum_{m=-\infty}^{\infty}\int_0^\infty dk\,e^{im(\phi-\phi')}J_m(k\rho)J_m(k\rho')e^{-k(z_>-z_<)}
+\]
+\item By appropriate limiting procedures prove the following expansions:
+\begin{align*}
+\frac{1}{\sqrt{\rho^2+z^2}}&=\int_0^\infty e^{-k|z|}J_0(k\rho)\,dk\\
+J_0(k\sqrt{\rho^2+\rho'^2-2\rho\rho'\cos\phi})&=\sum_{m=-\infty}^{\infty}e^{im\phi}J_m(k\rho)J_m(k\rho')\\
+e^{ik\rho\cos\phi}&=\sum_{m=-\infty}^{\infty}i^me^{im\phi}J_m(k\rho)
+\end{align*}
+\item From the last result obtain an integral representation of the Bessel function:
+\[
+J_m(x)=\frac{1}{2\pi i^m}\int_0^{2\pi}e^{ix\cos\phi-im\phi}\,d\phi
+\]
+Compare the standard integral representations.
+\end{parts}
+
+\problem{3.17} The Dirichlet Green function for the unbounded space between the planes at $z=0$ and $z=L$ allows discussion of a point charge or a distribution of charge between parallel conducting planes held at zero potential.
+\begin{parts}
+\item Using cylindrical coordinates show that one form of the Green function is
+\begin{align*}
+&G(\vect{x},\vect{x}')\\
+&\quad=\frac4L\sum_{n=1}^{\infty}\sum_{m=-\infty}^{\infty}e^{im(\phi-\phi')}\sin\!\left(\frac{n\pi z}{L}\right)\sin\!\left(\frac{n\pi z'}{L}\right)I_m\!\left(\frac{n\pi}{L}\,\rho_<\right)K_m\!\left(\frac{n\pi}{L}\,\rho_>\right)
+\end{align*}
+\item
+% Source PDF 166
+\origpage{141}%
+Show that an alternative form of the Green function is
+\[
+G(\vect{x},\vect{x}')=2\sum_{m=-\infty}^{\infty}\int_0^\infty dk\,e^{im(\phi-\phi')}J_m(k\rho)J_m(k\rho')\,\frac{\sinh(kz_<)\sinh[k(L-z_>)]}{\sinh(kL)}
+\]
+\end{parts}
+
+\problem{3.18} The configuration of Problem 3.12 is modified by placing a conducting plane held at zero potential parallel to and a distance $L$ away from the plane with the disc insert in it. For definiteness put the grounded plane at $z=0$ and the other plane with the center of the disc on the $z$ axis at $z=L$.
+\begin{parts}
+\item Show that the potential between the planes can be written in cylindrical coordinates $(z,\rho,\phi)$ as
+\[
+\Phi(z,\rho)=V\int_0^\infty d\lambda\,J_1(\lambda)J_0(\lambda\rho/a)\,\frac{\sinh(\lambda z/a)}{\sinh(\lambda L/a)}
+\]
+\item Show that in the limit $a\to\infty$ with $z$, $\rho$, $L$ fixed the solution of part a reduces to the expected result. Viewing your result as the lowest order answer in an expansion in powers of $a^{-1}$, consider the question of corrections to the lowest order expression if $a$ is \emph{large} compared to $\rho$ and $L$, but not infinite. Are there difficulties? Can you obtain an explicit \emph{estimate} of the corrections?
+\item Consider the limit of $L\to\infty$ with $(L-z)$, $a$ and $\rho$ fixed and show that the results of Problem 3.12 are recovered. What about corrections for $L\gg a$, but not $L\to\infty$?
+\end{parts}
+
+\problem{3.19} Consider a point charge $q$ between two infinite parallel conducting planes held at zero potential. Let the planes be located at $z=0$ and $z=L$ in a cylindrical coordinate system, with the charge on the $z$ axis at $z=z_0$, $0<z_0<L$. Use Green's reciprocation theorem of Problem 1.12 with problem 3.18 as the comparison problem.
+\begin{parts}
+\item Show that the amount of induced charge on the plate at $z=L$ inside a circle of radius $a$ whose center is on the $z$ axis is given by
+\[
+Q_L(a)=-\frac{q}{V}\,\Phi(z_0,0)
+\]
+where $\Phi(z_0,0)$ is the potential of Problem 3.18 evaluated at $z=z_0$, $\rho=0$. Find the \emph{total} charge induced on the upper plate. Compare with the solution (in method and answer) of Problem 1.13.
+\item Show that the induced charge \emph{density} on the upper plate can be written as
+\[
+\sigma(\rho)=-\frac{q}{2\pi}\int_0^\infty dk\,\frac{\sinh(kz_0)}{\sinh(kL)}\,kJ_0(k\rho)
+\]
+This integral can be expressed (see, e.g., \emph{Gradshteyn} and \emph{Ryzhik}, p.~728, formula 6.666) as an infinite series involving the modified Bessel functions $K_0(n\pi\rho/L)$, showing that at large radial distances the induced charge density falls off as $(\rho)^{-1/2}e^{-\pi\rho/L}$.
+\item Show that the charge density at $\rho=0$ can be written as the series
+\[
+\sigma(0)=-\frac{q}{2\pi L^2}\sum_{n>0,\text{ odd}}[(n-z_0/L)^{-2}-(n+z_0/L)^{-2}]
+\]
+\end{parts}
+
+\problem{3.20}
+\begin{parts}
+\item From the results of Problem 3.17 or from first principles show that the potential at a point charge $q$ between two infinite parallel conducting planes held at zero potential can be written as
+\[
+\Phi(z,\rho)=\frac{q}{\pi\epsilon_0L}\sum_{n=1}^{\infty}\sin\!\left(\frac{n\pi z_0}{L}\right)\sin\!\left(\frac{n\pi z}{L}\right)K_0\!\left(\frac{n\pi\rho}{L}\right)
+\]
+% Source PDF 167
+\origpage{142}%
+where the planes are at $z=0$ and $z=L$ and the charge is on the $z$ axis at the point $z=z_0$.
+\item Calculate the induced surface-charge densities $\sigma_0(\rho)$ and $\sigma_L(\rho)$ on the lower and upper plates. The result for $\sigma_L(\rho)$ is
+\[
+\sigma_L(\rho)=\frac{q}{L^2}\sum_{n=1}^{\infty}(-1)^nn\sin\!\left(\frac{n\pi z_0}{L}\right)K_0\!\left(\frac{n\pi\rho}{L}\right)
+\]
+Discuss the connection of this expression with that of Problem 3.19b and 3.19c.
+\item From the answer in part b, calculate the total charge $Q_L$ on the plate at $z=L$. By summing the Fourier series or by other means of comparison, check your answer against the known expression of Problem 1.13 [C. Y. Fong and C. Kittel, \emph{Am.\ J. Phys.}\ \textbf{35}, 1091 (1967).]
+\end{parts}
+
+\problem{3.21}
+\begin{parts}
+\item By using the Green function of Problem 3.17b in the limit $L\to\infty$, show that the capacitance of a flat, thin, circular, conducting disc of radius $R$ located parallel to, and a distance $d$ above, a grounded conducting plane is given by
+\[
+\frac{4\pi\epsilon_0}{C}=\int_0^\infty dk(1-e^{-2kd})\,\frac{\displaystyle\left[\int_0^R\rho J_0(k\rho)\sigma(\rho)\,d\rho\right]^2}{\displaystyle\left[\int_0^R\rho\sigma(\rho)\,d\rho\right]^2}
+\]
+where $\sigma(\rho)$ is the charge density on the disc.
+\item Use the expression in part a as a variational or stationary principle for $C^{-1}$ with the approximation that $\sigma(\rho)=$ constant. Show explicitly that you obtain the correct limiting value for $C^{-1}$ as $d\ll R$. Determine an approximate value of $C^{-1}$ for an isolated disc ($d\gg R$) and evaluate the ratio of it to the exact result, $4\pi\epsilon_0/C=(\pi/2)R^{-1}$.
+\item As a better trial form for $\sigma(\rho)$ consider a linear combination of a constant and $(R^2-\rho^2)^{-1/2}$, the latter being the correct form for an isolated disc.
+\end{parts}
+\noindent For part b the following integrals may be of use:
+\[
+\int_0^\infty dt\left[\frac{J_1(t)}{t}\right]^2=\frac{4}{3\pi},\qquad
+\int_0^\infty\frac{dt\,J_1^2(t)}{t}=\frac12
+\]
+
+\problem{3.22} The geometry of a two-dimensional potential problem is defined in polar coordinates by the surfaces $\phi=0$, $\phi=\beta$, and $\rho=a$, as indicated in the sketch.
+\probfig{figp3-22}{3.22}
+\noindent Using separation of variables in polar coordinates, show that the Green function can be written as
+\[
+G(\rho,\phi;\rho',\phi')=\sum_{m=1}^{\infty}\frac4m\,\rho_<^{m\pi/\beta}\left(\frac{1}{\rho_>^{m\pi/\beta}}-\frac{\rho_>^{m\pi/\beta}}{a^{2m\pi/\beta}}\right)\sin\!\left(\frac{m\pi\phi}{\beta}\right)\sin\!\left(\frac{m\pi\phi'}{\beta}\right)
+\]
+Problem 2.25 may be of use.
+
+\problem{3.23}
+% Source PDF 168
+\origpage{143}%
+A point charge $q$ is located at the point $(\rho',\phi',z')$ inside a grounded cylindrical box defined by the surfaces $z=0$, $z=L$, $\rho=a$. Show that the potential inside the box can be expressed in the following alternative forms:
+\begin{align*}
+\Phi(\vect{x},\vect{x}')&=\frac{q}{\pi\epsilon_0a}\sum_{m=-\infty}^{\infty}\sum_{n=1}^{\infty}
+\frac{\displaystyle e^{im(\phi-\phi')}J_m\!\left(\frac{x_{mn}\rho}{a}\right)J_m\!\left(\frac{x_{mn}\rho'}{a}\right)}{\displaystyle x_{mn}J_{m+1}^2(x_{mn})\sinh\!\left(\frac{x_{mn}L}{a}\right)}\\
+&\quad\times\sinh\!\left[\frac{x_{mn}}{a}\,z_<\right]\sinh\!\left[\frac{x_{mn}}{a}\,(L-z_>)\right]\\[1ex]
+\phi(\vect{x},\vect{x}')&=\frac{q}{\pi\epsilon_0L}\sum_{m=-\infty}^{\infty}\sum_{n=1}^{\infty}e^{im(\phi-\phi')}\sin\!\left(\frac{n\pi z}{L}\right)\sin\!\left(\frac{n\pi z'}{L}\right)
+\frac{\displaystyle I_m\!\left(\frac{n\pi\rho_<}{L}\right)}{\displaystyle I_m\!\left(\frac{n\pi a}{L}\right)}\\
+&\quad\times\left[I_m\!\left(\frac{n\pi a}{L}\right)K_m\!\left(\frac{n\pi\rho_>}{L}\right)-K_m\!\left(\frac{n\pi a}{L}\right)I_m\!\left(\frac{n\pi\rho_>}{L}\right)\right]\\[1ex]
+\Phi(\vect{x},\vect{x}')&=\frac{2q}{\pi\epsilon_0La^2}\sum_{m=-\infty}^{\infty}\sum_{k=1}^{\infty}\sum_{n=1}^{\infty}
+\frac{\displaystyle e^{im(\phi-\phi')}\!\sin\!\left(\frac{k\pi z}{L}\right)\!\sin\!\left(\frac{k\pi z'}{L}\right)\!J_m\!\left(\frac{x_{mn}\rho}{a}\right)\!J_m\!\left(\frac{x_{mn}\rho'}{a}\right)}{\displaystyle\left[\left(\frac{x_{mn}}{a}\right)^2+\left(\frac{k\pi}{L}\right)^2\right]J_{m+1}^2(x_{mn})}
+\end{align*}
+Discuss the relation of the last expansion (with its extra summation) to the other two.\ednote{In Problem 3.23 the left-hand side of the second form is printed with a lowercase $\phi$; it is the potential $\Phi(\vect{x},\vect{x}')$.}
+
+\problem{3.24} The walls of the conducting cylindrical box of Problem 3.23 are all at zero potential, except for a disc in the upper end, defined by $\rho=b<a$, at potential $V$.
+\begin{parts}
+\item Using the various forms of the Green function obtained in Problem 3.23, find three expansions for the potential inside the cylinder.
+\item For each series, calculate numerically the ratio of the potential at $\rho=0$, $z=L/2$ to the potential of the disc, assuming $b=L/4=a/2$. Try to obtain at least two-significant-figure accuracy. Is one series less rapidly convergent than the others? Why?
+\par\noindent
+(\emph{Abramowitz and Stegun} have tables; Mathematica has Bessel functions, as does the software of \emph{Press et al.})
+\end{parts}
+
+\problem{3.25} Consider the surface-charge densities for the problem of Section 3.13 of the conducting plane with a circular hole of radius $a$.
+\begin{parts}
+\item Show that the surface-charge densities on the top and bottom of the plane for $\rho\ge a$ are
+\begin{align*}
+\sigma_+(\rho)&=-\epsilon_0E_0+\Delta\sigma(\rho)\\
+\sigma_-(\rho)&=\epsilon_0E_1+\Delta\sigma(\rho)
+\end{align*}
+where
+\[
+\Delta\sigma(\rho)=-\epsilon_0\,\frac{(E_0-E_1)}{\pi}\left[\frac{a}{\sqrt{\rho^2-a^2}}-\sin^{-1}\!\left(\frac{a}{\rho}\right)\right]
+\]
+How does $\Delta\sigma(\rho)$ behave for large $\rho$? Is $\Delta\sigma(\rho)$, defined in terms of $\Phi^{(1)}$, zero for $\rho<a$? Explain.
+\item
+% Source PDF 169
+\origpage{144}%
+Show by direct integration that
+\[
+\lim_{R\to\infty}\left[2\pi\int_a^R d\rho\,\rho(\sigma_++\sigma_-)+2\pi\epsilon_0\int_0^R d\rho\,\rho(E_0-E_1)\right]=0
+\]
+Interpret.
+\end{parts}
+
+\problem{3.26} Consider the Green function appropriate for Neumann boundary conditions for the volume $V$ between the concentric spherical surfaces defined by $r=a$ and $r=b$, $a<b$. To be able to use (1.46) for the potential, impose the simple constraint (1.45). Use an expansion in spherical harmonics of the form,
+\[
+G(\vect{x},\vect{x}')=\sum_{l=0}^{\infty}g_l(r,r')P_l(\cos\gamma)
+\]
+where $g_l(r,r')=r_<^l/r_>^{l+1}+f_l(r,r')$.
+\begin{parts}
+\item Show that for $l>0$, the radial Green function has the symmetric form
+\begin{align*}
+&g_l(r,r')=\frac{r_<^l}{r_>^{l+1}}+{}\\
+&\qquad\frac{1}{(b^{2l+1}-a^{2l+1})}\left[\frac{l+1}{l}\,(rr')^l+\frac{l}{l+1}\,\frac{(ab)^{2l+1}}{(rr')^{l+1}}+a^{2l+1}\left(\frac{r^l}{r'^{\,l+1}}+\frac{r'^{\,l}}{r^{l+1}}\right)\right]
+\end{align*}
+\item Show that for $l=0$
+\[
+g_0(r,r')=\frac{1}{r_>}-\left(\frac{a^2}{a^2+b^2}\right)\frac{1}{r'}+f(r)
+\]
+where $f(r)$ is arbitrary. Show explicitly in (1.46) that answers for the potential $\Phi(\vect{x})$ are independent of $f(r)$.
+\par\noindent
+[The arbitrariness in the Neumann Green function can be removed by symmetrizing $g_0$ in $r$ and $r'$ with a suitable choice of $f(r)$.]
+\end{parts}
+
+\problem{3.27} Apply the Neumann Green function of Problem 3.26 to the situation in which the normal electric field is $E_r=-E_0\cos\theta$ at the outer surface ($r=b$) and is $E_r=0$ on the inner surface ($r=a$).
+\begin{parts}
+\item Show that the electrostatic potential inside the volume $V$ is
+\[
+\Phi(\vect{x})=E_0\,\frac{r\cos\theta}{1-p^3}\left(1+\frac{a^3}{2r^3}\right)
+\]
+where $p=a/b$. Find the components of the electric field,
+\[
+E_r(r,\theta)=-E_0\,\frac{\cos\theta}{1-p^3}\left(1-\frac{a^3}{r^3}\right),\qquad
+\mathrm{E}_\theta(r,\theta)=E_0\,\frac{\sin\theta}{1-p^3}\left(1+\frac{a^3}{2r^3}\right)
+\]
+\item Calculate the Cartesian or cylindrical components of the field, $E_z$ and $E_\rho$, and make a sketch or computer plot of the lines of electric force for a typical case of $p=0.5$.
+\end{parts}
+
+\end{problemlist}

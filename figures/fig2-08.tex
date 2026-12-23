@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small]
+\draw[thick] (116,64.9) circle[radius=36.3];
+\foreach \yc in {63.90,65.90} {
+  \draw[semithick,dash pattern=on 5pt off 2.5pt] (79.71,\yc) arc[start angle=-180,end angle=0,x radius=36.29,y radius=9.6];
+  \draw[thick] (79.71,\yc) arc[start angle=180,end angle=0,x radius=36.29,y radius=9.6];
+}
+\draw[thin] (116,64.9) -- (116,11.5) (116,64.9) -- (217.7,64.9);
+% the x axis is hidden by the ring
+\draw[thin] (116,64.9) -- (99.12,72.40) (95.80,73.88) -- (23.50,106.00);
+\node at (112.3,11.5) {$z$};
+\node at (215.7,70) {$y$};
+\node at (28,108.6) {$x$};
+\draw[thick,-{Latex[length=2.4mm]}] (77,36) .. controls (83,35.5) and (92,41.5) .. (100,46);
+\node[left=-2pt] at (77,36.3) {$+V$};
+\draw[thick,-{Latex[length=2.4mm]}] (153.3,94) .. controls (147,94.3) and (142,89.5) .. (132.5,84.3);
+\node[right=-1pt] at (153.3,93.7) {$-V$};
+\end{tikzpicture}%

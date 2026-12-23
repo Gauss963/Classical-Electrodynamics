@@ -1,0 +1,19 @@
+% Figure 3.1: spherical coordinates. Units pt, origin at O, z up.
+% theta arc: circle in the plane of z and x, drawn in the same oblique projection.
+\begin{tikzpicture}[x=1.35pt,y=1.35pt,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (T) at (41.6,61.8);
+  \coordinate (F) at (41.6,-29.6);
+  \draw[thin] (O) -- (0,88.3) node[below left=-1pt and 1pt] {$z$};
+  \draw[thin] (O) -- (87.6,0) node[below left=1pt and -3pt] {$y$};
+  \draw[thin] (O) -- (-38.9,-31.2) node[below left=-2pt and 0pt] {$x$};
+  \draw[thin,dashed] (T) -- (F) -- (O);
+  \draw[vector] (O) -- (T) node[above right=-1pt and -3pt] {$\vect{x}$};
+  \node at (24,27) {$r$};
+  % P(t) = R( cos t z + k sin t e ), R = 33.3, e along OF, k = 0.837, t = 0 .. 33.72 deg
+  \draw[thin,-{Latex[length=1.6mm]}] plot[variable=\t,domain=0:33.72,samples=25,smooth]
+    ({33.3*0.837*0.8148*sin(\t)},{33.3*cos(\t)-33.3*0.837*0.5798*sin(\t)});
+  \node at (9,34) {$\theta$};
+  \draw[thin,-{Latex[length=1.6mm]}] (-12.6,-10.106) to[bend right=12.4] (13.6,-9.677);
+  \node at (0.3,-18.2) {$\phi$};
+\end{tikzpicture}%

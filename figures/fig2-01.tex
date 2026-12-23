@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt,font=\small]
+% wall and its hatching; plane of the images at x=147.0
+\begin{scope}
+  \clip (15.6,10.5) rectangle (24.7,112.3);
+  \foreach \k in {0,...,27} \draw[thin] (15.6,{13.6+4.1*\k}) -- ++(10,-10);
+\end{scope}
+\draw[semithick] (24.7,10.5) -- (24.7,112.3);
+\draw[thin,dash pattern=on 5pt off 3pt] (24.7,58.6) -- (69.1,58.6);
+\fill (69.1,58.6) circle[radius=1.6pt] node[below=2pt] {$q$};
+\draw[thin,-{Straight Barb[length=1.6mm,width=1.3mm]}] (38,23) node[right] {$\Phi=0$} -- (25,23);
+\draw[thin,dash pattern=on 5pt off 3pt] (147,10.5) -- (147,112.8);
+\draw[thin,dash pattern=on 5pt off 3pt] (102.6,58.6) -- (191.4,58.6);
+\fill (102.6,58.6) circle[radius=1.6pt] node[below=2pt,xshift=-3pt] {$-q$};
+\fill (191.4,58.6) circle[radius=1.6pt] node[below=2pt] {$q$};
+\draw[thin,-{Straight Barb[length=1.6mm,width=1.3mm]}] (160.3,23) node[right] {$\Phi=0$} -- (147.3,23);
+\end{tikzpicture}%

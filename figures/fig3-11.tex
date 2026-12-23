@@ -1,0 +1,14 @@
+% Figure 3.11: ring of charge inside a grounded sphere
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,line cap=round]
+  \draw[profile] (89.7,82) circle[radius=67.47pt];
+  \draw[line width=1.6pt] (89.7,82) ellipse[x radius=39.91pt,y radius=10.27pt];
+  \draw[thin] (89.7,82) -- (89.7,11.5) node[left=1pt,yshift=-3pt] {$z$};
+  \draw[thin] (89.7,82) -- (165,82) node[right] {$y$};
+  \draw[thin] (89.7,82) -- (35,124.5) node[below left=-2pt] {$x$};
+  \draw[semithick,-{Latex[length=2mm]}] (89.7,82) -- (40.807,64.590);
+  \node at (60.5,65.5) {$b$};
+  \draw[semithick,-{Latex[length=1.4mm]}] (89.7,82) -- (93.000,89.854);
+  \node[below=1.5pt] at (95,90.4) {$a$};
+  \draw[semithick,-{Latex[length=1.6mm]}] (102,64.5) .. controls (98.5,65.3) and (96.3,69) .. (95.000,74.219);
+  \node[right=-1pt] at (102,65.2) {$Q$};
+\end{tikzpicture}%

@@ -1,0 +1,15 @@
+% Figure 3.2: f(x) = +1 for x > 0, -1 for x < 0. Unit of x = 54.4, unit of f = 27.
+\begin{tikzpicture}[x=1.35pt,y=1.35pt]
+  \draw[thin] (-66.6,0) -- (70,0);
+  \draw[thin] (0,-33) -- (0,41);
+  \draw[thin,dashed] (-54.4,37) -- (-54.4,-33);
+  \draw[thin,dashed] (54.4,37) -- (54.4,-33);
+  \draw[line width=1.2pt] (-54.4,-27) -- (0,-27) -- (0,27) -- (54.4,27);
+  \node[left] at (0,27) {$+1$};
+  \node[right] at (0,-27) {$-1$};
+  \node[above left=0pt and 1pt] at (-54.4,0) {$-1$};
+  \node[above right=0pt and 0pt] at (0,0) {$0$};
+  \node[above right=0pt and 6pt] at (54.4,0) {$1$};
+  \node (x) at (27,-5.4) {$x$};
+  \draw[axis] (31,-5.4) -- (48,-5.4);
+\end{tikzpicture}%

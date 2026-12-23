@@ -1,0 +1,1590 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 1: Introduction to Electrostatics (book pages 24--56, source PDF 49--81)
+% Source PDF 49
+\chapter{Introduction to Electrostatics}
+\origpage{24}%
+We begin our discussion of electrodynamics with the subject of \emph{electrostatics}---phenomena
+involving time-independent distributions of charge and fields. For most readers this material is in
+the nature of a review. In this chapter especially we do not elaborate significantly. We introduce
+concepts and definitions that are important for later discussion and present some essential
+mathematical apparatus. In subsequent chapters the mathematical techniques are developed and applied.
+
+One point of physics should be mentioned. Historically, electrostatics developed as a science of
+\emph{macroscopic} phenomena. As indicated at the end of the Introduction, such idealizations as
+point charges or electric fields at a point must be viewed as mathematical constructs that permit a
+description of the phenomena at the macroscopic level, but that may fail to have meaning
+microscopically.
+
+\section{Coulomb's Law}
+
+All of electrostatics stems from the quantitative statement of Coulomb's law concerning the force
+acting between charged bodies at rest with respect to each other. Coulomb, in an impressive series of
+experiments, showed experimentally that the force between two small charged bodies separated in air a
+distance large compared to their dimensions
+\begin{itemize}[label={},leftmargin=0pt,labelsep=0pt,labelwidth=0pt,itemsep=.4ex,parsep=0pt,topsep=1ex]
+  \item varies directly as the magnitude of each charge,
+  \item varies inversely as the square of the distance between them,
+  \item is directed along the line joining the charges, and
+  \item is attractive if the bodies are oppositely charged and repulsive if the bodies have the same
+    type of charge.
+\end{itemize}
+\noindent
+Furthermore it was shown experimentally that the total force produced on one small charged body by a
+number of the other small charged bodies placed around it is the \emph{vector} sum of the individual
+two-body forces of Coulomb. Strictly speaking, Coulomb's conclusions apply to charges in vacuum or in
+media of negligible susceptibility. We defer consideration of charges in dielectrics to Chapter 4.
+
+\section{Electric Field}
+
+Although the thing that eventually gets measured is a force, it is useful to introduce a concept one
+step removed from the forces, the concept of an electric field due to some array of charged bodies. At
+the moment, the electric field can be
+% Source PDF 50
+\origpage{25}%
+defined as the force per unit charge acting at a given point. It is a vector function of position,
+denoted by $\vect{E}$. One must be careful in its definition, however. It is not necessarily the force
+that one would observe by placing one unit of charge on a pith ball and placing it in position. The
+reason is that one unit of charge may be so large that its presence alters appreciably the field
+configuration of the array. Consequently one must use a limiting process whereby the ratio of the
+force on the small test body to the charge on it is measured for smaller and smaller amounts of
+charge.\fn{The discreteness of electric charge (see Section I.1) means that this mathematical limit is
+impossible to realize physically. This is an example of a mathematical idealization in macroscopic
+electrostatics.} Experimentally, this ratio and the direction of the force will become constant as the
+amount of test charge is made smaller and smaller. These limiting values of magnitude and direction
+define the magnitude and direction of the electric field $\vect{E}$ at the point in question. In
+symbols we may write
+\begin{equation}
+  \vect{F} = q\vect{E} \tag{1.1}
+\end{equation}
+where $\vect{F}$ is the force, $\vect{E}$ the electric field, and $q$ the charge. In this equation it
+is assumed that the charge $q$ is located at a point, and the force and the electric field are
+evaluated at that point.
+
+Coulomb's law can be written down similarly. If $\vect{F}$ is the force on a point charge $q_1$,
+located at $\vect{x}_1$, due to another point charge $q_2$, located at $\vect{x}_2$, then Coulomb's
+law is
+\begin{equation}
+  \vect{F} = kq_1q_2\,\frac{\vect{x}_1-\vect{x}_2}{|\vect{x}_1-\vect{x}_2|^3} \tag{1.2}
+\end{equation}
+Note that $q_1$ and $q_2$ are algebraic quantities, which can be positive or negative. The constant of
+proportionality $k$ depends on the system of units used.
+
+The electric field at the point $\vect{x}$ due to a point charge $q_1$ at the point $\vect{x}_1$ can
+be obtained directly:
+\begin{equation}
+  \vect{E}(\vect{x}) = kq_1\,\frac{\vect{x}-\vect{x}_1}{|\vect{x}-\vect{x}_1|^3} \tag{1.3}
+\end{equation}
+as indicated in Fig.~1.1. The constant $k$ differs in different systems of units.\fn{The question of
+units is discussed in detail in the Appendix.} In electrostatic units (esu), $k = 1$ and unit charge is
+chosen as that charge that exerts a force of one dyne on an equal point charge located one centimeter
+away. The esu unit of charge is called the \emph{statcoulomb}, and the electric field is measured in
+\emph{statvolts per centimeter}. In the SI system, which we employ here,
+$k = (4\pi\epsilon_0)^{-1} = 10^{-7}c^2$, where $\epsilon_0 \approx 8.854\times10^{-12}$ farad per
+meter (F/m) is called the permittivity of free space. The SI unit of charge is the \emph{coulomb} (C),
+and the electric field is measured in \emph{volts per meter} (V/m). One coulomb (1~C) produces an
+electric field
+% Source PDF 51
+\origpage{26}%
+of approximately $8.9874\times10^{9}$~V/m (8.9874~GV/m) at a distance of 1 meter. One electron
+($q \approx 1.602\times10^{-19}$~C) produces a field of approximately $1.44\times10^{-9}$~V/m
+(1.44~nV/m) at 1 meter.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-01}
+  \figcaption{1.1}{}
+\end{figure}
+
+The experimentally observed linear superposition of forces due to many charges means that we may write
+the electric field at $\vect{x}$ due to a system of point charges $q_i$, located at $\vect{x}_i$,
+$i = 1, 2, \ldots, n$, as the vector sum:
+\begin{equation}
+  \vect{E}(\vect{x}) = \frac{1}{4\pi\epsilon_0}\sum_{i=1}^{n} q_i\,
+    \frac{\vect{x}-\vect{x}_i}{|\vect{x}-\vect{x}_i|^3} \tag{1.4}
+\end{equation}
+If the charges are so small and so numerous that they can be described by a charge density
+$\rho(\vect{x}')$ [if $\Delta q$ is the charge in a small volume $\Delta x\,\Delta y\,\Delta z$ at the
+point $\vect{x}'$, then $\Delta q = \rho(\vect{x}')\,\Delta x\,\Delta y\,\Delta z$], the sum is
+replaced by an integral:
+\begin{equation}
+  \vect{E}(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int \rho(\vect{x}')\,
+    \frac{\vect{x}-\vect{x}'}{|\vect{x}-\vect{x}'|^3}\,d^3x' \tag{1.5}
+\end{equation}
+where $d^3x' = dx'\,dy'\,dz'$ is a three-dimensional volume element at $\vect{x}'$.
+
+\medskip
+At this point it is worthwhile to introduce the \emph{Dirac delta function}. In one dimension, the
+delta function, written $\delta(x-a)$, is a mathematically improper function having the properties:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item $\delta(x-a) = 0$ for $x \neq a$, and
+  \item $\int \delta(x-a)\,dx = 1$ if the region of integration includes $x = a$, and is zero otherwise.
+\end{enumerate}
+\noindent
+The delta function can be given an intuitive, but nonrigorous, meaning as the limit of a peaked curve
+such as a Gaussian that becomes narrower and narrower, but higher and higher, in such a way that the
+area under the curve is always constant. L. Schwartz's theory of distributions is a comprehensive
+rigorous mathematical approach to delta functions and their manipulations.\fn{A useful, rigorous
+account of the Dirac delta function is given by \emph{Lighthill}. See also \emph{Dennery and
+Krzywicki} (Section III.13). (Full references for items cited in the text or footnotes by italicized
+author only will be found in the Bibliography.)}
+
+From the definitions above it is evident that, for an arbitrary function $f(x)$,
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=3]
+  \item $\int f(x)\,\delta(x-a)\,dx = f(a)$.
+\end{enumerate}
+\noindent
+The integral of $f(x)$ times the derivative of a delta function is simply understood if the delta
+function is thought of as a well-behaved, but sharply peaked, function. Thus the definition is
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=4]
+  \item $\int f(x)\,\delta'(x-a)\,dx = -f'(a)$
+\end{enumerate}
+\noindent
+where a prime denotes differentiation with respect to the argument.
+
+If the delta function has as argument a function $f(x)$ of the independent variable $x$, it can be
+transformed according to the rule,
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=5]
+  \item $\displaystyle \delta(f(x)) = \sum_i \frac{1}{\left|\dfrac{df}{dx}\,(x_i)\right|}\,\delta(x-x_i)$
+\end{enumerate}
+\noindent
+where $f(x)$ is assumed to have only simple zeros, located at $x = x_i$.
+
+In more than one dimension, we merely take products of delta functions in each dimension. In three
+dimensions, for example, with Cartesian coordinates,
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=6]
+  \item $\delta(\vect{x}-\vect{X}) = \delta(x_1-X_1)\,\delta(x_2-X_2)\,\delta(x_3-X_3)$
+\end{enumerate}
+\noindent
+% Source PDF 52
+\origpage{27}%
+is a function that vanishes everywhere except at $\vect{x} = \vect{X}$, and is such that
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=7]
+  \item $\displaystyle \int_{\Delta V} \delta(\vect{x}-\vect{X})\,d^3x =
+    \begin{cases}
+      1 & \quad\text{if $\Delta V$ contains $\vect{x} = \vect{X}$}\\
+      0 & \quad\text{if $\Delta V$ does not contain $\vect{x} = \vect{X}$}
+    \end{cases}$
+\end{enumerate}
+\noindent
+Note that a delta function has the dimensions of an inverse volume in whatever number of dimensions the
+space has.
+
+A discrete set of point charges can be described with a charge density by means of delta functions. For
+example,
+\begin{equation}
+  \rho(\vect{x}) = \sum_{i=1}^{n} q_i\,\delta(\vect{x}-\vect{x}_i) \tag{1.6}
+\end{equation}
+represents a distribution of $n$ point charges $q_i$, located at the points $\vect{x}_i$. Substitution
+of this charge density (1.6) into (1.5) and integration, using the properties of the delta function,
+yields the discrete sum (1.4).
+
+\section{Gauss's Law}
+
+The integral (1.5) is not always the most suitable form for the evaluation of electric fields. There is
+another integral result, called \emph{Gauss's law}, which is sometimes more useful and furthermore
+leads to a differential equation for $\vect{E}(\vect{x})$. To obtain Gauss's law we first consider a
+point charge $q$ and a \emph{closed} surface $S$, as shown in Fig.~1.2.
+\begin{figure}[tbp]
+  \centering\input{figures/fig1-02}
+  \figcaption{1.2}{Gauss's law. The normal component of electric field is integrated over the closed
+  surface $S$. If the charge is inside (outside) $S$, the total solid angle subtended at the charge by
+  the inner side of the surface is $4\pi$ (zero).}
+\end{figure}%
+Let $r$ be the distance from
+the charge to a point on the surface, $\vect{n}$ be the outwardly directed unit normal to the surface
+at that point, $da$ be an
+% Source PDF 53
+\origpage{28}%
+element of surface area. If the electric field $\vect{E}$ at the point on the surface due to the charge
+$q$ makes an angle $\theta$ with the unit normal, then the normal component of $\vect{E}$ times the
+area element is:
+\begin{equation}
+  \vect{E}\cdot\vect{n}\,da = \frac{q}{4\pi\epsilon_0}\,\frac{\cos\theta}{r^2}\,da \tag{1.7}
+\end{equation}
+Since $\vect{E}$ is directed along the line from the surface element to the charge $q$,
+$\cos\theta\,da = r^2\,d\Omega$, where $d\Omega$ is the element of solid angle subtended by $da$ at the
+position of the charge. Therefore
+\begin{equation}
+  \vect{E}\cdot\vect{n}\,da = \frac{q}{4\pi\epsilon_0}\,d\Omega \tag{1.8}
+\end{equation}
+If we now integrate the normal component of $\vect{E}$ over the whole surface, it is easy to see that
+\begin{equation}
+  \oint_S \vect{E}\cdot\vect{n}\,da =
+  \begin{cases}
+    q/\epsilon_0 & \quad\text{if $q$ lies \emph{inside} $S$}\\
+    0 & \quad\text{if $q$ lies \emph{outside} $S$}
+  \end{cases} \tag{1.9}
+\end{equation}
+This result is Gauss's law for a single point charge. For a discrete set of charges, it is immediately
+apparent that
+\begin{equation}
+  \oint_S \vect{E}\cdot\vect{n}\,da = \frac{1}{\epsilon_0}\sum_i q_i \tag{1.10}
+\end{equation}
+where the sum is over only those charges \emph{inside} the surface $S$. For a continuous charge density
+$\rho(\vect{x})$, Gauss's law becomes:
+\begin{equation}
+  \oint_S \vect{E}\cdot\vect{n}\,da = \frac{1}{\epsilon_0}\int_V \rho(\vect{x})\,d^3x \tag{1.11}
+\end{equation}
+where $V$ is the volume enclosed by $S$.
+
+Equation (1.11) is one of the basic equations of electrostatics. Note that it depends upon
+\begin{itemize}[label={},leftmargin=0pt,labelsep=0pt,labelwidth=0pt,itemsep=.4ex,parsep=0pt,topsep=1ex]
+  \item the inverse square law for the force between charges,
+  \item the central nature of the force, and
+  \item the linear superposition of the effects of different charges.
+\end{itemize}
+\noindent
+Clearly, then, Gauss's law holds for Newtonian gravitational force fields, with matter density
+replacing charge density.
+
+It is interesting to note that, even before the experiments of Cavendish and Coulomb, Priestley, taking
+up an observation of Franklin that charge seemed to reside on the outside, but not the inside, of a
+metal cup, reasoned by analogy with Newton's law of universal gravitation that the electrostatic force
+must obey an inverse square law with distance. The present status of the inverse square law is
+discussed in Section I.2.
+
+\section{Differential Form of Gauss's Law}
+
+Gauss's law can be thought of as being an integral formulation of the law of electrostatics. We can
+obtain a differential form (i.e., a differential equation) by
+% Source PDF 54
+\origpage{29}%
+using the divergence theorem. The \emph{divergence theorem} states that for any well-behaved vector
+field $\vect{A}(\vect{x})$ defined within a volume $V$ surrounded by the closed surface $S$ the
+relation
+\[
+  \oint_S \vect{A}\cdot\vect{n}\,da = \int_V \del\cdot\vect{A}\,d^3x
+\]
+holds between the volume integral of the divergence of $\vect{A}$ and the surface integral of the
+outwardly directed normal component of $\vect{A}$. The equation in fact can be used as the definition
+of the divergence (see \emph{Stratton}, p.~4).
+
+To apply the divergence theorem we consider the integral relation expressed in Gauss's theorem:
+\[
+  \oint_S \vect{E}\cdot\vect{n}\,da = \frac{1}{\epsilon_0}\int_V \rho(\vect{x})\,d^3x
+\]
+Now the divergence theorem allows us to write this as
+\begin{equation}
+  \int_V (\del\cdot\vect{E} - \rho/\epsilon_0)\,d^3x = 0 \tag{1.12}
+\end{equation}
+for an arbitrary volume $V$. We can, in the usual way, put the integrand equal to zero to obtain
+\begin{equation}
+  \del\cdot\vect{E} = \rho/\epsilon_0 \tag{1.13}
+\end{equation}
+which is the differential form of Gauss's law of electrostatics. This equation can itself be used to
+solve problems in electrostatics. However, it is often simpler to deal with scalar rather
+then\ednote{``rather then'' is printed so; read ``rather than''.} vector functions of position, and
+then to derive the vector quantities at the end if necessary (see below).
+
+\section{Another Equation of Electrostatics and the Scalar Potential}
+
+The single equation (1.13) is not enough to specify completely the three components of the electric
+field $\vect{E}(\vect{x})$. Perhaps some readers know that a vector field can be specified
+almost\fn{Up to the gradient of a scalar function that satisfies the Laplace equation. See Section 1.9
+on uniqueness.} completely if its divergence and curl are given everywhere in space. Thus we look for
+an equation specifying curl~$\vect{E}$ as a function of position. Such an equation, namely,
+\begin{equation}
+  \del\times\vect{E} = 0 \tag{1.14}
+\end{equation}
+follows directly from our generalized Coulomb's law (1.5):
+\[
+  \vect{E}(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int \rho(\vect{x}')\,
+    \frac{\vect{x}-\vect{x}'}{|\vect{x}-\vect{x}'|^3}\,d^3x'
+\]
+The vector factor in the integrand, viewed as a function of $\vect{x}$, is the negative gradient of the
+scalar $1/|\vect{x}-\vect{x}'|$:
+\[
+  \frac{\vect{x}-\vect{x}'}{|\vect{x}-\vect{x}'|^3} = -\del\left(\frac{1}{|\vect{x}-\vect{x}'|}\right)
+\]
+% Source PDF 55
+\origpage{30}%
+Since the gradient operation involves $\vect{x}$, but not the integration variable $\vect{x}'$, it can
+be taken outside the integral sign. Then the field can be written
+\begin{equation}
+  \vect{E}(\vect{x}) = \frac{-1}{4\pi\epsilon_0}\,\del\int
+    \frac{\rho(\vect{x}')}{|\vect{x}-\vect{x}'|}\,d^3x' \tag{1.15}
+\end{equation}
+Since the curl of the gradient of any well-behaved scalar function of position vanishes
+($\del\times\del\psi = 0$, for all $\psi$), (1.14) follows immediately from (1.15).
+
+Note that $\del\times\vect{E} = 0$ depends on the central nature of the force between charges, and on
+the fact that the force is a function of relative distances only, but does not depend on the inverse
+square nature.
+
+In (1.15) the electric field (a vector) is derived from a scalar by the gradient operation. Since one
+function of position is easier to deal with than three, it is worthwhile concentrating on the scalar
+function and giving it a name. Consequently we define the \emph{scalar potential} $\Phi(\vect{x})$ by
+the equation:
+\begin{equation}
+  \vect{E} = -\del\Phi \tag{1.16}
+\end{equation}
+Then (1.15) shows that the scalar potential is given in terms of the charge density by
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int
+    \frac{\rho(\vect{x}')}{|\vect{x}-\vect{x}'|}\,d^3x' \tag{1.17}
+\end{equation}
+where the integration is over all charges in the universe, and $\Phi$ is arbitrary only to the extent
+that a constant can be added to the right-hand side of (1.17).
+
+The scalar potential has a physical interpretation when we consider the work done on a test charge $q$
+in transporting it from one point ($A$) to another point ($B$) in the presence of an electric field
+$\vect{E}(\vect{x})$, as shown in Fig.~1.3. The force acting on the charge at any point is
+\[
+  \vect{F} = q\vect{E}
+\]
+so that the work done in moving the charge from $A$ to $B$ is
+\begin{equation}
+  W = -\int_A^B \vect{F}\cdot d\vect{l} = -q\int_A^B \vect{E}\cdot d\vect{l} \tag{1.18}
+\end{equation}
+The minus sign appears because we are calculating the work done \emph{on} the charge against the action
+of the field. With definition (1.16) the work can be written
+\begin{equation}
+  W = q\int_A^B \del\Phi\cdot d\vect{l} = q\int_A^B d\Phi = q(\Phi_B - \Phi_A) \tag{1.19}
+\end{equation}
+% Source PDF 56
+\origpage{31}%
+which shows that $q\Phi$ can be interpreted as the potential energy of the test charge in the
+electrostatic field.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-03}
+  \figcaption{1.3}{}
+\end{figure}
+
+From (1.18) and (1.19) it can be seen that the line integral of the electric field between two points is
+independent of the path and is the negative of the potential difference between the points:
+\begin{equation}
+  \int_A^B \vect{E}\cdot d\vect{l} = -(\Phi_B - \Phi_A) \tag{1.20}
+\end{equation}
+This follows directly, of course, from definition (1.16). If the path is closed, the line integral is
+zero,
+\begin{equation}
+  \oint \vect{E}\cdot d\vect{l} = 0 \tag{1.21}
+\end{equation}
+a result that can also be obtained directly from Coulomb's law. Then application of \emph{Stokes's
+theorem} [if $\vect{A}(\vect{x})$ is a well-behaved vector field, $S$ is an arbitrary open surface, and
+$C$ is the closed curve bounding $S$,
+\[
+  \oint_C \vect{A}\cdot d\vect{l} = \int_S (\del\times\vect{A})\cdot\vect{n}\,da
+\]
+where $d\vect{l}$ is a line element of $C$, $\vect{n}$ is the normal to $S$, and the path $C$ is
+traversed in a right-hand screw sense relative to $\vect{n}$] leads immediately back to
+$\del\times\vect{E} = 0$.
+
+% The running head carries the shortened title, as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Surface Distributions of Charges and Dipoles}}
+\section{Surface Distributions of Charges and Dipoles and Discontinuities in the Electric Field and
+Potential}
+\let\sectionmark\fullsectionmark
+
+One of the common problems in electrostatics is the determination of electric field or potential due to
+a given surface distribution of charges. Gauss's law (1.11) allows us to write down a partial result
+directly. If a surface $S$, with a unit normal $\vect{n}$ directed from side 1 to side 2 of the
+surface, has a surface-charge density of $\sigma(\vect{x})$ (measured in coulombs per square meter) and
+electric fields $\vect{E}_1$ and $\vect{E}_2$ on either side of the surface, as shown in Fig.~1.4, then
+Gauss's law tells us immediately that
+\begin{equation}
+  (\vect{E}_2 - \vect{E}_1)\cdot\vect{n} = \sigma/\epsilon_0 \tag{1.22}
+\end{equation}
+This does not determine $\vect{E}_1$ and $\vect{E}_2$ unless there are no other sources of field and the
+geometry and form of $\sigma$ are especially simple. All that (1.22) says is that there
+% Source PDF 57
+\origpage{32}%
+is a discontinuity of $\sigma/\epsilon_0$ in the normal component of electric field in crossing a
+surface with a surface-charge density $\sigma$, the crossing being made in the direction of $\vect{n}$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-04}
+  \figcaption{1.4}{Discontinuity in the normal component of electric field across a surface layer of
+  charge.}
+\end{figure}
+
+The tangential component of electric field can be shown to be continuous across a boundary surface by
+using (1.21) for the line integral of $\vect{E}$ around a closed path. It is only necessary to take a
+rectangular path with negligible ends and one side on either side of the boundary.
+
+An expression for the potential (hence the field, by differentiation) at any point in space (not just at
+the surface) can be obtained from (1.17) by replacing $\rho\,d^3x$ by $\sigma\,da$:
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int_S
+    \frac{\sigma(\vect{x}')}{|\vect{x}-\vect{x}'|}\,da' \tag{1.23}
+\end{equation}
+For volume or surface distributions of charge, the potential is everywhere continuous, even within the
+charge distribution. This can be shown from (1.23) or from the fact that $\vect{E}$ is bounded, even
+though discontinuous across a surface distribution of charge. With point or line charges, or dipole
+layers, the potential is no longer continuous, as will be seen immediately.
+
+Another problem of interest is the potential due to a dipole-layer distribution on a surface $S$. A
+dipole layer can be imagined as being formed by letting the surface $S$ have a surface-charge density
+$\sigma(\vect{x})$ on it, and another surface $S'$, lying close to $S$, have an equal and opposite
+surface-charge density on it at neighboring points, as shown in Fig.~1.5. The dipole-layer distribution
+of strength $D(\vect{x})$ is formed by letting $S'$ approach infinitesimally close to $S$ while the
+surface-charge density $\sigma(\vect{x})$ becomes infinite in such a manner that the product of
+$\sigma(\vect{x})$ and the local separation $d(\vect{x})$ of $S$ and $S'$ approaches the limit
+$D(\vect{x})$:
+\[
+  \lim_{d(\vect{x})\to0} \sigma(\vect{x})\,d(\vect{x}) = D(\vect{x})
+\]
+The direction of the dipole moment of the layer is normal to the surface $S$ and in the direction going
+from negative to positive charge.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-05}
+  \figcaption{1.5}{Limiting process involved in creating a dipole layer.}
+\end{figure}
+
+To find the potential due to a dipole layer we can consider a single dipole and then superpose a surface
+density of them, or we can obtain the same result by performing mathematically the limiting process
+described in words above on the surface-density expression (1.23). The first way is perhaps simpler, but
+the second gives useful practice in vector calculus. Consequently we proceed with
+% Source PDF 58
+\origpage{33}%
+the limiting process. With $\vect{n}$, the unit normal to the surface $S$, directed away from $S'$, as
+shown in Fig.~1.6, the potential due to the two close surfaces is
+\[
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int_S \frac{\sigma(\vect{x}')}{|\vect{x}-\vect{x}'|}\,da'
+  - \frac{1}{4\pi\epsilon_0}\int_{S'}
+    \frac{\sigma(\vect{x}')}{|\vect{x}-\vect{x}'+\vect{n}d|}\,da''
+\]
+For small $d$ we can expand $|\vect{x}-\vect{x}'+\vect{n}d|^{-1}$. Consider the general expression
+$|\vect{x}+\vect{a}|^{-1}$, where $|\vect{a}| \ll |\vect{x}|$. We write a Taylor series expansion in
+three dimensions:
+\[
+  \frac{1}{|\vect{x}+\vect{a}|} = \frac{1}{x} + \vect{a}\cdot\del\left(\frac{1}{x}\right) + \cdots
+\]
+In this way we find that as $d \to 0$ the potential becomes
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int_S D(\vect{x}')\vect{n}\cdot
+    \del'\left(\frac{1}{|\vect{x}-\vect{x}'|}\right)da' \tag{1.24}
+\end{equation}
+In passing we note that the integrand in (1.24) is the potential of a point dipole with dipole moment
+$\vect{p} = \vect{n}\,D\,da'$. The potential at $\vect{x}$ caused by a dipole $\vect{p}$ at $\vect{x}'$
+is
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\,
+    \frac{\vect{p}\cdot(\vect{x}-\vect{x}')}{|\vect{x}-\vect{x}'|^3} \tag{1.25}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-06}
+  \figcaption{1.6}{Dipole-layer geometry.}
+\end{figure}
+
+Equation (1.24) has a simple geometrical interpretation. We note that
+\[
+  \vect{n}\cdot\del'\left(\frac{1}{|\vect{x}-\vect{x}'|}\right)da'
+  = -\frac{\cos\theta\,da'}{|\vect{x}-\vect{x}'|^2} = -d\Omega
+\]
+where $d\Omega$ is the element of solid angle subtended at the observation point by the area element
+$da'$, as indicated in Fig.~1.7. Note that $d\Omega$ has a positive sign if $\theta$ is
+% Source PDF 59
+\origpage{34}%
+an acute angle (i.e., when the observation point views the ``inner'' side of the dipole layer). The
+potential can be written:
+\begin{equation}
+  \Phi(\vect{x}) = -\frac{1}{4\pi\epsilon_0}\int_S D(\vect{x}')\,d\Omega \tag{1.26}
+\end{equation}
+For a constant surface-dipole-moment density $D$, the potential is just the product of the moment
+divided by $4\pi\epsilon_0$ and the solid angle subtended at the observation point by the surface,
+regardless of its shape.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-07}
+  \figcaption{1.7}{The potential at $P$ due to the dipole layer $D$ on the area element $da'$ is just
+  the negative product of $D$ and the solid angle element $d\Omega$ subtended by $da'$ at $P$.}
+\end{figure}
+
+There is a discontinuity in potential in crossing a double layer. This can be seen by letting the
+observation point come infinitesimally close to the double layer. The double layer is now imagined to
+consist of two parts, one being a small disc directly under the observation point. The disc is
+sufficiently small that it is sensibly flat and has constant surface-dipole-moment density $D$.
+Evidently the total potential can be obtained by linear superposition of the potential of the disc and
+that of the remainder. From (1.26) it is clear that the potential of the disc alone has a discontinuity
+of $D/\epsilon_0$ in crossing from the inner to the outer side, being $-D/2\epsilon_0$ on the inner side
+and $+D/2\epsilon_0$ on the outer. The potential of the remainder alone, with its hole where the disc
+fits in, is continuous across the plane of the hole. Consequently the total potential jump in crossing
+the surface is:
+\begin{equation}
+  \Phi_2 - \Phi_1 = D/\epsilon_0 \tag{1.27}
+\end{equation}
+This result is analogous to (1.22) for the discontinuity of electric field in crossing a surface-charge
+density. Equation (1.27) can be interpreted ``physically'' as a potential drop occurring ``inside'' the
+dipole layer; it can be calculated as the product of the field between the two layers of surface charge
+times the separation before the limit is taken.
+
+\section{Poisson and Laplace Equations}
+
+In Sections 1.4 and 1.5 it was shown that the behavior of an electrostatic field
+can be described by the two differential equations:
+\begin{equation}
+  \del\cdot\vect{E} = \rho/\epsilon_0
+  \tag{1.13}
+\end{equation}
+and
+\begin{equation}
+  \del\times\vect{E} = 0
+  \tag{1.14}
+\end{equation}
+the latter equation being equivalent to the statement that $\vect{E}$ is the gradient of a
+scalar function, the scalar potential $\Phi$:
+\begin{equation}
+  \vect{E} = -\del\Phi
+  \tag{1.16}
+\end{equation}
+
+Equations (1.13) and (1.16) can be combined into one partial differential
+equation for the single function $\Phi(\vect{x})$:
+\begin{equation}
+  \nabla^2\Phi = -\rho/\epsilon_0
+  \tag{1.28}
+\end{equation}
+This equation is called the \emph{Poisson equation}. In regions of space that lack a charge
+density, the scalar potential satisfies the \emph{Laplace equation}:
+\begin{equation}
+  \nabla^2\Phi = 0
+  \tag{1.29}
+\end{equation}
+
+% Source PDF 60
+\origpage{35}%
+We already have a solution for the scalar potential in expression (1.17):
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\vect{x}')}{|\vect{x}-\vect{x}'|}\,d^3x'
+  \tag{1.17}
+\end{equation}
+To verify directly that this does indeed satisfy the Poisson equation (1.28), we
+operate with the Laplacian on both sides. Because it turns out that the resulting
+integrand is singular, we invoke a limiting procedure. Define the ``$a$-potential''
+$\Phi_a(\vect{x})$ by
+\[
+  \Phi_a(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\vect{x}')}{\sqrt{(\vect{x}-\vect{x}')^2+a^2}}\,d^3x'
+\]
+The actual potential (1.17) is then the limit of the ``$a$-potential'' as $a\to 0$. Taking
+the Laplacian of the ``$a$-potential'' gives
+\begin{equation}
+  \begin{aligned}
+    \nabla^2\Phi_a(\vect{x}) &= \frac{1}{4\pi\epsilon_0}\int\rho(\vect{x}')\nabla^2\!\left(\frac{1}{\sqrt{r^2+a^2}}\right)d^3x'\\
+    &= -\frac{1}{4\pi\epsilon_0}\int\rho(\vect{x}')\left[\frac{3a^2}{(r^2+a^2)^{5/2}}\right]d^3x'
+  \end{aligned}
+  \tag{1.30}
+\end{equation}
+where $r=|\vect{x}-\vect{x}'|$. The square-bracketed expression is the negative Laplacian
+of $1/\sqrt{r^2+a^2}$. It is well-behaved everywhere for nonvanishing $a$, but as $a$ tends
+to zero it becomes infinite at $r=0$ and vanishes for $r\neq 0$. It has a volume integral
+equal to $4\pi$ for arbitrary $a$. For the purposes of integration, divide space into two
+regions by a sphere of fixed radius $R$ centered on $\vect{x}$. Choose $R$ such that $\rho(\vect{x}')$
+changes little over the interior of the sphere, and imagine $a$ much smaller than
+$R$ and tending toward zero. If $\rho(\vect{x}')$ is such that (1.17) exists, the contribution to
+the integral (1.30) from the exterior of the sphere will vanish like $a^2$ as $a\to 0$.
+We thus need consider only the contribution from inside the sphere. With a
+Taylor series expansion of the well-behaved $\rho(\vect{x}')$ around $\vect{x}'=\vect{x}$, one finds
+\[
+  \nabla^2\Phi_a(\vect{x}) = -\frac{1}{\epsilon_0}\int_0^R\frac{3a^2}{(r^2+a^2)^{5/2}}
+  \left[\rho(\vect{x})+\frac{r^2}{6}\,\nabla^2\rho+\cdots\right]r^2dr+O(a^2)
+\]
+Direct integration yields
+\[
+  \nabla^2\Phi_a(\vect{x}) = -\frac{1}{\epsilon_0}\,\rho(\vect{x})\left(1+O(a^2/R^2)\right)+O(a^2,\,a^2\log a)\,\nabla^2\rho+\cdots
+\]
+In the limit $a\to 0$, we obtain the Poisson equation (1.28).
+
+The singular nature of the Laplacian of $1/r$ can be exhibited formally in terms
+of a Dirac delta function. Since $\nabla^2(1/r)=0$ for $r\neq 0$ and its volume integral is
+$-4\pi$, we can write the formal equation, $\nabla^2(1/r)=-4\pi\delta(\vect{x})$ or, more generally,
+\begin{equation}
+  \nabla^2\!\left(\frac{1}{|\vect{x}-\vect{x}'|}\right) = -4\pi\delta(\vect{x}-\vect{x}')
+  \tag{1.31}
+\end{equation}
+
+\section{Green's Theorem}
+
+If electrostatic problems always involved localized discrete or continuous distributions
+of charge with no boundary surfaces, the general solution (1.17) would
+% Source PDF 61
+\origpage{36}%
+be the most convenient and straightforward solution to any problem. There
+would be no need of the Poisson or Laplace equation. In actual fact, of course,
+many, if not most, of the problems of electrostatics involve finite regions of space,
+with or without charge inside, and with prescribed boundary conditions on the
+bounding surfaces. These boundary conditions may be simulated by an appropriate
+distribution of charges outside the region of interest (perhaps at infinity),
+but (1.17) becomes inconvenient as a means of calculating the potential, except
+in simple cases (e.g., method of images).
+
+To handle the boundary conditions it is necessary to develop some new mathematical
+tools, namely, the identities or theorems due to George Green (1824).
+These follow as simple applications of the divergence theorem. The divergence
+theorem:
+\[
+  \int_V\del\cdot\vect{A}\;d^3x = \oint_S\vect{A}\cdot\vect{n}\;da
+\]
+applies to any well-behaved vector field $\vect{A}$ defined in the volume $V$ bounded by
+the closed surface $S$. Let $\vect{A}=\phi\,\del\psi$, where $\phi$ and $\psi$ are arbitrary scalar fields.
+Now
+\begin{equation}
+  \del\cdot(\phi\,\del\psi) = \phi\,\nabla^2\psi+\del\phi\cdot\del\psi
+  \tag{1.32}
+\end{equation}
+and
+\begin{equation}
+  \phi\,\del\psi\cdot\vect{n} = \phi\,\pd{\psi}{n}
+  \tag{1.33}
+\end{equation}
+where $\partial/\partial n$ is the normal derivative at the surface $S$ (directed outward from inside
+the volume $V$). When (1.32) and (1.33) are substituted into the divergence theorem,
+there results \emph{Green's first identity}:
+\begin{equation}
+  \int_V(\phi\,\nabla^2\psi+\del\phi\cdot\del\psi)\,d^3x = \oint_S\phi\,\pd{\psi}{n}\,da
+  \tag{1.34}
+\end{equation}
+If we write down (1.34) again with $\phi$ and $\psi$ interchanged, and then subtract it
+from (1.34), the $\del\phi\cdot\del\psi$ terms cancel, and we obtain Green's second identity or
+\emph{Green's theorem}:
+\begin{equation}
+  \int_V(\phi\,\nabla^2\psi-\psi\,\nabla^2\phi)\,d^3x = \oint_S\left[\phi\,\pd{\psi}{n}-\psi\,\pd{\phi}{n}\right]da
+  \tag{1.35}
+\end{equation}
+
+The Poisson differential equation for the potential can be converted into an
+integral equation if we choose a particular $\psi$, namely $1/R\equiv 1/|\vect{x}-\vect{x}'|$, where $\vect{x}$
+is the observation point and $\vect{x}'$ is the integration variable. Further, we put $\phi=\Phi$,
+the scalar potential, and make use of $\nabla^2\Phi=-\rho/\epsilon_0$. From (1.31) we know that
+$\nabla^2(1/R)=-4\pi\delta(\vect{x}-\vect{x}')$, so that (1.35) becomes
+\[
+  \int_V\left[-4\pi\Phi(\vect{x}')\,\delta(\vect{x}-\vect{x}')+\frac{1}{\epsilon_0R}\,\rho(\vect{x}')\right]d^3x'
+  = \oint_S\left[\Phi\,\pd{}{n'}\left(\frac{1}{R}\right)-\frac{1}{R}\,\pd{\Phi}{n'}\right]da'
+\]
+If the point $\vect{x}$ lies within the volume $V$, we obtain:
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int_V\frac{\rho(\vect{x}')}{R}\,d^3x'
+  +\frac{1}{4\pi}\oint_S\left[\frac{1}{R}\,\pd{\Phi}{n'}-\Phi\,\pd{}{n'}\left(\frac{1}{R}\right)\right]da'
+  \tag{1.36}
+\end{equation}
+% Source PDF 62
+\origpage{37}%
+If $\vect{x}$ lies outside the surface $S$, the left-hand side of (1.36) is zero.\fn{The reader
+may complain that (1.36) has been obtained in an illegal fashion since $1/|\vect{x}-\vect{x}'|$ is not
+well-behaved inside the volume $V$. Rigor can be restored by using a limiting process, as in the preceding
+section, or by excluding a small sphere around the offending point, $\vect{x}=\vect{x}'$. The result is still
+(1.36).} [Note that this
+is consistent with the interpretation of the surface integral as being the potential
+due to a surface-charge density $\sigma=\epsilon_0\,\partial\Phi/\partial n'$ and a dipole layer $D=-\epsilon_0\Phi$. The
+discontinuities in electric field and potential (1.22) and (1.27) across the surface
+then lead to zero field and zero potential outside the volume $V$.]
+
+Two remarks are in order about result (1.36). First, if the surface $S$ goes to
+infinity and the electric field on $S$ falls off faster than $R^{-1}$, then the surface integral
+vanishes and (1.36) reduces to the familiar result (1.17). Second, for a charge-free
+volume, the potential anywhere inside the volume (a solution of the Laplace
+equation) is expressed in (1.36) in terms of the potential and its normal derivative
+only on the surface of the volume. This rather surprising result is not a solution
+to a boundary-value problem, but only an integral statement, since the arbitrary
+specification of both $\Phi$ and $\partial\Phi/\partial n$ (\emph{Cauchy boundary conditions}) is an overspecification
+of the problem. This is discussed in detail in the next sections, where
+techniques yielding solutions for appropriate boundary conditions are developed
+using Green's theorem (1.35).
+
+\section{Uniqueness of the Solution with Dirichlet or Neumann Boundary Conditions}
+
+What boundary conditions are appropriate for the Poisson (or Laplace) equation
+to ensure that a unique and well-behaved (i.e., physically reasonable) solution
+will exist inside the bounded region? Physical experience leads us to believe that
+specification of the potential on a closed surface (e.g., a system of conductors
+held at different potentials) defines a unique potential problem. This is called a
+\emph{Dirichlet problem}, or \emph{Dirichlet boundary conditions}. Similarly it is plausible that
+specification of the electric field (normal derivative of the potential) everywhere
+on the surface (corresponding to a given surface-charge density) also defines a
+unique problem. Specification of the normal derivative is known as the \emph{Neumann
+boundary condition}. We now proceed to prove these expectations by means of
+Green's first identity (1.34).
+
+We want to show the uniqueness of the solution of the Poisson equation,
+$\nabla^2\Phi=-\rho/\epsilon_0$, inside a volume $V$ subject to either Dirichlet or Neumann boundary
+conditions on the closed bounding surface $S$. We suppose, to the contrary, that
+there exist two solutions $\Phi_1$ and $\Phi_2$ satisfying the same boundary conditions. Let
+\begin{equation}
+  U = \Phi_2-\Phi_1
+  \tag{1.37}
+\end{equation}
+Then $\nabla^2U=0$ inside $V$, and $U=0$ or $\partial U/\partial n=0$ on $S$ for Dirichlet and Neumann
+boundary conditions, respectively. From Green's first identity (1.34), with $\phi=\psi=U$,
+we find
+\begin{equation}
+  \int_V(U\,\nabla^2U+\del U\cdot\del U)\,d^3x = \oint_S U\,\pd{U}{n}\,da
+  \tag{1.38}
+\end{equation}
+% Source PDF 63
+\origpage{38}%
+With the specified properties of $U$, this reduces (for both types of boundary
+condition) to:
+\[
+  \int_V|\del U|^2\,d^3x = 0
+\]
+which implies $\del U=0$. Consequently, inside $V$, $U$ is constant. For Dirichlet
+boundary conditions, $U=0$ on $S$ so that, inside $V$, $\Phi_1=\Phi_2$ and the solution is
+unique. Similarly, for Neumann boundary conditions, the solution is unique,
+apart from an unimportant arbitrary additive constant.
+
+From the right-hand side of (1.38) it is evident that there is also a unique
+solution to a problem with mixed boundary conditions (i.e., Dirichlet over part
+of the surface $S$, and Neumann over the remaining part).
+
+It should be clear that a solution to the Poisson equation with both $\Phi$ and
+$\partial\Phi/\partial n$ specified arbitrarily on a closed boundary (Cauchy boundary conditions)
+does not exist, since there are unique solutions for Dirichlet and Neumann conditions
+separately and these will in general not be consistent. This can be verified
+with (1.36). With arbitrary values of $\Phi$ and $\partial\Phi/\partial n$ inserted on the right-hand side,
+it can be shown that the values of $\Phi(\vect{x})$ and $\del\Phi(\vect{x})$ as $\vect{x}$ approaches the surface
+are in general inconsistent with the assumed boundary values. The question of
+whether Cauchy boundary conditions on an \emph{open} surface define a unique electrostatic
+problem requires more discussion than is warranted here. The reader
+may refer to \emph{Morse and Feshbach} (Section 6.2, pp.~692--706) or to \emph{Sommerfeld}
+(\emph{Partial Differential Equations in Physics}, Chapter II) for a detailed discussion
+of these questions. The conclusion is that electrostatic problems are specified
+only by Dirichlet \emph{or} Neumann boundary conditions on a closed surface (part or
+all of which may be at infinity, of course).
+
+\section{Formal Solution of Electrostatic Boundary-Value Problem with Green Function}
+
+The solution of the Poisson or Laplace equation in a finite volume $V$ with either
+Dirichlet or Neumann boundary conditions on the bounding surface $S$ can be
+obtained by means of Green's theorem (1.35) and so-called Green functions.
+
+In obtaining result (1.36)---not a solution---we chose the function $\psi$ to be
+$1/|\vect{x}-\vect{x}'|$, it being the potential of a unit point source, satisfying the equation:
+\begin{equation}
+  \nabla'^2\!\left(\frac{1}{|\vect{x}-\vect{x}'|}\right) = -4\pi\delta(\vect{x}-\vect{x}')
+  \tag{1.31}
+\end{equation}
+The function $1/|\vect{x}-\vect{x}'|$ is only one of a class of functions depending on the
+variables $\vect{x}$ and $\vect{x}'$, and called \emph{Green functions}, which satisfy (1.31). In general,
+\begin{equation}
+  \nabla'^2G(\vect{x},\vect{x}') = -4\pi\delta(\vect{x}-\vect{x}')
+  \tag{1.39}
+\end{equation}
+where
+\begin{equation}
+  G(\vect{x},\vect{x}') = \frac{1}{|\vect{x}-\vect{x}'|}+F(\vect{x},\vect{x}')
+  \tag{1.40}
+\end{equation}
+with the function $F$ satisfying the Laplace equation inside the volume $V$:
+\begin{equation}
+  \nabla'^2F(\vect{x},\vect{x}') = 0
+  \tag{1.41}
+\end{equation}
+
+% Source PDF 64
+\origpage{39}%
+In facing the problem of satisfying the prescribed boundary conditions on $\Phi$
+\emph{or} $\partial\Phi/\partial n$, we can find the key by considering result (1.36). As has been pointed
+out already, this is not a solution satisfying the correct type of boundary conditions
+because both $\Phi$ \emph{and} $\partial\Phi/\partial n$ appear in the surface integral. It is at best an
+integral relation for $\Phi$. With the generalized concept of a Green function and its
+additional freedom [via the function $F(\vect{x},\vect{x}')$], there arises the possibility that we
+can use Green's theorem with $\psi=G(\vect{x},\vect{x}')$ and choose $F(\vect{x},\vect{x}')$ to eliminate one
+or the other of the two surface integrals, obtaining a result that involves only
+Dirichlet or Neumann boundary conditions. Of course, if the necessary $G(\vect{x},\vect{x}')$
+depended in detail on the exact form of the boundary conditions, the method
+would have little generality. As will be seen immediately, this is not required,
+and $G(\vect{x},\vect{x}')$ satisfies rather simple boundary conditions on $S$.
+
+With Green's theorem (1.35), $\phi=\Phi$, $\psi=G(\vect{x},\vect{x}')$, and the specified properties
+of $G$ (1.39), it is simple to obtain the generalization of (1.36):
+\begin{equation}
+  \begin{aligned}
+    \Phi(\vect{x}) &= \frac{1}{4\pi\epsilon_0}\int_V\rho(\vect{x}')G(\vect{x},\vect{x}')\,d^3x'\\
+    &\quad+\frac{1}{4\pi}\oint_S\left[G(\vect{x},\vect{x}')\,\pd{\Phi}{n'}-\Phi(\vect{x}')\,\pd{G(\vect{x},\vect{x}')}{n'}\right]da'
+  \end{aligned}
+  \tag{1.42}
+\end{equation}
+The freedom available in the definition of $G$ (1.40) means that we can make the
+surface integral depend only on the chosen type of boundary conditions. Thus,
+for \emph{Dirichlet boundary conditions} we demand:
+\begin{equation}
+  G_D(\vect{x},\vect{x}') = 0 \qquad \text{for } \vect{x}' \text{ on } S
+  \tag{1.43}
+\end{equation}
+Then the first term in the surface integral in (1.42) vanishes and the solution is
+\begin{equation}
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\int_V\rho(\vect{x}')G_D(\vect{x},\vect{x}')\,d^3x'
+  -\frac{1}{4\pi}\oint_S\Phi(\vect{x}')\,\pd{G_D}{n'}\,da'
+  \tag{1.44}
+\end{equation}
+
+For \emph{Neumann boundary conditions} we must be more careful. The obvious
+choice of boundary condition on $G(\vect{x},\vect{x}')$ seems to be
+\[
+  \pd{G_N}{n'}\,(\vect{x},\vect{x}') = 0 \qquad \text{for } \vect{x}' \text{ on } S
+\]
+since that makes the second term in the surface integral in (1.42) vanish, as desired.
+But an application of Gauss's theorem to (1.39) shows that
+\[
+  \oint_S\pd{G}{n'}\,da' = -4\pi
+\]
+Consequently the simplest allowable boundary condition on $G_N$ is
+\begin{equation}
+  \pd{G_N}{n'}\,(\vect{x},\vect{x}') = -\frac{4\pi}{S} \qquad \text{for } \vect{x}' \text{ on } S
+  \tag{1.45}
+\end{equation}
+where $S$ is the total area of the boundary surface. Then the solution is
+\begin{equation}
+  \Phi(\vect{x}) = \avg{\Phi}_S+\frac{1}{4\pi\epsilon_0}\int_V\rho(\vect{x}')G_N(\vect{x},\vect{x}')\,d^3x'
+  +\frac{1}{4\pi}\oint_S\pd{\Phi}{n'}\,G_N\,da'
+  \tag{1.46}
+\end{equation}
+where $\avg{\Phi}_S$ is the average value of the potential over the whole surface. The
+customary Neumann problem is the so-called exterior problem in which the volume
+% Source PDF 65
+\origpage{40}%
+$V$ is bounded by two surfaces, one closed and finite, the other at infinity.
+Then the surface area $S$ is infinite; the boundary condition (1.45) becomes homogeneous;
+the average value $\avg{\Phi}_S$ vanishes.
+
+We note that the Green functions satisfy simple boundary conditions (1.43)
+or (1.45) which do not depend on the detailed form of the Dirichlet (or Neumann)
+boundary values. Even so, it is often rather involved (if not impossible) to determine
+$G(\vect{x},\vect{x}')$ because of its dependence on the shape of the surface $S$. We
+will encounter such problems in Chapters 2 and 3.
+
+The mathematical symmetry property $G(\vect{x},\vect{x}')=G(\vect{x}',\vect{x})$ can be proved for
+the Green functions satisfying the Dirichlet boundary condition (1.43) by means
+of Green's theorem with $\phi=G(\vect{x},\vect{y})$ and $\psi=G(\vect{x}',\vect{y})$, where $\vect{y}$ is the integration
+variable. Since the Green function, as a function of one of its variables, is a
+potential due to a unit point source, the symmetry merely represents the physical
+interchangeability of the source and the observation points. For Neumann
+boundary conditions the symmetry is not automatic, but can be imposed as a
+separate requirement.\fn{See K.-J. Kim and J. D. Jackson, \emph{Am.\ J. Phys.}\ \textbf{61}, (12) 1144--1146 (1993).}
+
+As a final, important remark we note the physical meaning of $F(\vect{x},\vect{x}')/4\pi\epsilon_0$.
+It is a solution of the Laplace equation inside $V$ and so represents the potential
+of a system of charges \emph{external to the volume} $V$. It can be thought of as the
+potential due to an external distribution of charges chosen to satisfy the homogeneous
+boundary conditions of zero potential (or zero normal derivative) on
+the surface $S$ when combined with the potential of a point charge at the source
+point $\vect{x}'$. Since the potential at a point $\vect{x}$ on the surface due to the point charge
+depends on the position of the source point, the external distribution of charge
+$F(\vect{x},\vect{x}')$ must also depend on the ``parameter'' $\vect{x}'$. From this point of view,
+we see that the method of images (to be discussed in Chapter 2) is a physical
+equivalent of the determination of the appropriate $F(\vect{x},\vect{x}')$ to satisfy the boundary
+conditions (1.43) or (1.45). For the Dirichlet problem with conductors,
+$F(\vect{x},\vect{x}')/4\pi\epsilon_0$ can also be interpreted as the potential due to the surface-charge
+distribution induced on the conductors by the presence of a point charge at the
+source point $\vect{x}'$.
+
+\section{Electrostatic Potential Energy and Energy Density; Capacitance}
+
+In Section 1.5 it was shown that the product of the scalar potential and the charge
+of a point object could be interpreted as potential energy. More precisely, if a
+point charge $q_i$ is brought from infinity to a point $\vect{x}_i$ in a region of localized electric
+fields described by the scalar potential $\Phi$ (which vanishes at infinity), the work
+done on the charge (and hence its potential energy) is given by
+\begin{equation}
+  W_i = q_i\Phi(\vect{x}_i)
+  \tag{1.47}
+\end{equation}
+The potential $\Phi$ can be viewed as produced by an array of $(n-1)$ charges
+$q_j$($j=1,2,\ldots,n-1$) at positions $\vect{x}_j$. Then
+\begin{equation}
+  \Phi(\vect{x}_i) = \frac{1}{4\pi\epsilon_0}\sum_{j=1}^{n-1}\frac{q_j}{|\vect{x}_i-\vect{x}_j|}
+  \tag{1.48}
+\end{equation}
+% Source PDF 66
+\origpage{41}%
+so that the potential energy of the charge $q_i$ is
+\begin{equation}
+  W_i = \frac{q_i}{4\pi\epsilon_0}\sum_{j=1}^{n-1}\frac{q_j}{|\vect{x}_i-\vect{x}_j|}
+  \tag{1.49}
+\end{equation}
+The \emph{total} potential energy of all the charges due to all the forces acting between
+them is:
+\begin{equation}
+  W = \frac{1}{4\pi\epsilon_0}\sum_{i=1}^{n}\sum_{j<i}\frac{q_iq_j}{|\vect{x}_i-\vect{x}_j|}
+  \tag{1.50}
+\end{equation}
+as can be seen most easily by adding each charge in succession. A more symmetric
+form can be written by summing over $i$ and $j$ unrestricted, and then dividing by 2:
+\begin{equation}
+  W = \frac{1}{8\pi\epsilon_0}\sum_i\sum_j\frac{q_iq_j}{|\vect{x}_i-\vect{x}_j|}
+  \tag{1.51}
+\end{equation}
+It is understood that $i=j$ terms (infinite ``self-energy'' terms) are omitted in the
+double sum.
+
+For a continuous charge distribution [or, in general, using the Dirac delta
+functions (1.6)] the potential energy takes the form:
+\begin{equation}
+  W = \frac{1}{8\pi\epsilon_0}\int\!\!\int\frac{\rho(\vect{x})\rho(\vect{x}')}{|\vect{x}-\vect{x}'|}\,d^3x\,d^3x'
+  \tag{1.52}
+\end{equation}
+Another expression, equivalent to (1.52), can be obtained by noting that one of
+the integrals in (1.52) is just the scalar potential (1.17). Therefore
+\begin{equation}
+  W = \frac{1}{2}\int\rho(\vect{x})\Phi(\vect{x})\,d^3x
+  \tag{1.53}
+\end{equation}
+
+Equations (1.51), (1.52), and (1.53) express the electrostatic potential energy
+in terms of the positions of the charges and so emphasize the interactions between
+charges via Coulomb forces. An alternative, and very fruitful, approach is to
+emphasize the electric field and to interpret the energy as being stored in the
+electric field surrounding the charges. To obtain this latter form, we make use of
+the Poisson equation to eliminate the charge density from (1.53):
+\[
+  W = \frac{-\epsilon_0}{2}\int\Phi\,\nabla^2\Phi\,d^3x
+\]
+Integration by parts leads to the result:
+\begin{equation}
+  W = \frac{\epsilon_0}{2}\int|\del\Phi|^2\,d^3x = \frac{\epsilon_0}{2}\int|\vect{E}|^2\,d^3x
+  \tag{1.54}
+\end{equation}
+where the integration is over all space. In (1.54) all explicit reference to charges
+has gone, and the energy is expressed as an integral of the square of the electric
+field over all space. This leads naturally to the identification of the integrand as
+an energy density $w$:
+\begin{equation}
+  w = \frac{\epsilon_0}{2}\,|\vect{E}|^2
+  \tag{1.55}
+\end{equation}
+This expression for energy density is intuitively reasonable, since regions of high
+fields ``must'' contain considerable energy.
+
+There is perhaps one puzzling thing about (1.55). The energy density is positive
+% Source PDF 67
+\origpage{42}%
+definite. Consequently its volume integral is necessarily nonnegative. This
+seems to contradict our impression from (1.51) that the potential energy of two
+charges of opposite sign is negative. The reason for this apparent contradiction
+is that (1.54) and (1.55) contain ``self-energy'' contributions to the energy density,
+whereas the double sum in (1.51) does not. To illustrate this, consider two point
+charges $q_1$ and $q_2$ located at $\vect{x}_1$ and $\vect{x}_2$, as in Fig.~1.8. The electric field at the point
+$P$ with coordinate $\vect{x}$ is
+\[
+  \vect{E} = \frac{1}{4\pi\epsilon_0}\,\frac{q_1(\vect{x}-\vect{x}_1)}{|\vect{x}-\vect{x}_1|^3}
+  +\frac{1}{4\pi\epsilon_0}\,\frac{q_2(\vect{x}-\vect{x}_2)}{|\vect{x}-\vect{x}_2|^3}
+\]
+so that the energy density (1.55) is
+\begin{equation}
+  32\pi^2\epsilon_0w = \frac{q_1^2}{|\vect{x}-\vect{x}_1|^4}+\frac{q_2^2}{|\vect{x}-\vect{x}_2|^4}
+  +2\,\frac{q_1q_2(\vect{x}-\vect{x}_1)\cdot(\vect{x}-\vect{x}_2)}{|\vect{x}-\vect{x}_1|^3\,|\vect{x}-\vect{x}_2|^3}
+  \tag{1.56}
+\end{equation}
+Clearly the first two terms are ``self-energy'' contributions. To show that the third
+term gives the proper result for the interaction potential energy we integrate over
+all space:
+\begin{equation}
+  W_{\text{int}} = \frac{q_1q_2}{16\pi^2\epsilon_0}\int\frac{(\vect{x}-\vect{x}_1)\cdot(\vect{x}-\vect{x}_2)}{|\vect{x}-\vect{x}_1|^3\,|\vect{x}-\vect{x}_2|^3}\,d^3x
+  \tag{1.57}
+\end{equation}
+A change of integration variable to $\bvec{\rho}=(\vect{x}-\vect{x}_1)/|\vect{x}_1-\vect{x}_2|$ yields
+\begin{equation}
+  W_{\text{int}} = \frac{1}{4\pi\epsilon_0}\,\frac{q_1q_2}{|\vect{x}_1-\vect{x}_2|}\times\frac{1}{4\pi}\int\frac{\bvec{\rho}\cdot(\bvec{\rho}+\vect{n})}{\rho^3\,|\bvec{\rho}+\vect{n}|^3}\,d^3\rho
+  \tag{1.58}
+\end{equation}
+where $\vect{n}$ is a unit vector in the direction $(\vect{x}_1-\vect{x}_2)$. Using the fact that
+$(\bvec{\rho}+\vect{n})/|\bvec{\rho}+\vect{n}|^3=-\del_\rho(1/|\bvec{\rho}+\vect{n}|)$, the dimensionless integral can easily be shown to
+have the value $4\pi$, so that the interaction energy reduces to the expected value.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-08}
+  \figcaption{1.8}{}
+\end{figure}
+
+Forces acting between charged bodies can be obtained by calculating the
+change in the total electrostatic energy of the system under small virtual displacements.
+Examples of this are discussed in the problems. Care must be taken to
+exhibit the energy in a form showing clearly the factors that vary with a change
+in configuration and those that are kept constant.
+
+As a simple illustration we calculate the force per unit area on the surface
+of a conductor with a surface-charge density $\sigma(\vect{x})$. In the immediate neighborhood
+of the surface the energy density is
+\begin{equation}
+  w = \frac{\epsilon_0}{2}\,|\vect{E}|^2 = \sigma^2/2\epsilon_0
+  \tag{1.59}
+\end{equation}
+If we now imagine a small outward displacement $\Delta x$ of an elemental area $\Delta a$ of
+the conducting surface, the electrostatic energy decreases by an amount that is
+the product of energy density $w$ and the excluded volume $\Delta x\,\Delta a$:
+\begin{equation}
+  \Delta W = -\sigma^2\,\Delta a\,\Delta x/2\epsilon_0
+  \tag{1.60}
+\end{equation}
+% Source PDF 68
+\origpage{43}%
+This means that there is an outward force per unit area equal to $\sigma^2/2\epsilon_0=w$ at
+the surface of the conductor. This result is normally derived by taking the product
+of the surface-charge density and the electric field, with care taken to eliminate
+the electric field due to the element of surface-charge density itself.
+
+For a system of $n$ conductors, each with potential $V_i$ and total charge
+$Q_i$ ($i=1,2,\ldots,n$) in otherwise empty space, the electrostatic potential energy
+can be expressed in terms of the potentials alone and certain geometrical quantities
+called coefficients of capacity. For a given configuration of the conductors,
+the linear functional dependence of the potential on the charge density implies
+that the potential of the $i$th conductor can be written as
+\[
+  V_i = \sum_{j=1}^{n}p_{ij}Q_j \qquad (i=1,2,\ldots,n)
+\]
+where the $p_{ij}$ depend on the geometry of the conductors. These $n$ equations can
+be inverted to yield the charge on the $i$th conductor in terms of all the potentials:
+\begin{equation}
+  Q_i = \sum_{j=1}^{n}C_{ij}V_j \qquad (i=1,2,\ldots,n)
+  \tag{1.61}
+\end{equation}
+The coefficients $C_{ii}$ are called capacities or capacitances while the $C_{ij}$, $i\neq j$, are
+called coefficients of induction. The \emph{capacitance of a conductor is therefore the
+total charge on the conductor when it is maintained at unit potential, all other
+conductors being held at zero potential.} Sometimes the capacitance of a system
+of conductors is also defined. For example, the capacitance of two conductors
+carrying equal and opposite charges in the presence of other grounded conductors
+is defined as the ratio of the charge on one conductor to the potential difference
+between them. The equations (1.61) can be used to express this capacitance
+in terms of the coefficients $C_{ij}$.
+
+The potential energy (1.53) for the system of conductors is
+\begin{equation}
+  W = \frac{1}{2}\sum_{i=1}^{n}Q_iV_i = \frac{1}{2}\sum_{i=1}^{n}\sum_{j=1}^{n}C_{ij}V_iV_j
+  \tag{1.62}
+\end{equation}
+The expression of the energy in terms of the potentials $V_i$ and the $C_{ij}$, or in terms
+of the charges $Q_i$ and the coefficients $p_{ij}$, permits the application of variational
+methods to obtain approximate values of capacitances. It can be shown, based
+on the technique of the next section (see Problems 1.17 and 1.18), that there are
+variational principles giving upper and lower bounds on $C_{ii}$. The principles permit
+estimation with known error of the capacitances of relatively involved configurations
+of conductors. High-speed computational techniques permit the use of
+elaborate trial functions involving several parameters. It must be remarked, however,
+that the need for a Green function satisfying Dirichlet boundary conditions
+in the lower bound makes the error estimate nontrivial. Further consideration of
+this technique for calculating capacitances is left to the problems at the end of
+this and subsequent chapters.
+
+\section{Variational Approach to the Solution of the Laplace and Poisson Equations}
+
+Variational methods play prominent roles in many areas of classical and quantum
+physics. They provide formal techniques for the derivation of ``equations of motion''
+% Source PDF 69
+\origpage{44}%
+and also practical methods for obtaining approximate, but often accurate,
+solutions to problems not amenable to other approaches. Estimates of resonant
+frequencies of acoustic resonators and energy eigenvalues of atomic systems
+come readily to mind.
+
+The far-reaching concept that physical systems in equilibrium have minimal
+energy content is generalized to the consideration of energy-like functionals. As
+an example, consider the functional
+\begin{equation}
+  I[\psi] = \frac{1}{2}\int_V\del\psi\cdot\del\psi\,d^3x-\int_Vg\psi\,d^3x
+  \tag{1.63}
+\end{equation}
+where the function $\psi(\vect{x})$ is well-behaved inside the volume $V$ and on its surface
+$S$ (which may consist of several separate surfaces), and $g(\vect{x})$ is a specified
+``source'' function without singularities within $V$. We now examine the first-order
+change in the functional when we change $\psi\to\psi+\delta\psi$, where the modification
+$\delta\psi(\vect{x})$ is infinitesimal within $V$. The difference $\delta I=I[\psi+\delta\psi]-I[\psi]$ is
+\begin{equation}
+  \delta I = \int_V\del\psi\cdot\del(\delta\psi)\,d^3x-\int_Vg\,\delta\psi\,d^3x+\cdots
+  \tag{1.64}
+\end{equation}
+The neglected term is semipositive definite and is second order in $\delta\psi$. Use of
+Green's first identity with $\phi=\delta\psi$ and $\psi=\psi$ yields
+\begin{equation}
+  \delta I = \int_V[-\nabla^2\psi-g]\,\delta\psi\,d^3x+\oint_S\delta\psi\,\pd{\psi}{n}\,da
+  \tag{1.65}
+\end{equation}
+Provided $\delta\psi=0$ on the boundary surface $S$ (so that the surface integral vanishes),
+the first-order change in $I[\psi]$ vanishes if $\psi(\vect{x})$ satisfies
+\begin{equation}
+  \nabla^2\psi = -g
+  \tag{1.66}
+\end{equation}
+Recalling that the neglected term in (1.64) is semipositive definite, we see that
+$I[\psi]$ is a stationary minimum if $\psi$ satisfies a Poisson-like equation within the
+volume $V$ and the departures $\delta\psi$ vanish on the boundary. With $\psi\to\Phi$ and
+$g\to\rho/\epsilon_0$, the minimization of the functional yields the ``equation of motion'' of the
+electrostatic potential in the presence of a charge density and Dirichlet boundary
+conditions ($\Phi$ given on $S$ and so $\delta\Phi=0$ there).
+
+The derivation of the Poisson equation from the variational functional is the
+formal aspect. Equally important, the stationary nature of the extremum of $I[\psi]$
+permits a practical approach to an approximate solution for $\psi(\vect{x})$. We choose a
+flexible ``trial'' function $\psi(\vect{x})=A\Psi(\vect{x},\alpha,\beta,\ldots)$ that depends on a normalization
+constant $A$ and some number of other parameters, $\alpha$, $\beta$, $\ldots$\,, and is constructed
+to satisfy the given boundary conditions on the surface $S$. The function $\Psi$ may
+be a sum of terms with the parameters as coefficients, or a single function of
+several parameters; it should be chosen with some eye toward the expected form
+of the solution. (Intuition plays a role here!) Calculation of $I[\psi]$ gives the function,
+$I(A,\alpha,\beta,\ldots)$. We now vary the parameters to locate the extremum (actually
+a minimum) of $I(A,\alpha,\beta,\ldots)$. With the optimum parameters, the trial solution
+is the best possible approximation to the true solution with the particular functional
+form chosen. For the Laplace equation, the normalization constant is determined
+by the Dirichlet boundary values of $\psi$. For the Poisson equation, it is
+determined by the source strength $g(\vect{x})$, as well as the boundary values on $S$.
+
+A different functional is necessary for Neumann boundary conditions. Suppose
+% Source PDF 70
+\origpage{45}%
+that the boundary conditions on $\psi$ are specified by $\partial\psi/\partial n|_S=f(\vect{s})$, where $\vect{s}$
+locates a point on the surface $S$. The appropriate functional is
+\begin{equation}
+  I[\psi] = \frac{1}{2}\int_V\del\psi\cdot\del\psi\,d^3x-\int_Vg\psi\,d^3x-\oint_Sf\psi\,da
+  \tag{1.67}
+\end{equation}
+The same steps as before with $\psi\to\psi+\delta\psi$ lead to the first-order difference in
+functionals,
+\begin{equation}
+  \delta I = \int_V[-\nabla^2\psi-g]\,\delta\psi\,d^3x+\oint_S\left(\pd{\psi}{n}-f(\vect{s})\right)\delta\psi\,da
+  \tag{1.68}
+\end{equation}
+The requirement that $\delta I$ vanish independent of $\delta\psi$ implies
+\begin{equation}
+  \nabla^2\psi = -g \text{ within } V \qquad\text{and}\qquad \pd{\psi}{n} = f(\vect{s}) \text{ on } S
+  \tag{1.69}
+\end{equation}
+Again the functional is a stationary minimum for $\psi$ satisfying (1.69). Approximate
+solutions can be found by the use of trial functions that satisfy the Neumann
+boundary conditions, just as described above for Dirichlet boundary conditions.
+
+As a simple application to the Poisson equation, consider the two-dimensional
+problem of a hollow circular cylinder of unit radius centered on the $z$-axis,
+with an interior source density $g(\vect{x})=g(\rho)$, azimuthally symmetric and independent
+of $z$. The potential vanishes at $\rho=1$. The ``equation of motion'' for
+$\psi$ (a function of $\rho$ alone) in polar coordinates is
+\begin{equation}
+  \frac{1}{\rho}\,\pd{}{\rho}\left(\rho\,\pd{\psi}{\rho}\right) = -g(\rho)
+  \tag{1.70}
+\end{equation}
+For trial functions we consider finite polynomials in powers of $(1-\rho)$ and $\rho$. A
+three-parameter function of the first type is
+\begin{equation}
+  \Psi_1 = \alpha_1(1-\rho)+\beta_1(1-\rho)^2+\gamma_1(1-\rho)^3
+  \tag{1.71}
+\end{equation}
+This choice might seem natural because it automatically builds in the boundary
+condition at $\rho=1$, but it contains a flaw that makes it a less accurate representation
+of $\psi$ than the power series in $\rho$. The reason is that, if the source density $g$
+is well behaved and finite at the origin, Gauss's law shows that $\psi$ has a maximum
+or minimum there with vanishing slope. The requirements at both the origin and
+$\rho=1$ are met by a three-parameter trial function in powers of $\rho$:
+\begin{equation}
+  \Psi_2 = \alpha\rho^2+\beta\rho^3+\gamma\rho^4-(\alpha+\beta+\gamma)
+  \tag{1.72}
+\end{equation}
+We expect this trial function in general to be a better approximation to $\psi$ than
+$\Psi_1$ for the same number of variational parameters. [We could, of course, impose
+the constraint, $\alpha_1+2\beta_1+3\gamma_1=0$ on (1.71) to get the proper behavior at the
+origin, but that would reduce the number of parameters from three to two.]
+
+The functional integral (1.63) for $\Psi_2$ is easily shown to be
+\begin{equation}
+  \begin{aligned}
+    \frac{1}{2\pi}\,I[\Psi_2] &= \left[\frac{1}{2}\,\alpha^2+\frac{6}{5}\,\alpha\beta+\frac{4}{3}\,\alpha\gamma+\frac{3}{4}\,\beta^2\right.\\
+    &\qquad\left.+\,\frac{12}{7}\,\beta\gamma+\gamma^2\right]-[e_2\alpha+e_3\beta+e_4\gamma]
+  \end{aligned}
+  \tag{1.73}
+\end{equation}
+where $e_n=\int_0^1g(\rho)(\rho^n-1)\,\rho\,d\rho$.
+
+% Source PDF 71
+\origpage{46}%
+The integral for $\Psi_1$ has the same form as (1.73), but different coefficients.
+As described above, we seek an extremum of (1.73) by setting the partial derivatives
+with respect to the parameters $\alpha$, $\beta$, and $\gamma$ equal to zero. The three coupled
+algebraic linear equations yield the ``best'' values,
+\begin{equation}
+  \begin{aligned}
+    \alpha &= 225e_2-420e_3+210e_4\\
+    \beta &= -420e_2+\frac{2450}{3}\,e_3-420e_4\\
+    \gamma &= 210e_2-420e_3+\frac{441}{2}\,e_4
+  \end{aligned}
+  \tag{1.74}
+\end{equation}
+These values can be inserted into (1.73) to give $I[\Psi_2]_{\text{min}}$ as a not very illuminating
+function of the $e_n$. One would then find that the ``kinetic'' (first) bracket was
+equal to half the ``potential'' (second) bracket and opposite in sign, a characteristic
+of the extremum.
+
+To go further we must specify $g(\rho)$. The results for the best trial functions
+$\Psi_1$ and $\Psi_2$ are shown in Fig.~1.9 for the source density,
+\begin{equation}
+  g(\rho) = -5(1-\rho)+10^4\rho^5(1-\rho)^5
+  \tag{1.75}
+\end{equation}
+The choice of source is arbitrary and is chosen to give a potential that is not quite
+featureless. The ``best'' parameters for $\Psi_2$ are $\alpha=2.915$, $\beta=-7.031$, and
+$\gamma=3.642$. The variational integral has the value, $I[\Psi_2]_{\text{min}}=-1.5817$, compared to
+$I[\psi]_{\text{exact}}=-1.6017$. The fractional error is 1.3\%.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-09}
+  \figcaption{1.9}{Comparison of the exact solution $\psi(\rho)$ (solid curve) with two variational
+  approximations for the potential, $\Psi_1$ (dotted curve) and $\Psi_2$ (dashed curve). The charge
+  density (1.75) is indicated by the dash-dot curve (arbitrary scale).}
+\end{figure}
+
+Note that the trial function $\Psi_1$ fails rather badly for $\rho<0.3$ because it does
+% Source PDF 72
+\origpage{47}%
+not respect the vanishing slope at $\rho=0$. Nonetheless, it gives $I[\Psi_1]_{\text{min}}=-1.5136$,
+which is somewhat, but not greatly, worse than $\Psi_2$ (5.5\% error). The insensitivity
+of $I[\Psi]$ to errors in the trial function illustrates both a strength and a weakness
+of the variational method. If the principle is used to estimate eigenvalues (related
+to the value of $I[\Psi]$), it does well. Used as a method of estimating a solution
+$\psi\approx\Psi$, it can fail badly, at least in parts of the configuration space.
+
+The reader will recognize from (1.70) that a polynomial source density leads
+to an exact polynomial solution for $\psi$, but the idea here is to illustrate the variational
+method, not to demonstrate a class of explicit solutions. Further illustration
+is left to the problems at the end of this and later chapters.
+
+\section{Relaxation Method for Two-Dimensional Electrostatic Problems}
+
+The relaxation method is an iterative numerical scheme (sometimes called iterative finite difference method) for the solution of the Laplace or Poisson equation in two dimensions. Here we present only its basic ideas and its connection with the variational method. First we consider the Laplace equation with Dirichlet boundary conditions within a two-dimensional region $S$ with a boundary contour $C$. We imagine the region $S$ spanned by a square lattice with lattice spacing $h$ (and the boundary contour $C$ approximated by a step-like boundary linking lattice sites along $C$). The independent variables are the integers $(i, j)$ specifying the sites; the dependent variables are the trial values of the potential $\psi(i, j)$ at each site. The potential values on the boundary sites are assumed given.
+
+To establish the variational nature of the method and to specify the iterative scheme, we imagine the functional integral $I[\psi]$ over $S$ as a sum over small domains of area $h^2$, as shown in Fig.~1.10\emph{a}. We consider the neighboring trial values of the potential as fixed, while the value at the center of the subarea is a variational quantity to be optimized. The spacing is small enough to permit us to approximate the derivatives in, say, the northeast quarter of the subarea by
+\[
+  \left(\pd{\psi}{x}\right)_{\text{NE}} = \frac{1}{h}\,(\psi_{\text{E}} - \psi_0);
+  \qquad
+  \left(\pd{\psi}{y}\right)_{\text{NE}} = \frac{1}{h}\,(\psi_{\text{N}} - \psi_0)
+\]
+and similarly for the other three quarters. The functional integral over the northeast quarter is
+\begin{equation}
+\begin{aligned}
+  I_{\text{NE}} &= \frac{1}{2}\int_0^{h/2} dx \int_0^{h/2} dy
+     \left[\left(\pd{\psi}{x}\right)^2 + \left(\pd{\psi}{y}\right)^2\right] \\
+  &\approx \frac{1}{8}\,[(\psi_0 - \psi_{\text{N}})^2 + (\psi_0 - \psi_{\text{E}})^2]
+\end{aligned}
+\tag{1.76}
+\end{equation}
+The complete integral over the whole (shaded) subarea is evidently
+\begin{equation}
+  I \approx \frac{1}{4}\,[(\psi_0 - \psi_{\text{N}})^2 + (\psi_0 - \psi_{\text{E}})^2
+     + (\psi_0 - \psi_{\text{S}})^2 + (\psi_0 - \psi_{\text{W}})^2]
+\tag{1.77}
+\end{equation}
+Minimizing this integral with respect to $\psi_0$ gives the optimum value,
+\begin{equation}
+  (\psi_0)_{\text{optimum}} = \frac{1}{4}\,(\psi_{\text{N}} + \psi_{\text{E}} + \psi_{\text{S}} + \psi_{\text{W}})
+\tag{1.78}
+\end{equation}
+% Source PDF 73
+\origpage{48}%
+The integral is minimized if $\psi_0$ is equal to the average of the values at the ``cross'' points.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-10}
+  \figcaption{1.10}{(\emph{a}) Enlargement of one of the subareas in the functional integral (shaded). The trial values of the potential at the neighboring sites are labeled $\psi_{\text{N}}$, $\psi_{\text{S}}$, $\psi_{\text{E}}$, and $\psi_{\text{W}}$, while the value at the center of the subarea is $\psi_0$. (\emph{b}) One possible iteration is to replace the trial values at the lattice sites ($\circ$) with the average of the values at the surrounding sites ($\times$).}
+\end{figure}
+
+Now consider the whole functional integral, that is, the sum of the integrals over all the subareas. We guess a set of $\psi(i, j)$ initially and approximate the functional integral $I[\psi]$ by the sum of terms of the form of (1.77). Then we go over the lattice and replace half the values, indicated by the circles in Fig.~1.10\emph{b}, by the average of the points (crosses) around them. The new set of trial values $\psi(i, j)$ will evidently minimize $I[\psi]$ more than the original set of values; the new set will be closer to the correct solution. Actually, there is no need to do the averaging for only half the points---that was just a replication for half of the subareas of the process for Fig.~1.10\emph{a}.
+
+There are many improvements that can be made. One significant one concerns the type of averaging. We could have taken the average of the values at the corners of the large square in Fig.~1.10\emph{a} instead of the ``cross'' values. Or we could take some linear combination of the two. It can be shown (see Problem 1.22) by Taylor series expansion of any well-behaved function $F(x, y)$ that a particular weighted average,
+\begin{equation}
+  \aavg{F(x, y)} \equiv \frac{4}{5}\,\avg{F}_{\text{c}} + \frac{1}{5}\,\avg{F}_{\text{s}}
+\tag{1.79}
+\end{equation}
+where the ``cross'' and ``square'' averages are
+\begin{equation}
+  \avg{F(x, y)}_{\text{c}} = \frac{1}{4}\,[F(x{+}h, y) + F(x, y{+}h) + F(x{-}h, y) + F(x, y{-}h)]
+\tag{1.80a}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+  \avg{F(x, y)}_{\text{s}} = \frac{1}{4}\,[&F(x{+}h, y{+}h) + F(x{+}h, y{-}h) \\
+   &{}+ F(x{-}h, y{+}h) + F(x{-}h, y{-}h)]
+\end{aligned}
+\tag{1.80b}
+\end{equation}
+yields
+\begin{equation}
+  \aavg{F(x, y)} = F(x, y) + \frac{3}{10}\,h^2\,\nabla^2 F + \frac{1}{40}\,h^4\,\nabla^2(\nabla^2 F) + O(h^6)
+\tag{1.81}
+\end{equation}
+% Source PDF 74
+\origpage{49}%
+In (1.81) the Laplacians of $F$ are evaluated at $(x, y)$. If $F(x, y)$ is a solution of the Laplace equation, the weighted averaging over the eight adjacent lattice sites in (1.79) gives $F$ at the center with corrections only of order $h^6$. Instead of (1.78), which is the same as (1.80a), a better iteration scheme uses $\psi_{\text{new}}(i, j) = \aavg{\psi(i, j)} + O(h^6)$. With either the ``cross'' or ``square'' averaging separately, the error is $O(h^4)$. The increase in accuracy with $\aavg{\psi}$ is at the expense of twice as much computation for each lattice site, but for the same accuracy, far fewer lattice sites are needed: $\aavg{N} = O(\avg{N}^{2/3})$, where $\aavg{N}$ is the number of sites needed with $\aavg{\psi}$ and $\avg{N}$ is the corresponding number with the ``cross'' or ``square'' average.
+
+Equation (1.81) has an added advantage in application to the Poisson equation, $\nabla^2\psi = -g$. The terms of order $h^2$ and $h^4$ can be expressed directly in terms of the specified charge density and the simplest approximation for its Laplacian. It is easy to show that the new value of the trial function at $(i, j)$ is generated by
+\begin{equation}
+  \psi_{\text{new}}(i, j) = \aavg{\psi(i, j)} + \frac{h^2}{5}\,g(i, j) + \frac{h^2}{10}\,\avg{g(i, j)}_{\text{c}} + O(h^6)
+\tag{1.82}
+\end{equation}
+where $\avg{g}_{\text{c}}$ is the ``cross'' average of $g$, according to (1.80a).
+
+A basic procedure for the iterative numerical solution of the Laplace or Poisson equation in two dimensions with Dirichlet boundary conditions is as follows:
+\begin{enumerate}[label=\arabic*.]
+  \item A square lattice spacing $h$ is chosen and the lattice sites, including the sites on the boundary, are labeled in some manner [which we denote here as $(i, j)$].
+  \item The values of the potential at the boundary sites are entered in a table of the potential at all sites.
+  \item A guess is made for the values, called $\Phi_{\text{old}}(i, j)$, at all interior sites. A constant value everywhere is easiest. These are added to the table or array of ``starting'' values.
+  \item The first iteration cycle begins by systematically going over the lattice sites, one by one, and computing $\aavg{\Phi(i, j)}$ with (1.79) or one of the averages in (1.80). This quantity (or (1.82) for the Poisson equation) is entered as $\Phi_{\text{new}}(i, j)$ in a table of ``new'' values of the potential at each site. Note that the sites next to the boundary benefit from the known boundary values, and so their $\aavg{\Phi}$ values are likely initially to be closer to the ultimate values of the potential than those for sites deep in the interior. With each iteration, the accuracy works its way from the boundaries into the interior.
+  \item Once all interior sites have been processed, the set of $\Phi_{\text{old}}(i, j)$ is replaced by the set of $\Phi_{\text{new}}(i, j)$, and the iteration cycle begins again.
+  \item Iterations continue until some desired level of accuracy is achieved. For example, one might continue iterations until the absolute value of the difference of old and new values is less than some preassigned value at every interior site.
+\end{enumerate}
+
+The scheme just outlined is called Jacobian iteration. It requires two arrays of values of the potential at the lattice sites during each iteration. A better scheme, called Gauss--Seidel iteration, employs a trivial change: one replaces $\Phi_{\text{old}}(i, j)$ with $\Phi_{\text{new}}(i, j)$ as soon as the latter is determined. This means that during an iteration one benefits immediately from the improved values. Typically, at any given site, $\aavg{\Phi}$ is made up half of old values and half of new ones, depending
+% Source PDF 75
+\origpage{50}%
+on the path over the lattice. There are many other improvements possible---consult \emph{Press et al.}, \emph{Numerical Recipes}, or some of the references cited at the end of the chapter. The relaxation method is also applicable to magnetic field problems, as described briefly in Section~5.14.
+
+\readings
+
+On the mathematical side, the subject of delta functions is treated simply but rigorously by
+\begin{reflist}
+  \item Lighthill
+  \item Dennery and Kryzwicki
+\end{reflist}
+
+For a discussion of different types of partial differential equations and the appropriate boundary conditions for each type, see
+\begin{reflist}
+  \item Morse and Feshbach, Chapter 6
+  \item Sommerfeld, \emph{Partial Differential Equations in Physics}, Chapter II
+  \item Courant and Hilbert, Vol.\ II, Chapters III--VI
+\end{reflist}
+
+The general theory of Green functions is treated in detail by
+\begin{reflist}
+  \item Friedman, Chapter 3
+  \item Morse and Feshbach, Chapter 7
+\end{reflist}
+
+The general theory of electrostatics is discussed extensively in many of the older books. Notable, in spite of some old-fashioned notation, are
+\begin{reflist}
+  \item Maxwell, Vol.\ 1, Chapters II and IV
+  \item Jeans, Chapters II, VI, VII
+  \item Kellogg
+\end{reflist}
+\noindent Of more recent books, mention may be made of the treatment of the general theory by Stratton, Chapter III, and parts of Chapter II.
+
+Readers interested in variational methods applied to electromagnetic problems can consult
+\begin{reflist}
+  \item Cairo and Kahan
+  \item Collin, Chapter 4
+  \item Sadiku, Chapter 4
+\end{reflist}
+\noindent and
+\begin{reflist}
+  \item P\'olya and Szeg\"o
+\end{reflist}
+\noindent for elegant and powerful mathematical techniques.
+
+The classic references to relaxation methods are the two books by R. V. Southwell:
+\begin{reflist}
+  \item \emph{Relaxation Methods in Engineering Science}, Oxford University Press, Oxford (1940).
+  \item \emph{Relaxation Methods in Theoretical Physics}, Oxford University Press, Oxford (1946).
+\end{reflist}
+\noindent Physicists will be more comfortable with the second volume, but much basic material is in the first. More modern references on relaxation and other numerical methods are
+\begin{reflist}
+  \item Sadiku
+  \item Zhou
+\end{reflist}
+
+\problems
+
+\begin{problemlist}
+\problem{1.1} Use Gauss's theorem [and (1.21) if necessary] to prove the following:
+\begin{parts}
+  \item Any excess charge placed on a conductor must lie entirely on its surface. (A conductor by definition contains charges capable of moving freely under the action of applied electric fields.)
+  \item
+% Source PDF 76
+\origpage{51}%
+A closed, hollow conductor shields its interior from fields due to charges outside, but does not shield its exterior from the fields due to charges placed inside it.
+  \item The electric field at the surface of a conductor is normal to the surface and has a magnitude $\sigma/\epsilon_0$, where $\sigma$ is the charge density per unit area on the surface.
+\end{parts}
+
+\problem{1.2} The Dirac delta function in three dimensions can be taken as the improper limit as $\alpha \to 0$ of the Gaussian function
+\[
+  D(\alpha; x, y, z) = (2\pi)^{-3/2}\alpha^{-3}\exp\left[-\frac{1}{2\alpha^2}\,(x^2 + y^2 + z^2)\right]
+\]
+Consider a general orthogonal coordinate system specified by the surfaces $u = \text{constant}$, $v = \text{constant}$, $w = \text{constant}$, with length elements $du/U$, $dv/V$, $dw/W$ in the three perpendicular directions. Show that
+\[
+  \delta(\vect{x} - \vect{x}') = \delta(u - u')\,\delta(v - v')\,\delta(w - w') \cdot UVW
+\]
+by considering the limit of the Gaussian above. Note that as $\alpha \to 0$ only the infinitesimal length element need be used for the distance between the points in the exponent.
+
+\problem{1.3} Using Dirac delta functions in the appropriate coordinates, express the following charge distributions as three-dimensional charge densities $\rho(\vect{x})$.
+\begin{parts}
+  \item In spherical coordinates, a charge $Q$ uniformly distributed over a spherical shell of radius $R$.
+  \item In cylindrical coordinates, a charge $\lambda$ per unit length uniformly distributed over a cylindrical surface of radius $b$.
+  \item In cylindrical coordinates, a charge $Q$ spread uniformly over a flat circular disc of negligible thickness and radius $R$.
+  \item The same as part (c), but using spherical coordinates.
+\end{parts}
+
+\problem{1.4} Each of three charged spheres of radius $a$, one conducting, one having a uniform charge density within its volume, and one having a spherically symmetric charge density that varies radially as $r^n$ $(n > -3)$, has a total charge $Q$. Use Gauss's theorem to obtain the electric fields both inside and outside each sphere. Sketch the behavior of the fields as a function of radius for the first two spheres, and for the third with $n = -2$, $+2$.
+
+\problem{1.5} The time-averaged potential of a neutral hydrogen atom is given by
+\[
+  \Phi = \frac{q}{4\pi\epsilon_0}\,\frac{e^{-\alpha r}}{r}\left(1 + \frac{\alpha r}{2}\right)
+\]
+where $q$ is the magnitude of the electronic charge, and $\alpha^{-1} = a_0/2$, $a_0$ being the Bohr radius. Find the distribution of charge (both continuous and discrete) that will give this potential and interpret your result physically.
+
+\problem{1.6} A simple capacitor is a device formed by two insulated conductors adjacent to each other. If equal and opposite charges are placed on the conductors, there will be a certain difference of potential between them. The ratio of the magnitude of the charge on one conductor to the magnitude of the potential difference is called the capacitance (in SI units it is measured in farads). Using Gauss's law, calculate the capacitance of
+\begin{parts}
+  \item two large, flat, conducting sheets of area $A$, separated by a small distance $d$;
+  \item two concentric conducting spheres with radii $a$, $b$ $(b > a)$;
+  \item two concentric conducting cylinders of length $L$, large compared to their radii $a$, $b$ $(b > a)$.
+  \item
+% Source PDF 77
+\origpage{52}%
+What is the inner diameter of the outer conductor in an air-filled coaxial cable whose center conductor is a cylindrical wire of diameter 1~mm and whose capacitance is $3 \times 10^{-11}$~F/m? $3 \times 10^{-12}$~F/m?
+\end{parts}
+
+\problem{1.7} Two long, cylindrical conductors of radii $a_1$ and $a_2$ are parallel and separated by a distance $d$, which is large compared with either radius. Show that the capacitance per unit length is given approximately by
+\[
+  C \simeq \pi\epsilon_0\left(\ln\frac{d}{a}\right)^{-1}
+\]
+where $a$ is the geometrical mean of the two radii.
+
+Approximately what gauge wire (state diameter in millimeters) would be necessary to make a two-wire transmission line with a capacitance of $1.2 \times 10^{-11}$~F/m if the separation of the wires was 0.5~cm? 1.5~cm? 5.0~cm?
+
+\problem{1.8}
+\begin{parts}
+  \item For the three capacitor geometries in Problem 1.6 calculate the total electrostatic energy and express it alternatively in terms of the equal and opposite charges $Q$ and $-Q$ placed on the conductors \emph{and} the potential difference between them.
+  \item Sketch the energy density of the electrostatic field in each case as a function of the appropriate linear coordinate.
+\end{parts}
+
+\problem{1.9} Calculate the attractive force between conductors in the parallel plate capacitor (Problem 1.6a) and the parallel cylinder capacitor (Problem 1.7) for
+\begin{parts}
+  \item fixed charges on each conductor;
+  \item fixed potential difference between conductors.
+\end{parts}
+
+\problem{1.10} Prove the \emph{mean value theorem}: For charge-free space the value of the electrostatic potential at any point is equal to the average of the potential over the surface of \emph{any} sphere centered on that point.
+
+\problem{1.11} Use Gauss's theorem to prove that at the surface of a curved charged conductor, the normal derivative of the electric field is given by
+\[
+  \frac{1}{E}\,\pd{E}{n} = -\left(\frac{1}{R_1} + \frac{1}{R_2}\right)
+\]
+where $R_1$ and $R_2$ are the principal radii of curvature of the surface.
+
+\problem{1.12} Prove \emph{Green's reciprocation theorem}: If $\Phi$ is the potential due to a volume-charge density $\rho$ within a volume $V$ and a surface-charge density $\sigma$ on the conducting surface $S$ bounding the volume $V$, while $\Phi'$ is the potential due to another charge distribution $\rho'$ and $\sigma'$, then
+\[
+  \int_V \rho\Phi'\,d^3x + \int_S \sigma\Phi'\,da = \int_V \rho'\Phi\,d^3x + \int_S \sigma'\Phi\,da
+\]
+
+\problem{1.13} Two infinite grounded parallel conducting planes are separated by a distance $d$. A point charge $q$ is placed between the planes. Use the reciprocation theorem of Green to prove that the total induced charge on one of the planes is equal to $(-q)$ times the fractional perpendicular distance of the point charge from the other plane. (\emph{Hint}: As your comparison electrostatic problem with the same surfaces choose one whose charge densities and potential are known and simple.)
+
+\problem{1.14} Consider the electrostatic Green functions of Section 1.10 for Dirichlet and Neumann boundary conditions on the surface $S$ bounding the volume $V$. Apply Green's theorem (1.35) with integration variable $\vect{y}$ and $\phi = G(\vect{x}, \vect{y})$, $\psi = G(\vect{x}', \vect{y})$, with $\nabla^2{}_{\!y}\,G(\vect{z}, \vect{y}) = -4\pi\delta(\vect{y} - \vect{z})$. Find an expression for the difference $[G(\vect{x}, \vect{x}') - G(\vect{x}', \vect{x})]$ in terms of an integral over the boundary surface $S$.
+\begin{parts}
+  \item For Dirichlet boundary conditions on the potential and the associated boundary condition on the Green function, show that $G_D(\vect{x}, \vect{x}'$ must be symmetric\ednote{Problem 1.14(a): the closing parenthesis of $G_D(\vect{x}, \vect{x}')$ is missing in the printed text.} in $\vect{x}$ and $\vect{x}'$.
+  \item
+% Source PDF 78
+\origpage{53}%
+For Neumann boundary conditions, use the boundary condition (1.45) for $G_N(\vect{x}, \vect{x}')$ to show that $G_N(\vect{x}, \vect{x}')$ is not symmetric in general, but that $G_N(\vect{x}, \vect{x}') - F(\vect{x})$ is symmetric in $\vect{x}$ and $\vect{x}'$, where
+\[
+  F(\vect{x}) = \frac{1}{S}\oint_S G_N(\vect{x}, \vect{y})\,da_y
+\]
+  \item Show that the addition of $F(\vect{x})$ to the Green function does not affect the potential $\Phi(\vect{x})$. See problem 3.26 for an example of the Neumann Green function.
+\end{parts}
+
+\problem{1.15} Prove \emph{Thomson's theorem}: If a number of surfaces are fixed in position and a given total charge is placed on each surface, then the electrostatic energy in the region bounded by the surfaces is an absolute minimum when the charges are placed so that every surface is an equipotential, as happens when they are conductors.
+
+\problem{1.16} Prove the following theorem: If a number of conducting surfaces are fixed in position with a given total charge on each, the introduction of an uncharged, insulated conductor into the region bounded by the surfaces lowers the electrostatic energy.
+
+\problem{1.17} A volume $V$ in vacuum is bounded by a surface $S$ consisting of several separate conducting surfaces $S_i$. One conductor is held at \emph{unit} potential and all the other conductors at zero potential.
+\begin{parts}
+  \item Show that the capacitance of the one conductor is given by
+\[
+  C = \epsilon_0 \int_V |\del\Phi|^2\,d^3x
+\]
+where $\Phi(\vect{x})$ is the solution for the potential.
+  \item Show that the true capacitance $C$ is always less than or equal to the quantity
+\[
+  C[\Psi] = \epsilon_0 \int_V |\del\Psi|^2\,d^3x
+\]
+where $\Psi$ is any trial function satisfying the boundary conditions on the conductors. This is a variational principle for the capacitance that yields an \emph{upper bound}.
+\end{parts}
+
+\problem{1.18} Consider the configuration of conductors of Problem 1.17, with all conductors except $S_1$ held at zero potential.
+\begin{parts}
+  \item Show that the potential $\Phi(\vect{x})$ anywhere in the volume $V$ \emph{and} on any of the surfaces $S_i$ can be written
+\[
+  \Phi(\vect{x}) = \frac{1}{4\pi\epsilon_0}\oint_{S_1} \sigma_1(\vect{x}')G(\vect{x}, \vect{x}')\,da'
+\]
+where $\sigma_1(\vect{x}')$ is the surface charge density on $S_1$ and $G(\vect{x}, \vect{x}')$ is the Green function potential for a point charge in the presence of all the surfaces that are held at zero potential (but with $S_1$ absent). Show also that the electrostatic energy is
+\[
+  W = \frac{1}{8\pi\epsilon_0}\oint_{S_1} da \oint_{S_1} da'\;\sigma_1(\vect{x})G(\vect{x}, \vect{x}')\sigma_1(\vect{x}')
+\]
+where the integrals are only over the surface $S_1$.
+  \item Show that the variational expression
+\[
+  C^{-1}[\sigma] = \frac{\displaystyle\oint_{S_1} da \oint_{S_1} da'\,\sigma(\vect{x})G(\vect{x}, \vect{x}')\sigma(\vect{x}')}
+     {\displaystyle 4\pi\epsilon_0\left[\oint_{S_1} \sigma(\vect{x})\,da\right]^2}
+\]
+with an arbitrary integrable function $\sigma(\vect{x})$ defined on $S_1$, is stationary for small variations of $\sigma$ away from $\sigma_1$. Use Thomson's theorem to prove that the
+% Source PDF 79
+\origpage{54}%
+reciprocal of $C^{-1}[\sigma]$ gives a \emph{lower bound} to the true capacitance of the conductor $S_1$.
+\end{parts}
+
+\problem{1.19} For the cylindrical capacitor of Problem 1.6c, evaluate the variational upper bound of Problem 1.17b with the naive trial function, $\Psi_1(\rho) = (b - \rho)/(b - a)$. Compare the variational result with the exact result for $b/a = 1.5$, 2, 3. Explain the trend of your results in terms of the functional form of $\Psi_1$. An improved trial function is treated by \emph{Collin} (pp.\ 275--277).
+
+\problem{1.20} In estimating the capacitance of a given configuration of conductors, comparison with known capacitances is often helpful. Consider two configurations of $n$ conductors in which the $(n - 1)$ conductors held at zero potential are the same, but the one conductor whose capacitance we wish to know is different. In particular, let the conductor in one configuration have a closed surface $S_1$ and in the other configuration have surface $S_1'$, with $S_1'$ totally inside $S_1$.
+\begin{parts}
+  \item Use the extremum principle of Section 1.12 and the variational principle of Problem 1.17 to prove that the capacitance $C'$ of the conductor with surface $S_1'$ is less than or equal to the capacitance $C$ of the conductor with surface $S_1$ that encloses $S_1'$.
+  \item Set upper and lower limits for the capacitance of a conducting cube of side $a$. Compare your limits and also their average with the numerical value, $C \simeq 0.655(4\pi\epsilon_0 a)$.
+  \item By how much do you estimate the capacitance per unit length of the two-wire system of Problem 1.7 will change (larger? smaller?) if \emph{one} of the wires is replaced by a wire of square cross section whose side is equal to its diameter?
+\end{parts}
+
+\problem{1.21} A two-dimensional potential problem consists of a unit square area ($0 \le x \le 1$, $0 \le y \le 1$) bounded by ``surfaces'' held at zero potential. Over the entire square there is a uniform charge density of unit strength (per unit length in $z$).
+\begin{parts}
+  \item Apply the variational principle (1.63) for the Poisson equation with the ``variational'' trial function $\Psi(x, y) = A \cdot x(1 - x) \cdot y(1 - y)$ to determine the best value of the constant $A$. [I use quotation marks around variational because there are no parameters to vary except the overall scale.]
+  \item The exact (albeit series) solution for this problem is [see Problems 2.15 and 2.16]
+\[
+  4\pi\epsilon_0\Phi(x, y) = \frac{16}{\pi^2}\sum_{m=0}^{\infty}
+    \frac{\sin[(2m + 1)\pi x]}{(2m + 1)^3}
+    \left\{1 - \frac{\cosh[(2m + 1)\pi(y - \frac{1}{2})]}{\cosh[(2m + 1)\pi/2]}\right\}
+\]
+For $y = 0.25$ and $y = 0.5$, plot and compare the simple variational solution of part a with the exact solution as functions of $x$.
+\end{parts}
+
+\problem{1.22} Two-dimensional relaxation calculations commonly use sites on a square lattice with spacing $\Delta x = \Delta y = h$, and label the sites by $(i, j)$, where $i$, $j$ are integers and $x_i = ih + x_0$, $y_j = jh + y_0$. The value of the potential at $(i, j)$ can be approximated by the average of the values at neighboring sites. [Recall the relevant theorem about harmonic functions.] But what average?
+\begin{parts}
+  \item If $F(x, y)$ is a well-behaved function in the neighborhood of the origin, but not necessarily harmonic, by explicit Taylor series expansions, show that the ``cross'' sum
+\[
+  S_{\text{c}} = F(h, 0) + F(0, h) + F(-h, 0) + F(0, -h)
+\]
+can be expressed as
+\[
+  S_{\text{c}} = 4F(0, 0) + h^2\nabla^2 F + \frac{h^4}{12}\,(F_{xxxx} + F_{yyyy}) + O(h^6)
+\]
+  \item
+% Source PDF 80
+\origpage{55}%
+Similarly, show that the ``square'' sum,
+\[
+  S_{\text{S}} = F(h, h) + F(-h, h) + F(-h, -h) + F(h, -h)
+\]
+can be expressed as
+\[
+  S_{\text{S}} = 4F(0, 0) + 2h^2\nabla^2 F - \frac{h^4}{3}\,(F_{xxxx} + F_{yyyy}) + \frac{h^4}{2}\,\nabla^2(\nabla^2 F) + O(h^6)
+\]
+Here $F_{xxxx}$ is the fourth partial derivative of $F$ with respect to $x$, evaluated at $x = 0$, $y = 0$, etc. If $\nabla^2 F = 0$, the averages $S_{\text{c}}/4$ and $S_{\text{s}}/4$ each give the value of $F(0, 0)$, correct to order $h^3$ inclusive. Note that an improvement can be obtained by forming the ``improved'' average,
+\[
+  \aavg{F(0, 0)} = \frac{1}{5}\left[S_{\text{c}} + \frac{1}{4}\,S_{\text{s}}\right]
+\]
+where
+\[
+  \aavg{F(0, 0)} = F(0, 0) + \frac{3}{10}\,h^2\nabla^2 F + \frac{h^4}{40}\,\nabla^2(\nabla^2 F) + O(h^6)
+\]
+If $\nabla^2 F = 0$, then $\tilde{S}$ gives\ednote{Problem 1.22(b): the symbol $\tilde{S}$ is not defined in the printed text; it stands for the ``improved'' average $\aavg{F(0, 0)}$.} $F(0, 0)$, correct to order $h^5$ inclusive. For Poisson's equation, the charge density and its lowest order Laplacian can be inserted for the same accuracy.
+\end{parts}
+
+\problem{1.23} A transmission line consists of a long straight conductor with a hollow square region in its interior, with a square conductor of one-quarter the area of the hollow region centered in the empty space, with edges parallel to the inner sides of outer conductor. If the conductors are raised to different potentials, the potential and electric field in the space between them exhibit an eightfold symmetry; the basic unit is sketched in the accompanying figure. The efficacy of the relaxation method in determining the properties of the transmission line can be illustrated by a simple calculation.
+\begin{parts}
+  \item Using only the four interior points indicated in the figure, write down the relaxation equation for each point for the ``cross'' and the ``improved'' averaging schemes (defined in Problem 1.22) if the inner conductor has $\Phi = 100$~V and the outer has $\Phi = 0$. By performing either the relaxation iteration process or solving the set of algebraic equations for each scheme, find estimates for the potential at each of the four points for the two schemes.
+  \item From the results of part a make the best estimate (or estimates) you can for the capacitance per unit length of the transmission line.
+  \item (Optional) Using your favorite computational tools, repeat the relaxation calculation with half the lattice spacing (21 interior points) and compare.
+\end{parts}
+\textbf{Answer:} $\Phi_1 = 48.87$~V, $\Phi_2 = 47.18$~V, $\Phi_3 = 38.34$~V, $\Phi_4 = 19.81$~V and $C = 10.23\;\epsilon_0$~F/m [from an accurate numerical calculation].
+\probfig{figp1-23}{1.23}
+
+\problem{1.24}
+% Source PDF 81
+\origpage{56}%
+Consider solution of the two-dimensional Poisson equation problem of Problem 1.21, a unit square with zero potential on the boundary and a constant unit charge density in the interior, by the technique of relaxation. Choose $h = 0.25$ so that there are nine interior sites. Use symmetry to reduce the number of needed sites to three, at $(0.25, 0.25)$, $(0.5, 0.25)$, and $(0.5, 0.5)$. With so few sites, it is easy to do the iterations with a block of paper and a pocket calculator, but suit yourself.
+\begin{parts}
+  \item Use the ``improved grid'' averaging of Problem 1.22 and the simple (Jacobian) iteration scheme, starting with $4\pi\epsilon_0\Phi = 1.0$ at all three interior sites. Do at least six iterations, preferably eight or ten.
+  \item Repeat the iteration procedure with the same starting values, but using Gauss--Seidel iteration.
+  \item Graph the two sets of results of each iteration versus iteration number and compare with the exact values, $4\pi\epsilon_0\Phi(0.25, 0.25) = 0.5691$, $4\pi\epsilon_0\Phi(0.5, 0.25) = 0.7205$, $4\pi\epsilon_0\Phi(0.5, 0.5) = 0.9258$. Comment on rate of convergence and final accuracy.
+\end{parts}
+\end{problemlist}

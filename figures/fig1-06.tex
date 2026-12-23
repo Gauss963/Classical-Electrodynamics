@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line cap=round,line join=round]
+  % S' is the curve parallel to S at the distance d
+  \draw[semithick] (96.00,16.94)
+    .. controls (102.02,18.18) and (108.05,19.41) .. (114.06,20.68) .. controls (120.10,21.96) and (126.12,23.28) .. (132.12,24.70)
+    .. controls (138.17,26.13) and (144.20,27.65) .. (150.19,29.33) .. controls (156.26,31.02) and (162.29,32.87) .. (168.25,34.91)
+    .. controls (174.35,36.99) and (180.38,39.27) .. (186.31,41.78) .. controls (192.44,44.37) and (198.47,47.20) .. (204.38,50.27)
+    .. controls (210.55,53.47) and (216.60,56.94) .. (222.44,60.72) .. controls (228.62,64.73) and (234.56,69.10) .. (240.50,73.47);
+  \draw[semithick] (91.85,37.12)
+    .. controls (97.84,38.35) and (103.82,39.57) .. (109.80,40.84) .. controls (115.68,42.08) and (121.54,43.37) .. (127.39,44.75)
+    .. controls (133.17,46.11) and (138.92,47.57) .. (144.64,49.17) .. controls (150.34,50.76) and (155.99,52.49) .. (161.59,54.40)
+    .. controls (167.23,56.33) and (172.81,58.44) .. (178.30,60.76) .. controls (183.92,63.13) and (189.44,65.72) .. (194.85,68.53)
+    .. controls (200.49,71.46) and (206.02,74.62) .. (211.34,78.08) .. controls (217.00,81.75) and (222.44,85.75) .. (227.88,89.75);
+  \coordinate (O) at (23.50,92.50); \coordinate (a) at (182.50,40.20); \coordinate (b) at (174.79,59.31);
+  \draw[semithick] (a) circle[x radius=12.3,y radius=3.3,rotate=-21.97];
+  \draw[semithick] (b) circle[x radius=12.3,y radius=3.3,rotate=-21.97];
+  \draw[axis] (O)--(a);
+  \draw[axis] (O)--(b);
+  \draw[thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (a)--(b);
+  \draw[vector,line width=1.2pt] (a)--(194.10,11.45);
+  \fill (O) circle[radius=1.8pt];
+  \node[left=3pt] at (O) {$O$};
+  \node[right=1pt] at (240.50,73.47) {$S$};
+  \node[right=1pt] at (227.88,89.75) {$S'$};
+  \node at (198.5,10) {$\vect{n}$};
+  \node at (199.5,35.5) {$da'$};
+  \node at (191.5,51.8) {$d(\vect{x}')$};
+  \node at (178,71) {$da''$};
+  \node at (101,62) {$\vect{x}'$};
+  \node[rotate=12.37] at (110.48,80.58) {$\vect{x}'-\vect{n}d(\vect{x}')$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt,font=\small,line cap=round]
+  \coordinate (C) at (81.5,59);
+  \draw[semithick] (17,8.5) -- (17,116.5) -- (169,116.5);
+  \draw[construction] (81.5,3) -- (81.5,116.5);
+  % the two tangents at r = r'
+  \draw[construction] (57.5,21.92) -- (108,99.94);
+  \draw[construction] (41,83.08) -- (133.5,28.08);
+  % r g_l: each branch leaves the cusp along its tangent
+  \draw[profile,line width=1.4pt,line join=round] (26.5,71) .. controls (43.5,74.06) and (70.5,65.54) .. (C)
+    .. controls (83.5,62.09) and (104.5,88.18) .. (153.5,97);
+  \node[below=2pt] at (81.5,116.5) {$r'$};
+  \node (r) at (141,124.5) {$r$};
+  \draw[semithick,-{Latex[length=1.8mm]}] (145,124.5) -- (165,124.5);
+  \node[rotate=90] at (10,75) {$rg_l(r, r')$};
+  \draw[semithick,-{Latex[length=1.8mm]}] (10,58) -- (10,38);
+\end{tikzpicture}

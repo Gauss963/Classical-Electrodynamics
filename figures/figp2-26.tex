@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1.25pt,y=1.25pt]
+  \def\Rc{35}\def\Be{62.65}\def\Tw{8.7}\def\Lu{117.4}\def\Lh{124}\def\Ro{56.8}\def\Ri{26.4}
+  % conductor: wedge walls of thickness \Tw and the rounded edge of radius a
+  \path[shaded region] (0:\Rc)--(\Lh,0)--(\Lh,-\Tw)--({-\Tw/tan(\Be/2)},-\Tw)
+    --($(\Be:\Lu)+({\Be+90}:\Tw)$)--(\Be:\Lu)--(\Be:\Rc) arc[start angle=\Be,end angle=0,radius=\Rc]--cycle;
+  \draw[thin,dash pattern=on 5pt off 2.6pt] (\Be:\Rc) arc[start angle=\Be,end angle=360,radius=\Rc];
+  \draw[thin,dash pattern=on 5pt off 2.6pt] (0,0)--(0:\Rc);
+  \draw[thin,dash pattern=on 5pt off 2.6pt] (0,0)--(\Be:\Rc);
+  \draw[line width=1.2pt] (\Be:\Lu)--(\Be:\Rc) arc[start angle=\Be,end angle=0,radius=\Rc]--(\Lh,0);
+  % radius a
+  \draw[thin,-{Latex[length=2mm]}] (0,0)--(160.8:\Rc) node[pos=.6,fill=white,inner sep=1.5pt,font=\small] {$a$};
+  % angle beta
+  \draw[thin,-{Latex[length=2mm]}] (42:\Ri) arc[start angle=42,end angle=\Be,radius=\Ri];
+  \draw[thin,-{Latex[length=2mm]}] (17:\Ri) arc[start angle=17,end angle=0,radius=\Ri];
+  \node[inner sep=1pt,font=\small] at (29.5:\Ri) {$\beta$};
+  % Phi = 0 on all three surfaces
+  \draw[thin,{Latex[length=2mm]}-{Latex[length=2mm]}] (\Be:\Ro) arc[start angle=\Be,end angle=0,radius=\Ro];
+  \draw[thin,-{Latex[length=2mm]}] (31:\Ro) to[bend left=9] (29.4:\Rc);
+  \node[anchor=west,font=\small,inner sep=2pt] at (50,32) {$\Phi = 0$};
+\end{tikzpicture}

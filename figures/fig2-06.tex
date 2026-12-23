@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small]
+% (a)
+\draw[thin] (20.5,46.4) -- (323,46.4) (171.9,3) -- (171.9,83) (153.8,63) -- (187,33);
+\draw[thin,dash pattern=on 6pt off 2.5pt] (32.8,46.4) -- (183.40,27.60);
+\draw[thin,dash pattern=on 6pt off 2.5pt] (216.64,32.50) -- (311,46.4);
+\draw[very thick,-{Latex[length=2.6mm]}] (183.40,27.60) -- (216.74,23.44);
+\draw[very thick,-{Latex[length=2.6mm]}] (183.40,27.60) -- (216.64,32.50);
+\draw[very thick,-{Latex[length=2.6mm]}] (183.40,27.60) -- (241,27.6) node[right=-1pt] {$E_0$};
+\fill (183.40,27.60) circle[radius=1.8pt] node[above=3pt] {$P$};
+\fill (32.8,46.4) circle[radius=1.8pt] (311,46.4) circle[radius=1.8pt];
+\node[above=2pt] at (30,46.4) {$+Q$};
+\node[below=2pt] at (32.8,46.4) {$z=-R$};
+\node[above=2pt] at (312.5,46.4) {$-Q$};
+\node[below=2pt] at (311,46.4) {$z=R$};
+\node at (176.6,52.3) {$0$};
+\node at (171.9,91) {\textbf{\textit{(a)}}};
+% (b)
+\begin{scope}[yshift=-125pt]
+\draw[thin] (20.5,60) -- (323,60);
+\draw[semithick] (171.40,60.00) circle[radius=26.7];
+\draw[very thick,-{Latex[length=2.6mm]},shorten >=1.5pt] (171.40,60.00) -- (233.70,14.20);
+\draw[very thick,-{Latex[length=2.6mm]}] (171.40,60.00) -- (179.56,85.42);
+\draw[thin,-{Straight Barb[length=1.8mm,width=1.5mm]}] (213.0,60) arc[start angle=0,end angle=-36.32,radius=41.6];
+\fill (233.70,14.20) circle[radius=1.8pt] node[right=2pt] {$P$};
+\fill (32.8,60) circle[radius=1.8pt] (311,60) circle[radius=1.8pt] (162.1,60) circle[radius=1.8pt] (180.70000000000002,60) circle[radius=1.8pt];
+\node[above=2pt] at (30,60) {$+Q$};
+\node[below=2pt] at (32.8,60) {$z=-R$};
+\node[above=2pt] at (312.5,60) {$-Q$};
+\node[below=2pt] at (311,60) {$z=R$};
+\node at (202.5,31.5) {$r$};
+\node at (217.5,48) {$\theta$};
+\node at (169.5,73.5) {$a$};
+\node at (158.6,50.6) {\normalsize$-\frac{aQ}{R}$};
+\node at (178,42.6) {\normalsize$\frac{aQ}{R}$};
+\draw[white,line width=2.4pt] (177.6,52.8) -- (179.2,56.6);
+\draw[thin,-{Straight Barb[length=1mm,width=.9mm]}] (177.2,51.8) -- (179.9,58.2);
+\draw[thin,-{Straight Barb[length=1.8mm,width=1.5mm]}] (139.5,74.5) .. controls (147,74.5) and (153,67) .. (161.0,61.2);
+\node[left=-2pt] at (139.5,73.9) {$z=-\dfrac{a^2}{R}$};
+\draw[thin,-{Straight Barb[length=1.8mm,width=1.5mm]}] (203.3,74.5) .. controls (195.8,74.5) and (189.8,67) .. (181.8,61.2);
+\node[right=-2pt] at (203.3,73.9) {$z=\dfrac{a^2}{R}$};
+\node at (171.4,98) {\textbf{\textit{(b)}}};
+\end{scope}
+\end{tikzpicture}%

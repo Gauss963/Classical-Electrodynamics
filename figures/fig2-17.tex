@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,every node/.style={font=\footnotesize,inner sep=1pt}]
+  \coordinate (n1) at (88,99.5);
+  \coordinate (n2) at (117.6,93.7);
+  \coordinate (n3) at (123.2,53.7);
+  \coordinate (n4) at (71.2,35.8);
+  \coordinate (n5) at (106.2,25);
+  \coordinate (n101) at (40.8,87.8);
+  \coordinate (n102) at (71,117.8);
+  \coordinate (n103) at (122.4,134.8);
+  \coordinate (n104) at (151.7,123.2);
+  \coordinate (n105) at (153.5,76.8);
+  \begin{scope}[line width=.6pt,line cap=round,line join=round]
+    % boundary
+    \draw (6.2,72)--(n101)--(n102)--(n103)--(n104)--(n105)--(170.4,54.3);
+    % interior sides
+    \draw (n101)--(n4) (n101)--(n3) (n101)--(n1) (n4)--(n5) (n4)--(n3) (n5)--(n3)
+      (n3)--(n1) (n3)--(n2) (n3)--(n105) (n1)--(n2) (n1)--(n102) (n1)--(n103)
+      (n2)--(n103) (n2)--(n104) (n2)--(n105);
+    % sides leading out of the picture
+    \draw (n101)--(35.5,60.8) (n4)--(47.3,30.2) (n5)--(100.5,7) (n5)--(124.4,31.3) (n3)--(142,48);
+  \end{scope}
+  \node at (86.6,93.6) {1};
+  \node at (114.2,89.6) {2};
+  \node at (125.6,48.4) {3};
+  \node at (70.6,30.9) {4};
+  \node at (109.6,21.6) {5};
+  \node at (35.8,93.2) {101};
+  \node at (67,123.4) {102};
+  \node at (122,140) {103};
+  \node at (157,128.4) {104};
+  \node at (161.3,79.8) {105};
+  \draw[-{Latex[length=2mm]},thin] (88,136.4)--($(n102)!.4825!(n103)$);
+  \node at (87,141.5) {Boundary};
+\end{tikzpicture}

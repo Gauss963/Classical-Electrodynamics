@@ -1,0 +1,20 @@
+% Figure 3.3: the vectors x and x' and the angle gamma between them. Origin at O, z up.
+\begin{tikzpicture}[x=1.35pt,y=1.35pt,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (Tp) at (37.8,67.8);
+  \coordinate (Fp) at (37.8,-28);
+  \coordinate (T) at (73.8,36.5);
+  \coordinate (F) at (73.8,-21.7);
+  \draw[thin] (O) -- (0,79.8) node[below left=-1pt and 1pt] {$z$};
+  \draw[thin] (O) -- (82,0) node[right] {$y$};
+  \draw[thin] (O) -- (-33.4,-24.7) node[below left=-2pt and 0pt] {$x$};
+  \draw[thin,dashed] (Tp) -- (Fp) -- (O);
+  \draw[thin,dashed] (T) -- (F) -- (O);
+  \draw[vector] (O) -- (Tp) node[above right=-1pt and -3pt] {$\vect{x}'$};
+  \draw[vector] (O) -- (T) node[above right=-2pt and -1pt] {$\vect{x}$};
+  \node at (15,38) {$r'$};
+  \node at (49,18.5) {$r$};
+  % ends of the arc lie on the two vectors at equal distance from O in space
+  \draw[thin,{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] ($(O)!0.33!(Tp)$) to[bend left=13] ($(O)!0.355!(T)$);
+  \node at (22.6,23.4) {$\gamma$};
+\end{tikzpicture}%

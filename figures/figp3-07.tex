@@ -1,0 +1,23 @@
+% Problem 3.7: charges q, -2q, q on the z axis inside a grounded sphere of radius b.
+\begin{tikzpicture}[x=1.15pt,y=1.15pt,font=\small]
+  \def\R{57.4}\def\aa{24.3}
+  \coordinate (O) at (0,0);
+  % axes (plain lines, as printed)
+  \draw[line width=.7pt] (0,-83) -- (0,89) node[above,inner sep=2pt] {$z$};
+  \draw[line width=.7pt] (O) -- (207.4:79) node[left,inner sep=2pt] {$x$};
+  \draw[line width=.7pt] (O) -- (-17.4:84.5) node[right,inner sep=2pt] {$y$};
+  % grounded sphere
+  \draw[profile] (O) circle[radius=\R];
+  \draw[thin,-{Latex[length=2mm]}] (O) -- (147.2:\R);
+  \node at (-39.2,18.6) {$b$};
+  % charges
+  \fill (0,\aa) circle[radius=1.9pt] (O) circle[radius=2.3pt] (0,-\aa) circle[radius=1.9pt];
+  \node[right] at (1.5,\aa) {$q$};
+  \node[right] at (1.5,-\aa) {$q$};
+  \node[right] at (.8,4.6) {$-2q$};
+  \node[left,inner sep=3pt] at (0,.55*\aa) {$a$};
+  \node[left,inner sep=3pt] at (0,-.55*\aa) {$a$};
+  % label of the sphere
+  \node (P) at (63.5,29.5) {$\Phi=0$};
+  \draw[thin,-{Latex[length=2mm]}] (63.2,24.5) to[bend left=20] (12.5:\R);
+\end{tikzpicture}

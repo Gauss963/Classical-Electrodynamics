@@ -1,0 +1,11 @@
+% Figure 3.13: grounded conducting plane with a circular hole
+\begin{tikzpicture}[x=1.2pt,y=-1.2pt,line cap=round]
+  \fill[Shade] (92,76) -- (293,76) -- (219,165) -- (10.5,165) -- cycle;
+  \filldraw[fill=white,line width=.8pt] (155,119.8) ellipse[x radius=55.4pt,y radius=16pt];
+  \draw[semithick] (155,119.8) -- (155,18.5) node[above] {$z$};
+  \draw[semithick] (155,119.8) -- (256.6,119.8) node[right=2pt] {$y$};
+  \draw[semithick] (155,119.8) -- (117,165) node[below left=-1pt] {$x$};
+  \draw[vector] (220,34.5) node[above] {$E_0$} -- (220,64.5);
+  \draw[vector,line cap=butt,dash pattern=on 6pt off 2.6pt] (220,178.5) -- (220,207.5);
+  \node[below] at (220,207.5) {$E_1$};
+\end{tikzpicture}%

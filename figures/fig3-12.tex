@@ -1,0 +1,13 @@
+% Figure 3.12: uniform line charge inside a grounded sphere
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,line cap=round]
+  \draw[profile] (89.3,83.6) circle[radius=67.86pt];
+  \draw[line width=1.9pt,line cap=butt] (89.3,31.40) -- (89.3,135.80);
+  \draw[thin] (89.3,83.6) -- (89.3,11.2) node[right=1pt,yshift=-3pt] {$z$};
+  \draw[thin] (89.3,83.6) -- (171.5,83.6) node[right] {$y$};
+  \draw[thin] (89.3,83.6) -- (26.5,126.5) node[below left=-2pt] {$x$};
+  \draw[semithick,-{Latex[length=2mm]}] (89.3,83.6) -- (137.207,62.869);
+  \node at (120.5,76.3) {$b$};
+  \draw[semithick,-{Latex[length=2mm]}] (130,34.8) .. controls (120,34.2) and (106,41.5) .. (90.1,48.2);
+  \node[font=\small\sffamily,align=center,inner sep=0pt] at (145,35.5) {Linear\\[-2pt]density};
+  \node[inner sep=0pt] at (145.5,51.8) {\small$\dfrac{Q}{2b}$};
+\end{tikzpicture}%

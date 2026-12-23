@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt]
+  % Origin O, field point P and the two charges, measured from the scan.
+  \coordinate (O) at (50,86.5);
+  \coordinate (P) at (83.3,13.5);
+  \coordinate (A) at (19.5,50.5);
+  \coordinate (B) at (93.5,74);
+  \draw[vector,shorten >=3.5pt] (O) -- (P);
+  \draw[vector,shorten >=1.9pt] (O) -- (A);
+  \draw[vector,shorten >=1.9pt] (O) -- (B);
+  \fill (P) circle[radius=1.2pt];
+  \fill (A) circle[radius=1.9pt] (B) circle[radius=1.9pt];
+  \node[right=3.5pt,inner sep=1pt] at (P) {$P$};
+  \node[left=2.5pt,inner sep=1pt] at (A) {$q_1$};
+  \node[right=2.5pt,inner sep=1pt] at (B) {$q_2$};
+  \node[below=2pt,inner sep=1pt] at (O) {$O$};
+  \node at (61.5,40) {$\vect{x}$};
+  \node at (30.5,77) {$\vect{x}_1$};
+  \node at (75,86.5) {$\vect{x}_2$};
+\end{tikzpicture}

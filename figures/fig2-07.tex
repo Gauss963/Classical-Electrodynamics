@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1.2pt,y=-1.2pt,font=\small]
+\coordinate (O) at (89.00,123.60);
+\draw[thin] (O) -- (89,13) (O) -- (234,123.6) (O) -- (20.50,208.00);
+\draw[semithick] (O) circle[radius=50];
+\begin{scope}[thin,dash pattern=on 6pt off 3pt]
+\draw (126.90,53.60) -- (126.90,193.00); \draw (O) -- (126.90,193.00);
+\draw (200.30,68.30) -- (200.30,161.30); \draw (O) -- (200.30,161.30);
+\end{scope}
+\draw[thin,dash pattern=on 6pt off 3pt,-{Straight Barb[length=2mm,width=1.6mm]}] (O) -- (39.05,121.42);
+\draw[very thick,-{Latex[length=2.6mm]},shorten >=1pt] (O) -- (126.90,53.60);
+\draw[very thick,-{Latex[length=2.6mm]},shorten >=1pt] (O) -- (200.30,68.30);
+\fill (126.90,53.60) circle[radius=1.6pt] node[right=2pt] {$P'$} (200.30,68.30) circle[radius=1.6pt] node[right=2pt,yshift=1pt] {$P$};
+\begin{scope}[thin,-{Straight Barb[length=1.7mm,width=1.4mm]}]
+\draw (89.00,101.60) arc[start angle=-90,end angle=-61.57,radius=22];
+\draw (89.00,111.00) arc[start angle=-90,end angle=-26.42,radius=12.6];
+\draw[{Straight Barb[length=1.7mm,width=1.4mm]}-{Straight Barb[length=1.7mm,width=1.4mm]}] (103.66,96.52) arc[start angle=-61.57,end angle=-26.42,radius=30.8];
+\draw (80.03,134.66) .. controls (88.5,136.2) and (97.5,134.8) .. (106.81,129.63);
+\draw (68.83,148.46) .. controls (80,150.2) and (91,150) .. (101.96,147.33);
+\end{scope}
+\node at (84.5,14.5) {$z$};
+\node at (232.5,128.8) {$y$};
+\node at (26.5,208.5) {$x$};
+\node at (111.5,68) {$\vect{x}'$};
+\node at (171.5,74.5) {$\vect{x}$};
+\node at (57,117.3) {$a$};
+\node at (94.7,96) {$\theta'$};
+\node at (103.4,109.4) {$\theta$};
+\node at (115,98) {$\gamma$};
+\node at (88.6,141) {$\phi$};
+\node at (87,155.3) {$\phi'$};
+\end{tikzpicture}%

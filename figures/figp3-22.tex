@@ -1,0 +1,14 @@
+% Problem 3.22: wedge of opening angle beta bounded by the arc rho = a.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small]
+  \def\R{116.8}\def\B{26}
+  \coordinate (O) at (0,0);
+  \draw[profile,line join=round] (O) -- (\R,0) arc[start angle=0,end angle=\B,radius=\R] -- cycle;
+  % dimension a, parallel to the upper side
+  \begin{scope}[rotate=\B]
+    \draw[thin] (0,1.2) -- (0,12.8) (\R,1.2) -- (\R,12.8);
+    \draw[thin,{Latex[length=2mm]}-{Latex[length=2mm]}] (0,10.8) -- node[fill=white,inner xsep=5pt,inner ysep=2pt] {$a$} (\R,10.8);
+  \end{scope}
+  % angle beta
+  \draw[angle arc,{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (47.5,0) arc[start angle=0,end angle=\B,radius=47.5];
+  \node at (13.5:54) {$\beta$};
+\end{tikzpicture}

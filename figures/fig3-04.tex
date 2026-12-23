@@ -1,0 +1,31 @@
+% Figure 3.4: ring of charge of radius a centred at z = b. Origin at O, z up.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,53.9);
+  \coordinate (A) at (-40,53.9);
+  \coordinate (P) at (0,104.6);
+  \draw[thin] (O) -- (0,119) node[below right=-2pt and 1pt] {$z$};
+  \draw[thin] (O) -- (80.2,0) node[right] {$y$};
+  \draw[thin] (O) -- (-29,-28.4) node[below left=-2pt and 0pt] {$x$};
+  \draw[line width=.8pt] (C) ellipse [x radius=40,y radius=14];
+  \draw[thin,dashed] (A) -- (40,53.9);
+  % diameter parallel to the x axis, ends on the ellipse
+  \draw[thin,dashed] (-13.46,40.72) -- (13.46,67.08);
+  \draw[thin,dashed] (P) -- (A) -- (O);
+  \fill (P) circle[radius=1.6pt];
+  \node[left] at (P) {$z=r$};
+  \node[right=1pt] at (P) {$P$};
+  \node[left] at (A) {$A$};
+  % a
+  \node (a) at (-19.4,57.3) {$a$};
+  \draw[axis] (-23,56.6) -- (-39.2,56.6);
+  \draw[axis] (-15.8,56.6) -- (0,56.6);
+  % b
+  \node at (4.9,24.5) {$b$};
+  \draw[axis] (4.9,30) -- (4.9,53.9);
+  \draw[axis] (4.9,19) -- (4.9,0);
+  % alpha: tan(alpha) = a/b, alpha = 36.58 deg
+  \draw[thin,-{Latex[length=1.6mm]}] (90:20.6) arc[start angle=90,end angle=126.58,radius=20.6];
+  \node at (-6.6,24) {$\alpha$};
+  \node at (-22.8,22.5) {$c$};
+\end{tikzpicture}%

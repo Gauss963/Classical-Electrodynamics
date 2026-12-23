@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (46.5,-54);
+  \coordinate (F) at (46.5,23.5);
+  \coordinate (Z) at (0,-77.5);
+  % projection of P on the xy plane
+  \draw[construction] (P) -- (F) -- (O);
+  % axes
+  \draw[thin] (O) -- (0,-92) node[left=1pt] {$z$};
+  \draw[thin] (O) -- (95.5,0) node[right=1pt] {$y$};
+  \draw[thin] (O) -- (-39,30) node[below left=-2pt] {$x$};
+  % dimensions
+  \draw[thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (-8,-77.5) -- node[fill=white,inner sep=1.5pt] {$z$} (-8,0);
+  \draw[thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (0,-82.5) -- (46.5,-59);
+  \node[fill=white,inner sep=1pt] at (25.6,-69.6) {$\rho$};
+  % projection of P on the z axis
+  \draw[construction] (Z) -- (P);
+  % azimuth: circle in the xy plane, seen as an ellipse about O
+  \draw[angle arc,-{Latex[length=1.6mm]}] plot[domain=123.02:45.31,samples=40] ({15*cos(\x)},{7.5*sin(\x)});
+  \node at (1,13) {$\phi$};
+  \draw[vector] (O) -- node[above left=-1pt] {$\vect{x}$} (P);
+  \node[right=1pt] at (P) {$P$};
+\end{tikzpicture}

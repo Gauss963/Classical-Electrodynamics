@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,
+  arr/.style={line width=.6pt,-{Latex[length=2mm,width=1.3mm]}}]
+  \def\bet{69}\def\ph{18.8}
+  \coordinate (O) at (0,0);
+  \coordinate (E) at ({125*cot(\bet)},125);
+  \fill[Shade] (O) -- (E) -- (-14,125) -- (-14,-11.5) -- (179,-11.5) -- (179,0) -- cycle;
+  \draw[line width=.8pt] (0,125) -- (O) -- (179,0);
+  \draw[line width=.8pt] (O) -- (E);
+  % beta: one arc of radius 26.7, broken at the label
+  \draw[arr] (46:26.7) arc[start angle=46,end angle=\bet,radius=26.7];
+  \draw[arr] (25:26.7) arc[start angle=25,end angle=0,radius=26.7];
+  \node[inner sep=1pt] at (36:26.7) {$\beta$};
+  % phi: radius 46.7
+  \draw[line width=.6pt] (0:46.7) arc[start angle=0,end angle=2.4,radius=46.7];
+  \draw[arr] (12.2:46.7) arc[start angle=12.2,end angle=\ph,radius=46.7];
+  \node[inner sep=.5pt] at (7.4:46.7) {$\phi$};
+  % position vector
+  \draw[line width=.8pt,-{Latex[length=2.4mm,width=1.5mm]}] (O) -- (\ph:131.3);
+  \fill (\ph:132.6) circle[radius=1.9pt] node[right,inner sep=4pt] {$P$};
+  \node[inner sep=1pt] at ($(\ph:85)+({\ph-90}:6)$) {$\rho$};
+  \node[above,inner sep=3pt] at (0,125) {$y$};
+  \node[right,inner sep=4pt] at (179,0) {$x$};
+  \node[inner sep=1pt] at (-4.8,-1.5) {$0$};
+\end{tikzpicture}

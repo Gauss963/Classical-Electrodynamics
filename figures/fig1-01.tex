@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small,line cap=round,line join=round]
+  \coordinate (q) at (25.00,41.00); \coordinate (P) at (137.50,21.00); \coordinate (O) at (56.50,73.00);
+  \draw[thin,dash pattern=on 6pt off 4pt] (q)--(P);
+  \draw[vector,shorten >=1.6pt] (O)--(P);
+  \draw[vector,shorten >=1.6pt] (O)--(q);
+  \draw[vector] (P)--(193.62,11.02);% E lies along the line from q_1 through P
+  \foreach \p in {q,P,O} \fill (\p) circle[radius=1.8pt];
+  \node[left=3pt] at (q) {$q_1$};
+  \node[above=3pt,xshift=2pt] at (P) {$P$};
+  \node[below right=0pt and 0pt] at (O) {$O$};
+  \node at (35,63) {$\vect{x}_1$};
+  \node at (106,49) {$\vect{x}$};
+  \node at (182,19.5) {$\vect{E}$};
+\end{tikzpicture}

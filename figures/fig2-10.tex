@@ -1,0 +1,27 @@
+% Unit: scan points; a = 172.5, so the dashed lines lie at exactly 0.1a and 0.5a.
+\begin{tikzpicture}[x=1.2pt,y=1.2pt,
+  ptr/.style={line width=.6pt,-{Latex[length=2mm,width=1.3mm]}}]
+  \def\aa{172.5}
+  \fill[Shade] (-30.5,235) -- (0,235) -- (0,0) -- (\aa,0) -- (\aa,235) -- (\aa+30.5,235)
+    -- (\aa+30.5,-26.5) -- (-30.5,-26.5) -- cycle;
+  \draw[line width=.8pt] (0,212) -- (0,0) -- (\aa+30.5,0);
+  \draw[line width=.8pt] (\aa,212) -- (\aa,0);
+  \draw[line width=.8pt,dash pattern=on 7pt off 3pt] (0,212) ++(0,2.5) -- (0,235);
+  \draw[line width=.8pt,dash pattern=on 7pt off 3pt] (\aa,212) ++(0,2.5) -- (\aa,235);
+  \draw[line width=.6pt,dash pattern=on 6pt off 3pt] (0,.5*\aa) -- (\aa,.5*\aa);
+  \draw[line width=.6pt,dash pattern=on 6pt off 3pt] (0,.1*\aa) -- (\aa,.1*\aa);
+  \node[above,inner sep=2pt] at (.5*\aa,.5*\aa) {$y/a=0.5$};
+  \node[above,inner sep=2pt] at (.5*\aa,.1*\aa) {$y/a=0.1$};
+  \node[inner sep=1pt] (V) at (.5*\aa,7.6) {$\Phi=V$};
+  \draw[ptr] (V.east) ++(1.5,0) to[out=-3,in=156,looseness=.8] (117,0);
+  \node[inner sep=1pt] (T) at (.5*\aa,222.5) {$\Phi=0$};
+  \draw[ptr] (.5*\aa,229) -- (.5*\aa,242);
+  \node[inner sep=1pt] (L) at (30.5,167) {$\Phi=0$};
+  \draw[ptr] (L.west) ++(-1,0) to[out=180,in=48,looseness=.75] (0,153.5);
+  \node[inner sep=1pt] (R) at (\aa-30.5,167) {$\Phi=0$};
+  \draw[ptr] (R.east) ++(1,0) to[out=0,in=132,looseness=.75] (\aa,153.5);
+  \node[above,inner sep=2pt] at (0,236) {$y$};
+  \node[right,inner sep=3pt] at (\aa+30.5,0) {$x$};
+  \node[below,inner sep=3pt] at (0,0) {$0$};
+  \node[below,inner sep=3.5pt] at (\aa,0) {$a$};
+\end{tikzpicture}

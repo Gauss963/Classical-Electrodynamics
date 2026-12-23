@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt,font=\small,line cap=round,line join=round]
+  \tikzset{cone/.style={thin,dash pattern=on 7pt off 3.5pt}}
+  \draw[semithick] (65.00,12.00)
+    .. controls (69.04,12.66) and (73.08,13.32) .. (77.00,14.40) .. controls (81.45,15.63) and (85.76,17.40) .. (90.00,19.30)
+    .. controls (94.45,21.29) and (98.82,23.42) .. (103.00,25.90) .. controls (107.95,28.83) and (112.63,32.25) .. (117.00,36.00)
+    .. controls (120.63,39.12) and (124.05,42.48) .. (127.50,45.80) .. controls (131.02,49.18) and (134.57,52.52) .. (138.00,56.00)
+    .. controls (141.90,59.95) and (145.65,64.08) .. (149.00,68.50) .. controls (153.91,74.98) and (157.96,82.09) .. (162.00,89.20);
+  \coordinate (P) at (22.50,80.50); \coordinate (C) at (127.50,45.80);
+  \draw[semithick] (C) circle[x radius=14.5,y radius=4.5,rotate=-43.89];
+  \draw[cone] (P)--(117.49,35.44);
+  \draw[cone] (P)--(137.08,56.30);
+  \draw[cone] (P)--(160.00,35.06);
+  \draw[thin] (45.00,72.85) circle[x radius=2,y radius=2.87];
+  \draw[vector,line width=1.2pt] (C)--(147.95,24.54);
+  \draw[thin] ([shift={(127.50,45.80)}]-46.11:14.00) arc[start angle=-46.11,end angle=-18.29,radius=14.00];
+  \draw[semithick,-{Latex[length=1.6mm]}] (48.3,57.2) .. controls (52,58.5) and (50.5,64) .. (46.4,70.4);
+  \draw[semithick,-{Latex[length=1.6mm]}] (100,80.5) .. controls (104.5,78.5) and (103.8,69) .. (102.50,54.06);
+  \fill (P) circle[radius=1.8pt];
+  \node[left=3pt] at (P) {$P$};
+  \node[left=1pt] at (65,12) {$S$};
+  \node at (152,21) {$\vect{n}$};
+  \node at ([shift={(C)}]-32.20:19.50) {$\theta$};
+  \node at (147,52.3) {$da'$};
+  \node[left=0pt] at (48.3,57.5) {$d\Omega$};
+  \node[left=1pt] at (100,81) {$|\vect{x}-\vect{x}'|$};
+\end{tikzpicture}

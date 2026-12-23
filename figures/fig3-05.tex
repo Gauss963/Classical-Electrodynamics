@@ -1,0 +1,20 @@
+% Figure 3.5: conical conducting surface theta = beta. Apex at the origin, z up.
+% beta = 31.29 deg (tan = 0.6077); the dashed ellipse is tangent to the generators:
+% a^2 = tan^2(beta) (H^2 - b^2) with H = 75.9, b = 16.1.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (39.8,122.3);
+  \fill[black!28] (-92,151.4) -- (O) -- (92,151.4) -- (99.43,146.88) -- (0,-16.75) -- (-99.43,146.88) -- cycle;
+  \draw[line width=.7pt] (-92,151.4) -- (O) -- (92,151.4);
+  \draw[thin] (O) -- (0,166.4) node[above] {$z$};
+  \draw[thin,dash pattern=on 5pt off 2.5pt] (0,75.9) ellipse [x radius=45.08,y radius=16.1];
+  \draw[line width=1.2pt,-{Latex[length=2.4mm]},shorten >=1.8pt] (O) -- (P);
+  \fill (P) circle[radius=1.8pt];
+  \node[above right=1pt and -3pt] at (P) {$P$};
+  \node at (37,101) {$r$};
+  % theta = 18.03 deg, radius 75.9; beta arc radius 39.3
+  \draw[axis] (90:75.9) arc[start angle=90,end angle=71.97,radius=75.9];
+  \node[fill=white,inner sep=1pt] at (81.9:75.9) {$\theta$};
+  \draw[axis] (90:39.3) arc[start angle=90,end angle=121.29,radius=39.3];
+  \node[fill=white,inner sep=1pt] at (104.5:39.3) {$\beta$};
+\end{tikzpicture}%

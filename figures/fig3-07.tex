@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (Xp) at (32,-58);
+  \coordinate (X) at (76,-40);
+  \coordinate (Fp) at (32,33);
+  \coordinate (F) at (76,20.5);
+  % projections on the xy plane
+  \draw[construction] (Xp) -- (Fp) -- (O);
+  \draw[construction] (X) -- (F) -- (O);
+  % axes
+  \draw[thin] (O) -- (0,-77) node[left=1pt] {$z$};
+  \draw[thin] (O) -- (100,0) node[right=1pt] {$y$};
+  \draw[thin] (O) -- (-38,33) node[below left=-2pt] {$x$};
+  % polar angles: circles about O
+  \draw[angle arc,-{Latex[length=1.6mm]}] plot[domain=90:27.76,samples=40] ({12*cos(\x)},{-12*sin(\x)});
+  \draw[angle arc,-{Latex[length=1.6mm]}] plot[domain=90:61.11,samples=30] ({31*cos(\x)},{-31*sin(\x)});
+  \draw[angle arc,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}]
+    ($(O)!0.5625!(Xp)$) .. controls (28,-32.6) and (38,-29.5) .. ($(O)!0.5822!(X)$);
+  % azimuths: circles in the xy plane, seen as ellipses about O
+  \draw[angle arc,-{Latex[length=1.6mm]}] plot[domain=119.93:28.35,samples=40] ({13.8*cos(\x)},{6.9*sin(\x)});
+  \draw[angle arc,-{Latex[length=1.6mm]}] plot[domain=119.93:64.13,samples=40] ({36*cos(\x)},{18*sin(\x)});
+  % vectors
+  \draw[vector] (O) -- (Xp) node[above=1pt,xshift=2pt] {$\vect{x}'$};
+  \draw[vector] (O) -- (X) node[above right=-1pt] {$\vect{x}$};
+  \node at (3.6,-16.3) {$\theta$};
+  \node at (7.8,-36) {$\theta'$};
+  \node at (37,-35.4) {$\gamma$};
+  \node at (-.6,12.1) {$\phi$};
+  \node at (.6,23.6) {$\phi'$};
+\end{tikzpicture}
