@@ -1,0 +1,1834 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 10: Scattering and Diffraction (book pages 456--513, source PDF 481--538)
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 10: Scattering and Diffraction (book pages 456--, source PDF 481--)
+% Source PDF 481
+\chapter{Scattering and Diffraction}
+\origpage{456}%
+The closely related topics of scattering and diffraction are important in many branches of physics. Approaches differ depending on the relative length scales involved---the wavelength of the waves on the one hand, and the size of the target (scatterer or diffractor) on the other. When the wavelength of the radiation is large compared to the dimensions of the target, a simple description in terms of lowest order induced multipoles is appropriate. When the wavelength and size are comparable, a more systematic treatment with multipole fields is required. In the limit of very small wavelength compared to the size of the target, semigeometric methods can be utilized to obtain the departures from geometrical optics. We begin with the long-wavelength limit of electromagnetic scattering, with some simple examples. Then we develop a perturbation approach to scattering by a medium with small variations in its dielectric properties in order to discuss Rayleigh scattering, the blue sky, and critical opalescence. To introduce the more systematic approach with multipole fields, we first present the multipole expansion of an electromagnetic plane wave and then apply it to the scattering by a conducting sphere.
+
+Diffraction is treated next, first the scalar Huygens--Kirchhoff theory, then a vector generalization that leads naturally to a discussion of Babinet's principle of complementary screens. These tools are applied to diffraction by a circular aperture, with connection to the low-order effective multipoles of Section 9.5 in the long-wavelength limit. Scattering at very short wavelengths and the important optical theorem complete the chapter.
+
+\section{Scattering at Long Wavelengths}
+
+\subsection*{A. Scattering by Dipoles Induced in Small Scatterers}
+
+The scattering of electromagnetic waves by systems whose individual dimensions are small compared with a wavelength is a common and important occurrence. In such interactions it is convenient to think of the incident (radiation) fields as inducing electric and magnetic multipoles that oscillate in definite phase relationship with the incident wave and radiate energy in directions other than the direction of incidence. The exact form of the angular distribution of radiated energy is governed by the \emph{coherent superposition} of multipoles induced by the incident fields and in general depends on the state of polarization of the incident wave. If the wavelength of the radiation is long compared to the size of the scatterer, only the lowest multipoles, usually electric and magnetic dipoles, are important. Furthermore, in these circumstances the induced dipoles can be calculated from static or quasi-static boundary-value problems, just as for the small apertures of the preceding chapter (Section 9.5).
+
+% Source PDF 482
+\origpage{457}%
+The customary basic situation is for a plane monochromatic wave to be incident on a scatterer. For simplicity the surrounding medium is taken to have $\mu_r=\epsilon_r=1$. If the incident direction is defined by the unit vector $\vect{n}_0$, and the incident polarization vector is $\bvec{\epsilon}_0$, the incident fields are
+\begin{equation}
+\begin{aligned}
+\vect{E}_{\text{inc}}&=\bvec{\epsilon}_0E_0e^{ik\vect{n}_0\cdot\vect{x}}\\
+\vect{H}_{\text{inc}}&=\vect{n}_0\times\vect{E}_{\text{inc}}/Z_0
+\end{aligned}
+\tag{10.1}
+\end{equation}
+where $k=\omega/c$ and a time-dependence $e^{-i\omega t}$ is understood. These fields induce dipole moments $\vect{p}$ and $\vect{m}$ in the small scatterer and these dipoles radiate energy in all directions, as described earlier (Sections 9.2, 9.3). Far away from the scatterer, the scattered (radiated) fields are found from (9.19) and (9.36) to be
+\begin{equation}
+\begin{aligned}
+\vect{E}_{\text{sc}}&=\frac{1}{4\pi\epsilon_0}\,k^2\,\frac{e^{ikr}}{r}\,[(\vect{n}\times\vect{p})\times\vect{n}-\vect{n}\times\vect{m}/c]\\[.5ex]
+\vect{H}_{\text{sc}}&=\vect{n}\times\vect{E}_{\text{sc}}/Z_0
+\end{aligned}
+\tag{10.2}
+\end{equation}
+where $\vect{n}$ is a unit vector in the direction of observation and $r$ is the distance away from scatterer. The power radiated in the direction $\vect{n}$ with polarization $\bvec{\epsilon}$, per unit solid angle, per unit incident flux (power per unit area) in the direction $\vect{n}_0$ with polarization $\bvec{\epsilon}_0$, is a quantity with dimensions of area per unit solid angle. It is called the \emph{differential scattering cross section}\fn{In the engineering literature the term \emph{bistatic cross section} is used for $4\pi\,(d\sigma/d\Omega)$.}:
+\begin{equation}
+\frac{d\sigma}{d\Omega}\,(\vect{n},\bvec{\epsilon};\vect{n}_0,\bvec{\epsilon}_0)=\frac{r^2\,\dfrac{1}{2Z_0}\,|\bvec{\epsilon}^*\cdot\vect{E}_{\text{sc}}|^2\rule[-2.4ex]{0pt}{0pt}}{\rule{0pt}{4.2ex}\dfrac{1}{2Z_0}\,|\bvec{\epsilon}_0^*\cdot\vect{E}_{\text{inc}}|^2}
+\tag{10.3}
+\end{equation}
+The complex conjugation of the polarization vectors in (10.3) is important for the correct handling of circular polarization, as mentioned in Section 7.2. With (10.2) and (10.1), the differential cross section can be written
+\begin{equation}
+\frac{d\sigma}{d\Omega}\,(\vect{n},\bvec{\epsilon};\vect{n}_0,\bvec{\epsilon}_0)=\frac{k^4}{(4\pi\epsilon_0E_0)^2}\,|\bvec{\epsilon}^*\cdot\vect{p}+(\vect{n}\times\bvec{\epsilon}^*)\cdot\vect{m}/c|^2
+\tag{10.4}
+\end{equation}
+The dependence of the cross section on $\vect{n}_0$ and $\bvec{\epsilon}_0$ is implicitly contained in the dipole moments $\vect{p}$ and $\vect{m}$. The variation of the differential (and total) scattering cross section with wave number as $k^4$ (or in wavelength as $\lambda^{-4}$) is an almost universal characteristic of the scattering of long-wavelength radiation by any finite system. This dependence on frequency is known as \emph{Rayleigh's law}. Only if both static dipole moments vanish does the scattering fail to obey Rayleigh's law; the scattering is then via quadrupole or higher multipoles (or frequency-dependent dipole moments) and varies as $\omega^6$ or higher. Sometimes the dipole scattering is known as \emph{Rayleigh} scattering, but this term is usually reserved for the \emph{incoherent} scattering by a collection of dipole scatterers.
+
+\subsection*{B. Scattering by a Small Dielectric Sphere}
+
+As a first, very simple example of dipole scattering we consider a small dielectric sphere of radius $a$ with $\mu_r=1$ and a uniform isotropic dielectric constant
+% Source PDF 483
+\origpage{458}%
+$\epsilon_r(\omega)$. From Section 4.4, in particular (4.56), the electric dipole moment is found to be
+\begin{equation}
+\vect{p}=4\pi\epsilon_0\left(\frac{\epsilon_r-1}{\epsilon_r+2}\right)a^3\vect{E}_{\text{inc}}
+\tag{10.5}
+\end{equation}
+There is no magnetic dipole moment. The differential scattering cross section is
+\begin{equation}
+\frac{d\sigma}{d\Omega}=k^4a^6\left|\frac{\epsilon_r-1}{\epsilon_r+2}\right|^2|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2
+\tag{10.6}
+\end{equation}
+The polarization dependence is typical of purely electric dipole scattering. The scattered radiation is linearly polarized in the plane defined by the dipole moment direction ($\bvec{\epsilon}_0$) and the unit vector $\vect{n}$.
+
+Typically the incident radiation is unpolarized. It is then of interest to ask for the angular distribution of scattered radiation of a definite state of linear polarization. The cross section (10.6) is averaged over initial polarization $\bvec{\epsilon}_0$ for a fixed choice of $\bvec{\epsilon}$. Figure 10.1 shows a possible set of polarization vectors. The scattering plane is defined by the vectors $\vect{n}_0$ and $\vect{n}$. The polarization vectors $\bvec{\epsilon}_0^{(1)}$ and $\bvec{\epsilon}^{(1)}$ are in this plane, while $\bvec{\epsilon}_0^{(2)}=\bvec{\epsilon}^{(2)}$ is perpendicular to it. The differential cross sections for scattering with polarizations $\bvec{\epsilon}^{(1)}$ and $\bvec{\epsilon}^{(2)}$, averaged over initial polarizations, are easily shown to be
+\begin{equation}
+\begin{aligned}
+\frac{d\sigma_\parallel}{d\Omega}&=\frac{k^4a^6}{2}\left|\frac{\epsilon_r-1}{\epsilon_r+2}\right|^2\cos^2\theta\\[1ex]
+\frac{d\sigma_\perp}{d\Omega}&=\frac{k^4a^6}{2}\left|\frac{\epsilon_r-1}{\epsilon_r+2}\right|^2
+\end{aligned}
+\tag{10.7}
+\end{equation}
+where the subscripts $\parallel$ and $\perp$ indicate polarization parallel to and perpendicular to the scattering plane, respectively. The \emph{polarization} $\Pi(\theta)$ of the scattered radiation is defined by
+\begin{equation}
+\Pi(\theta)=\frac{\dfrac{d\sigma_\perp}{d\Omega}-\dfrac{d\sigma_\parallel}{d\Omega}\rule[-2.4ex]{0pt}{0pt}}{\rule{0pt}{4.2ex}\dfrac{d\sigma_\perp}{d\Omega}+\dfrac{d\sigma_\parallel}{d\Omega}}
+\tag{10.8}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-01}
+  \figcaption{10.1}{Polarization and propagation vectors for the incident and scattered radiation.}
+\end{figure}
+
+% Source PDF 484
+\origpage{459}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-02}
+  \figcaption{10.2}{Differential scattering cross section (10.10) and the polarization of scattered radiation (10.9) for a small dielectric sphere (dipole approximation).}
+\end{figure}
+
+\noindent From (10.7) we find for the (electric dipole) scattering by a small dielectric sphere,
+\begin{equation}
+\Pi(\theta)=\frac{\sin^2\theta}{1+\cos^2\theta}
+\tag{10.9}
+\end{equation}
+The differential cross section, summed over scattered polarization, is
+\begin{equation}
+\frac{d\sigma}{d\Omega}=k^4a^6\left|\frac{\epsilon_r-1}{\epsilon_r+2}\right|^2\tfrac{1}{2}(1+\cos^2\theta)
+\tag{10.10}
+\end{equation}
+and the \emph{total scattering cross section} is
+\begin{equation}
+\sigma=\int\frac{d\sigma}{d\Omega}\,d\Omega=\frac{8\pi}{3}\,k^4a^6\left|\frac{\epsilon_r-1}{\epsilon_r+2}\right|^2
+\tag{10.11}
+\end{equation}
+The differential cross section (10.10) and the polarization of the scattered radiation (10.9) are shown as functions of $\cos\theta$ in Fig.~10.2. The polarization $\Pi(\theta)$ has its maximum at $\theta=\pi/2$. At this angle the scattered radiation is 100\% linearly polarized perpendicular to the scattering plane, and for an appreciable range of angles on either side of $\theta=\pi/2$ is quite significantly polarized. The polarization characteristics of the blue sky are an illustration of this phenomenon, and are, in fact, the motivation that led Rayleigh first to consider the problem. The reader can verify the general behavior on a sunny day with a sheet of linear polarizer or suitable sunglasses.
+
+\subsection*{C. Scattering by a Small Perfectly Conducting Sphere}
+
+An example with interesting aspects involving coherence between different multipoles is the scattering by a small perfectly conducting sphere of radius $a$. The electric dipole moment of such a sphere was shown in Section 2.5 to be
+\begin{equation}
+\vect{p}=4\pi\epsilon_0a^3\vect{E}_{\text{inc}}
+\tag{10.12}
+\end{equation}
+% Source PDF 485
+\origpage{460}%
+The sphere also possesses a magnetic dipole moment. For a perfectly conducting sphere the boundary condition on the magnetic field is that the normal component of $\vect{B}$ vanishes at $r=a$. Either by analogy with the dielectric sphere in a uniform electric field (Section 4.4) with $\epsilon=0$, or from the magnetically permeable sphere (Section 5.11) with $\mu=0$, or by a simple direct calculation, it is found that the magnetic moment of the small sphere is
+\begin{equation}
+\vect{m}=-2\pi a^3\vect{H}_{\text{inc}}
+\tag{10.13}
+\end{equation}
+For a linearly polarized incident wave the two dipoles are at right angles to each other and to the incident direction.
+
+The differential cross section (10.4) is
+\begin{equation}
+\frac{d\sigma}{d\Omega}\,(\vect{n},\bvec{\epsilon};\vect{n}_0,\bvec{\epsilon}_0)=k^4a^6\,|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0-\tfrac{1}{2}(\vect{n}\times\bvec{\epsilon}^*)\cdot(\vect{n}_0\times\bvec{\epsilon}_0)|^2
+\tag{10.14}
+\end{equation}
+The polarization properties and the angular distribution of scattered radiation are more complicated than for the dielectric sphere. The cross sections analogous to (10.7), for polarization of the scattered radiation parallel to and perpendicular to the plane of scattering, with unpolarized radiation incident, are
+\begin{equation}
+\begin{aligned}
+\frac{d\sigma_\parallel}{d\Omega}&=\frac{k^4a^6}{2}\,|\cos\theta-\tfrac{1}{2}|^2\\[1ex]
+\frac{d\sigma_\perp}{d\Omega}&=\frac{k^4a^6}{2}\,|1-\tfrac{1}{2}\cos\theta|^2
+\end{aligned}
+\tag{10.15}
+\end{equation}
+The differential cross section summed over both states of scattered polarization can be written
+\begin{equation}
+\frac{d\sigma}{d\Omega}=k^4a^6[\tfrac{5}{8}(1+\cos^2\theta)-\cos\theta]
+\tag{10.16}
+\end{equation}
+while the polarization (10.8) is
+\begin{equation}
+\Pi(\theta)=\frac{3\sin^2\theta}{5(1+\cos^2\theta)-8\cos\theta}
+\tag{10.17}
+\end{equation}
+The cross section and polarization are plotted versus $\cos\theta$ in Fig.~10.3. The cross section has a \emph{strong backward peaking} caused by electric dipole--magnetic dipole interference. The polarization reaches $\Pi=+1$ at $\theta=60^\circ$ and is positive through the whole angular range. The polarization thus tends to be similar to that for a small dielectric sphere, as shown in Fig.~10.2, even though the angular distributions are quite different. The total scattering cross section is $\sigma=10\pi k^4a^6/3$, of the same order of magnitude as for the dielectric sphere (10.11) if $(\epsilon_r-1)$ is not small.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-03}
+  \figcaption{10.3}{Differential scattering cross section (10.16) and polarization of scattered radiation (10.17) for a small perfectly conducting sphere (electric and magnetic dipole approximation).}
+\end{figure}
+
+Dipole scattering with its $\omega^4$ dependence on frequency can be viewed as the lowest order approximation in an expansion in $kd$, where $d$ is a length typical of the dimensions of the scatterer. In the domain $kd\sim1$, more than the lowest order multipoles must be considered. Then the discussion is best accomplished by use of a systematic expansion in spherical multipole fields. In Section 10.4 the scattering by a conducting sphere is examined from this point of view. When $kd\gg1$, approximation methods of a different sort can be employed, as is illustrated later in this chapter (Section 10.10). Whole books are devoted to the scattering
+% Source PDF 486
+\origpage{461}%
+of light by spherical particles possessing arbitrary $\mu$, $\epsilon$, $\sigma$. Some references to this literature are given at the end of the chapter.
+
+\subsection*{D. Collection of Scatterers}
+
+As a final remark we note that if the scattering system consists of a number of small scatters with fixed spatial separations, each scatterer generates an amplitude of the form (10.2). The scattering cross section results from a coherent superposition of the individual amplitudes. Because the induced dipoles are proportional to the incident fields, evaluated at the position $\vect{x}_j$ of the $j$th scatterer, its moments will possess a phase factor, $e^{ik\vect{n}_0\cdot\vect{x}_j}$. Furthermore, if the observation point is far from the whole scattering system, (9.7) shows that the fields (10.2) for the $j$th scatterer will have a phase factor $e^{-ik\vect{n}\cdot\vect{x}_j}$. The generalization of (10.4) for such a system is
+\begin{equation}
+\frac{d\sigma}{d\Omega}=\frac{k^4}{(4\pi\epsilon_0E_0)^2}\left|\sum_j\,[\bvec{\epsilon}^*\cdot\vect{p}_j+(\vect{n}\times\bvec{\epsilon}^*)\cdot\vect{m}_j/c]e^{i\vect{q}\cdot\vect{x}_j}\right|^2
+\tag{10.18}
+\end{equation}
+where $\vect{q}=k\vect{n}_0-k\vect{n}$ is the vectorial change in wave vector during the scattering.
+
+The presence of the phase factors $e^{i\vect{q}\cdot\vect{x}_j}$ in (10.18) means that, apart from the forward direction where $\vect{q}=0$, the scattering depends sensitively on the exact distribution of the scatterers in space. The general behavior can be illustrated by assuming that all the scatterers are identical. Then the cross section is the product of the cross section for one scatterer times a structure factor,\fn{We do not consider here the effects of multiple scattering; that is, we assume that the mean free path for scattering is large compared to the dimensions of the scattering array.}
+\begin{equation}
+\mathcal{F}(\vect{q})=\left|\sum_je^{i\vect{q}\cdot\vect{x}_j}\right|^2
+\tag{10.19}
+\end{equation}
+% Source PDF 487
+\origpage{462}%
+Written out as a factor times its complex conjugate, $\mathcal{F}(\vect{q})$ is
+\[
+\mathcal{F}(\vect{q})=\sum_j\sum_{j'}e^{i\vect{q}\cdot(\vect{x}_j-\vect{x}_{j'})}
+\]
+If the scatterers are randomly distributed, the terms with $j\neq j'$ can be shown to give a negligible contribution. Only the terms with $j=j'$ are significant. Then $\mathcal{F}(\vect{q})=N$, the total number of scatterers, and the scattering is said to be an \emph{incoherent superposition} of individual contributions. If, on the other hand, the scatterers are very numerous and have a regular distribution in space, the structure factor effectively vanishes everywhere except in the forward direction. There is therefore no scattering by a very large regular array of scatterers, of which single crystals of transparent solids like rock salt or quartz are examples. What small amount of scattering does occur is caused by thermal vibrations away from the perfect lattice, or by impurities, etc. An explicit illustration, also providing evidence for a restriction of the foregoing remarks to the long-wavelength regime, is that of a simple cubic array of scattering centers. The structure factor is well known to be
+\begin{equation}
+\mathcal{F}(\vect{q})=N^2\left[\frac{\sin^2\left(\dfrac{N_1q_1a}{2}\right)}{N_1^2\sin^2\left(\dfrac{q_1a}{2}\right)}\cdot\frac{\sin^2\left(\dfrac{N_2q_2a}{2}\right)}{N_2^2\sin^2\left(\dfrac{q_2a}{2}\right)}\cdot\frac{\sin^2\left(\dfrac{N_3q_3a}{2}\right)}{N_3^2\sin^2\left(\dfrac{q_3a}{2}\right)}\right]
+\tag{10.20}
+\end{equation}
+where $a$ is the lattice spacing, $N_1$, $N_2$, $N_3$ are the numbers of lattice sites along the three axes of the array, $N=N_1N_2N_3$ is the total number of scatterers and $q_1$, $q_2$, $q_3$ are the components of $\vect{q}$ along the axes. At short wavelengths $(ka>\pi)$, (10.20) has peaks when the Bragg scattering condition, $q_ia=0$, $2\pi$, $4\pi,\ldots,$ is obeyed. This is the situation familiar in x-ray diffraction. But at long wavelengths only the peak at $q_ia=0$ is relevant because $(q_ia)_{\text{max}}=2ka\ll1$. In this limit $\mathcal{F}(\vect{q})$ is the product of three factors of the form $[(\sin x_i)/x_i]^2$ with $x_i=N_iq_ia/2$. The scattering is thus confined to the region $q_i\lesssim2\pi/N_ia$, corresponding to angles smaller than $\lambda/L$, where $\lambda$ is the wavelength and $L$ a typical overall dimension of the scattering array.
+
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Blue Sky, Scattering by Gases and Liquids, Attenuation in Optical Fibers}}
+\section[Perturbation Theory of Scattering, Rayleigh's Explanation of the Blue Sky, Scattering by Gases and Liquids, Attenuation in Optical Fibers]{Perturbation Theory of Scattering, Rayleigh's Explanation of the Blue Sky,\fn{Although Rayleigh's name should undoubtedly be associated with the quantitative explanation of the blue sky, it is of some historical interest that Leonardo da Vinci understood the basic phenomenon around 1500. In particular, his experiments with the scattering of sunlight by wood smoke observed against a dark background (quoted as items 300--302, pp.\ 237 ff, in Vol.\ I of Jean Paul Richter, \emph{The Literary Works of Leonardo da Vinci}, 3rd edition, Phaidon, London 1970) (also a Dover reprint entitled \emph{The Notebooks of Leonardo da Vinci}, Vol.\ 1, pp.\ 161 ff.)\ anticipate by 350 years Tyndall's remarkably similar observations [J. Tyndall, \emph{Philos.\ Trans.\ R. Soc.\ London} \textbf{160}, 333 (1870)].} Scattering by Gases and Liquids, Attenuation in Optical Fibers}
+\let\sectionmark\fullsectionmark
+
+\subsection*{A. General Theory}
+
+If the medium through which an electromagnetic wave is passing is uniform in its properties, the wave propagates undisturbed and undeflected. If, however,
+% Source PDF 488
+\origpage{463}%
+there are spatial (or temporal) variations in the electromagnetic properties, the wave is scattered. Some of the energy is deviated from its original course. If the variations in the properties are small in magnitude, the scattering is slight and perturbative methods can be employed. We imagine a comparison situation corresponding to a uniform isotropic medium with electric permittivity $\epsilon_0$ and magnetic permeability $\mu_0$. For the present $\epsilon_0$ and $\mu_0$ are assumed independent of frequency, although when harmonic time dependence is assumed this restriction can be removed in the obvious way. Note that in this section $\epsilon_0$ and $\mu_0$ are not the free-space values! Through the action of some perturbing agent, the medium is supposed to have \emph{small changes} in its response to applied fields, so that $\vect{D}\neq\epsilon_0\vect{E}$, $\vect{B}\neq\mu_0\vect{H}$, over certain regions of space. These departures may be functions of time and space variables. Beginning with the Maxwell equations in the absence of sources,
+\begin{equation}
+\begin{aligned}
+\del\cdot\vect{B}&=0, &\qquad \del\times\vect{E}&=-\pd{\vect{B}}{t}\\[1ex]
+\del\cdot\vect{D}&=0, &\qquad \del\times\vect{H}&=\pd{\vect{D}}{t}
+\end{aligned}
+\tag{10.21}
+\end{equation}
+it is a straightforward matter to arrive at a wave equation for $\vect{D}$,
+\begin{equation}
+\nabla^2\vect{D}-\mu_0\epsilon_0\,\pdd{\vect{D}}{t}=-\del\times\del\times(\vect{D}-\epsilon_0\vect{E})+\epsilon_0\,\pd{}{t}\,\del\times(\vect{B}-\mu_0\vect{H})
+\tag{10.22}
+\end{equation}
+This equation is without approximation as yet, although later the right-hand side will be treated as small in some sense.\fn{If prescribed sources $\rho(\vect{x},t)$, $\vect{J}(\vect{x},t)$ are present, (10.22) is modified by the addition to the left-hand side of
+\[
+-\left[\del\rho+\mu_0\epsilon_0\,\pd{\vect{J}}{t}\right]
+\]}
+
+If the right-hand side of (10.22) is taken as known, the equation is of the form of (6.32) with the retarded solution (6.47). In general, of course, the right-hand side is unknown and (6.47) must be regarded as an integral relation, rather than a solution. Nevertheless, such an integral formulation of the problem forms a fruitful starting point for approximations. It is convenient to specialize to harmonic time variation with frequency $\omega$ for the unperturbed fields and to assume that the departures $(\vect{D}-\epsilon_0\vect{E})$ and $(\vect{B}-\mu_0\vect{H})$ also have this time variation. This puts certain limitations on the kind of perturbed problem that can be described by the formalism, but prevents the discussion from becoming too involved. With a time dependence $e^{-i\omega t}$ understood, (10.22) becomes
+\begin{equation}
+(\nabla^2+k^2)\vect{D}=-\del\times\del\times(\vect{D}-\epsilon_0\vect{E})-i\epsilon_0\omega\,\del\times(\vect{B}-\mu_0\vect{H})
+\tag{10.23}
+\end{equation}
+where $k^2=\mu_0\epsilon_0\omega^2$, and $\mu_0$ and $\epsilon_0$ can be values specific to the frequency $\omega$. The solution of the unperturbed problem, with the right-hand side of (10.23) set equal to zero, will be denoted by $\vect{D}^{(0)}(\vect{x})$. A formal solution of (10.23) can be obtained from (6.45), if the right-hand side is taken as known. Thus
+\begin{equation}
+\vect{D}=\vect{D}^{(0)}+\frac{1}{4\pi}\int d^3x'\,\frac{e^{ik|\vect{x}-\vect{x}'|}}{|\vect{x}-\vect{x}'|}\begin{Bmatrix}\del'\times\del'\times(\vect{D}-\epsilon_0\vect{E})\\ {}+i\epsilon_0\omega\,\del'\times(\vect{B}-\mu_0\vect{H})\end{Bmatrix}
+\tag{10.24}
+\end{equation}
+% Source PDF 489
+\origpage{464}%
+If the physical situation is one of scattering, with the integrand in (10.24) confined to some finite region of space and $\vect{D}^{(0)}$ describing a wave incident in some direction, the field far away from the scattering region can be written as
+\begin{equation}
+\vect{D}\to\vect{D}^{(0)}+\vect{A}_{\text{sc}}\,\frac{e^{ikr}}{r}
+\tag{10.25}
+\end{equation}
+where the \emph{scattering amplitude} $\vect{A}_{\text{sc}}$ is
+\begin{equation}
+\vect{A}_{\text{sc}}=\frac{1}{4\pi}\int d^3x'\,e^{-ik\vect{n}\cdot\vect{x}'}\begin{Bmatrix}\del'\times\del'\times(\vect{D}-\epsilon_0\vect{E})\\ {}+i\epsilon_0\omega\,\del'\times(\vect{B}-\mu_0\vect{H})\end{Bmatrix}
+\tag{10.26}
+\end{equation}
+The steps from (10.24) to (10.26) are the same as from (9.3) to (9.8) for the radiation fields. Some integrations by parts in (10.26) allow the scattering amplitude to be expressed as
+\begin{equation}
+\vect{A}_{\text{sc}}=\frac{k^2}{4\pi}\int d^3x\,e^{-ik\vect{n}\cdot\vect{x}}\begin{Bmatrix}[\vect{n}\times(\vect{D}-\epsilon_0\vect{E})]\times\vect{n}\\[.5ex] {}-\dfrac{\epsilon_0\omega}{k}\,\vect{n}\times(\vect{B}-\mu_0\vect{H})\end{Bmatrix}
+\tag{10.27}
+\end{equation}
+The vectorial structure of the integrand can be compared with the scattered dipole field (10.2). The polarization dependence of the contribution from $(\vect{D}-\epsilon_0\vect{E})$ is that of an electric dipole, from $(\vect{B}-\mu_0\vect{H})$ a magnetic dipole. In correspondence with (10.4) the differential scattering cross section is
+\begin{equation}
+\frac{d\sigma}{d\Omega}=\frac{|\bvec{\epsilon}^*\cdot\vect{A}_{\text{sc}}|^2}{|\vect{D}^{(0)}|^2}
+\tag{10.28}
+\end{equation}
+where $\bvec{\epsilon}$ is the polarization vector of the scattered radiation.
+
+Equations (10.24), (10.27), and (10.28) provide a formal solution to the scattering problem posed at the beginning of the section. The scattering amplitude $\vect{A}_{\text{sc}}$ is not known, of course, until the fields are known at least approximately. But from (10.24) a systematic scheme of successive approximations can be developed in the same way as the Born approximation series of quantum-mechanical scattering. If the integrand in (10.24) can be approximated to first order, then (10.24) provides a first approximation for $\vect{D}$, beyond $\vect{D}^{(0)}$. This approximation to $\vect{D}$ can be used to give a second approximation for the integrand, and an improved $\vect{D}$ can be determined, and so on. Questions of convergence of the series, etc.\ have been much studied in the quantum-mechanical context. The series is not very useful unless the first few iterations converge rapidly.
+
+\subsection*{B. Born Approximation}
+
+We will be content with the lowest order approximation for the scattering amplitude. This is called the \emph{first Born approximation} or just the Born approximation in quantum theory and was actually developed in the present context by Lord Rayleigh in 1881. Furthermore, we shall restrict our discussion to the simple example of spatial variations in the linear response of the medium. Thus we assume that the connections between $\vect{D}$ and $\vect{E}$ and $\vect{B}$ and $\vect{H}$ are
+\begin{equation}
+\begin{aligned}
+\vect{D}(\vect{x})&=[\epsilon_0+\delta\epsilon(\vect{x})]\vect{E}(\vect{x})\\
+\vect{B}(\vect{x})&=[\mu_0+\delta\mu(\vect{x})]\vect{H}(\vect{x})
+\end{aligned}
+\tag{10.29}
+\end{equation}
+where $\delta\epsilon(\vect{x})$ and $\delta\mu(\vect{x})$ are small in magnitude compared with $\epsilon_0$ and $\mu_0$. The differences appearing in (10.24) and (10.27) are proportional to $\delta\epsilon$ and $\delta\mu$. To
+% Source PDF 490
+\origpage{465}%
+lowest order then, the fields in these differences can be approximated by the unperturbed fields:
+\begin{equation}
+\begin{aligned}
+\vect{D}-\epsilon_0\vect{E}&\simeq\frac{\delta\epsilon(\vect{x})}{\epsilon_0}\,\vect{D}^{(0)}(\vect{x})\\[1ex]
+\vect{B}-\mu_0\vect{H}&\simeq\frac{\delta\mu(\vect{x})}{\mu_0}\,\vect{B}^{(0)}(\vect{x})
+\end{aligned}
+\tag{10.30}
+\end{equation}
+If the unperturbed fields are those of a plane wave propagating in a direction $\vect{n}_0$, so that $\vect{D}^{(0)}$ and $\vect{B}^{(0)}$ are
+\begin{align*}
+\vect{D}^{(0)}(\vect{x})&=\bvec{\epsilon}_0D_0e^{ik\vect{n}_0\cdot\vect{x}}\\
+\vect{B}^{(0)}(\vect{x})&=\sqrt{\frac{\mu_0}{\epsilon_0}}\,\vect{n}_0\times\vect{D}^{(0)}(\vect{x})
+\end{align*}
+the scalar product of the scattering amplitude (10.27) and $\bvec{\epsilon}^*$, divided by $D_0$, is
+\begin{equation}
+\frac{\bvec{\epsilon}^*\cdot\vect{A}_{\text{sc}}^{(1)}}{D_0}=\frac{k^2}{4\pi}\int d^3x\,e^{i\vect{q}\cdot\vect{x}}\begin{Bmatrix*}[l]\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0\,\dfrac{\delta\epsilon(\vect{x})}{\epsilon_0}\\[2.5ex] {}+(\vect{n}\times\bvec{\epsilon}^*)\cdot(\vect{n}_0\times\bvec{\epsilon}_0)\,\dfrac{\delta\mu(\vect{x})}{\mu_0}\end{Bmatrix*}
+\tag{10.31}
+\end{equation}
+where $\vect{q}=k(\vect{n}_0-\vect{n})$ is the difference of the incident and scattered wave vectors. The absolute square of (10.31) gives the differential scattering cross section (10.28).
+
+If the wavelength is large compared with the spatial extent of $\delta\epsilon$ and $\delta\mu$, the exponential in (10.31) can be set equal to unity. The amplitude is then a dipole approximation analogous to the preceding section, with the dipole frequency dependence and angular distribution. To establish contact with the results already obtained, suppose that the scattering region is a uniform dielectric sphere of radius $a$ in vacuum. Then $\delta\epsilon$ is constant inside a spherical volume of radius $a$ and vanishes outside. The integral in (10.31) can be performed for arbitrary $|\vect{q}|$, with the result,
+\[
+\frac{\bvec{\epsilon}^*\cdot\vect{A}_{\text{sc}}}{D_0}=k^2\,\frac{\delta\epsilon}{\epsilon_0}\,(\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0)\left[\frac{\sin qa-qa\cos qa}{q^3}\right]
+\]
+In the limit $q\to0$ the square bracket approaches $a^3/3$. Thus, at very low frequencies or in the forward direction at all frequencies, the Born approximation to the differential cross section for scattering by a dielectric sphere of radius $a$ is
+\begin{equation}
+\lim_{q\to0}\left(\frac{d\sigma}{d\Omega}\right)_{\text{Born}}=k^4a^6\left|\frac{\delta\epsilon}{3\epsilon_0}\right|^2|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2
+\tag{10.32}
+\end{equation}
+Comparison with (10.6) shows that the Born approximation and the exact low frequency result have the expected relationship.
+
+\subsection*{C. Blue Sky: Elementary Argument}
+
+The scattering of light by gases, first treated quantitatively by Lord Rayleigh in his celebrated work on the sunset and blue sky,\fn{Lord Rayleigh, \emph{Philos.\ Mag.} \textbf{XLI}, 107, 274, (1871); \emph{ibid.} \textbf{XLVII}, 375 (1899); reprinted in his \emph{Scientific Papers}, Vol.\ I, p.\ 87, and Vol.\ 4, p.\ 397. Rayleigh's papers are well worth reading as examples of a masterful physicist at work.} can be discussed in the present
+% Source PDF 491
+\origpage{466}%
+framework. Since the magnetic moments of most gas molecules are negligible compared to the electric dipole moments, the scattering is purely electric dipole in character. In the preceding section we discussed the angular distribution and polarization of the individual scatterings (see Fig.~10.2). We therefore confine our attention to the total scattering cross section and the attenuation of the incident beam. The treatment is in two parts. The first, elementary argument is adequate for a dilute ideal gas, where the molecules are truly randomly distributed in space relative to each other. The second, based on density fluctuations in the gas, is of more general validity. We now identify $\epsilon_0$ with the electric permittivity of free space.
+
+If the individual molecules, located at $\vect{x}_j$, are assumed to possess dipole moments $\vect{p}_j=\epsilon_0\gamma_{\text{mol}}\vect{E}(\vect{x}_j)$, the effective variation in dielectric constant $\delta\epsilon(\vect{x})$ in (10.31) can be written as
+\begin{equation}
+\delta\epsilon(\vect{x})=\epsilon_0\sum_j\gamma_{\text{mol}}\,\delta(\vect{x}-\vect{x}_j)
+\tag{10.33}
+\end{equation}
+The differential scattering cross section obtained from (10.31) and (10.28) is
+\[
+\frac{d\sigma}{d\Omega}=\frac{k^4}{16\pi^2}\,|\gamma_{\text{mol}}|^2\,|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2\mathcal{F}(\vect{q})
+\]
+where $\mathcal{F}(\vect{q})$ is given by (10.19). For a random distribution of scattering centers the structure factor reduces to an incoherent sum, and the cross section is just that for one molecule, times the number of molecules. For a dilute gas the molecular polarizability is related to the dielectric constant by $\epsilon_r\simeq1+N\gamma_{\text{mol}}$, where $N$ is the number of molecules per unit volume. The total scattering cross section \emph{per molecule} of the gas is thus
+\begin{equation}
+\sigma\simeq\frac{k^4}{6\pi N^2}\,|\epsilon_r-1|^2\simeq\frac{2k^4}{3\pi N^2}\,|n-1|^2
+\tag{10.34}
+\end{equation}
+where the last form is written in terms of the index of refraction $n$, assuming $|n-1|\ll1$. The cross section (10.34) represents the power scattered per molecule for a unit incident energy flux. In traversing a thickness $dx$ of the gas, the fractional loss of flux is $N\sigma\,dx$. The incident beam thus has an intensity $I(x)=I_0e^{-\alpha x}$, where $\alpha$ is the \emph{absorption or attenuation coefficient} (also called the \emph{extinction coefficient}) of (7.53) and is given by
+\begin{equation}
+\alpha=N\sigma\simeq\frac{2k^4}{3\pi N}\,|n-1|^2
+\tag{10.35}
+\end{equation}
+These results, (10.34) and (10.35), describe what is known as \emph{Rayleigh scattering}, the incoherent scattering by gas molecules or other randomly distributed dipole scatterers, each scattering according to Rayleigh's $\omega^4$ law.
+
+Rayleigh's derivation of (10.35) was in the context of scattering of light by the atmosphere. Evidently the $k^4$ dependence means that in the visible spectrum the red is scattered least and the violet most. Light received away from the direction of the incident beam is more heavily weighted in high-frequency (blue) components than the spectral distribution of the incident beam, while the transmitted beam becomes increasingly red in its spectral composition, as well as diminishing in overall intensity. The blueness of the sky, the redness of the sunset, the waneness of the winter sun, and the ease of sunburning at midday in summer
+% Source PDF 492
+\origpage{467}%
+are all consequences of Rayleigh scattering in the atmosphere. The index of refraction of air in the visible region (4100--6500 \AA) and at NTP is $(n-1)\simeq2.78\times10^{-4}$. With $N=2.69\times10^{19}$ molecules/cm$^3$, typical values of the attenuation length $\Lambda=\alpha^{-1}$ are $\Lambda=30$, 77, 188 km for violet (4100 \AA), green (5200~\AA), and red (6500 \AA) light, respectively. With an isothermal model of the atmosphere in which the density varies exponentially with height, the following intensities at the earth's surface \emph{relative} to those incident on the top of the atmosphere at each wavelength can be estimated for the sun at zenith and sunrise-sunset:
+\begin{center}
+\begin{tabular}{l@{\hspace{3em}}l@{\hspace{3em}}l}
+\multicolumn{1}{c@{\hspace{3em}}}{\emph{Color}} & \multicolumn{1}{c@{\hspace{3em}}}{\emph{Zenith}} & \multicolumn{1}{c}{\emph{Sunrise-Sunset}}\\
+Red (6500 \AA) & 0.96 & \quad 0.21\\
+Green (5200 \AA) & 0.90 & \quad 0.024\\
+Violet (4100 \AA) & 0.76 & \quad 0.000065
+\end{tabular}
+\end{center}
+These numbers show strikingly the shift to the red of the surviving sunlight at sunrise and sunset.
+
+The actual situation is illustrated in Fig.~10.4. The curve $A$ shows the power spectrum of solar radiation incident on the earth from outside as a function of photon energy. Curve $B$ is a typical spectrum at sea level with the sun directly
+% Source PDF 493
+\origpage{468}%
+overhead.\fn{The data in Fig.~10.4 were derived from W. E. Forsythe, \emph{Smithsonian Physical Tables} 9th revised edition, Smithsonian Institution, Washington, DC (1954), Tables 813 and 815, and from K. Ya.\ Kondratyev, \emph{Radiation in the Atmosphere}, Academic Press, New York (1969), Chapter 5.} The upper dashed curve is the result expected from curve $A$ if the only attenuation is Rayleigh scattering by a dry, clean, isothermal, exponential atmosphere. In reality the attenuation is greater, mainly because of the presence of water vapor, which has strong absorption bands in the infrared, and ozone, which causes absorption of the ultraviolet, as well as other molecular species and dust. The lower dashed curve indicates roughly the sunrise-sunset spectrum at sea level. Astronauts orbiting the earth see even redder sunsets because the atmospheric path length is doubled.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-04}
+  \figcaption{10.4}{Power spectrum of solar radiation (in watts per square meter per electron volt) as a function of photon energy (in electron volts). Curve $A$ is the incident spectrum above the atmosphere. Curve $B$ is a typical sea-level spectrum with the sun at the zenith. The absorption bands below 2 eV are chiefly from water vapor and vary from site to site and day to day. The dashed curves give the expected sea-level spectrum at zenith and at sunrise-sunset if the only attenuation is from Rayleigh scattering by a dry, clean atmosphere.}
+\end{figure}
+
+Detailed observations on the polarization of the scattered light from the sky have been reported.\fn{T. Gehrels, \emph{J. Opt.\ Soc.\ Am.} \textbf{52}, 1164 (1962).} Just as with the attenuation, the reality departs somewhat from the ideal of a dry, clean atmosphere of low density. At $90^\circ$ the polarization is a function of wavelength and reaches a maximum of approximately 75\% at 5500 \AA. It is estimated to be less than 100\% because of multiple scattering (6\%), molecular anisotropy (6\%), ground reflection (5\%, and especially important in the green when green vegetation is present), and aerosols (8\%).
+
+The formula (10.35) for the extinction coefficient is remarkable in its possession of the factor $N^{-1}$ as well as macroscopic quantities such as the index of refraction. If there were no atomicity $(N\to\infty)$, there would be no attenuation. Conversely, the observed attenuation can be used to determine $N$. This point was urged particularly on Rayleigh by Maxwell in private correspondence. If the properties of the atmosphere are assumed to be well enough known, the relative intensity of the light from a definite star as a function of altitude can be used to determine $N$. Early estimates were made in this way and agree with the results of more conventional methods.
+
+\subsection*{D. Density Fluctuations; Critical Opalescence}
+
+An alternative and more general approach to the scattering and attenuation of light in gases and liquids is to consider fluctuations in the density and so the index of refraction. The volume $V$ of fluid is imagined to be divided into cells small compared to a wavelength, but each containing very many molecules. Each cell has volume $v$ with an average number $N_v=vN$ of molecules inside. The actual number of molecules fluctuates around $N_v$ in a manner that depends on the properties of the gas or liquid. Let the departure from the mean of the number of molecules in the $j$th cell be $\Delta N_j$. The variation in index of refraction $\delta\epsilon$ for the $j$th cell is
+\[
+\delta\epsilon_j=\frac{\partial\epsilon}{\partial N}\cdot\frac{\Delta N_j}{v}
+\]
+From the Clausius--Mossotti relation (4.70), this can be written
+\begin{equation}
+\delta\epsilon_j=\frac{(\epsilon_r-1)(\epsilon_r+2)}{3Nv}\,\Delta N_j
+\tag{10.36}
+\end{equation}
+% Source PDF 494
+\origpage{469}%
+With this expression for $\delta\epsilon$ for the $j$th cell,\ednote{Equation (10.36) gives $\delta\epsilon_j$ in units of the free-space permittivity, that is, the variation of the relative dielectric constant $\epsilon_r$; in SI units a factor $\epsilon_0$ is missing on its right-hand side. Equation (10.37) is correct as printed.} the integral (10.31), now a sum over cells, becomes
+\begin{equation}
+\frac{\bvec{\epsilon}^*\cdot\vect{A}_{\text{sc}}^{(1)}}{D_0}=\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0\,\frac{k^2(\epsilon_r-1)(\epsilon_r+2)}{12\pi N\epsilon_r}\sum_j\Delta N_je^{i\vect{q}\cdot\vect{x}_j}
+\tag{10.37}
+\end{equation}
+In forming the absolute square of (10.37) a structure factor similar to (10.19) will occur. If it is assumed that the correlation of fluctuations in different cells (caused indirectly by the intermolecular forces) only extends over a distance small compared to a wavelength, the exponential in (10.37) can be put equal to unity. Then the extinction coefficient $\alpha$, given by
+\begin{align}
+\alpha&=\frac{1}{V}\int\left|\frac{\bvec{\epsilon}^*\cdot\vect{A}_{\text{sc}}^{(1)}}{D_0}\right|^2d\Omega\notag\\
+\intertext{is}
+\alpha&=\frac{(\omega/c)^4}{6\pi N}\left|\frac{(\epsilon_r-1)(\epsilon_r+2)}{3}\right|^2\cdot\frac{\Delta N_V^2}{NV}
+\tag{10.38}
+\end{align}
+where $\Delta N_V^2$ is the mean square number fluctuation in the volume $V$, defined by
+\[
+\Delta N_V^2=\sum_{jj'}\Delta N_j\Delta N_{j'}
+\]
+the sum being over all the cells in the volume $V$. With the use of statistical mechanics\fn{See F. Reif, \emph{Fundamentals of Statistical and Thermal Physics}, McGraw-Hill, New York (1965), pp.\ 300-1, or L. D. Landau and E. M. Lifshitz, \emph{Statistical Physics}, 3rd edition, Pergamon Press, New York (1980), Chapter XII.} the quantity $\Delta N_V^2$ can be expressed in terms of the \emph{isothermal compressibility} $\beta_T$ of the medium:
+\begin{equation}
+\frac{\Delta N_V^2}{NV}=NkT\beta_T,\qquad\beta_T=-\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_T
+\tag{10.39}
+\end{equation}
+The attenuation coefficient (10.38) then becomes
+\begin{equation}
+\alpha=\frac{1}{6\pi N}\left(\frac{\omega}{c}\right)^4\left|\frac{(\epsilon_r-1)(\epsilon_r+2)}{3}\right|^2\cdot NkT\beta_T
+\tag{10.40}
+\end{equation}
+This particular expression, first obtained by Einstein in 1910, is called the Einstein--\hspace{0pt}Smolu\-chowski formula. For a dilute ideal gas, with $|\epsilon-1|\ll1$ and $NkT\beta_T=1$, it reduces to the Rayleigh result (10.35). As the critical point is approached, $\beta_T$ becomes very large (infinite exactly at the critical point). The scattering and attenuation thus become large there. This is the phenomenon known as \emph{critical opalescence}. The large scattering is directly related to the large fluctuations in density near the critical point, as stressed originally by Smoluchowski (1904). Very near the critical point our treatment so far fails because the correlation length for the density fluctuations becomes greater than a wavelength, as first pointed out by Ornstein and Zernicke (1914).
+
+For large correlation length $\Lambda$ we must retain the exponential phase factors in (10.37). The absolute square of the scattering amplitude then involves a double sum of $\Delta N_i\Delta N_je^{i\vect{q}\cdot(\vect{x}_i-\vect{x}_j)}$, which can be expressed as a Fourier transform of the density correlation function. Because there is now additional angular dependence from $\vect{q}$, the angular distribution is no longer the simple dipole form. If a correlation
+% Source PDF 495
+\origpage{470}%
+function of Yukawa form $e^{-r/\Lambda}/r$ is assumed, it can be shown that the differential attenuation coefficient for unpolarized incident radiation takes the form
+\begin{equation}
+\frac{d\alpha(\theta)}{d\Omega}=\frac{3}{16\pi}\,(1+\cos^2\theta)\,\alpha\left[\frac{1+\Lambda^2q^2/NkT\beta_T}{1+\Lambda^2q^2}\right]
+\tag{10.41}
+\end{equation}
+where $q^2=2(\omega/c)^2(1-\cos\theta)$ and $\alpha$ is given by (10.40). For $\Lambda q\ll1$, integration over the normalized angular distribution gives back (10.40), but for $\Lambda\to\infty$, the angular integration yields attenuation proportional to $(c/\Lambda\omega)^2\ln(\Lambda\omega/c)$ times (10.40). The frequency dependence as $\omega^4$ away from the critical point is altered to roughly $\omega^2$; the scattered light appears ``whiter'' close to the critical point.
+
+We note that, while our expressions diverge exactly at the critical point and therefore are unphysical, a better treatment yields large but finite attenuation. One consideration is that the correlation length $\Lambda$ cannot become larger than the dimensions of the fluid container.
+
+References to the early literature can be found in \emph{Fabelinskii}, who discusses the application of light scattering to critical point phenomena and second-order phase transitions. For treatments of the radial density correlation function, see \emph{Rosenfeld} (Chapter V, Section 6), or \emph{Landau and Lifshitz} (\emph{op.\ cit.}).
+
+\subsection*{E. Attenuation in Optical Fibers}
+
+It is of interest that the ultimate limiting factor setting the maximum distance between repeater units in optical fiber transmission is the unavoidable attenuation
+% Source PDF 496
+\origpage{471}%
+caused by Rayleigh scattering, and by infrared absorption at longer wavelengths. The isothermal compressibility of silica glass is $\beta_T\approx7\times10^{-11}$ m$^2$/N, while the relevant temperature $T\approx1400$ K (called the fictive temperature) is where the fluctuations are frozen in (approximately the annealing temperature). The effective value of $(\epsilon_r-1)(\epsilon_r+2)/3\approx1.30$ in (10.40) is somewhat smaller than the 1.51 inferred from an index of refraction of $n=1.45$ at $\lambda=1.0$ $\mu$m. The net result is that $\alpha$ (km$^{-1}$) $\approx0.2/[\lambda\ (\mu\text{m})]^4$. The conversion to decibels per kilometer (a factor of 4.343) gives $\alpha$ (dB/km) $\approx0.85/[\lambda\ (\mu\text{m})]^4$, shown as the dash-dotted curve in Fig.~10.5, which displays a schematic representation of typical data for a low-loss, single-mode optical fiber. For wavelengths less than 1.5 $\mu$m, the attenuation is dominated by Rayleigh scattering, plus the absorption by impurities such as the hydroxyl ions from very small amounts of water dissolved in the glass. At wavelengths longer than 1.6 $\mu$m, infrared absorption sets in strongly. The minimum attenuation of about 0.2 dB/km occurs at $\lambda\approx1.55$ $\mu$m. The absorption mean free path at the minimum is 22 km.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-05}
+  \figcaption{10.5}{Attenuation versus wavelength for a typical low-loss, single-mode silica optical fiber (schematic). Rayleigh scattering sets the lower limit until infrared absorption rises above 1.6 $\mu$m. The peaks in the observed attenuation are caused by water (OH ions) dissolved in the glass.}
+\end{figure}
+
+\section{Spherical Wave Expansion of a Vector Plane Wave}
+
+In discussing the scattering or absorption of electromagnetic radiation by spherical objects, or localized systems in general, it is useful to have an expansion of a plane electromagnetic wave in spherical waves.
+
+For a scalar field $\psi(\vect{x})$ satisfying the wave equation, the necessary expansion can be obtained by using the orthogonality properties of the basic spherical solutions $j_l(kr)\,Y_{lm}(\theta,\phi)$. An alternative derivation makes use of the spherical wave expansion (9.98) of the Green function $(e^{ikR}/4\pi R)$. We let $|\vect{x}'|\to\infty$ on both sides of (9.98). Then we can put $|\vect{x}-\vect{x}'|\simeq r'-\vect{n}\cdot\vect{x}$ on the left-hand side, where $\vect{n}$ is a unit vector in the direction of $\vect{x}'$. On the right side $r_>=r'$ and $r_<=r$. Furthermore we can use the asymptotic form (9.89) for $h_l^{(1)}(kr')$. Then we find
+\begin{equation}
+\frac{e^{ikr'}}{4\pi r'}\,e^{-ik\vect{n}\cdot\vect{x}}=ik\,\frac{e^{ikr'}}{kr'}\sum_{l,m}(-i)^{l+1}j_l(kr)Y_{lm}^*(\theta',\phi')Y_{lm}(\theta,\phi)
+\tag{10.42}
+\end{equation}
+Canceling the factor $e^{ikr'}/r'$ on either side and taking the complex conjugate, we have the expansion of a plane wave
+\begin{equation}
+e^{i\vect{k}\cdot\vect{x}}=4\pi\sum_{l=0}^{\infty}i^lj_l(kr)\sum_{m=-l}^{l}Y_{lm}^*(\theta,\phi)Y_{lm}(\theta',\phi')
+\tag{10.43}
+\end{equation}
+where $\vect{k}$ is the wave vector with spherical coordinates $k$, $\theta'$, $\phi'$. The addition theorem (3.62) can be used to put this in a more compact form
+\begin{equation}
+e^{i\vect{k}\cdot\vect{x}}=\sum_{l=0}^{\infty}i^l(2l+1)j_l(kr)P_l(\cos\gamma)
+\tag{10.44}
+\end{equation}
+where $\gamma$ is the angle between $\vect{k}$ and $\vect{x}$. With (3.57) for $P_l\cos(\gamma)$, this can also be written as
+\begin{equation}
+e^{i\vect{k}\cdot\vect{x}}=\sum_{l=0}^{\infty}i^l\sqrt{4\pi(2l+1)}\;j_l(kr)Y_{l,0}(\gamma)
+\tag{10.45}
+\end{equation}
+
+% Source PDF 497
+\origpage{472}%
+We now wish to make an equivalent expansion for a circularly polarized plane wave with helicity $\pm$ incident along the $z$ axis,
+\begin{equation}
+\begin{aligned}
+\vect{E}(\vect{x})&=(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)e^{ikz}\\
+c\vect{B}(\vect{x})&=\bvec{\epsilon}_3\times\vect{E}=\mp i\vect{E}
+\end{aligned}
+\tag{10.46}
+\end{equation}
+Since the plane wave is finite everywhere, we can write its multipole expansion (9.122) involving only the regular radial functions $j_l(kr)$:
+\begin{equation}
+\begin{aligned}
+\vect{E}(\vect{x})&=\sum_{l,m}\left[a_\pm(l,m)j_l(kr)\vect{X}_{lm}+\frac{i}{k}\,b_\pm(l,m)\del\times j_l(kr)\vect{X}_{lm}\right]\\[.5ex]
+c\vect{B}(\vect{x})&=\sum_{l,m}\left[\frac{-i}{k}\,a_\pm(l,m)\del\times j_l(kr)\vect{X}_{lm}+b_\pm(l,m)j_l(kr)\vect{X}_{lm}\right]
+\end{aligned}
+\tag{10.47}
+\end{equation}
+To determine the coefficients $a_\pm(l,m)$ and $b_\pm(l,m)$ we utilize the orthogonality properties of the vector spherical harmonics $\vect{X}_{lm}$. For reference purposes we summarize the basic relation (9.120), as well as some other useful relations:
+\begin{equation}
+\left.\begin{aligned}
+&\int[f_l(r)\vect{X}_{l'm'}]^*\cdot[g_l(r)\vect{X}_{lm}]\,d\Omega=f_l^*g_l\,\delta_{ll'}\delta_{mm'}\\[.5ex]
+&\int[f_l(r)\vect{X}_{l'm'}]^*\cdot[\del\times g_l(r)\vect{X}_{lm}]\,d\Omega=0\\[.5ex]
+&\frac{1}{k^2}\int[\del\times f_l(r)\vect{X}_{l'm'}]^*\cdot[\del\times g_l(r)\vect{X}_{lm}]\,d\Omega\\[.5ex]
+&\qquad=\delta_{ll'}\delta_{mm'}\left\{f_l^*g_l+\frac{1}{k^2r^2}\,\frac{\partial}{\partial r}\left[rf_l^*\,\frac{\partial}{\partial r}\,(rg_l)\right]\right\}
+\end{aligned}\right\}
+\tag{10.48}
+\end{equation}
+In these relations $f_l(r)$ and $g_l(r)$ are linear combinations of spherical Bessel functions, satisfying (9.81). The second and third relations can be proved using the operator identity (9.125), the representation
+\[
+\del=\frac{\vect{r}}{r}\,\frac{\partial}{\partial r}-\frac{i}{r^2}\,\vect{r}\times\vect{L}
+\]
+for the gradient operator, and the radial differential equation (9.81).
+
+To determine the coefficients $a_\pm(l,m)$ and $b_\pm(l,m)$ we take the scalar product of both sides of (10.47) with $\vect{X}_{lm}^*$ and integrate over angles. Then with the first and second orthogonality relations in (10.48) we obtain
+\begin{equation}
+a_\pm(l,m)j_l(kr)=\int\vect{X}_{lm}^*\cdot\vect{E}(\vect{x})\,d\Omega
+\tag{10.49}
+\end{equation}
+and
+\begin{equation}
+b_\pm(l,m)j_l(kr)=c\int\vect{X}_{lm}^*\cdot\vect{B}(\vect{x})\,d\Omega
+\tag{10.50}
+\end{equation}
+With (10.46) for the electric field, (10.49) becomes
+\begin{equation}
+a_\pm(l,m)j_l(kr)=\int\frac{(L_\mp Y_{lm})^*}{\sqrt{l(l+1)}}\,e^{ikz}\,d\Omega
+\tag{10.51}
+\end{equation}
+% Source PDF 498
+\origpage{473}%
+where the operators $L_\pm$ are defined by (9.102), and the results of their operating by (9.104). Thus we obtain
+\begin{equation}
+a_\pm(l,m)j_l(kr)=\frac{\sqrt{(l\pm m)(l\mp m+1)}}{\sqrt{l(l+1)}}\int Y_{l,m\mp1}^*e^{ikz}\,d\Omega
+\tag{10.52}
+\end{equation}
+If expansion (10.45) for $e^{ikz}$ is inserted, the orthogonality of the $Y_{lm}$'s evidently leads to the result,
+\begin{equation}
+a_\pm(l,m)=i^l\sqrt{4\pi(2l+1)}\;\delta_{m,\pm1}
+\tag{10.53}
+\end{equation}
+From (10.50) and (10.46) it is clear that
+\begin{equation}
+b_\pm(l,m)=\mp ia_\pm(l,m)
+\tag{10.54}
+\end{equation}
+Then the multipole expansion of the plane wave (10.46) is
+\begin{equation}
+\begin{aligned}
+\vect{E}(\vect{x})&=\sum_{l=1}^{\infty}i^l\sqrt{4\pi(2l+1)}\left[j_l(kr)\vect{X}_{l,\pm1}\pm\frac{1}{k}\,\del\times j_l(kr)\vect{X}_{l,\pm1}\right]\\
+c\vect{B}(\vect{x})&=\sum_{l=1}^{\infty}i^l\sqrt{4\pi(2l+1)}\left[\frac{-i}{k}\,\del\times j_l(kr)\vect{X}_{l,\pm1}\mp ij_l(kr)\vect{X}_{l,\pm1}\right]
+\end{aligned}
+\tag{10.55}
+\end{equation}
+For such a circularly polarized wave the $m$ values of $m=\pm1$ have the obvious interpretation of $\pm1$ unit of angular momentum per photon parallel to the propagation direction. This was established in Problems 7.28 and 7.29.
+
+\section{Scattering of Electromagnetic Waves by a Sphere}
+
+If a plane wave of electromagnetic radiation is incident on a spherical obstacle, as indicated schematically in Fig.~10.6, it is scattered, so that far away from the scatterer the fields are represented by a plane wave plus outgoing spherical waves. There may be absorption by the obstacle as well as scattering. Then the total energy flow away from the obstacle will be less than the total energy flow towards it, the difference being absorbed. We will ultimately consider the simple example of scattering by a sphere of radius $a$ and infinite conductivity, but will for a time keep the problem more general.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-06}
+  \figcaption{10.6}{Scattering of radiation by a localized object.}
+\end{figure}
+
+The fields outside the sphere can be written as a sum of incident and scattered waves:
+\begin{equation}
+\left.\begin{aligned}
+\vect{E}(\vect{x})&=\vect{E}_{\text{inc}}+\vect{E}_{\text{sc}}\\
+\vect{B}(\vect{x})&=\vect{B}_{\text{inc}}+\vect{B}_{\text{sc}}
+\end{aligned}\right\}
+\tag{10.56}
+\end{equation}
+% Source PDF 499
+\origpage{474}%
+where $\vect{E}_{\text{inc}}$ and $\vect{B}_{\text{inc}}$ are given by (10.55). Since the scattered fields are outgoing waves at infinity, their expansions must be of the form,
+\begin{equation}
+\begin{aligned}
+\vect{E}_{\text{sc}}&=\frac{1}{2}\sum_{l=1}^{\infty}i^l\sqrt{4\pi(2l+1)}\left[\alpha_\pm(l)h_l^{(1)}(kr)\vect{X}_{l,\pm1}\pm\frac{\beta_\pm(l)}{k}\,\del\times h_l^{(1)}(kr)\vect{X}_{l,\pm1}\right]\\
+c\vect{B}_{\text{sc}}&=\frac{1}{2}\sum_{l=1}^{\infty}i^l\sqrt{4\pi(2l+1)}\left[\frac{-i\alpha_\pm(l)}{k}\,\del\times h_l^{(1)}(kr)\vect{X}_{l,\pm1}\mp i\beta_\pm(l)h_l^{(1)}(kr)\vect{X}_{l,\pm1}\right]
+\end{aligned}
+\tag{10.57}
+\end{equation}
+The coefficients $\alpha_\pm(l)$ and $\beta_\pm(l)$ will be determined by the boundary conditions on the surface of the scatterer. A priori, it is necessary to keep a full sum over $m$ as well as $l$ in (10.57), but for the restricted class of spherically symmetric problems considered here, only $m=\pm1$ occurs.
+
+Formal expressions for the total scattered and absorbed power in terms of the coefficients of $\alpha(l)$ and $\beta(l)$ can be derived from the scattered and total fields on the surface of a sphere of radius $a$ surrounding the scatterer, with the scattered power being the \emph{outward} component of the Poynting vector formed from the \emph{scattered} fields, integrated over the spherical surface, and the absorbed power being the corresponding \emph{inward} component formed from the \emph{total} fields. With slight rearrangement of the triple scalar products, these can be written
+\begin{gather}
+P_{\text{sc}}=-\frac{a^2}{2\mu_0}\Real\int\vect{E}_{\text{sc}}\cdot(\vect{n}\times\vect{B}_{\text{sc}}^*)\,d\Omega
+\tag{10.58}\\
+P_{\text{abs}}=\frac{a^2}{2\mu_0}\Real\int\vect{E}\cdot(\vect{n}\times\vect{B}^*)\,d\Omega
+\tag{10.59}
+\end{gather}
+Here $\vect{n}$ is a radially directed outward normal, $\vect{E}_{\text{sc}}$ and $\vect{B}_{\text{sc}}$ are given by (10.57), while $\vect{E}$ and $\vect{B}$ are the sum of the plane wave fields (10.55) and the scattered fields (10.57). Only the transverse parts of the fields enter these equations. We already know that $\vect{X}_{lm}$ is transverse. The other type of term in (10.55) and (10.57) is
+\begin{equation}
+\del\times f_l(r)\vect{X}_{lm}=\frac{i\vect{n}\sqrt{l(l+1)}}{r}\,f_l(r)Y_{lm}+\frac{1}{r}\,\frac{\partial}{\partial r}\,[rf_l(r)]\vect{n}\times\vect{X}_{lm}
+\tag{10.60}
+\end{equation}
+where $f_l$ is any spherical Bessel function of order $l$ satisfying (9.81). When the multipole expansions of the fields are inserted in (10.58) and (10.59), there results a double sum over $l$ and $l'$ of various scalar products of the form $\vect{X}_{lm}^*\cdot\vect{X}_{l'm'}$, $\vect{X}_{lm}^*\cdot(\vect{n}\times\vect{X}_{l'm'})$ and $(\vect{n}\times\vect{X}_{lm}^*)\cdot(\vect{n}\times\vect{X}_{l'm'})$. On integration over angles, the orthogonality relations (10.48) reduce the double sum to a single sum. Each term in the sum involves products of spherical Bessel functions and derivatives of spherical Bessel functions. Use of the Wronskians (9.91) permits the elimination of all the Bessel functions and yields the following expressions for the total scattering and absorption cross sections (the power scattered or absorbed divided by the incident flux, $1/\mu_0c$):
+\begin{equation}
+\begin{aligned}
+\sigma_{\text{sc}}&=\frac{\pi}{2k^2}\sum_l(2l+1)[|\alpha(l)|^2+|\beta(l)|^2]\\
+\sigma_{\text{abs}}&=\frac{\pi}{2k^2}\sum_l(2l+1)[2-|\alpha(l)+1|^2-|\beta(l)+1|^2]
+\end{aligned}
+\tag{10.61}
+\end{equation}
+% Source PDF 500
+\origpage{475}%
+The total or extinction cross section is the sum of $\sigma_{\text{sc}}$ and $\sigma_{\text{abs}}$:
+\begin{equation}
+\sigma_t=-\frac{\pi}{k^2}\sum_l(2l+1)\Real[\alpha(l)+\beta(l)]
+\tag{10.62}
+\end{equation}
+Not surprisingly, these expressions for the cross sections resemble closely the partial wave expansions of quantum-mechanical scattering.\fn{Our results are not completely general. If the sum over $m$ had been included in (10.57), the scattering cross section would have a sum over $l$ and $m$ with the absolute squares of $\alpha(l,m)$ and $\beta(l,m)$. The total cross section would stay as it is, with $\alpha(l)\to\alpha(l,m=\pm1)$ and $\beta(l)\to\beta(l,m=\pm1)$, depending on the state of polarization of the incident wave (10.46). The absorption cross section can be deduced from taking the difference of $\sigma_t$ and $\sigma_{\text{sc}}$.}
+
+The differential scattering cross section is obtained by calculating the scattered power radiated into a given solid angle element $d\Omega$ and dividing by the incident flux. Using the result of Problem 10.6a, we find the scattering cross section for incident polarization $(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)$ to be
+\begin{equation}
+\frac{d\sigma_{\text{sc}}}{d\Omega}=\frac{\pi}{2k^2}\left|\sum_l\sqrt{2l+1}\,[\alpha_\pm(l)\vect{X}_{l,\pm1}\pm i\beta_\pm(l)\,\vect{n}\times\vect{X}_{l,\pm1}]\right|^2
+\tag{10.63}
+\end{equation}
+The scattered radiation is in general elliptically polarized. Only if $\alpha_\pm(l)=\beta_\pm(l)$ for all $l$ would it be circularly polarized. This means that if the incident radiation is linearly polarized, the scattered radiation will be elliptically polarized; if the incident radiation is unpolarized, the scattered radiation will exhibit partial polarization depending on the angle of observation. Examples of this in the long-wavelength limit were described in Section 10.1 (see Figs.~10.2 and 10.3).
+
+The coefficients $\alpha_\pm(l)$ and $\beta_\pm(l)$ in (10.57) are determined by the boundary conditions on the fields at $r=a$. Normally this would involve the solution of the Maxwell equations inside the sphere and appropriate matching of solutions across $r=a$. If, however, the scatterer is a sphere of radius $a$ whose electromagnetic properties can be described by a \emph{surface impedance} $Z_s$ independent of position (for this the radial variation of the fields just inside the sphere must be rapid compared to the radius), then the boundary conditions take the relatively simple form
+\begin{equation}
+\vect{E}_{\text{tan}}=Z_s\vect{n}\times\vect{B}/\mu_0
+\tag{10.64}
+\end{equation}
+where $\vect{E}$ and $\vect{B}$ are evaluated just outside the sphere. From (10.55), (10.57), and (10.60) we have
+\begin{align*}
+\vect{E}_{\text{tan}}&=\sum_li^l\sqrt{4\pi(2l+1)}\left\{\left[j_l+\frac{\alpha_\pm(l)}{2}\,h_l^{(1)}\right]\vect{X}_{l,\pm1}\right.\\
+&\qquad\left.\pm\frac{1}{x}\,\frac{\partial}{\partial x}\left[x\left(j_l+\frac{\beta_\pm(l)}{2}\,h_l^{(1)}\right)\right]\vect{n}\times\vect{X}_{l,\pm1}\right\}
+\end{align*}
+and
+\begin{align*}
+c\vect{n}\times\vect{B}&=\sum_li^l\sqrt{4\pi(2l+1)}\left\{\frac{i}{x}\,\frac{\partial}{\partial x}\left[x\left(j_l+\frac{\alpha_\pm(l)}{2}\,h_l^{(1)}\right)\right]\vect{X}_{l,\pm1}\right.\\
+&\qquad\left.\mp i\left[j_l+\frac{\beta_\pm(l)}{2}\,h_l^{(1)}\right]\vect{n}\times\vect{X}_{l,\pm1}\right\}
+\end{align*}
+% Source PDF 501
+\origpage{476}%
+where $x=ka$ and all the spherical Bessel functions have argument $x$. The boundary condition (10.64) requires that, for each $l$ value and for each term $\vect{X}_{lm}$ and $\vect{n}\times\vect{X}_{lm}$ separately, the coefficients of $\vect{E}_{\text{tan}}$ and $\vect{n}\times\vect{B}$ be proportional, according to
+\begin{equation}
+\begin{aligned}
+j_l+\frac{\alpha_\pm(l)}{2}\,h_l^{(1)}&=i\left(\frac{Z_s}{Z_0}\right)\frac{1}{x}\,\frac{d}{dx}\left[x\left(j_l+\frac{\alpha_\pm(l)}{2}\,h_l^{(1)}\right)\right]\\
+j_l+\frac{\beta_\pm(l)}{2}\,h_l^{(1)}&=i\left(\frac{Z_0}{Z_s}\right)\frac{1}{x}\,\frac{d}{dx}\left[x\left(j_l+\frac{\beta_\pm(l)}{2}\,h_l^{(1)}\right)\right]
+\end{aligned}
+\tag{10.65}
+\end{equation}
+By means of the relation $2j_l=h_l^{(1)}+h_l^{(2)}$, the coefficients $\alpha_\pm(l)$ and $\beta_\pm(l)$ can be written
+\begin{equation}
+\alpha_\pm(l)+1=-\left[\frac{h_l^{(2)}-i\left(\dfrac{Z_s}{Z_0}\right)\dfrac{1}{x}\,\dfrac{d}{dx}\,(xh_l^{(2)})\rule[-2.8ex]{0pt}{0pt}}{\rule{0pt}{4.6ex}h_l^{(1)}-i\left(\dfrac{Z_s}{Z_0}\right)\dfrac{1}{x}\,\dfrac{d}{dx}\,(xh_l^{(1)})}\right]
+\tag{10.66}
+\end{equation}
+with $\beta_\pm(l)$ having the same form, but with $Z_s/Z_0$ replaced by its reciprocal. We note that with the surface impedance boundary condition the coefficients are the same for both states of circular polarization.
+
+For a given $Z_s$, all the multipole coefficients are determined and the scattering is known in principle. All that remains is to put in numbers. Before proceeding to a specific limit, we make some observations. First, if $Z_s$ is purely imaginary (no dissipation) or if $Z_s=0$ or $Z_s\to\infty$, $[\alpha_\pm(l)+1]$ and $[\beta_\pm(l)+1]$ are numbers of modulus unity. This means that $\alpha_\pm(l)$ and $\beta_\pm(l)$ can be written as
+\begin{equation}
+\alpha_\pm(l)=(e^{2i\delta_l}-1),\qquad\beta_\pm(l)=(e^{2i\delta_l'}-1)
+\tag{10.67}
+\end{equation}
+where the phase angles $\delta_l$ and $\delta_l'$ are called \emph{scattering phase shifts}. Specifically
+\begin{equation}
+\begin{aligned}
+\tan\delta_l&=j_l(ka)/n_l(ka)\\[.5ex]
+\tan\delta_l'&=\left[\frac{\dfrac{d}{dx}\,(xj_l(x))\rule[-2.4ex]{0pt}{0pt}}{\rule{0pt}{4.2ex}\dfrac{d}{dx}\,(xn_l(x))}\right]_{x=ka}
+\end{aligned}
+\tag{10.68}
+\end{equation}
+if $Z_s=0$ (perfectly conducting sphere) and $\delta_l\leftrightarrow\delta_l'$ for $Z_s\to\infty$.
+
+The second observation is that (10.66) can be simplified in the low- and high-frequency limits. For $ka\ll l$, the spherical Bessel functions can be approximated according to (9.88). Then we obtain the long-wavelength approximation,
+\begin{equation}
+\alpha_\pm(l)\simeq\frac{-2i(ka)^{2l+1}}{(2l+1)[(2l-1)!!]^2}\left[\frac{x-i(l+1)Z_s/Z_0}{x+ilZ_s/Z_0}\right]
+\tag{10.69}
+\end{equation}
+and the same form for $\beta_\pm(l)$, with $(Z_s/Z_0)$ replaced by its inverse. For $ka\gg l$, we use (9.89) and obtain
+\begin{equation}
+\alpha_\pm(l)\simeq\left(\frac{Z_s/Z_0-1}{Z_s/Z_0+1}\right)(-1)^{l+1}e^{-2ika}-1
+\tag{10.70}
+\end{equation}
+% Source PDF 502
+\origpage{477}%
+with $\beta_\pm(l)=-\alpha_\pm(l)$ via the usual substitution.\ednote{Replacing $Z_s/Z_0$ by its reciprocal in (10.70) changes the sign of the first term only, so the relation should read $\beta_\pm(l)+1=-[\alpha_\pm(l)+1]$.} In the long-wavelength limit, independent of the actual value of $Z_s$, the scattering coefficients $\alpha_\pm(l)$, $\beta_\pm(l)$ become small very rapidly as $l$ increases. Usually, only the lowest term $(l=1)$ need be retained for each multipole series. In the opposite limit of $ka\gg1$, (10.70) shows that for $l\ll ka$, the successive coefficients have comparable magnitudes, but phases that fluctuate widely. For $l\sim l_{\text{max}}=ka$, there is a transition region and for $l\gg l_{\text{max}}$, (10.69) holds. The use of a partial wave or multipole expansion for such a large number of terms is a delicate matter, necessitating the careful use of digital computers or approximation schemes of the type discussed in Section 10.10.
+
+We specialize now to the long-wavelength limit $(ka\ll1)$ for a perfectly conducting sphere $(Z_s=0)$, and leave examples of slightly more complexity to the problems. Only the $l=1$ terms in (10.63) are important. From (10.69) we find
+\[
+\alpha_\pm(1)=\frac{-1}{2}\,\beta_\pm(1)\simeq-\frac{2i}{3}\,(ka)^3
+\]
+In this limit the scattering cross section is
+\begin{equation}
+\frac{d\sigma_{\text{sc}}}{d\Omega}\simeq\frac{2\pi}{3}\,a^2(ka)^4\,|\vect{X}_{1,\pm1}\mp2i\vect{n}\times\vect{X}_{1,\pm1}|^2
+\tag{10.71}
+\end{equation}
+From Table 9.1 we obtain the absolute squared terms,
+\[
+|\vect{n}\times\vect{X}_{1,\pm1}|^2=|\vect{X}_{1,\pm1}|^2=\frac{3}{16\pi}\,(1+\cos^2\theta)
+\]
+The cross terms can be easily worked out:
+\[
+[\pm i(\vect{n}\times\vect{X}_{1,\pm1})^*\cdot\vect{X}_{1,\pm1}]=\frac{-3}{8\pi}\cos\theta
+\]
+Thus the long-wavelength limit of the differential scattering cross section is
+\begin{equation}
+\frac{d\sigma}{d\Omega}\simeq a^2(ka)^4[\tfrac{5}{8}(1+\cos^2\theta)-\cos\theta]
+\tag{10.72}
+\end{equation}
+Equation (10.72) is the same as (10.16), found by other means and is valid for either state of circular polarization incident, or for an unpolarized incident beam. The generalizations to arbitrary incident polarization and to different surface boundary conditions are left to the problems at the end of the chapter.
+
+The general problem of the scattering of electromagnetic waves by spheres of arbitrary electric and magnetic properties when $ka$ is not small is complicated. It was first systematically attacked by Mie and Debye in 1908--1909. By now, hundreds of papers have been published on the subject. Details of the many aspects of this important problem can be found in the books by \emph{Kerker}, \emph{King and Wu}, \emph{Bowman, Senior, and Uslenghi} and other sources cited at the end of the chapter. The book by \emph{Bowman, Senior, and Uslenghi} discusses scattering by other regular shapes besides the sphere.
+
+For scatterers other than spheres, cylinders, etc., there is very little in the way of formal theory. The perturbation theory of Section 10.2 may be used in appropriate circumstances.
+
+% Source PDF 503
+\origpage{478}%
+\section{Scalar Diffraction Theory}
+
+Although scattering and diffraction are not logically separate, the treatments tend to be separated, with diffraction being associated with departures from geometrical optics caused by the finite wavelength of the waves. Thus diffraction traditionally involves apertures or obstacles whose dimensions are large compared to a wavelength. To lowest approximation the interaction of electromagnetic waves is described by ray tracing (geometrical optics). The next approximation involves the diffraction of the waves around the obstacles or through the apertures with a consequent spreading of the waves. Simple arguments based on Fourier transforms show that the angles of deflection of the waves are confined to the region $\theta\lesssim\lambda/d$, where $\lambda$ is the wavelength and $d$ is a linear dimension of the aperture or obstacle. The various approximations to be discussed below all work best for $\lambda/d\ll1$, and fail badly for $\lambda\sim d$ or $\lambda>d$.
+
+The earliest work on diffraction is associated with the names of Huygens, Young, and Fresnel. The first systematic attempt to derive the Fresnel theory from first principles was made by G. Kirchhoff (1882). Kirchhoff's theory, despite its mathematical inconsistency and its physical deficiencies, works remarkably well in the optical domain and has been the basis of most of the work on diffraction. We first derive the basic Kirchhoff integral and its operative approximations, then comment on its mathematical difficulties, and finally describe the modifications of Rayleigh and Sommerfeld that remove the mathematical inconsistencies.
+
+The customary geometry in diffraction involves two spatial regions I and II, separated by a boundary surface $S_1$, as shown in Fig.~10.7. The surface $S_2$ is generally taken to be ``at infinity,'' that is, remote from the region of interest. Sources in region I generate fields that propagate outward. The surface $S_1$ is supposed to be made up of ``opaque'' portions (the boundary conditions are discussed below) and apertures. The surface $S_1$ interacts with the fields generated in region I, reflecting some of the energy, absorbing some of it, and allowing some of the fields, modified by their interaction, to pass into region II. The angular distribution of the fields in region II, the diffraction region, is called the \emph{diffraction pattern}. It is the diffracted fields in region II that we wish to express in terms of the fields of the sources and their interaction with the screen and apertures on $S_1$, or more precisely, in terms of the fields on the surface $S_1$. It
+% Source PDF 504
+\origpage{479}%
+should be obvious that the geometry and mode of description is equally applicable to scattering, with the sources in region I replaced by a scatterer (thought of as a source being driven by the incident wave).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-07}
+  \figcaption{10.7}{Possible diffraction geometries. Region I contains the sources of radiation. Region II is the diffraction region, where the fields satisfy the radiation condition. The right-hand figure is also indicative of scattering, with a finite scatterer in region I instead of an active source, and the surface $S_1$ an arbitrary mathematical surface enclosing the scatterer rather than a material screen with apertures.}
+\end{figure}
+
+Kirchhoff's method uses Green's theorem (1.35) to express a scalar field (a component of $\vect{E}$ or $\vect{B}$) inside a closed volume $V$ in terms of the values of the field and its normal derivative on the boundary surface $S$. Let the scalar field be $\psi(\vect{x},t)$, and let it have harmonic time dependence, $e^{-i\omega t}$. The field $\psi$ is assumed to satisfy the scalar Helmholtz wave equation,
+\begin{equation}
+(\nabla^2+k^2)\psi(\vect{x})=0
+\tag{10.73}
+\end{equation}
+inside $V$. We introduce a Green function for the Helmholtz wave equation $G(\vect{x},\vect{x}')$, defined by
+\begin{equation}
+(\nabla^2+k^2)G(\vect{x},\vect{x}')=-\delta(\vect{x}-\vect{x}')
+\tag{10.74}
+\end{equation}
+In Green's theorem (1.35), we put $\phi=G$, $\psi=\psi$, make use of the wave equations (10.73) and (10.74), and obtain, in analogy to (1.36),
+\begin{equation}
+\psi(\vect{x})=\oint_S\left[\psi(\vect{x}')\vect{n}'\cdot\del'G(\vect{x},\vect{x}')-G(\vect{x},\vect{x}')\vect{n}'\cdot\del'\psi(\vect{x}')\right]da'
+\tag{10.75}
+\end{equation}
+where $\vect{n}'$ is an \emph{inwardly} directed normal to the surface $S$. Equation (10.75) holds if $\vect{x}$ is inside $V$; if it is not, the left-hand side vanishes.
+
+The Kirchhoff diffraction integral is obtained from (10.75) by taking $G$ to be the infinite-space Green function describing outgoing waves,
+\begin{equation}
+G(\vect{x},\vect{x}')=\frac{e^{ikR}}{4\pi R}
+\tag{10.76}
+\end{equation}
+where $\vect{R}=\vect{x}-\vect{x}'$. With this Green function, (10.75) becomes
+\begin{equation}
+\psi(\vect{x})=-\frac{1}{4\pi}\oint_S\frac{e^{ikR}}{R}\,\vect{n}'\cdot\left[\del'\psi+ik\left(1+\frac{i}{kR}\right)\frac{\vect{R}}{R}\,\psi\right]da'
+\tag{10.77}
+\end{equation}
+This is almost the Kirchhoff integral. To adapt the mathematics to the diffraction context we consider the volume $V$ to be that of region II in Fig.~10.7 and the surface $S$ to consist of $S_1+S_2$. The integral over $S$ is thus divided into two parts, one over the screen and its apertures ($S_1$), the other over a surface ``at infinity'' ($S_2$). Since the fields in region II are assumed to be transmitted through $S_1$, they are outgoing waves in the neighborhood of $S_2$. The fields, hence $\psi(\vect{x})$, will satisfy a \emph{radiation condition},
+\begin{equation}
+\psi\to f(\theta,\phi)\,\frac{e^{ikr}}{r},\qquad\frac{1}{\psi}\pd{\psi}{r}\to\left(ik-\frac{1}{r}\right)
+\tag{10.78}
+\end{equation}
+With this condition on $\psi$ at $S_2$ it is easily seen that the contribution from $S_2$ in (10.77) vanishes at least as the inverse of the radius of the hemisphere or sphere as the radius goes to infinity. There remains the integral over $S_1$. The \emph{Kirchhoff integral} formula reads
+\begin{equation}
+\psi(\vect{x})=-\frac{1}{4\pi}\int_{S_1}\frac{e^{ikR}}{R}\,\vect{n}'\cdot\left[\del'\psi+ik\left(1+\frac{i}{kR}\right)\frac{\vect{R}}{R}\,\psi\right]da'
+\tag{10.79}
+\end{equation}
+with the integration only over the surface $S_1$ of the diffracting ``screen.''
+
+% Source PDF 505
+\origpage{480}%
+To apply (10.79) it is necessary to know the values of $\psi$ and $\partial\psi/\partial n$ on the surface $S_1$. Unless the problem has been solved by other means, these values are not known. Kirchhoff's approach was to approximate the values of $\psi$ and $\partial\psi/\partial n$ on $S_1$ in order to calculate an approximation to the diffracted wave. The \emph{Kirchhoff approximation} consists of the assumptions:
+\begin{enumerate}
+\item $\psi$ and $\partial\psi/\partial n$ vanish everywhere on $S_1$ except in the openings.
+\item The values of $\psi$ and $\partial\psi/\partial n$ in the openings are equal to the values of the incident wave in the absence of any screen or obstacles.
+\end{enumerate}
+The standard diffraction calculations of classical optics are all based on the Kirchhoff approximation. It is obvious that the recipe can have only limited validity. There is, in fact, a serious mathematical inconsistency in the assumptions of Kirchhoff. It can be shown for the Helmholtz wave equation (10.73), as well as for the Laplace equation, that if $\psi$ and $\partial\psi/\partial n$ are both zero on any finite surface, then $\psi=0$ everywhere. Thus the only mathematically correct consequence of the first Kirchhoff assumption is that the diffracted field vanishes everywhere. This is, of course, inconsistent with the second assumption. Furthermore, (10.79) does not yield on $S_1$ the assumed values of $\psi$ and $\partial\psi/\partial n$.
+
+The mathematical inconsistencies in the Kirchhoff approximation can be removed by the choice of a proper Green function in (10.75). Just as in Section 1.10, a Green function appropriate to Dirichlet or Neumann boundary conditions can be constructed. If $\psi$ is known or approximated on the surface $S_1$, a Dirichlet Green function $G_D(\vect{x},\vect{x}')$, satisfying
+\begin{equation}
+G_D(\vect{x},\vect{x}')=0\qquad\text{for $\vect{x}'$ on $S$}
+\tag{10.80}
+\end{equation}
+is required. Then a \emph{generalized Kirchhoff integral}, equivalent to (10.79), is
+\begin{equation}
+\psi(\vect{x})=\int_{S_1}\psi(\vect{x}')\,\pd{G_D}{n'}\,(\vect{x},\vect{x}')\,da'
+\tag{10.81}
+\end{equation}
+and a \emph{consistent} approximation is that $\psi=0$ on $S_1$ except in the openings and $\psi$ is equal to the incident wave in the openings. If the normal derivative of $\psi$ is to be approximated, a Neumann Green function $G_N(\vect{x},\vect{x}')$, satisfying
+\begin{equation}
+\pd{G_N}{n'}\,(\vect{x},\vect{x}')=0\qquad\text{for $\vect{x}'$ on $S$}
+\tag{10.82}
+\end{equation}
+is employed. Then the generalized Kirchhoff integral for Neumann boundary conditions reads
+\begin{equation}
+\psi(\vect{x})=-\int_{S_1}\pd{\psi}{n'}\,(\vect{x}')G_N(\vect{x},\vect{x}')\,da'
+\tag{10.83}
+\end{equation}
+Again a consistent approximation scheme can be formulated.
+
+For the important special circumstance in which the surface $S_1$ is an infinite \emph{plane screen at} $z=0$, as shown in Fig.~10.8, the method of images can be used to give the Dirichlet and Neumann Green functions explicit form:
+\begin{equation}
+G_{D,N}(\vect{x},\vect{x}')=\frac{1}{4\pi}\left(\frac{e^{ikR}}{R}\mp\frac{e^{ikR'}}{R'}\right)
+\tag{10.84}
+\end{equation}
+% Source PDF 506
+\origpage{481}%
+where $\vect{R}=\vect{x}-\vect{x}'$, and $\vect{R}'=\vect{x}-\vect{x}''$, $\vect{x}''$ being the mirror image of $\vect{x}'$. Explicitly we have
+\begin{align*}
+R&=[(x-x')^2+(y-y')^2+(z-z')^2]^{1/2}\\
+R'&=[(x-x')^2+(y-y')^2+(z+z')^2]^{1/2}
+\end{align*}
+The generalized Kirchhoff integral (10.81) ($\psi$ approximated on $S_1$) then takes the form,
+\begin{equation}
+\psi(\vect{x})=\frac{k}{2\pi i}\int_{S_1}\frac{e^{ikR}}{R}\left(1+\frac{i}{kR}\right)\frac{\vect{n}'\cdot\vect{R}}{R}\,\psi(\vect{x}')\,da'
+\tag{10.85}
+\end{equation}
+An analogous expression can be written for (10.83), both results attributable to the ubiquitous Rayleigh.\fn{Equation (10.85) was also used by Sommerfeld in his early discussions of diffraction. See Sommerfeld, \emph{Optics}, pp.~197 ff.}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-08}
+  \figcaption{10.8}{Diffraction geometry for a point source at $P'$, a plane screen with apertures, and an observation point at $P$. The distances from the element of area $da'$ in the aperture to the points $P$ and $P'$ are $r$ and $r'$, respectively. The angles $\theta$ and $\theta'$ are those between $\vect{r}$ and $\vect{n}$, and $\vect{r}'$ and $-\vect{n}$, respectively.}
+\end{figure}
+
+Comparison of (10.85) with (10.79) shows that (10.85) can be obtained from (10.79) by omitting the first term in the square brackets and doubling the second term. The Neumann result (10.83) specialized to a plane screen is equivalent, on the other hand, to doubling the first term and omitting the second. It might thus appear that the three approximate formulas for the diffracted field are quite different and will lead to very different results. In the domain where they have any reasonable validity they yield, in fact, very similar results. This can be understood by specializing the diffraction problem to a \emph{point source} at position $P'$ on one side of a plane screen and an observation point $P$ on the other side, as shown in Fig.~10.8. The amplitude of the point source is taken to be spherically symmetric and equal to $e^{ikr'}/r'$. Both $P$ and $P'$ are assumed to be many wavelengths away from the screen. With the Kirchhoff approximation in (10.79) and equivalent assumptions in (10.85) and its Neumann boundary condition counterpart, the diffracted fields for all three approximations can be written in the common form,
+\begin{equation}
+\psi(P)=\frac{k}{2\pi i}\int_{\text{apertures}}\frac{e^{ikr}}{r}\,\frac{e^{ikr'}}{r'}\,\mathcal{O}(\theta,\theta')\,da'
+\tag{10.86}
+\end{equation}
+% Source PDF 507
+\origpage{482}%
+where the \emph{obliquity factor} $\mathcal{O}(\theta,\theta')$ is the only point of difference. These factors are
+\[
+\mathcal{O}(\theta,\theta')=\left\{\begin{aligned}
+&\cos\theta &\qquad&(\psi\text{ approximated on }S_1)\\
+&\cos\theta' &&\left(\pd{\psi}{n}\text{ approximated on }S_1\right)\\
+&\tfrac{1}{2}(\cos\theta+\cos\theta') &&(\text{Kirchhoff approximation})
+\end{aligned}\right.
+\]
+where the angles are defined in Fig.~10.8. For apertures whose dimensions are large compared to a wavelength, the diffracted intensity is confined to a narrow range of angles and is governed almost entirely by the interferences between the two exponential factors in (10.86). If the source point $P'$ and the observation point $P$ are far from the screen in terms of the \emph{aperture} dimensions, the obliquity factor in (10.86) can be treated as a constant. Then the relative amplitudes of the different diffracted fields will be the same. For normal incidence all obliquity factors are approximately unity where there is appreciable diffracted intensity. In this case even the absolute magnitudes are the same.
+
+The discussion above explains to some extent why the mathematically inconsistent Kirchhoff approximation has any success at all. The use of Dirichlet or Neumann Green functions gives a better logical structure, but provides little practical improvement without further elaboration of the physics. An important deficiency of the discussion so far is its scalar nature. Electromagnetic fields have vector character. This must be incorporated into any realistic treatment, even if approximate. In the next section we proceed with the task of obtaining the vector equivalent of the Kirchhoff or generalized Kirchhoff integral for a plane screen.
+
+\section{Vector Equivalents of the Kirchhoff Integral}
+
+The Kirchhoff integral formula (10.79) is an \emph{exact} formal relation expressing the scattered or diffracted scalar field $\psi(\vect{x})$ in region II of Fig.~10.7 in terms of an integral of $\psi$ and $\partial\psi/\partial n$ over the finite surface $S_1$. Corresponding vectorial relations, expressing $\vect{E}$ and $\vect{B}$ in terms of surface integrals, are useful as a basis for a vectorial Kirchhoff approximation for diffraction (Section 10.7) and scattering (Section 10.10), and also for formal developments such as the proof of the optical theorem (Section 10.11).
+
+To derive a Kirchhoff integral for the electric field, we begin with (10.75) for each rectangular component of $\vect{E}$ and write the obvious vectorial equivalent,
+\begin{equation}
+\vect{E}(\vect{x})=\oint_S\left[\vect{E}(\vect{n}'\cdot\del'G)-G(\vect{n}'\cdot\del')\vect{E}\right]da'
+\tag{10.87}
+\end{equation}
+provided the point $\vect{x}$ is inside the volume $V$ bounded by the surface $S$. Here, as in (10.75), the unit normal $\vect{n}'$ is directed \emph{into} the volume $V$. Eventually we will specify $G$ to be the infinite-space Green function, (10.76), but for the present we leave it as any solution of (10.74). Because we wish to use certain theorems of vector calculus that apply to well-behaved functions, while $G$ is singular at $\vect{x}'=\vect{x}$, we must exercise some care. We imagine that the surface $S$ consists of an outer surface $S'$ and an infinitesimally smaller inner surface $S''$ surrounding the
+% Source PDF 508
+\origpage{483}%
+point $\vect{x}'=\vect{x}$. Then, from Green's theorem, the left-hand side of (10.87) vanishes. Of course, evaluation of the integral over the inner surface $S''$, in the limit as it shrinks to zero around $\vect{x}'=\vect{x}$, gives $-\vect{E}(\vect{x})$. Thus (10.87) is restored in practice, but by excluding the point $\vect{x}'=\vect{x}$ from the volume $V$ the necessary good mathematical behavior is assured. With this understanding concerning the surface $S$, we rewrite (10.87) in the form
+\[
+0=\oint_S\left[2\vect{E}(\vect{n}'\cdot\del'G)-\vect{n}'\cdot\del'(G\vect{E})\right]da'
+\]
+The divergence theorem can be used to convert the second term into a volume integral, thus yielding
+\[
+0=\oint_S2\vect{E}(\vect{n}'\cdot\del'G)\,da'+\int_V\nabla'^2(G\vect{E})\,d^3x'
+\]
+With the use of $\nabla^2\vect{A}=\del(\del\cdot\vect{A})-\del\times(\del\times\vect{A})$ for any vector field $\vect{A}$, and the vector calculus theorems,
+\begin{equation}
+\begin{aligned}
+\int_V\del\phi\,d^3x&=\oint_S\vect{n}\phi\,da\\
+\int_V\del\times\vect{A}\,d^3x&=\oint_S(\vect{n}\times\vect{A})\,da
+\end{aligned}
+\tag{10.88}
+\end{equation}
+where $\phi$ and $\vect{A}$ are any well-behaved scalar and vector functions (and $\vect{n}$ is the \emph{outward} normal), we can express the volume integral again as a surface integral. We thus obtain
+\[
+0=\oint_S\left[2\vect{E}(\vect{n}'\cdot\del'G)-\vect{n}'(\del'\cdot(G\vect{E}))+\vect{n}'\times(\del'\times(G\vect{E}))\right]da'
+\]
+Carrying out the indicated differentiation of the product $G\vect{E}$, and making use of the Maxwell equations, $\del'\cdot\vect{E}=0$, $\del'\times\vect{E}=i\omega\vect{B}$, we find
+\[
+0=\oint_S\left[i\omega(\vect{n}'\times\vect{B})G+2\vect{E}(\vect{n}'\cdot\del'G)-\vect{n}'(\vect{E}\cdot\del'G)+\vect{n}'\times(\del'G\times\vect{E})\right]da'
+\]
+Expansion of the triple cross product and a rearrangement of terms yields the final result,
+\begin{equation}
+\vect{E}(\vect{x})=\oint_S\left[i\omega(\vect{n}'\times\vect{B})G+(\vect{n}'\times\vect{E})\times\del'G+(\vect{n}'\cdot\vect{E})\del'G\right]da'
+\tag{10.89}
+\end{equation}
+where \emph{now the volume $V$} bounded by the surface $S$ \emph{contains the point} $\vect{x}'=\vect{x}$. An analogous expression for $\vect{B}$ can be obtained from (10.89) by means of the substitutions, $\vect{E}\to c\vect{B}$ and $c\vect{B}\to-\vect{E}$.
+
+Equation (10.89) is the vectorial equivalent of the scalar formula (10.75). To obtain the analog of the Kirchhoff integral (10.79), we consider the geometry of Fig.~10.7 and let the surface $S$ be made up of a finite surface $S_1$ surrounding the sources or scatterer and a surface $S_2$ ``at infinity.'' There is no loss of generality in taking $S_2$ to be a spherical shell of radius $r_0\to\infty$. The integral in (10.89) can
+% Source PDF 509
+\origpage{484}%
+be written as the sum of two integrals, one over $S_1$ and one over $S_2$. On the surface $S_2$ the Green function (10.76) is given, for large enough $r_0$, by
+\[
+G\to\frac{e^{ikr'}}{4\pi r'}\,e^{ik\vect{n}'\cdot\vect{x}}
+\]
+and its gradient by
+\[
+\del'G\to-ik\vect{n}'G
+\]
+Then the contribution from $S_2$ to (10.89) is
+\[
+\oint_{S_2}=ik\oint_{S_2}\left[c(\vect{n}'\times\vect{B})-(\vect{n}'\times\vect{E})\times\vect{n}'-\vect{n}'(\vect{n}'\cdot\vect{E})\right]G\,da'
+\]
+or
+\[
+\oint_{S_2}=ik\oint_{S_2}\left[c(\vect{n}'\times\vect{B})-\vect{E}\right]G\,da'
+\]
+The fields in region II are diffracted or scattered fields and so satisfy the condition of outgoing waves in the neighborhood of $S_2$. In particular, the fields $\vect{E}$ and $\vect{B}$ are mutually perpendicular and transverse to the radius vector. Thus, on $S_2$, $\vect{E}=c\vect{n}'\times\vect{B}+O(1/r_0^2)$. This shows that
+\[
+\oint_{S_2}\to O\left(\frac{1}{r_0}\right)
+\]
+and the contribution from the integral over $S_2$ vanishes as $r_0\to\infty$. For the geometry of Fig.~10.7, then, with $S_2$ at infinity, the electric field in region II satisfies the \emph{vector Kirchhoff integral relation},
+\begin{equation}
+\vect{E}(\vect{x})=\oint_{S_1}\left[i\omega(\vect{n}'\times\vect{B})G+(\vect{n}'\times\vect{E})\times\del'G+(\vect{n}'\cdot\vect{E})\del'G\right]da'
+\tag{10.90}
+\end{equation}
+where $G$ is given by (10.76) and the integral is only over the finite surface $S_1$.
+
+It is useful to specialize (10.90) to a scattering situation and to exhibit a formal expression for the scattering amplitude as an integral of the scattered fields over $S_1$. The geometry is shown in Fig.~10.9. On both sides of (10.90) the
+% Source PDF 510
+\origpage{485}%
+fields are taken to be the scattered fields ($\vect{E}_s$, $\vect{B}_s$), that is, the total fields ($\vect{E}$, $\vect{B}$) minus the incident wave ($\vect{E}_i$, $\vect{B}_i$). If the observation point $P$ is far from the scatterer, then the Green function and the scattered electric field take on their asymptotic forms,
+\begin{gather*}
+G(\vect{x},\vect{x}')\to\frac{1}{4\pi}\,\frac{e^{ikr}}{r}\,e^{-i\vect{k}\cdot\vect{x}'}\\
+\vect{E}_s(\vect{x})\to\frac{e^{ikr}}{r}\,\vect{F}(\vect{k},\vect{k}_0)
+\end{gather*}
+where $\vect{k}$ is the wave vector in the direction of observation, $\vect{k}_0$ is the incident wave vector, and $\vect{F}(\vect{k},\vect{k}_0)$ is the (unnormalized) vectorial scattering amplitude. In this limit, $\del'G=-i\vect{k}G$. Thus (10.90) can be written as an \emph{integral expression for the scattering amplitude} $\vect{F}(\vect{k},\vect{k}_0)$:
+\begin{equation}
+\vect{F}(\vect{k},\vect{k}_0)=\frac{i}{4\pi}\oint_{S_1}e^{-i\vect{k}\cdot\vect{x}'}\left[\omega(\vect{n}'\times\vect{B}_s)+\vect{k}\times(\vect{n}'\times\vect{E}_s)-\vect{k}(\vect{n}'\cdot\vect{E}_s)\right]da'
+\tag{10.91}
+\end{equation}
+Note carefully how $\vect{F}(\vect{k},\vect{k}_0)$ depends explicitly on the outgoing direction of $\vect{k}$. The dependence on the incident direction specified by $\vect{k}_0$ is implicit in the scattered fields $\vect{E}_s$ and $\vect{B}_s$. Since we know that $\vect{k}\cdot\vect{F}=0$, it must be true that in (10.91) the component parallel to $\vect{k}$ of the first integral cancels the third integral. It is therefore convenient to resolve the integrand in (10.91) into components parallel and perpendicular to $\vect{k}$, and to exhibit the transversality of $\vect{F}$ explicitly:
+\begin{equation}
+\vect{F}(\vect{k},\vect{k}_0)=\frac{1}{4\pi i}\,\vect{k}\times\oint_{S_1}e^{-i\vect{k}\cdot\vect{x}'}\left[\frac{c\vect{k}\times(\vect{n}'\times\vect{B}_s)}{k}-\vect{n}'\times\vect{E}_s\right]da'
+\tag{10.92}
+\end{equation}
+Alternatively, we can ask for the amplitude of scattered radiation with wave vector $\vect{k}$ and polarization $\bvec{\epsilon}$. This is given by
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}(\vect{k},\vect{k}_0)=\frac{i}{4\pi}\oint_{S_1}e^{-i\vect{k}\cdot\vect{x}'}\left[\omega\bvec{\epsilon}^*\cdot(\vect{n}'\times\vect{B}_s)+\bvec{\epsilon}^*\cdot(\vect{k}\times(\vect{n}'\times\vect{E}_s))\right]da'
+\tag{10.93}
+\end{equation}
+The terms in square brackets can be interpreted as effective electric and magnetic surface currents on $S_1$ acting as sources for the scattered fields. The various equivalent forms (10.91)--(10.93) are valuable as starting points for the discussion of the scattering of short-wavelength radiation (Section 10.10) and in the derivation of the optical theorem (Section 10.11).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-09}
+  \figcaption{10.9}{Scattering geometry. An incident plane wave with wave vector $\vect{k}_0$ and fields ($\vect{E}_i$, $\vect{B}_i$) is scattered by an obstacle (the scatterer), giving rise to scattered fields ($\vect{E}_s$, $\vect{B}_s$) that propagate as spherically diverging waves at large distances. The surface $S_1$ completely encloses the scatterer.}
+\end{figure}
+
+\section{Vectorial Diffraction Theory}
+
+The vectorial Kirchhoff integral (10.90) can be used as the basis of an approximate theory of diffraction in exactly the same manner as described below (10.79) for the scalar theory. Unfortunately, the inconsistencies of the scalar Kirchhoff approximation persist.
+
+For the special case of a thin, perfectly conducting, plane screen with apertures, however, it is possible to obtain vectorial relations, akin to the generalized Kirchhoff integral (10.81) or (10.85), in which the boundary conditions \emph{are}
+% Source PDF 511
+\origpage{486}%
+satisfied; these relations, moreover, are amenable to consistent approximations. The plane screen is taken at $z=0$, with the sources supposed to be in the region $z<0$, and the diffracted fields to be observed in the region $z>0$. It is convenient to divide the fields into two parts,
+\begin{equation}
+\vect{E}=\vect{E}^{(0)}+\vect{E}',\qquad\vect{B}=\vect{B}^{(0)}+\vect{B}'
+\tag{10.94}
+\end{equation}
+where $\vect{E}^{(0)}$, $\vect{B}^{(0)}$ are the fields produced by the sources in the absence of any screen or obstacle (defined for both $z<0$ and $z>0$), and $\vect{E}'$, $\vect{B}'$ are the fields caused by the presence of the plane screen. For $z>0$, $\vect{E}'$, $\vect{B}'$ are the diffracted fields, while for $z<0$, they are the reflected fields. We will call $\vect{E}'$, $\vect{B}'$ the scattered fields when considering both $z<0$ and $z>0$. The scattered fields can be considered as having their origin in the surface-current density and surface-charge density that are necessarily produced on the screen to satisfy the boundary conditions. Certain reflection properties in $z$ of the scattered fields follow from the fact that the surface-current and -charge densities are confined to the $z=0$ plane. A vector potential $\vect{A}'$ and a scalar potential $\Phi'$ can be used to construct $\vect{E}'$ and $\vect{B}'$. Since the surface current flow has no $z$ component, $A_z'=0$. Furthermore, $A_x'$, $A_y'$, and $\Phi'$ are evidently even functions of $z$. The relation of the fields to the potentials shows that the scattered fields have the reflection symmetries,
+\begin{equation}
+\begin{aligned}
+&E_x',\,E_y',\,B_z' &\qquad&\text{are even in }z\\
+&E_z',\,B_x',\,B_y' &&\text{are odd in }z
+\end{aligned}
+\tag{10.95}
+\end{equation}
+The fields that are odd in $z$ are not necessarily zero over the whole plane $z=0$. Where the conducting surface exists, $E_z'\neq0$ implies an associated surface-charge density, equal on the two sides of the surface. Similarly, nonvanishing tangential components of $\vect{B}$ imply a surface-current density, equal in magnitude and direction on both sides of the screen. Only in the aperture does continuity require that $E_z'$, $B_x'$, $B_y'$ vanish. This leads to the statement that in the apertures of a perfectly conducting plane screen the normal component of $\vect{E}$ and the tangential components of $\vect{B}$ are the same as in the absence of the screen.
+
+The generalized Kirchhoff integral (10.83) for Neumann boundary conditions can be applied to the components of the vector potential $\vect{A}'$. The normal derivatives on the right can be expressed in terms of components of $\vect{B}'$. The result, written vectorially is
+\begin{equation}
+\vect{A}'(\vect{x})=\frac{1}{2\pi}\int_{\text{screen}}(\vect{n}\times\vect{B}')\,\frac{e^{ikR}}{R}\,da'
+\tag{10.96}
+\end{equation}
+In view of the preceding remarks about the surface current and the tangential components of $\vect{B}'$, (10.96) could perhaps have been written down directly. The scattered magnetic field can be obtained by taking the curl of (10.96):
+\begin{equation}
+\vect{B}'(\vect{x})=\frac{1}{2\pi}\,\del\times\int_{\text{screen}}(\vect{n}\times\vect{B}')\,\frac{e^{ikR}}{R}\,da'
+\tag{10.97}
+\end{equation}
+In (10.96) and (10.97) the integrand can be evaluated on either side of the screen with $\vect{n}$ being normal to the surface. For definiteness, we specify that $\vect{n}$ is a unit normal in the positive $z$ direction and the integrand is to be evaluated at $z=0^+$. The integration extends over the metallic part of the screen; $\vect{B}_{\text{tan}}'=0$ in the apertures. The electric field $\vect{E}'$ can be calculated from $\vect{E}'=(i/\omega\mu\epsilon)\del\times\vect{B}'$.
+
+Equation (10.97) can be used for approximations in a consistent way. It is
+% Source PDF 512
+\origpage{487}%
+most useful when the diffracting obstacles consist of one or more finite flat segments at $z=0$, for example, a circular disc. Then the surface current on the obstacles can be approximated in some way---for instance, by using the incident field $\vect{B}^{(0)}$ in the integrand. We then have a vectorial version of the generalized Kirchhoff's approximation of the preceding section.
+
+It is useful to construct an expression equivalent to (10.97) for the electric field. From the symmetry of the source-free Maxwell equations with respect to $\vect{E}$ and $\vect{B}$ it is evident that the electric field $\vect{E}'$ can be expressed by analogy with (10.97), as
+\begin{equation}
+\vect{E}'(\vect{x})=\pm\frac{1}{2\pi}\,\del\times\int_{S_1}(\vect{n}\times\vect{E}')\,\frac{e^{ikR}}{R}\,da'
+\tag{10.98}
+\end{equation}
+where it is assumed that $\vect{E}'$ is known on the whole surface $S_1$ at $z=0^+$. The upper (lower) sign applies for $z>0$ ($z<0$). It can be verified that (10.98) satisfies the Maxwell equations and yields consistent boundary values at $z=0$. The reason for the difference in sign for $z\gtrless0$, as compared to (10.97) for $\vect{B}'$, is the opposite reflection properties of $\vect{E}'$ compared to $\vect{B}'$ [see (10.95)].
+
+There is a practical difficulty with (10.98) as it stands. The integration in (10.98) is over the \emph{whole plane} at $z=0$. We cannot exploit the vanishing of the tangential components of the electric field on the metallic portions of the screen because it is the \emph{total} electric field whose tangential components vanish, not those of $\vect{E}'$. The difficulty can be removed by use of linear superposition. We add $\vect{E}^{(0)}$ to the integrand in (10.98) to obtain the full electric field, and subtract the corresponding integral. We thus have, for the diffracted electric field,
+\begin{equation}
+\vect{E}'(\vect{x})=\pm\frac{1}{2\pi}\,\nabla\times\int_{S_1}(\vect{n}\times\vect{E})\,\frac{e^{ikR}}{R}\,da'-\vect{E}^{(1)}(\vect{x})
+\tag{10.99}
+\end{equation}
+where
+\begin{equation}
+\vect{E}^{(1)}(\vect{x})=\pm\frac{1}{2\pi}\,\nabla\times\int_{S_1}(\vect{n}\times\vect{E}^{(0)})\,\frac{e^{ikR}}{R}\,da'
+\tag{10.100}
+\end{equation}
+The integrand in (10.99) now has support only in the apertures of the screen, as desired. But what is the extra electric field $\vect{E}^{(1)}$? Just as (10.98) gives the extra (diffracted) field for $z>0$ in terms of a surface integral of itself over the whole screen, so (10.100) is equal to the ``source'' field $\vect{E}^{(0)}$ in the region $z>0$. But because $\vect{E}^{(1)}$ is defined by an integral over the surface at $z=0$, it respects the symmetries of (10.95). A moment's thought will show that this behavior means that for $z<0$ the sum $\vect{E}^{(0)}+\vect{E}^{(1)}$ describes the fields of the sources in the presence of a perfectly conducting plane (with no apertures) at $z=0$: $\vect{E}^{(1)}$ (and its partner $\vect{B}^{(1)}$) are the \emph{reflected} fields!
+
+If in (10.99) we transfer $\vect{E}^{(1)}$ to the left-hand side, we find for $z>0$ the total electric field, now called the diffracted field, given by
+\begin{equation}
+\vect{E}_{\text{diff}}(\vect{x})=\frac{1}{2\pi}\,\nabla\times\int_{\text{apertures}}(\vect{n}\times\vect{E})\,\frac{e^{ikR}}{R}\,da'
+\tag{10.101}
+\end{equation}
+where the integration is only over the apertures in the screen and $\vect{E}$ is total tangential electric field in the apertures. In the illuminated region ($z<0$) the total electric field is
+\begin{equation}
+\vect{E}(\vect{x})=\vect{E}^{(0)}(\vect{x})+\vect{E}^{(1)}(\vect{x})-\vect{E}_{\text{diff}}(\vect{x})
+\tag{10.102}
+\end{equation}
+% Source PDF 513
+\origpage{488}%
+where for both regions $\vect{E}_{\text{diff}}(\vect{x})$ is given by (10.101). This solution for the diffracted electric field in terms of the tangential electric field in the apertures of a perfectly conducting plane screen was first obtained by Smythe.\fn{W. R. Smythe, \emph{Phys.\ Rev.}\ \textbf{72}, 1066 (1947). See also \emph{Smythe}, Section 12.18.} It can serve as the basis of a consistent scheme of approximation, with the approximate solutions for $\vect{E}_{\text{diff}}$ satisfying the required boundary conditions at $z=0$ and at infinity. Some examples are discussed in a later section and in the problems.
+
+\section{Babinet's Principle of Complementary Screens}
+
+Before discussing examples of diffraction we wish to establish a useful relation called \emph{Babinet's principle}. Babinet's principle relates the diffraction fields of one diffracting screen to those of the complementary screen. We first discuss the principle in the scalar Kirchhoff approximation. The diffracting screen is assumed to lie in some surface $S$, which divides space into regions I and II in the sense of Section 10.5. The screen occupies all of the surface $S$ except for certain apertures. The complementary screen is that diffracting screen which is obtained by replacing the apertures by screen and the screen by apertures. If the surface of the original screen is $S_a$ and that of the complementary screen is $S_b$, then $S_a+S_b=S$, as shown schematically in Fig.~10.10.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-10}
+  \figcaption{10.10}{A diffraction screen $S_a$ and its complementary diffraction screen $S_b$.}
+\end{figure}
+
+If there are sources inside $S$ (in region I) that give rise to a field $\psi(\vect{x})$, then in the absence of either screen the field $\psi(\vect{x})$ in region II is given by the Kirchhoff integral (10.79) where the surface integral is over the entire surface $S$. With the screen $S_a$ in position, the field $\psi_a(\vect{x})$ in region II is given in the Kirchhoff approximation by (10.79) with the source field $\psi$ in the integrand and the surface integral only over $S_b$ (the apertures). Similarly, for the complementary screen $S_b$, the field $\psi_b(\vect{x})$ is given in the same approximation by a surface integral over $S_a$. Evidently, then, we have the following relation between the diffraction fields $\psi_a$ and $\psi_b$:
+\begin{equation}
+\psi_a+\psi_b=\psi
+\tag{10.103}
+\end{equation}
+This is Babinet's principle as usually formulated in optics. If $\psi$ represents an incident plane wave, for example, Babinet's principle says that the diffraction
+% Source PDF 514
+\origpage{489}%
+patterns away from the incident direction are the same for the original screen and its complement.
+
+The result (10.103) also follows from the generalized Kirchhoff integrals (10.81) or (10.83) if the amplitude or its normal derivative is taken equal to that of the incident wave in the apertures and zero elsewhere, in the spirit of the Kirchhoff approximation. All these formulations of Babinet's principle are unsatisfactory in two respects: They are statements about scalar fields, and they are based on a Kirchhoff approximation.
+
+A rigorous statement of Babinet's principle for electromagnetic fields can be made for a thin, perfectly conducting plane screen and its complement. The result follows from the two alternative formulations of this diffraction problem given in the preceding section. The original diffraction problem and its complementary problem are defined by the source fields and screens as follows:
+
+\medskip
+\noindent\textsc{Original}
+\begin{equation}
+\vect{E}^{(0)},\qquad\vect{B}^{(0)};\qquad S_a
+\tag{10.104}
+\end{equation}
+\textsc{Complement}
+\[
+\vect{E}_{\text{c}}^{(0)}=c\vect{B}^{(0)},\qquad\vect{B}_{\text{c}}^{(0)}=-\vect{E}^{(0)}/c;\qquad S_b
+\]
+The complementary situation has a screen that is the complement of the original and has source fields with opposite polarization characteristics. For the original screen $S_a$ the electric field for $z>0$ is, according to (10.101),
+\begin{equation}
+\vect{E}(\vect{x})=\frac{1}{2\pi}\,\del\times\int_{S_b}(\vect{n}\times\vect{E})\,\frac{e^{ikR}}{R}\,da'
+\tag{10.105}
+\end{equation}
+For the complementary screen $S_b$ we choose to use (10.97) instead of (10.101) to express the complementary scattered magnetic field $\vect{B}_c'$ for $z>0$ as
+\begin{equation}
+\vect{B}_c'(\vect{x})=\frac{1}{2\pi}\,\del\times\int_{S_b}(\vect{n}\times\vect{B}_c')\,\frac{e^{ikR}}{R}\,da'
+\tag{10.106}
+\end{equation}
+In both (10.105) and (10.106) the integration is over the screen $S_b$ because of the boundary conditions on $\vect{E}$ and $\vect{B}_c'$ in the two cases. Mathematically, (10.105) and (10.106) are of the same form. From the linearity of the Maxwell equations and the relation between the original and complementary source fields, it follows that in the region $z>0$ the total electric field for the screen $S_a$ is numerically equal to $c$ times the scattered magnetic field for the complementary screen $S_b$:
+\[
+\vect{E}(\vect{x})=c\vect{B}_c'(\vect{x})
+\]
+The other fields are related by
+\[
+\vect{B}(\vect{x})=-\vect{E}_c'(\vect{x})/c
+\]
+where the minus sign is a consequence of the requirement of outgoing radiation flux at infinity, just as for the source fields. If use is made of (10.94) for the complementary problem to obtain relations between the total fields in the region $z>0$, \emph{Babinet's principle} for a plane, perfectly conducting thin screen and its complement states that the original fields ($\vect{E}$, $\vect{B}$) and the complementary fields ($\vect{E}_c$, $\vect{B}_c$) are related according to
+\begin{equation}
+\begin{aligned}
+\vect{E}-c\vect{B}_c&=\vect{E}^{(0)}\\
+\vect{B}+\vect{E}_c/c&=\vect{B}^{(0)}
+\end{aligned}
+\tag{10.107}
+\end{equation}
+% Source PDF 515
+\origpage{490}%
+for $z>0$, provided the complementary diffraction problems are defined by (10.104). These relations are the vectorial analogs of (10.103); they are exact, not approximate, statements for the idealized problem of a perfectly conducting plane screen. For practical situations (finite, but large, conductivity; curved screens whose radii of curvature are large compared to aperture dimensions, etc.), the vectorial Babinet's principle can be expected to hold approximately. It says that the diffracted intensity in directions other than that of the incident field is the same for a screen and its complement. The polarization characteristics are rotated, but this conforms with the altered polarization of the complementary source fields (10.104).
+
+The rigorous vector formulation of Babinet's principle is very useful in microwave problems. For example, consider a narrow slot cut in an infinite, plane, conducting sheet and illuminated with fields that have the magnetic induction along the slot and the electric field perpendicular to it, as shown in Fig.~10.11. The radiation pattern from the slot will be the same as that of a thin linear antenna with its driving electric field along the antenna, as considered in Sections 9.2 and 9.4. The polarization of the radiation will be opposite for the two systems. Elaboration of these ideas makes it possible to design antenna arrays by cutting suitable slots in the sides of waveguides.\fn{See, for example, \emph{Silver}, Chapter 9.}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-11}
+  \figcaption{10.11}{Equivalent radiators according to Babinet's principle.}
+\end{figure}
+
+\section{Diffraction by a Circular Aperture; Remarks on Small Apertures}
+
+The subject of diffraction has been extensively studied since Kirchhoff's original work, both in optics, where the scalar theory based on (10.79) generally suffices, and in microwave generation and transmission, where more accurate solutions are needed. Specialized treatises are devoted entirely to the subject of diffraction and scattering. We will content ourselves with a few examples to illustrate the use of the scalar and vector theorems (10.79), (10.85) and (10.101) and to compare the accuracy of the approximation schemes.
+
+Historically, diffraction patterns were classed as Fresnel or Fraunhofer diffraction, depending on the relative geometry involved. There are three length scales to consider, the size $d$ of the diffracting system, the distance $r$ from the system to the observation point, and the wavelength $\lambda$. A diffraction pattern only becomes manifest for $r\gg d$. Then in expressions like (10.86) or (10.101) slowly varying factors in the integrands can be treated as constants. Only the phase
+% Source PDF 516
+\origpage{491}%
+factor $kR$ in $e^{ikR}$ needs to be handled with some care. With $r\gg d$, it can be expanded as
+\[
+kR=kr-k\,\vect{n}\cdot\vect{x}'+\frac{k}{2r}\,[r'^2-(\vect{n}\cdot\vect{x}')^2]+\cdots
+\]
+where $\vect{n}=\vect{x}/r$ is a unit vector in the direction of observation. The successive terms are of order $(kr)$, $(kd)$, $(kd)(d/r),\ldots$. The term \emph{Fraunhofer diffraction} applies if the third and higher terms are negligible compared to unity. For small diffracting systems this always holds, since $kd\ll1$, and we have supposed $d/r\ll1$. But for systems that are large compared to a wavelength, $(kd^2/r)$ may be of order unity or larger even though $d/r\ll1$. Then the term \emph{Fresnel diffraction} applies. In most practical applications the simpler Fraunhofer limit is appropriate. Far enough from any diffracting system it always holds. We consider only the Fraunhofer limit here (except for Problem 10.11).
+
+If the observation point is far from the diffracting system, expansion (9.7) can be used for $R=|\vect{x}-\vect{x}'|$. Keeping only lowest order terms in $(1/kr)$, the scalar Kirchhoff expression (10.79) becomes
+\begin{equation}
+\psi(\vect{x})=-\frac{e^{ikr}}{4\pi r}\int_{S_1}e^{-i\vect{k}\cdot\vect{x}'}\left[\vect{n}\cdot\del'\psi(\vect{x}')+i\vect{k}\cdot\vect{n}\psi(\vect{x}')\right]da'
+\tag{10.108}
+\end{equation}
+where $\vect{x}'$ is the coordinate of the element of surface area $da'$, $r$ is the length of the vector $\vect{x}$ from the origin $O$ to the observation point $P$, and $\vect{k}=k(\vect{x}/r)$ is the wave vector in the direction of observation, as indicated in Fig.~10.12. For a plane surface we can use the vector expression (10.101), which reduces in this limit to
+\begin{equation}
+\vect{E}(\vect{x})=\frac{ie^{ikr}}{2\pi r}\,\vect{k}\times\int_{S_1}\vect{n}\times\vect{E}(\vect{x}')e^{-i\vect{k}\cdot\vect{x}'}\,da'
+\tag{10.109}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-12}
+  \figcaption{10.12}{}
+\end{figure}
+
+As an example of diffraction we consider a plane wave incident at an angle $\alpha$ on a thin, perfectly conducting screen with a circular hole of radius $a$ in it. The polarization vector of the incident wave lies in the plane of incidence. Figure 10.13 shows an appropriate system of coordinates. The screen lies in the $x$-$y$ plane with the opening centered at the origin. The wave is incident from below, so that the domain $z>0$ is the region of diffraction fields. The plane of incidence is taken to be the $x$-$z$ plane. The incident wave's electric field, written out explicitly in rectangular components, is
+\begin{equation}
+\vect{E}_i=E_0(\bvec{\epsilon}_1\cos\alpha-\bvec{\epsilon}_3\sin\alpha)e^{ik(z\cos\alpha+x\sin\alpha)}
+\tag{10.110}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-13}
+  \figcaption{10.13}{Diffraction by a circular hole of radius $a$.}
+\end{figure}
+
+In calculating the diffraction field with (10.108) or (10.109) we will make the customary approximation that the exact field in the surface integral may be replaced by the incident field. For the vector relation (10.109) we need
+\begin{equation}
+(\vect{n}\times\vect{E}_i)_{z=0}=E_0\bvec{\epsilon}_2\cos\alpha\;e^{ik\sin\alpha x'}
+\tag{10.111}
+\end{equation}
+% Source PDF 517
+\origpage{492}%
+Then, introducing plane polar coordinates for the integration over the opening, we have
+\begin{equation}
+\vect{E}(\vect{x})=\frac{ie^{ikr}E_0\cos\alpha}{2\pi r}\,(\vect{k}\times\bvec{\epsilon}_2)\int_0^a\rho\,d\rho\int_0^{2\pi}d\beta e^{ik\rho[\sin\alpha\cos\beta-\sin\theta\cos(\phi-\beta)]}
+\tag{10.112}
+\end{equation}
+where $\theta$, $\phi$ are the spherical angles of $\vect{k}$. If we define the angular function,
+\[
+\xi=(\sin^2\theta+\sin^2\alpha-2\sin\theta\sin\alpha\cos\phi)^{1/2}
+\]
+the angular integral can be transformed into
+\[
+\frac{1}{2\pi}\int_0^{2\pi}d\beta'e^{-ik\rho\xi\cos\beta'}=J_0(k\rho\xi)
+\]
+Then the radial integral in (10.112) can be done directly. The resulting electric field in the vector Smythe--Kirchhoff approximation is
+\begin{equation}
+\vect{E}(\vect{x})=\frac{ie^{ikr}}{r}\,a^2E_0\cos\alpha(\vect{k}\times\bvec{\epsilon}_2)\,\frac{J_1(ka\xi)}{ka\xi}
+\tag{10.113}
+\end{equation}
+The time-averaged diffracted power per unit solid angle is
+\begin{equation}
+\od{P}{\Omega}=P_i\cos\alpha\,\frac{(ka)^2}{4\pi}\,(\cos^2\theta+\cos^2\phi\sin^2\theta)\left|\frac{2J_1(ka\xi)}{ka\xi}\right|^2
+\tag{10.114}
+\end{equation}
+where
+\begin{equation}
+P_i=\left(\frac{E_0^2}{2Z_0}\right)\pi a^2\cos\alpha
+\tag{10.115}
+\end{equation}
+is the total power \emph{normally incident} on the aperture. If the opening is large compared to a wavelength ($ka\gg1$), the factor $[2J_1(ka\xi)/ka\xi]^2$ peaks sharply to a value of unity at $\xi=0$ and falls rapidly to zero (with small secondary maxima) within a region $\Delta\xi\sim(1/ka)$ away from $\xi=0$. This means that the main part of the wave passes through the opening in the manner of geometrical optics; only slight diffraction effects occur.\fn{To see this explicitly we expand $\xi$ around the geometrical optics direction $\theta=\alpha$, $\phi=0$:
+\[
+\xi\simeq\sqrt{(\theta-\alpha)^2\cos^2\alpha+\phi^2\sin^2\alpha}
+\]
+For $ka\gg1$ it is evident that $ka\xi\gg1$ as soon as $\theta$ departs appreciably from $\alpha$, or $\phi$ from zero, or both.} For $ka\sim1$ the Bessel function varies
+% Source PDF 518
+\origpage{493}%
+comparatively slowly in angle; the transmitted wave is distributed in directions very different from the incident direction. For $ka\ll1$, the angular distribution is entirely determined by the factor $(\vect{k}\times\bvec{\epsilon}_2)$ in (10.113). But in this limit the assumption of an unperturbed field in the aperture breaks down badly.
+
+The total transmitted power can be obtained by integrating (10.114) over all angles in the forward hemisphere. The ratio of transmitted power to incident power is called the \emph{transmission coefficient $T$}:
+\begin{equation}
+T=\frac{\cos\alpha}{\pi}\int_0^{2\pi}d\phi\int_0^{\pi/2}(\cos^2\theta+\cos^2\phi\sin^2\theta)\left|\frac{J_1(ka\xi)}{\xi}\right|^2\sin\theta\,d\theta
+\tag{10.116}
+\end{equation}
+In the two extreme limits $ka\gg1$ and $ka\ll1$, the transmission coefficient approaches the values,
+\[
+T\to\left\{\begin{aligned}
+&1, &\qquad&ka\gg1\\
+&\tfrac{1}{3}(ka)^2\cos\alpha, &&ka\ll1
+\end{aligned}\right.
+\]
+The long-wavelength limit ($ka\ll1$) is suspect because of our approximations, but it shows that the transmission is small for very small holes. For normal incidence ($\alpha=0$) the transmission coefficient (10.116) can be written
+\[
+T=\int_0^{\pi/2}J_1^2(ka\sin\theta)\left(\frac{2}{\sin\theta}-\sin\theta\right)d\theta
+\]
+With the help of the integral relations,
+\begin{equation}
+\begin{aligned}
+\int_0^{\pi/2}J_n^2(z\sin\theta)\,\frac{d\theta}{\sin\theta}&=\int_0^{2z}\frac{J_{2n}(t)}{t}\,dt\\
+\int_0^{\pi/2}J_n^2(z\sin\theta)\sin\theta\,d\theta&=\frac{1}{2z}\int_0^{2z}J_{2n}(t)\,dt
+\end{aligned}
+\tag{10.117}
+\end{equation}
+and the recurrence formulas (3.87) and (3.88), we can put the transmission coefficient in the alternative forms
+\[
+T=\left\{\begin{aligned}
+&1-\frac{1}{ka}\sum_{m=0}^{\infty}J_{2m+1}(2ka)\\
+&1-\frac{1}{2ka}\int_0^{2ka}J_0(t)\,dt
+\end{aligned}\right.
+\]
+The transmission coefficient increases more or less monotonically as $ka$ increases, with small oscillations superposed. For $ka\gg1$, the second form can be used to obtain an asymptotic expression
+\begin{equation}
+T\simeq1-\frac{1}{2ka}-\frac{1}{2\sqrt{\pi}(ka)^{3/2}}\sin\left(2ka-\frac{\pi}{4}\right)+\cdots
+\tag{10.118}
+\end{equation}
+which exhibits the small oscillations explicitly. These approximate expressions for $T$ give the general behavior as a function of $ka$, but they are not very accurate. Exact calculations, as well as more accurate approximate ones, have been made for the circular opening. These are compared with each other in the book by \emph{King and Wu} (Fig.~41, p.~126). The correct asymptotic expression does not contain the $1/2ka$ term in (10.118), and the coefficient of the term in $(ka)^{-3/2}$ is twice as large.
+
+% Source PDF 519
+\origpage{494}%
+We now wish to compare our results of the \emph{vector} Smythe--Kirchhoff approximation with the usual scalar theory based on (10.79). For a wave not normally incident, the question immediately arises as to what to choose for the scalar function $\psi(\vect{x})$. Perhaps the most consistent assumption is to take the magnitude of the electric or magnetic field. Then the diffracted intensity is treated consistently as proportional to the absolute square of (10.79). If a component of $\vect{E}$ or $\vect{B}$ is chosen for $\psi$, we must then decide whether to keep or throw away radial components of the diffracted field in calculating the diffracted power. Choosing the magnitude of $\vect{E}$ for $\psi$, we have, by straightforward calculation with (10.108),
+\[
+\psi(\vect{x})=-ik\,\frac{e^{ikr}}{r}\,a^2E_0\left(\frac{\cos\alpha+\cos\theta}{2}\right)\frac{J_1(ka\xi)}{ka\xi}
+\]
+as the scalar equivalent of (10.113). The power radiated per unit solid angle in the \emph{scalar} Kirchhoff approximation is
+\begin{equation}
+\od{P}{\Omega}\simeq P_i\,\frac{(ka)^2}{4\pi}\cos\alpha\left(\frac{\cos\alpha+\cos\theta}{2\cos\alpha}\right)^2\left|\frac{2J_1(ka\xi)}{ka\xi}\right|^2
+\tag{10.119}
+\end{equation}
+where $P_i$ is given by (10.115). If the alternative scalar formula (10.85) is used, the obliquity factor $(\cos\alpha+\cos\theta)/2$ in (10.119) is replaced by $\cos\theta$.
+
+If we compare the vector Smythe--Kirchhoff result (10.114) with (10.119), we see similarities and differences. Both formulas contain the same ``diffraction'' distribution factor $[J_1(ka\xi)/ka\xi]^2$ and the same dependence on wave number. But the scalar result has no azimuthal dependence (apart from that contained in $\xi$), whereas the vector expression does. The azimuthal variation comes from the polarization properties of the field, and must be absent in a scalar approximation. For normal incidence ($\alpha=0$) and $ka\gg1$ the polarization dependence is unimportant. The diffraction is confined to very small angles in the forward direction. Then all scalar and vector approximations reduce to the common expression,
+\begin{equation}
+\od{P}{\Omega}\simeq P_i\,\frac{(ka)^2}{\pi}\left|\frac{J_1(ka\sin\theta)}{ka\sin\theta}\right|^2
+\tag{10.120}
+\end{equation}
+
+The vector and scalar approximations are compared in Fig.~10.14 for the angle of incidence equal to 45$^\circ$ and for an aperture one wavelength in diameter ($ka=\pi$). The angular distribution is shown in the plane of incidence (containing the electric field vector of the incident wave) and a plane perpendicular to it. The solid (dashed) curve gives the vector (scalar) approximation in each case. We see that for $ka=\pi$ there is a considerable disagreement between the two approximations. There is reason to believe that the Smythe--Kirchhoff result is close to the correct one, even though the approximation breaks down seriously for $ka\lesssim1$. The vector approximation and exact calculations for a rectangular opening yield results in surprisingly good agreement, even down to $ka\sim1$.\fn{See J. A. Stratton and L. J. Chu, \emph{Phys.\ Rev.}, \textbf{56}, 99 (1939), for a series of figures comparing the vector Smythe--Kirchhoff approximation with exact calculations by P. M. Morse and P. J. Rubenstein, \emph{Phys.\ Rev.}\ \textbf{54,} 895 (1938). The alert reader may be puzzled by the apparent discrepancy in the dates of Smythe's publication (\emph{loc.\ cit.}) and of Stratton and Chu. The two calculations yield the same result, though quite different in appearance and detail of derivation, the earlier one involving a line integral around the boundary of the aperture as well as a surface integral over it.}
+
+% Source PDF 520
+\origpage{495}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-14}
+  \figcaption{10.14}{Fraunhofer diffraction pattern for a circular opening one wavelength in diameter in a thin, plane, conducting sheet. The plane wave is incident on the screen at 45$^\circ$. The solid curves are the vector Smythe--Kirchhoff approximation, while the dashed curves are the scalar approximation. (\emph{a}) The intensity distribution in the plane of incidence ($E$ plane). (\emph{b}) The intensity distribution (enlarged 2.5 times) perpendicular to the plane of incidence ($H$ plane).}
+\end{figure}
+
+The diffraction by apertures or obstacles whose dimensions are small compared to a wavelength requires methods different from the Kirchhoff or Kirchhoff-like approximation. The exact formula (10.101) for a plane screen can be used as a starting point. If the radiation fields of (10.101) are expanded in multipoles, as in Sections 9.2--9.3, effective multipole moments (9.72) and (9.74) can be identified in terms of integrals of the exact electric field in the aperture. The derivation of these effective moments is left as Problem 10.10. Once the dipole moments of an aperture are known, the diffraction can be calculated merely by using the dipole fields of Sections 9.2 and 9.3. The example of a circular aperture with effective moments (9.75) is left to the problems. The whole discussion of the physical picture parallels that of Section 9.5.C and is not repeated here.
+
+\section{Scattering in the Short-Wavelength Limit}
+
+Scattering in the long-wavelength limit was discussed in Sections 10.1 and 10.2. The opposite limit, similar to the Kirchhoff domain of diffraction, is a scattering by obstacles large compared to a wavelength. Just as for diffraction by a screen, the zeroth approximation is given by classical ray theory. The wave aspects of the fields give corrections to this, with the scattering confined to angular regions only slightly away from the paths of geometrical optics. For a thin, flat obstacle, the techniques of Section 10.7, perhaps with Babinet's principle, can be used. But for other obstacles we base the calculation on the integral expression (10.93) for the scattering amplitude in terms of the scattered fields $\vect{E}_s$, $\vect{B}_s$ on a surface $S_1$ just outside the scatterer.
+
+In the absence of knowledge about the correct fields $\vect{E}_s$ and $\vect{B}_s$ on the surface,
+% Source PDF 521
+\origpage{496}%
+we must make some approximations. If the wavelength is short compared to the dimensions of the obstacle, the surface can be divided approximately into an illuminated region and a shadow region.\fn{For a very similar treatment of the scattering of a \emph{scalar} wave by a sphere, see \emph{Morse and Feshbach} (pp.~1551--1555).} The boundary between these regions is sharp only in the limit of geometrical optics. The transition region can be shown to have a width of the order of $(2/kR)^{1/3}R$, where $R$ is a typical radius of curvature of the surface. Since $R$ is of the order of magnitude of the dimensions of the obstacle, the short-wavelength limit will approximately satisfy the geometrical condition. In the shadow region the scattered fields on the surface must be very nearly equal and opposite to the incident fields, regardless of the nature of the scatterer, provided it is ``opaque.'' In the illuminated region, on the other hand, the scattered fields at the surface will depend on the properties of the obstacle. If the wavelength is short compared to the minimum radius of curvature, the Fresnel equations of Section 7.3 can be utilized, treating the surface as locally flat. Eventually we will specialize to a perfectly conducting obstacle, for which the tangential $\vect{E}_s$ and the normal $\vect{B}_s$ must be equal and opposite to the corresponding incident fields, while the tangential $\vect{B}_s$ and normal $\vect{E}_s$ will be approximately equal to the incident values [see (10.95)].
+
+Because of the generality of the contribution from the shadow region, it is desirable to consider it separately. We write
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}=\bvec{\epsilon}^*\cdot\vect{F}_{\text{sh}}+\bvec{\epsilon}^*\cdot\vect{F}_{\text{ill}}
+\tag{10.121}
+\end{equation}
+If the incident wave is a plane wave with wave vector $\vect{k}_0$ and polarization $\bvec{\epsilon}_0$,
+\begin{equation}
+\begin{aligned}
+\vect{E}_i&=E_0\bvec{\epsilon}_0e^{i\vect{k}_0\cdot\vect{x}}\\
+\vect{B}_i&=\vect{k}_0\times\vect{E}_i/kc
+\end{aligned}
+\tag{10.122}
+\end{equation}
+the shadow contribution, from (10.93) with $\vect{E}_s\simeq-\vect{E}_i$, $\vect{B}_s\simeq-\vect{B}_i$, is
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{sh}}=\frac{E_0}{4\pi i}\int_{\text{sh}}\bvec{\epsilon}^*\cdot[\vect{n}'\times(\vect{k}_0\times\bvec{\epsilon}_0)+\vect{k}\times(\vect{n}'\times\bvec{\epsilon}_0)]e^{i(\vect{k}_0-\vect{k})\cdot\vect{x}'}\,da'
+\tag{10.123}
+\end{equation}
+where the integration is only over the part of $S_1$ in shadow. A rearrangement of the vector products allows (10.123) to be written
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{sh}}=\frac{E_0}{4\pi i}\int_{\text{sh}}\bvec{\epsilon}^*\cdot[(\vect{k}+\vect{k}_0)\times(\vect{n}'\times\bvec{\epsilon}_0)+(\vect{n}'\cdot\bvec{\epsilon}_0)\vect{k}_0]e^{i(\vect{k}_0-\vect{k})\cdot\vect{x}'}\,da'
+\tag{10.124}
+\end{equation}
+In the short-wavelength limit the magnitudes of $\vect{k}_0\cdot\vect{x}'$ and $\vect{k}\cdot\vect{x}'$ are large compared to unity. The exponential factor in (10.124) will oscillate rapidly and cause the integrand to have a very small average value except in the forward direction where $\vect{k}\simeq\vect{k}_0$. In that forward region, $\theta\lesssim1/kR$, the second term in the square bracket is negligible compared to the first because $(\bvec{\epsilon}^*\cdot\vect{k}_0)/k$ is of the order of $\sin\theta\ll1$ (remember $\bvec{\epsilon}^*\cdot\vect{k}\equiv0$ and $\vect{k}_0\simeq\vect{k}$). Thus (10.124) can be approximated by
+\[
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{sh}}\simeq\frac{iE_0}{2\pi}\,\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0\int_{\text{sh}}e^{i(\vect{k}_0-\vect{k})\cdot\vect{x}'}(\vect{k}_0\cdot\vect{n}')\,da'
+\]
+% Source PDF 522
+\origpage{497}%
+The integral over the shadowed side of the obstacle has, in this approximation, the remarkable property of \emph{depending only on the projected area} normal to the incident direction and not at all on the detailed shape of the obstacle. This can be seen from the fact that $(\vect{k}_0\cdot\vect{n}')\,da'=k\,dx'\,dy'=k\,d^2x_\perp$ is just $k$ times the projected element of area and $(\vect{k}_0-\vect{k})\cdot\vect{x}'=k(1-\cos\theta)z'-\vect{k}_\perp\cdot\vect{x}_\perp\simeq-\vect{k}_\perp\cdot\vect{x}_\perp$. Here we have chosen $\vect{k}_0$ along the $z$ axis, introduced two-dimensional vectors, $\vect{x}_\perp=x'\vect{e}_1+y'\vect{e}_2$, $\vect{k}_\perp=k_x\vect{e}_1+k_y\vect{e}_2$ in the plane perpendicular to $\vect{k}_0$, and approximated to small angles. The final form of the shadow contribution to the scattering when $kR\gg1$ and $\theta\ll1$ is therefore
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{sh}}\simeq\frac{ik}{2\pi}\,E_0(\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0)\int_{\text{sh}}e^{-i\vect{k}_\perp\cdot\vect{x}_\perp}\,d^2x_\perp
+\tag{10.125}
+\end{equation}
+In this limit all scatterers of the same projected area give the same shadow-scattering contribution. The polarization character of the scattered radiation is given by the factor $\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0$. Since the scattering is at small angles, the dominant contribution has the same polarization as the incident wave. In quantum-mechanical language we say that the shadow scattering involves \emph{no spin flip}.
+
+For example, consider a scatterer whose projected area is a circular disc of radius $a$. Then
+\begin{equation}
+\int_{\text{sh}}e^{-i\vect{k}_\perp\cdot\vect{x}_\perp}\,d^2x_\perp=2\pi a^2\,\frac{J_1(ka\sin\theta)}{ka\sin\theta}
+\tag{10.126}
+\end{equation}
+and the shadow-scattering amplitude is
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{sh}}\simeq ika^2E_0(\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0)\,\frac{J_1(ka\sin\theta)}{(ka\sin\theta)}
+\tag{10.127}
+\end{equation}
+
+The scattering from the illuminated side of the obstacle cannot be calculated without specifying the shape and nature of the surface. We assume, for purposes of illustration, that the illuminated surface is perfectly conducting. In utilizing (10.93) we must know the tangential components of $\vect{E}_s$ and $\vect{B}_s$ on $S_1$. As mentioned in the introductory paragraphs of this section, in the short-wavelength limit these are approximately opposite and equal, respectively, to the corresponding components of the incident fields. Thus the contribution from the illuminated side is
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{ill}}=\frac{E_0}{4\pi i}\int_{\text{ill}}\bvec{\epsilon}^*\cdot[-\vect{n}'\times(\vect{k}_0\times\bvec{\epsilon}_0)+\vect{k}\times(\vect{n}'\times\bvec{\epsilon}_0)]e^{i(\vect{k}_0-\vect{k})\cdot\vect{x}'}\,da'
+\tag{10.128}
+\end{equation}
+Comparison with the shadow contribution (10.123) at the same stage shows a sign difference in the first term. This is crucial in giving very different angular behaviors of the two amplitudes. The counterpart of (10.124) is
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{ill}}=\frac{E_0}{4\pi i}\int_{\text{ill}}\bvec{\epsilon}^*\cdot[\vect{k}-\vect{k}_0)\times(\vect{n}'\times\bvec{\epsilon}_0)-(\vect{n}'\cdot\bvec{\epsilon}_0)\vect{k}_0]e^{i(\vect{k}_0-\vect{k})\cdot\vect{x}'}\,da'
+\tag{10.129}
+\end{equation}
+For $kR\gg1$,\ednote{In (10.129) the opening parenthesis of $(\vect{k}-\vect{k}_0)$ is missing in the book; compare (10.124).} the exponential oscillates rapidly as before, but now, in the forward direction, where we anticipate the major contribution to the integral, the other factor in the integrand goes to zero. This can be traced to the presence of $(\vect{k}-\vect{k}_0)$ in the first term, rather than the $(\vect{k}+\vect{k}_0)$ of the shadow amplitude (10.124). The illuminated side of the scatterer thus gives only a modest contribution to the
+% Source PDF 523
+\origpage{498}%
+scattering at small angles. This makes perfect sense if we think of the limit of geometrical optics. The illuminated side must give the reflected wave, and the reflection is mainly at angles other than forward.
+
+To proceed further we must specify the \emph{shape} of the illuminated portion of the scatterer, as well as its electromagnetic properties. We assume that the surface is spherical of radius $a$. Since the contribution is not dominantly forward, we must consider arbitrary scattering angles. The integrand in (10.129) consists of a relatively slowly varying vector function of angles times a rapidly varying exponential. As discussed in Section 7.11, the dominant contribution to such an integral comes from the region of integration where the phase of the exponential is stationary. If $(\theta,\phi)$ are the angular coordinates of $\vect{k}$ and $(\alpha,\beta)$ those of $\vect{n}'$, relative to $\vect{k}_0$, the phase factor is
+\[
+f(\alpha,\beta)=(\vect{k}_0-\vect{k})\cdot\vect{x}'=ka[(1-\cos\theta)\cos\alpha-\sin\theta\sin\alpha\cos(\beta-\phi)]
+\]
+The stationary point is easily shown to be at angles $\alpha_0$, $\beta_0$, where
+\begin{align*}
+\alpha_0&=\frac{\pi}{2}+\frac{\theta}{2}\\
+\beta_0&=\phi
+\end{align*}
+These angles are evidently just those appropriate for reflection from the sphere according to geometrical optics. At this point the unit vector $\vect{n}'$ points in the direction of $(\vect{k}-\vect{k}_0)$. If we expand the phase factor around $\alpha=\alpha_0$, $\beta=\beta_0$, we obtain
+\begin{equation}
+f(\alpha,\beta)=-2ka\sin\frac{\theta}{2}\left[1-\tfrac12\left(x^2+\cos^2\frac{\theta}{2}\,y^2\right)+\cdots\right]
+\tag{10.130}
+\end{equation}
+where $x=\alpha-\alpha_0$, $y=\beta-\beta_0$. Then integral (10.129) can be approximated by evaluating the square bracket there at $\alpha=\alpha_0$, $\beta=\beta_0$:
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{ill}}\simeq\frac{ka^2E_0}{4\pi i}\sin\theta e^{-2ika\sin(\theta/2)}\bvec{\epsilon}^*\cdot\bvec{\epsilon}_r\int dx\,e^{i[ka\sin(\theta/2)]x^2}\int dy\,e^{i[ka\sin(\theta/2)\cos^2(\theta/2]y^2}
+\tag{10.131}
+\end{equation}
+where $\bvec{\epsilon}_r$ is a unit polarization vector defined by
+\[
+\bvec{\epsilon}_r=-\bvec{\epsilon}_0+2(\vect{n}_r\cdot\bvec{\epsilon}_0)\vect{n}_r
+\]
+$\vect{n}_r$ being a unit vector in the direction of $(\vect{k}-\vect{k}_0)$. The vector $\bvec{\epsilon}_r$ is just the polarization expected for reflection, having a component perpendicular to the surface equal to the corresponding component of $\bvec{\epsilon}_0$ and a component parallel to the surface opposite in sign, as shown in Fig.~10.15. The $x$ and $y$ integrals in (10.131) can be approximated using $\displaystyle\int_{-\infty}^{\infty}e^{i\alpha x^2}\,dx=\sqrt{\pi i/\alpha}$ provided $2ka\sin(\theta/2)\gg1$, giving
+\begin{equation}
+\bvec{\epsilon}^*\cdot\vect{F}_{\text{ill}}\simeq E_0\,\frac{a}{2}\,e^{-2ika\sin(\theta/2)}\bvec{\epsilon}^*\cdot\bvec{\epsilon}_r
+\tag{10.132}
+\end{equation}
+For $2ka\sin(\theta/2)$ large, the reflected contribution is constant in magnitude as a function of angle, but it has a rapidly varying phase; as $\theta\to0$, it vanishes as $\theta^2$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-15}
+  \figcaption{10.15}{Polarization of the reflected wave relative to the incident polarization: $\vect{n}_r$ is normal to the surface at the point appropriate for reflection according to geometrical optics. To avoid complexity in the figure, the wave vectors $\vect{k}_0$ and $\vect{k}$ are not shown, but they are perpendicular to $\bvec{\epsilon}_0$ and $\bvec{\epsilon}_r$, respectively, and so oriented as to make their difference parallel to $\vect{n}_r$.}
+\end{figure}
+
+% Source PDF 524
+\origpage{499}%
+Comparison of the shadow amplitude (10.127) with the reflected amplitude (10.132) shows that in the very forward direction the shadow contribution dominates in magnitude over the reflected amplitude by a factor of $ka\gg1$, while at angles where $ka\sin\theta\gg1$, the ratio of the magnitudes is of the order of $1/(ka\sin^3\theta)^{1/2}$. Thus, the differential scattering cross section (10.3), summed over the outgoing and averaged over the initial polarization states, is given in the two regions by
+\begin{equation}
+\frac{d\sigma}{d\Omega}\simeq
+\begin{cases}
+\displaystyle a^2(ka)^2\left|\frac{J_1(ka\sin\theta)}{ka\sin\theta}\right|^2, & \displaystyle\quad\theta\lesssim\frac{10}{ka}\\[3ex]
+\displaystyle\frac{a^2}{4}, & \displaystyle\quad\theta\gg\frac{1}{ka}
+\end{cases}
+\tag{10.133}
+\end{equation}
+The scattering in the forward direction is a typical diffraction pattern with a central maximum and smaller secondary maxima, while at larger angles it is isotropic. At intermediate angles there is some interference between the two amplitudes (10.127) and (10.132), causing the cross section to deviate from the sum of the two terms shown in (10.133). Actually, in the present approximation this interference is very small for $ka\gg1$. There is more interference in the exact solution, as shown in Fig.~10.16, where the dips below unity are indicative of destructive interference.\fn{For a linearly polarized wave incident, the amount of interference depends on the orientation of the incident polarization vector relative to the plane of observation containing $\vect{k}$ and $\vect{k}_0$. For $\bvec{\epsilon}_0$ in this plane the interference is much greater than for $\bvec{\epsilon}_0$ perpendicular to it. See \emph{King and Wu} (Appendix) or \emph{Bowman, Senior, and Uslenghi} (pp.~402--405) for numerous graphs with different values of $ka$.}
+
+\begin{figure}[!htb]
+  \centering\input{figures/fig10-16}
+  \figcaption{10.16}{Semilogarithmic plot of the scattering cross section for a perfectly conducting sphere as a function of scattering angle, with an unpolarized plane wave incident and $ka=10$. The solid curve is the exact result (\emph{King and Wu}). The dashed curve is the approximation based on the sum of the amplitudes (10.127) and (10.132).}
+\end{figure}
+
+The total scattering cross section is obtained by integrating over all angles. Neglecting the interference terms, we find from (10.133) that the shadow diffraction peak gives a contribution of $\pi a^2$, and so does the isotropic part. The total scattering cross section is thus $2\pi a^2$, one factor of the geometrical projected area coming from direct reflection and the other from the diffraction scattering that must accompany the formation of a shadow behind the obstacle. The latter part of the total cross section can be shown to be independent of the detailed shape of the scatterer in the short-wavelength limit (Problem 10.16). Similarly, for a general scatterer that is ``opaque,'' the reflected or absorbed part of the total cross section will also be equal to the projected area, although without specifying
+% Source PDF 525
+\origpage{500}%
+the properties of the illuminated surface, we cannot say how it is divided between scattering and absorption.
+
+\section{Optical Theorem and Related Matters}
+
+A fundamental relation, called the \emph{optical theorem}, connects the total cross section of a scatterer to the imaginary part of the forward scattering amplitude. The theorem follows from very general considerations of the conservation of energy and power flow, and has its counterpart in the quantum-mechanical scattering of particles through the conservation of probability.
+
+To establish the theorem, we consider the scattering geometry shown in Fig.~10.9. A plane wave with wave vector $\vect{k}_0$ and fields $(\vect{E}_i,\vect{B}_i)$ is incident in vacuum
+% Source PDF 526
+\origpage{501}%
+on a finite scatterer that lies inside the surface $S_1$. The scattered fields $(\vect{E}_s,\vect{B}_s)$ propagate out from the scatterer and are observed far away in the direction of $\vect{k}$. The total fields at all points in space are, by definition,
+\[
+\vect{E}=\vect{E}_i+\vect{E}_s,\qquad\vect{B}=\vect{B}_i+\vect{B}_s
+\]
+The scatterer is, in general, dissipative and absorbs energy from the incident wave. The \emph{absorbed} power can be calculated by integrating the inward-going component of the Poynting vector of the \emph{total} fields over the surface $S_1$:
+\begin{equation}
+P_{\text{abs}}=-\frac{1}{2\mu_0}\oint_{S_1}\Real(\vect{E}\times\vect{B}^*)\cdot\vect{n}'\,da'
+\tag{10.134}
+\end{equation}
+
+The \emph{scattered} power is normally calculated by considering the asymptotic form of the Poynting vector for the scattered fields in the region where these are simple transverse fields falling off as $1/r$. But since there are no sources between $S_1$ and infinity, the scattered power can equally well be evaluated as an integral over $S_1$ of the outwardly directed component of the \emph{scattered} Poynting vector:
+\begin{equation}
+P_{\text{scatt}}=\frac{1}{2\mu_0}\oint_{S_1}\Real(\vect{E}_s\times\vect{B}_s^*)\cdot\vect{n}'\,da'
+\tag{10.135}
+\end{equation}
+
+The total power $P$ taken from the incident wave, either by scattering or absorption, is the sum of (10.134) and (10.135). With some obvious substitutions and rearrangements, the total power can be written
+\[
+P=-\frac{1}{2\mu_0}\oint_{S_1}\Real[\vect{E}_s\times\vect{B}_i^*+\vect{E}_i^*\times\vect{B}_s]\cdot\vect{n}'\,da'
+\]
+With the incident wave written explicitly as
+\begin{equation}
+\begin{aligned}
+\vect{E}_i&=E_0\bvec{\epsilon}_0e^{i\vect{k}_0\cdot\vect{x}}\\
+c\vect{B}_i&=\frac{1}{k}\,\vect{k}_0\times\vect{E}_i
+\end{aligned}
+\tag{10.136}
+\end{equation}
+the total power takes the form,
+\[
+P=\frac{1}{2\mu_0}\Real\left\{E_0^*\oint_{S_1}e^{-i\vect{k}_0\cdot\vect{x}'}\left[\bvec{\epsilon}_0^*\cdot(\vect{n}'\times\vect{B}_s)+\bvec{\epsilon}_0^*\cdot\frac{\vect{k}_0\times(\vect{n}'\times\vect{E}_s)}{kc}\right]da'\right\}
+\]
+Comparison with (10.93) for the scattering amplitude shows that the total power is related to the \emph{forward} ($\vect{k}=\vect{k}_0$, $\bvec{\epsilon}=\bvec{\epsilon}_0$) scattering amplitude according to
+\begin{equation}
+P=\frac{2\pi}{kZ_0}\Imag[E_0^*\,\bvec{\epsilon}_0^*\cdot\vect{F}(\vect{k}=\vect{k}_0)]
+\tag{10.137}
+\end{equation}
+This is the basic result of the optical theorem, although it is customary to express it in a form that is independent of the magnitude of the incident flux. The \emph{total cross section} $\sigma_t$ (sometimes called the extinction cross section in optics) is defined as the ratio of the total power $P$ to the incident power per unit area, $|E_0|^2/2Z_0$. Similarly, the \emph{normalized scattering amplitude} $\vect{f}$ is defined relative to the amplitude of the incident wave at the origin as
+\begin{equation}
+\vect{f}(\vect{k},\vect{k}_0)=\frac{\vect{F}(\vect{k},\vect{k}_0)}{E_0}
+\tag{10.138}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-17}
+  \figcaption{10.17}{A plane wave incident normally on a slab of dielectric of thickness $d$. The scatterers in the slab give rise to a scattered wave that adds coherently to the incident wave to give a modified wave at the observation point $O$ behind the slab.}
+\end{figure}
+
+% Source PDF 527
+\origpage{502}%
+In terms of $\sigma_t$ and $\vect{f}$ the \emph{optical theorem} reads
+\begin{equation}
+\sigma_t=\frac{4\pi}{k}\Imag[\bvec{\epsilon}_0^*\cdot\vect{f}(\vect{k}=\vect{k}_0)]
+\tag{10.139}
+\end{equation}
+The notation in (10.139) corresponds to the standard quantum-mechanical conventions. For particles with spin the relevant forward scattering amplitude is the one in which none of the particles change their spin state. For electromagnetic radiation (photons) this is indicated by the presence of the amplitude $\bvec{\epsilon}_0^*\cdot\vect{f}$ for scattered radiation with the same polarization finally as it was initially.
+
+The optical theorem relates different aspects of the scattering and absorption of electromagnetic waves for a single scatterer. It is also possible to connect the forward scattering amplitude for a single scatterer to the macroscopic electromagnetic properties, namely the dielectric constant, of a medium composed of a large number of scatterers. We will content ourselves with a brief elementary discussion and refer the reader to the literature for more detailed and rigorous treatments.\fn{See, for example, the very readable review by M. A. Lax, \emph{Rev.\ Mod.\ Phys.}\ \textbf{23}, 287 (1951), or M. L. Goldberger and K. M. Watson, \emph{Collision Theory}, Wiley, New York (1964), Chapter 11, especially pp.~766--775.} Consider a plane wave (10.136) incident normally from the left on a thin slab of uniform material composed of $N$ identical scattering centers per unit volume, as shown in Fig.~10.17). The incident wave impinges on the scattering centers, causing each to generate a scattered wave. The coherent sum of the incident wave and of all the scattered waves gives a modified wave to the right of the slab. Comparison of this modified wave at the observation point $O$ with that expected for a wave transmitted through a slab described by a macroscopic, electric susceptibility $\epsilon(\omega)$ then leads to a relation between $\epsilon$ and the scattering amplitude $\vect{f}$.
+
+% Source PDF 528
+\origpage{503}%
+The thickness and the density of the slab are assumed to be so small that only single scatterings in the slab need be considered and, as a consequence, the effective exciting field at each scatterer is just the incident field itself. The scattered field produced at the observation point $O$ with cylindrical coordinates $(0,0,z_0)$ by the $N\,d^3x$ scatterers in the infinitesimal volume element $d^3x$ at the point $\vect{x}(\rho,\phi,z)$ in the slab is, in this approximation,
+\[
+d\vect{E}_s=\frac{e^{ikR}}{R}\,\vect{f}(k,\theta,\phi)E_0e^{i\vect{k}_0\cdot\vect{x}}N\,d^3x
+\]
+where we have written the scattering amplitude in terms of the scattering angles $\theta$ and $\phi$, with $\sin\theta=\rho/R$, and have assumed that the observation point is many wavelengths from the slab. The distance from the volume element to $O$ is $R=[\rho^2+(z_0-z)^2]^{1/2}$. The presence of the phase factor of the incident wave is necessary to account for the location of the scatterers at $\vect{x}$, rather than at the origin of coordinates. The total scattered field is obtained by integration over the volume of the slab:
+\begin{equation}
+\vect{E}_s=NE_0\int_0^{2\pi}d\phi\int_0^d dz\,e^{ikz}\int_0^\infty\rho\,d\rho\,\frac{e^{ikR}}{R}\,\vect{f}(k,\theta,\phi)
+\tag{10.140}
+\end{equation}
+Since $\rho\,d\rho=R\,dR$, this expression can be written
+\begin{equation}
+\vect{E}_s=NE_0\int_0^{2\pi}d\phi\int_0^d dz\,e^{ikz}\int_{|z_0-z|}^\infty dR\,e^{ikR}\,\vect{f}(k,\theta,\phi)
+\tag{10.141}
+\end{equation}
+where $\cos\theta=(z_0-z)/R$. We now treat $e^{ikR}\,dR$ as a differential and integrate by parts to obtain for the $R$ integration,
+\begin{align*}
+\int_{|z_0-z|}^\infty dR\,e^{ikR}\,\vect{f}(k,\theta,\phi)&=\frac{1}{ik}\,e^{ikR}\,\vect{f}(k,\theta,\phi)\bigg|_{R=|z_0-z|}^{\infty}\\
+&\quad+\frac{1}{ik}\int_{|z_0-z|}^\infty dR\left(\frac{z_0-z}{R^2}\right)e^{ikR}\,\frac{d}{d(\cos\theta)}\,\vect{f}(k,\theta,\phi)
+\end{align*}
+Provided the indicated derivative of $\vect{f}$ is well behaved, the remaining integral is of the order of $1/(k\,|z_0-z|)$ times the original. Since we have assumed that the observation point is many wavelengths from the slab, this integral can be neglected. Neglecting the oscillating contribution at the upper limit $R\to\infty$ (this can be made to vanish somewhat more plausibly by assuming that the number $N$ of scattering centers per unit volume falls to zero at very large $\rho$), we have the result
+\[
+\int_{|z_0-z|}^\infty dR\,e^{ikR}\,\vect{f}(k,\theta,\phi)=\frac{i}{k}\,e^{ik|z_0-z|}\,\vect{f}(k,0)
+\]
+The scattered field at $O$ is therefore
+\[
+\vect{E}_s=\frac{2\pi i}{k}\,NE_0\vect{f}(k,0)\int_0^d dz\,e^{ik[z+|z_0-z|]}
+\]
+Since $z_0>z$ by assumption, we have finally
+\begin{equation}
+\vect{E}_s=\frac{2\pi i}{k}\,NE_0\vect{f}(k,0)e^{ikz_0}\,d
+\tag{10.142}
+\end{equation}
+% Source PDF 529
+\origpage{504}%
+The \emph{total} electric field at the observation point $O$ is
+\begin{equation}
+\vect{E}=E_0e^{ikz_0}\left[\bvec{\epsilon}_0+\frac{2\pi iNd}{k}\,\vect{f}(k,0)\right]
+\tag{10.143}
+\end{equation}
+correct to first order in the slab thickness $d$. The amplitude at $O$ for a wave with the same polarization state as the incident wave is
+\begin{equation}
+\bvec{\epsilon}_0^*\cdot\vect{E}=E_0e^{ikz_0}\left[1+\frac{2\pi iNd}{k}\,\bvec{\epsilon}_0^*\cdot\vect{f}(k,0)\right]
+\tag{10.144}
+\end{equation}
+
+Suppose that we now consider the slab macroscopically, with its electromagnetic properties specified by a dielectric constant $\epsilon(\omega)/\epsilon_0$ appropriate to describe the propagation of the wave of frequency $\omega=ck$ and polarization $\bvec{\epsilon}_0$. A simple calculation using the formulas of Chapter 7 shows that the transmitted wave at $z=z_0$ is given by
+\begin{equation}
+\bvec{\epsilon}_0^*\cdot\vect{E}(\text{macroscopic})=E_0e^{ikz_0}\left[1+ik(\epsilon/\epsilon_0-1)\,\frac{d}{2}\right]
+\tag{10.145}
+\end{equation}
+correct to \emph{first order in $d$, but with no approximation concerning the smallness of} $|\epsilon/\epsilon_0-1|$. Comparison of (10.144) and (10.145) shows that the dielectric constant can be written in terms of the forward scattering amplitude as
+\begin{equation}
+\epsilon(\omega)/\epsilon_0=1+\frac{4\pi N}{k^2}\,\bvec{\epsilon}_0^*\cdot\vect{f}(k,0)
+\tag{10.146}
+\end{equation}
+A number of observations are in order. It is obvious that our derivation has been merely indicative, with a number of simplifying assumptions and the notion of a macroscopic description assumed rather than derived. More careful considerations show that the scattering amplitude in (10.146) should be evaluated at the wave number $k'$ in the medium, not at the free-space wave number $k$, and that there is a multiplier to the second term that gives a measure of the effective exciting field at a scatterer relative to the total coherent field in the medium. The reader can consult the literature cited above for these and other details. Suffice it to say that (10.146) is a reasonable approximation for not too dense substances and provided correlations among neighboring scatterers are not important. It is worthwhile to illustrate (10.146) with the simple electronic oscillator model used in Chapter 7 to describe the dielectric constant. The dipole moment of the atom is given by (7.50), summed over the various oscillators:
+\[
+\vect{p}=\frac{e^2}{m}\sum_jf_j(\omega_j^2-\omega^2-i\omega\gamma_j)^{-1}E_0\bvec{\epsilon}_0
+\]
+From (10.2) we infer that the atomic scattering amplitude is
+\[
+\vect{f}(\vect{k})=\frac{1}{4\pi\epsilon_0}\,\frac{e^2}{m}\sum_jf_j(\omega_j^2-\omega^2-i\omega\gamma_j)^{-1}(\vect{k}\times\bvec{\epsilon}_0)\times\vect{k}
+\]
+The scalar product of $\bvec{\epsilon}_0^*$ with the forward scattering amplitude is then
+\[
+\bvec{\epsilon}_0^*\cdot\vect{f}(\vect{k}=\vect{k}_0)=\frac{e^2k^2}{4\pi\epsilon_0m}\sum_jf_j(\omega_j^2-\omega^2-i\omega\gamma_j)^{-1}
+\]
+% Source PDF 530
+\origpage{505}%
+Substitution into (10.146) yields the dielectric constant
+\begin{equation}
+\epsilon(\omega)/\epsilon_0=1+\frac{Ne^2}{\epsilon_0m}\sum_jf_j(\omega_j^2-\omega^2-i\omega\gamma_j)^{-1}
+\tag{10.147}
+\end{equation}
+in agreement with (7.51).
+
+Contact can be established between (10.146) and the optical theorem (10.139) by recalling that the attenuation coefficient $\alpha$ is related to the total cross section of a single scatterer through $\alpha=N\sigma_t$ and to the imaginary part of the wave number in the medium through $\alpha=2\Imag(k')$. From (10.146) and the relations (7.54) for the real and imaginary parts of $k'$ in terms of $\epsilon(\omega)$ we find
+\begin{equation}
+\alpha=N\sigma_t=\frac{4\pi N}{\Real(k')}\Imag[\bvec{\epsilon}_0^*\cdot\vect{f}(\Real k',0)]
+\tag{10.148}
+\end{equation}
+where I have improved (10.146) by evaluating $\vect{f}$ at the wave number in the medium, as described above. Equation (10.148) indicates that, if we consider scattering by a single scatterer embedded in a medium, the optical theorem and other relations will appear as before, provided we describe the ``kinematics'' correctly by using the local wave number $k'$ in the medium. The same situation holds in the scattering of electrons in a solid, for example, where the effective mass or other approximation is used to take into account propagation through the lattice.
+
+As a final comment on the optical theorem we note the problem of approximations for $\vect{f}$. The optical theorem is an exact relation. If an approximate expression for $\vect{f}$ is employed, a manifestly wrong result for the total cross section may be obtained. For example, in the long-wavelength limit we find from (10.2) and (10.5) that the scattering amplitude for a dielectric sphere of radius $a$ is
+\[
+\vect{f}=\left(\frac{\epsilon_r-1}{\epsilon_r+2}\right)a^3(\vect{k}\times\bvec{\epsilon}_0)\times\vect{k}
+\]
+The forward amplitude is
+\begin{equation}
+\bvec{\epsilon}_0^*\cdot\vect{f}(\vect{k}=\vect{k}_0)=k^2a^3\left(\frac{\epsilon_r-1}{\epsilon_r+2}\right)
+\tag{10.149}
+\end{equation}
+For a lossless dielectric, this amplitude is real; the optical theorem (10.139) then yields $\sigma_t=0$. On the other hand, we know that the total cross section is in this case equal to the scattering cross section (10.11):
+\begin{equation}
+\sigma_{\text{sc}}=\frac{8\pi}{3}\,k^4a^6\left|\frac{\epsilon_r-1}{\epsilon_r+2}\right|^2
+\tag{10.150}
+\end{equation}
+Even with a lossy dielectric ($\Imag\epsilon\ne0$), the optical theorem yields a total cross section,
+\begin{equation}
+\sigma_t=\frac{12\pi ka^3\Imag\epsilon_r}{|\epsilon_r+2|^2}
+\tag{10.151}
+\end{equation}
+while the scattering cross section remains (10.150). These seeming contradictions are reflections of the necessity of different orders of approximation required to obtain consistency between the two sides of the optical theorem. In the long-wavelength limit it is necessary to evaluate the forward scattering amplitude to
+% Source PDF 531
+\origpage{506}%
+higher order in powers of $\omega$ to find the scattering cross section contribution in the total cross section by means of the optical theorem. For lossless or nearly lossless scatterers it is therefore simplest to determine the total cross section directly by integration of the differential scattering cross section over angles. For dissipative scatterers, on the other hand, the optical theorem yields a nonzero answer that has a different (usually a lower power) dependence on $\omega$ and other parameters from that of the scattering cross section. This contribution is, of course, the \emph{absorption} cross section to lowest explicit order in $\omega$. It can be calculated from first principles with (10.134), but the optical theorem provides an elegant and convenient method. Examples of these considerations are given in the problems. An analogous situation occurs in quantum-mechanical scattering by a real potential where the first Born approximation yields a real scattering amplitude. The second Born approximation has an imaginary part in the forward direction that gives, via the optical theorem, a total cross section in agreement with the integrated scattering cross section of the first Born approximation.
+
+\readings
+
+Scattering and diffraction are treated in many optics texts. References concerning critical opalescence are cited in Section 10.2. The subject of losses in optical fibers and Rayleigh scattering there can be pursued in
+\begin{reflist}
+\item J. M. Senior, \emph{Optical Fiber Communications}, Prentice Hall, New York (1992), Chapter 3.
+\item H. Murata, \emph{Handbook of Optical Fibers and Cables}, Marcel Dekker, New York (1988).
+\end{reflist}
+
+The scattering of radiation by a perfectly conducting sphere is treated briefly in
+\begin{reflist}
+\item Morse and Feshbach (pp.~1882--1886)
+\item Panofsky and Phillips, Section 13.9
+\end{reflist}
+\noindent
+Much more elaborate discussions, with arbitrary dielectric and conductive properties for the sphere (Mie's problem) are given by
+\begin{reflist}
+\item Born and Wolf, Section 13.5
+\item Stratton, Section 9.25
+\end{reflist}
+
+Specialized monographs on the scattering of electromagnetic waves by spheres and other obstacles are
+\begin{reflist}
+\item Bowman, Senior, and Uslenghi
+\item H. C. van de Hulst, \emph{Light Scattering by Small Particles}, Wiley, New York (1957)
+\item Kerker
+\item King and Wu
+\end{reflist}
+\noindent
+Kerker has a nice historical introduction, including quotations from Leonardo da Vinci and Maxwell in a letter to Rayleigh. See also
+\begin{reflist}
+\item Van Bladel
+\end{reflist}
+
+The subject of diffraction has a very extensive literature. A comprehensive treatment of both scalar Kirchhoff and vector theory, with many examples and excellent figures, is given by
+\begin{reflist}
+\item Born and Wolf, Chapters VIII, IX, and XI
+\end{reflist}
+\noindent
+The review
+\begin{reflist}
+\item C. J. Bouwkamp, Diffraction theory, in \emph{Reports on Progress in Physics}, ed.\ A. C. Stickland, Vol.~XVII, pp.~35--100, The Physical Society, London (1954)
+\end{reflist}
+% Source PDF 532
+\origpage{507}%
+\noindent
+has an extensive list of references and treats a number of difficult points. More elementary discussions of the scalar theory are found in
+\begin{reflist}
+\item Slater and Frank, Chapters XIII and XIV
+\item Sommerfeld, \emph{Optics}
+\item Stone, Chapters 8, 9, and 10
+\end{reflist}
+\noindent
+Sommerfeld also discusses his rigorous calculation of diffraction by a straightedge, one of the few exact solutions in diffraction theory.
+
+The language of diffraction is used increasingly in optical applications, such as Abb\'e's theory of the resolution of optical instruments and the phase-contrast microscope. An introduction to this area from an electrical engineering viewpoint is provided by
+\begin{reflist}
+\item J. W. Goodman, \emph{Introduction to Fourier Optics}, McGraw-Hill, New York (1968).
+\end{reflist}
+\noindent
+Born and Wolf and also Stone discuss some aspects of these applications.
+
+Mathematical techniques for diffraction problems are discussed by
+\begin{reflist}
+\item Baker and Copson
+\item Jones, Chapters 8 and 9
+\item Morse and Feshbach, Chapter 11
+\item A. Rubinowicz, \emph{Die Beugungswelle in der Kirchhoffschen Theorie der Beugung}, 2nd edition, PWN-Springer, Warsaw-Berlin (1966)
+\item L. A. Weinstein (Vaynshteyn), \emph{Theory of Diffraction and the Factorization Method}, Golem Press, Boulder, CO (1969)
+\end{reflist}
+
+The proof that for short-wavelength scattering or diffraction the transition between the illuminated and shadow regions is of the order of $R/(kR)^{1/3}$ can be found in
+\begin{reflist}
+\item V. A. Fock, \emph{Electromagnetic Diffraction and Propagation Problems}, Pergamon Press, Oxford (1965)
+\end{reflist}
+
+Entirely omitted from this chapter is the use of variational principles for diffraction and scattering. The reader may fill this gap by consulting
+\begin{reflist}
+\item Bouwkamp, \emph{op.\ cit.}
+\item Cairo and Kahan
+\item Harrington, Chapter 7
+\item H. Levine and J. Schwinger, \emph{Commun.\ Pure Appl.\ Math.}\ \textbf{3}, 355 (1950)
+\item Morse and Feshbach, Section 11.4
+\end{reflist}
+
+\problems
+
+\begin{problemlist}
+\problem{10.1}
+\begin{parts}
+\item Show that for arbitrary initial polarization, the scattering cross section of a perfectly conducting sphere of radius $a$, summed over outgoing polarizations, is given in the long-wavelength limit by
+\[
+\frac{d\sigma}{d\Omega}(\bvec{\epsilon}_0,\vect{n}_0,\vect{n})=k^4a^6\left[\frac54-|\bvec{\epsilon}_0\cdot\vect{n}|^2-\frac14|\vect{n}\cdot(\vect{n}_0\times\bvec{\epsilon}_0)|^2-\vect{n}_0\cdot\vect{n}\right]
+\]
+where $\vect{n}_0$ and $\vect{n}$ are the directions of the incident and scattered radiations, respectively, while $\bvec{\epsilon}_0$ is the (perhaps complex) unit polarization vector of the incident radiation ($\bvec{\epsilon}_0^*\cdot\bvec{\epsilon}_0=1$; $\vect{n}_0\cdot\bvec{\epsilon}_0=0$).
+\item If the incident radiation is linearly polarized, show that the cross section is
+\[
+\frac{d\sigma}{d\Omega}(\bvec{\epsilon}_0,\vect{n}_0,\vect{n})=k^4a^6\left[\frac58(1+\cos^2\theta)-\cos\theta-\frac38\sin^2\theta\cos2\phi\right]
+\]
+where $\vect{n}\cdot\vect{n}_0=\cos\theta$ and the azimuthal angle $\phi$ is measured from the direction of the linear polarization.
+\item
+% Source PDF 533
+\origpage{508}%
+What is the ratio of scattered intensities at $\theta=\pi/2$, $\phi=0$ and $\theta=\pi/2$, $\phi=\pi/2$? Explain physically in terms of the induced multipoles and their radiation patterns.
+\end{parts}
+
+\problem{10.2} Electromagnetic radiation with elliptic polarization, described (in the notation of Section 7.2) by the polarization vector,
+\[
+\bvec{\epsilon}=\frac{1}{\sqrt{1+r^2}}(\bvec{\epsilon}_++re^{i\alpha}\bvec{\epsilon}_-)
+\]
+is scattered by a perfectly conducting sphere of radius $a$. Generalize the amplitude in the scattering cross section (10.71), which applies for $r=0$ or $r=\infty$, and calculate the cross section for scattering in the long-wavelength limit. Show that
+\[
+\frac{d\sigma}{d\Omega}=k^4a^6\left[\frac58(1+\cos^2\theta)-\cos\theta-\frac34\left(\frac{r}{1+r^2}\right)\sin^2\theta\cos(2\phi-\alpha)\right]
+\]
+Compare with Problem 10.1.
+
+\problem{10.3} A solid uniform sphere of radius $R$ and conductivity $\sigma$ acts as a scatterer of a plane-wave beam of unpolarized radiation of frequency $\omega$, with $\omega R/c\ll1$. The conductivity is large enough that the skin depth $\delta$ is small compared to $R$.
+\begin{parts}
+\item Justify and use a magnetostatic scalar potential to determine the magnetic field around the sphere, assuming the conductivity is infinite. (Remember that $\omega\ne0$.)
+\item Use the technique of Section 8.1 to determine the absorption cross section of the sphere. Show that it varies as $(\omega)^{1/2}$ provided $\sigma$ is independent of frequency.
+\end{parts}
+
+\problem{10.4} An unpolarized wave of frequency $\omega=ck$ is scattered by a \emph{slightly} lossy uniform isotropic dielectric sphere of radius $R$ much smaller than a wavelength. The sphere is characterized by an ordinary real dielectric constant $\epsilon_r$ and a real conductivity $\sigma$. The parameters are such that the skin depth $\delta$ is very \emph{large} compared to the radius $R$.
+\begin{parts}
+\item Calculate the differential and total \emph{scattering} cross sections.
+\item Show that the absorption cross section is
+\[
+\sigma_{\text{abs}}=12\pi R^2\,\frac{(RZ_0\sigma)}{(\epsilon_r+2)^2+(Z_0\sigma/k)^2}
+\]
+\item From part a write down the forward scattering amplitude and use the optical theorem to evaluate the total cross section. Compare your answer with the sum of the scattering and absorption cross sections from parts a and b. Comment.
+\end{parts}
+
+\problem{10.5} The scattering by the dielectric sphere of Problem 10.4 was treated as purely electric dipole scattering. This is adequate unless it happens that the real dielectric constant $\epsilon/\epsilon_0$ is very large. In these circumstances a magnetic dipole contribution, even though higher order in $kR$, may be important.
+\begin{parts}
+\item Show that the changing magnetic flux of the incident wave induces an azimuthal current flow in the sphere and produces a magnetic dipole moment,
+\[
+\vect{m}=\frac{i4\pi\sigma Z_0}{k\mu_0}(kR)^2\,\frac{R^3}{30}\,\vect{B}_{\text{inc}}
+\]
+\item
+% Source PDF 534
+\origpage{509}%
+Show that application of the optical theorem to the coherent sum of the electric and magnetic dipole contributions leads to a total cross section,
+\[
+\sigma_t=12\pi R^2(RZ_0\sigma)\left[\frac{1}{(\epsilon_r+2)^2+(Z_0\sigma/k)^2}+\frac{1}{90}(kR)^2\right]
+\]
+(Compare Landau and Lifshitz, \emph{Electrodynamics of Continuous Media}, p.~323).
+\end{parts}
+
+\problem{10.6}
+\begin{parts}
+\item Show that for the scattered wave (10.57) the \emph{normalized} scattering amplitude (10.138) is
+\[
+\vect{f}=\frac{1}{ik}\sqrt{\frac{\pi}{2}}\sum_l\sqrt{2l+1}\,[\alpha_\pm(l)\vect{X}_{l,\pm1}\pm i\beta_\pm(l)\vect{n}\times\vect{X}_{l,\pm1}]
+\]
+where the polarization vector of the incident wave is $(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)/\sqrt2$.
+\item Deduce an expression for the total cross section of $\sigma_t$ from the optical theorem (10.139) and the above expression for $\vect{f}$.
+\end{parts}
+
+\problem{10.7} Discuss the scattering of a plane wave of electromagnetic radiation by a nonpermeable, dielectric sphere of radius $a$ and dielectric constant $\epsilon_r$.
+\begin{parts}
+\item By finding the fields inside the sphere and matching to the incident plus scattered wave outside the sphere, determine without any restriction on $ka$ the multipole coefficients in the scattered wave. Define suitable phase shifts for the problem.
+\item Consider the long-wavelength limit ($ka\ll1$) and determine explicitly the differential and total scattering cross sections. Compare your results with those of Section 10.1.B.
+\item In the limit $\epsilon_r\to\infty$ compare your results to those for the perfectly conducting sphere.
+\end{parts}
+
+\problem{10.8} Consider the scattering of a plane wave by a nonpermeable sphere of radius $a$ and very good, but not perfect, conductivity following the spherical multipole field approach of Section 10.4. Assume that $ka\ll1$ and that the skin depth $\delta<a$.
+\begin{parts}
+\item Show from the analysis of Section 8.1 that
+\[
+\frac{Z_s}{Z_0}=\frac{k\delta}{2}(1-i)
+\]
+\item In the long-wavelength limit, show that for $l=1$ the coefficients $\alpha_\pm(l)$ and $\beta_\pm(l)$ in (10.65) are
+\begin{align*}
+\alpha_\pm(1)&\simeq-\frac{2i}{3}(ka)^3\left[\frac{\left(1-\dfrac{\delta}{a}\right)-i\,\dfrac{\delta}{a}}{\left(1+\dfrac{\delta}{2a}\right)+i\,\dfrac{\delta}{2a}}\right]\\
+\beta_\pm(1)&\simeq\frac{4i}{3}(ka)^3
+\end{align*}
+\item Write out explicitly the differential scattering cross section, correct to \emph{first} order in $\delta/a$ and lowest order in $ka$.
+\item Using (10.61), evaluate the absorption cross section. Show that to first order in $\delta$ it is $\sigma_{\text{abs}}\simeq3\pi(k\delta)a^2$. How different is the value if $\delta=a$?
+\end{parts}
+
+\problem{10.9} In the scattering of light by a gas very near the critical point the scattered light is observed to be ``whiter'' (i.e., its spectrum is less predominantly peaked toward
+% Source PDF 535
+\origpage{510}%
+the blue) than far from the critical point. Show that this can be understood by the fact that the volumes of the density fluctuations become large enough that Rayleigh's law fails to hold. In particular, consider the lowest order approximation to the scattering by a uniform dielectric sphere of radius $a$ whose dielectric constant $\epsilon_r$ differs only slightly from unity.
+\begin{parts}
+\item Show that for $ka\gg1$, the differential cross section is sharply peaked in the forward direction and the total scattering cross section is approximately
+\[
+\sigma\simeq\frac{\pi}{2}(ka)^2|\epsilon_r-1|^2a^2
+\]
+with a $k^2$, rather than $k^4$, dependence on frequency.
+\item Show that for arbitrary $ka$ the total cross section to lowest order in $(\epsilon_r-1)$ is the expression given in part a, multiplied by the function
+\begin{align*}
+F(z)&=1+5z^{-2}-\tfrac72z^{-4}(1-\cos2z)-z^{-3}\sin2z\\
+&\quad-4(z^{-2}-z^{-4})\int_0^{2z}\frac{1-\cos t}{t}\,dt
+\end{align*}
+where $z=2ka$. [This result is due to Lord Rayleigh, 1914.]
+\end{parts}
+
+\problem{10.10} The aperture or apertures in a perfectly conducting plane screen can be viewed as the location of effective sources that produce radiation (the diffracted fields). An aperture whose dimensions are small compared with a wavelength acts as a source of dipole radiation with the contributions of other multipoles being negligible.
+\begin{parts}
+\item Beginning with (10.101) show that the effective electric and magnetic dipole moments can be expressed in terms of integrals of the tangential electric field in the aperture as follows:
+\begin{equation}
+\begin{aligned}
+\vect{p}&=\epsilon\vect{n}\int(\vect{x}\cdot\vect{E}_{\text{tan}})\,da\\
+\vect{m}&=\frac{2}{i\omega\mu}\int(\vect{n}\times\vect{E}_{\text{tan}})\,da
+\end{aligned}
+\tag{9.72}
+\end{equation}
+where $\vect{E}_{\text{tan}}$ is the \emph{exact} tangential electric field in the aperture, $\vect{n}$ is the normal to the plane screen, directed into the region of interest, and the integration is over the area of the openings.
+\item Show that the expression for the magnetic moment can be transformed into
+\begin{equation}
+\vect{m}=\frac{2}{\mu}\int\vect{x}(\vect{n}\cdot\vect{B})\,da
+\tag{9.74}
+\end{equation}
+Be careful about possible contributions from the edge of the aperture where some components of the fields are singular if the screen is infinitesimally thick.
+\end{parts}
+
+\problem{10.11} A perfectly conducting flat screen occupies half of the $x$-$y$ plane (i.e., $x<0$). A plane wave of intensity $I_0$ and wave number $k$ is incident along the $z$ axis from the region $z<0$. Discuss the values of the diffracted fields in the plane parallel to the $x$-$y$ plane defined by $z=Z>0$. Let the coordinates of the observation point be $(X,0,Z)$.
+\begin{parts}
+\item Show that, for the usual scalar Kirchhoff approximation and in the limit $Z\gg X$ and $\sqrt{kZ}\gg1$, the diffracted field is
+\[
+\psi(X,0,Z,t)\simeq I_0^{1/2}e^{ikZ-i\omega t}\left(\frac{1+i}{2i}\right)\sqrt{\frac{2}{\pi}}\int_{-\xi}^\infty e^{it^2}\,dt
+\]
+where $\xi=(k/2Z)^{1/2}X$.
+\item
+% Source PDF 536
+\origpage{511}%
+Show that the intensity can be written
+\[
+I=|\psi|^2=\frac{I_0}{2}\,[(C(\xi)+\tfrac12)^2+(S(\xi)+\tfrac12)^2]
+\]
+where $C(\xi)$ and $S(\xi)$ are the so-called Fresnel integrals. Determine the asymptotic behavior of $I$ for $\xi$ large and positive (illuminated region) and $\xi$ large and negative (shadow region). What is the value of $I$ at $X=0$? Make a sketch of $I$ as a function of $X$ for fixed $Z$.
+\item Use the vector formula (10.101) to obtain a result equivalent to that of part a. Compare the two expressions.
+\end{parts}
+
+\problem{10.12} A linearly polarized plane wave of amplitude $E_0$ and wave number $k$ is incident on a circular opening of radius $a$ in an otherwise perfectly conducting flat screen. The incident wave vector makes an angle $\alpha$ with the normal to the screen. The polarization vector is perpendicular to the plane of incidence.
+\begin{parts}
+\item Calculate the diffracted fields and the power per unit solid angle transmitted through the opening, using the vector Smythe--Kirchhoff formula (10.101) with the assumption that the tangential electric field in the opening is the unperturbed incident field.
+\item Compare your result in part a with the standard scalar Kirchhoff approximation and with the result in Section 10.9 for the polarization vector in the plane of incidence.
+\end{parts}
+
+\problem{10.13} Discuss the diffraction of a plane wave by a circular hole of radius $a$, following Section 10.9, but using a vector Kirchhoff approximation based on (10.90) instead of the Smythe formula (10.101).
+\begin{parts}
+\item Show that the diffracted electric field in this approximation differs from (10.112) in two ways, first, that $\cos\alpha$ is replaced by $(\cos\theta+\cos\alpha)/2$, and second, by the addition of a term proportional to $(\vect{k}\times\bvec{\epsilon}_3)$. Compare with the obliquity factors $\mathcal{O}$ of the scalar theory.
+\item Evaluate the ratio of the scattered power for this vector Kirchhoff approximation to that of (10.114) for the conditions shown in Fig.~10.14. Sketch the two angular distributions.
+\end{parts}
+
+\problem{10.14} A rectangular opening with sides of length $a$ and $b\ge a$ defined by $x=\pm(a/2)$, $y=\pm(b/2)$ exists in a flat, perfectly conducting plane sheet filling the $x$-$y$ plane. A plane wave is normally incident with its polarization vector making an angle $\beta$ with the long edges of the opening.
+\begin{parts}
+\item Calculate the diffracted fields and power per unit solid angle with the vector Smythe--Kirchhoff relation (10.109), assuming that the tangential electric field in the opening is the incident unperturbed field.
+\item Calculate the corresponding result of the scalar Kirchhoff approximation.
+\item For $b=a$, $\beta=45^\circ$, $ka=4\pi$, compute the vector and scalar approximations to the diffracted power per unit solid angle as a function of the angle $\theta$ for $\phi=0$. Plot a graph showing a comparison between the two results.
+\end{parts}
+
+\problem{10.15} A cylindrical coaxial transmission line of inner radius $a$ and outer radius $b$ has its axis along the negative $z$ axis. Both inner and outer conductors end at $z=0$, and the outer one is connected to an infinite plane copper flange occupying the whole $x$-$y$ plane (except for the annulus of inner radius $a$ and outer radius $b$ around the origin). The transmission line is excited at frequency $\omega$ in its dominant TEM mode, with the peak voltage between the cylinders being $V$. Use the vector Smythe--Kirchhoff approximation to discuss the radiated fields, the angular distribution of radiation, and the total power radiated.
+
+\problem{10.16}
+\begin{parts}
+\item
+% Source PDF 537
+\origpage{512}%
+Show from (10.125) that the integral of the shadow scattering differential cross section, summed over outgoing polarizations, can be written in the short-wavelength limit as
+\[
+\sigma_{\text{sh}}=\int d^2x_\perp\int d^2x'_\perp\cdot\frac{1}{4\pi^2}\int e^{i(\vect{x}_\perp-\vect{x}'_\perp)\cdot\vect{k}_\perp}\,d^2k_\perp
+\]
+and therefore is equal to the projected area of the scatterer, independent of its detailed shape.
+\item Apply the optical theorem to the ``shadow'' amplitude (10.125) to obtain the total cross section under the assumption that in the forward direction the contribution from the illuminated side of the scatterer is negligible in comparison.
+\end{parts}
+
+\problem{10.17}
+\begin{parts}
+\item Using the approximate amplitudes of Section 10.10, show that, for a linearly polarized plane wave of wave number $k$ incident on a perfectly conducting sphere of radius $a$ in the limit of large $ka$, the differential scattering cross section in the $E$ plane ($\bvec{\epsilon}_0$, $\vect{k}_0$, and $\vect{k}$ coplanar) is
+\begin{align*}
+\frac{d\sigma}{d\Omega}(E\text{ plane})=\frac{a^2}{4}\biggl[&4\cot^2\theta\,J_1^2(ka\sin\theta)+1\\
+&-4\cot\theta\,J_1(ka\sin\theta)\sin\!\left(2\,ka\sin\frac{\theta}{2}\right)\biggr]
+\end{align*}
+and in the $H$ plane ($\bvec{\epsilon}_0$ perpendicular to $\vect{k}_0$ and $\vect{k}$) is
+\begin{align*}
+\frac{d\sigma}{d\Omega}(H\text{ plane})=\frac{a^2}{4}\biggl[&4\operatorname{cosec}^2\theta\,J_1^2(ka\sin\theta)+1\\
+&+4\operatorname{cosec}\theta\,J_1(ka\sin\theta)\sin\!\left(2\,ka\sin\frac{\theta}{2}\right)\biggr]
+\end{align*}
+(The dashed curve in Fig.~10.16 is the average of these two expressions.)
+\item Look up the exact calculations in \emph{King and Wu} (Appendix) or \emph{Bowman, Senior and Uslenghi} (pp.~402--405). Are the \emph{qualitative} aspects of the interference between the diffractive and reflective amplitudes exhibited in part a in agreement with the exact results? What about quantitative agreement?
+\end{parts}
+
+\problem{10.18} Discuss the diffraction due to a small, circular hole of radius $a$ in a flat, perfectly conducting sheet, assuming that $ka\ll1$.
+\begin{parts}
+\item If the fields near the screen on the incident side are normal $\vect{E}_0e^{-i\omega t}$ and tangential $\vect{B}_0e^{-i\omega t}$, show that the diffracted electric field in the Fraunhofer zone is
+\[
+\vect{E}=\frac{e^{ikr-i\omega t}}{3\pi r}\,k^2a^3\left[2c\,\frac{\vect{k}}{k}\times\vect{B}_0+\frac{\vect{k}}{k}\times\left(\vect{E}_0\times\frac{\vect{k}}{k}\right)\right]
+\]
+where $\vect{k}$ is the wave vector in the direction of observation.
+\item Determine the angular distribution of the diffracted radiation and show that the total power transmitted through the hole is
+\[
+P=\frac{2}{27\pi Z_0}\,k^4a^6(4c^2B_0^2+E_0^2)
+\]
+\end{parts}
+
+\problem{10.19} Specialize the discussion of Problem 10.18 to the diffraction of a plane wave by the small, circular hole. Treat the general case of oblique incidence at an angle $\alpha$ to the normal, with polarization in and perpendicular to the plane of incidence.
+\begin{parts}
+\item Calculate the angular distributions of the diffracted radiation and compare them to the vector Smythe--Kirchhoff approximation results of Section 10.9 and Problem 10.12 in the limit $ka\ll1$.
+\item
+% Source PDF 538
+\origpage{513}%
+For the conditions of Fig.~10.14 (but for $ka\ll1$) compute the diffraction intensity in the plane of incidence and compare the relative values with the solid curve in Fig.~10.14. (Use a protractor and a ruler to read off the values from Fig.~10.14 at several angles.)
+\item Show that the transmission coefficient [defined above (10.116)] for the two states of polarization are
+\begin{align*}
+T_\parallel&=\frac{64}{27\pi^2}(ka)^4\left(\frac{4+\sin^2\alpha}{4\cos\alpha}\right)\\
+T_\perp&=\frac{64}{27\pi^2}(ka)^4\cos\alpha
+\end{align*}
+Note that these transmission coefficients are a factor $(ka)^2$ smaller than those given by the vector Smythe--Kirchhoff approximation in the same limit.
+\end{parts}
+
+\problem{10.20} A suspension of transparent fibers in a clear liquid is modeled as a collection of scatterers, each being a right circular cylinder of radius $a$ and length $L$ of uniform dielectric material whose electric susceptibility differs from the surrounding medium by a small fractional amount $\delta\epsilon/\epsilon$.
+\begin{parts}
+\item Show that to first order in $\delta\epsilon/\epsilon$ the scattering cross section per scatterer for unpolarized radiation of wave number $k$ is
+\[
+\frac{d\sigma}{d\Omega}=\left|\frac{\delta\epsilon}{\epsilon}\right|^2\frac{k^4a^4L^2}{32}(1+\cos^2\theta)\left|\frac{2J_1(q_\perp a)}{q_\perp a}\cdot\frac{\sin(q_\parallel L/2)}{q_\parallel L/2}\right|^2
+\]
+where $J_1(z)$ is the Bessel function of order unity and $q_\parallel$ ($q_\perp$) is the component of the wave number transfer parallel (perpendicular) to the cylinder axis.
+\item In the limit of very slender cylinders ($ka\ll1$), show that the scattering cross section, averaged over the orientation of the cylinder (appropriate for an ensemble of randomly oriented fibers), is
+\[
+\left\langle\frac{d\sigma}{d\Omega}\right\rangle=\left|\frac{\delta\epsilon}{\epsilon}\right|^2\frac{k^4a^4L^2}{32}(1+\cos^2\theta)\left[\frac{2}{qL}\operatorname{Si}(qL)-\left(\frac{\sin(qL/2)}{qL/2}\right)^2\right]
+\]
+where $\operatorname{Si}(x)=\displaystyle\int_0^x[(\sin x)/x]\,dx$ is the sine integral (\emph{Abramowitz and Stegun}, p.~231) and $q^2=2k^2(1-\cos\theta)$.
+\item Plot the square-bracketed quantity in part b as a function of $q^2L^2$ on the range $(0,100)$. Verify that the cross section is the expected one when $kL\ll1$ and show that when $kL\gg1$ (but $ka\ll1$) the total scattering cross section is approximately
+\[
+\sigma_{\text{scatt}}\approx\frac{11\pi^2}{60}\left|\frac{\delta\epsilon}{\epsilon}\right|^2k^3a^4L\left\{1+O\left[\frac{1}{kL},\frac{\ln(kL)}{kL}\right]\right\}
+\]
+Comment on the frequency dependence.
+\end{parts}
+\end{problemlist}

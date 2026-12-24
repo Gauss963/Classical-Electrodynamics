@@ -1,0 +1,24 @@
+% Figure 14.6: beta along z, its derivative along x; the orbit is an arc of radius 100 tangent to z.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,
+  small tip/.style={thin,-{Straight Barb[length=1.5mm,width=1.4mm]}},
+  two tips/.style={thin,{Straight Barb[length=1.5mm,width=1.4mm]}-{Straight Barb[length=1.5mm,width=1.4mm]}},
+  dashes/.style={thin,dash pattern=on 6pt off 3pt}]
+  \draw[thin] (0,80)--(0,0)--(117.3,0) (0,0)--(-32.6,-30.6);
+  \draw[semithick] ([shift={(-100,0)}]-18.8:100) arc[start angle=-18.8,end angle=30,radius=100];
+  \draw[vector,line width=1.2pt] (0,0)--(0,68);
+  \draw[vector,line width=1.2pt] (0,0)--(47,43.5);
+  \draw[vector,line width=1.2pt] (0,0)--(-21.8,-20.46);
+  \draw[dashes] (47,43.5)--(47,-32);
+  \draw[dashes] (0,0)--(47,-32);
+  \draw[two tips] (90:35.3) arc[start angle=90,end angle=42.79,radius=35.3];
+  \draw[two tips] (-12.7,-11.92) to[bend right=26] (15.8,-10.76);
+  \fill (0,0) circle[radius=1.8pt];
+  \node at (18,36) {$\theta$};
+  \node at (7.2,-19.5) {$\phi$};
+  \node[right=2pt] at (0,77.5) {$z$};
+  \node[right=3pt] at (0,63) {$\bvec{\beta}$};
+  \node[above=1pt,xshift=1pt] at (47,43.5) {$\vect{n}$};
+  \node[below=1pt] at (114.5,0) {$y$};
+  \node[anchor=north east,inner sep=0pt] at (-33,-31.5) {$x$};
+  \node[anchor=south east,inner sep=1pt] at (-20,-18.5) {$\dot{\bvec{\beta}}$};
+\end{tikzpicture}%

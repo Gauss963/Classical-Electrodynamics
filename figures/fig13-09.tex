@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small,line join=round,
+  tip/.style={-{Straight Barb[length=1.9mm,width=1.5mm]}},
+  dashes/.style={thin,dash pattern=on 5pt off 3pt}]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (86.5,-93.5);
+  \draw[thin] (0,-168)--(0,92);
+  \draw[thin] (-78.5,0)--(120.5,0);
+  \draw[thin] (O)--(-51.5,35.5);
+  % dashed construction: rho' and its projection are parallel and equal
+  \draw[dashes] (0,-126)--(83.4,{-126+83.4*32.5/86.5});
+  \draw[dashes] (86.5,-90.3)--(86.5,32.5)--(O);
+  \draw[dashes] (-16.5,-69)--(-16.5,{16.5*35.5/51.5});
+  % volume element
+  \draw[line width=.7pt] (83.4,-96.7) rectangle (89.7,-90.3);
+  \draw[line width=.7pt] (83.4,-96.7)--(86.1,-99.1)--(92.4,-99.1)--(92.4,-92.7)--(89.7,-90.3) (89.7,-96.7)--(92.4,-99.1);
+  \draw[thin,tip] (O)--(P);
+  \draw[line width=.8pt,tip] (86.5,-98.4)--(86.5,-130);
+  \draw[line width=.8pt,tip] (91.2,{-93.5+4.7*32.5/86.5})--(117.5,{-93.5+31*32.5/86.5});
+  % wave vector and polarization vectors
+  \draw[line width=1.2pt,tip] (O)--(-16.5,-69);
+  \draw[line width=1.2pt,tip] (O)--(43,0);
+  \draw[line width=1.2pt,tip] (O)--(-19,33);
+  \draw[thin,tip] (0,-49) .. controls (-4,-47) and (-7,-43.5) .. (-9.1,-38.1);
+  \draw[thin,tip] (-14,9.65) .. controls (-14,13) and (-13,16) .. (-10.7,18.6);
+  \draw[thin,tip] (-10.5,7.24) .. controls (-4,8.8) and (6,8.4) .. (12.5,4.7);
+  % particle
+  \draw[line width=1.2pt,tip] (0,71)--(0,42.5);
+  \fill (0,71) circle[radius=2pt];
+  \node[above=1pt] at (0,-168) {$z$};
+  \node[right=1pt] at (120.5,0) {$y$};
+  \node[below left=-2pt] at (-51.5,35.5) {$x$};
+  \node[above=1pt] at (86.5,-130) {$E_z$};
+  \node[right=0pt] at (117.5,-81) {$E_\rho$};
+  \node[above right=-3pt] at (92.9,-100) {$d^3x'$};
+  \node[left=0pt] at (82.5,-92.5) {$\vect{P}(\vect{x}',\omega)$};
+  \node at (34,-105) {$\rho'$};
+  \node at (43,-56) {$\vect{x}'$};
+  \node[right=1pt] at (86.5,-43) {$z'$};
+  \node[above right=-2pt] at (-15.5,-69) {$\vect{k}$};
+  \node at (-6.6,-51.5) {$\theta$};
+  \node at (-20.5,18.6) {$\theta$};
+  \node[anchor=north] at (6.5,8) {$\varphi'$};
+  \node[above=1pt] at (40,0) {$\bvec{\epsilon}_b$};
+  \node[below left=-2pt] at (-18,33) {$\bvec{\epsilon}_a$};
+  \node[right=2pt] at (0,46) {$\vect{v}$};
+  \node[right=3pt] at (0,71) {$ze$};
+\end{tikzpicture}%

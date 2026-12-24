@@ -1,0 +1,282 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Appendix on Units and Dimensions (book pages 775--784, source PDF 800--809)
+% Source PDF 800
+\chapter*{Appendix on Units and Dimensions}
+\markboth{Appendix}{Appendix}
+\addcontentsline{toc}{chapter}{Appendix on Units and Dimensions}
+\setcounter{section}{0}\setcounter{footnote}{0}
+\renewcommand{\thesection}{\arabic{section}}
+% \tabletext{...}: explanation between the caption and the head of a table
+\newcommand{\tabletext}[1]{\noindent\rule{\textwidth}{.08em}\par\vspace{.5ex}%
+  \noindent\parbox{\textwidth}{#1}\par\nointerlineskip\vspace{.4ex}}
+\origpage{775}%
+The question of units and dimensions in electricity and magnetism has exercised a great number of physicists and engineers over the years. This situation is in marked contrast with the almost universal agreement on the basic units of length (centimeter or meter), mass (gram or kilogram), and time (mean solar second). The reason perhaps is that the mechanical units were defined when the idea of ``absolute'' standards was a novel concept (just before 1800), and they were urged on the professional and commercial world by a group of scientific giants (Borda, Laplace, and others). By the time the problem of electromagnetic units arose there were (and still are) many experts. The purpose of this appendix is to add as little heat and as much light as possible without belaboring the issue.
+
+\section{Units and Dimensions; Basic Units and Derived Units}
+
+The \emph{arbitrariness} in the \emph{number} of fundamental units and in the \emph{dimensions} of any physical quantity in terms of those units has been emphasized by Abraham, Planck, Bridgman,\fn{P. W. Bridgman, \emph{Dimensional Analysis}, Yale University Press, New Haven, CT (1931).} Birge,\fn{R. T. Birge, \emph{Am.\ Phys.\ Teacher} (now \emph{Am.\ J. Phys.}), \textbf{2}, 41 (1934); \textbf{3}, 102, 171 (1935).} and others. The reader interested in units as such will do well to become familiar with the excellent series of articles by Birge.
+
+The desirable features of a system of units in any field are convenience and clarity. For example, theoretical physicists active in relativistic quantum field theory and the theory of elementary particles find it convenient to \emph{choose} the universal constants such as Planck's quantum of action and the velocity of light in vacuum to be \emph{dimensionless} and of \emph{unit magnitude}. The resulting system of units (called ``natural'' units) has only \emph{one} basic unit, customarily chosen to be mass. All quantities, whether length or time or force or energy, etc., are expressed in terms of this one unit and have dimensions that are powers of its dimension. There is nothing contrived or less fundamental about such a system than one involving the meter, the kilogram, and the second as basic units. It is merely a matter of convenience.\fn{In quantum field theory, powers of the coupling constant play the role of other basic units in doing dimensional analysis.}
+
+A word needs to be said about basic units or standards, considered as independent quantities, and derived units or standards, which are defined in both magnitude and dimension through theory and experiment in terms of the basic units. Tradition requires that mass ($m$), length ($l$), and time ($t$) be treated as basic. But for electrical quantities there has been no compelling tradition. Consider, for example, the unit of current. The ``international'' ampere (for a long
+% Source PDF 801
+\origpage{776}%
+period the accepted practical unit of current) is defined in terms of the mass of silver deposited per unit time by electrolysis in a standard silver voltameter. Such a unit of current is properly considered a basic unit, independent of the mass, length, and time units, since the amount of current serving as the unit is found from a supposedly reproducible experiment in electrolysis.
+
+On the other hand, the presently accepted standard of current, the ``absolute'' ampere ``is that constant current which, if maintained in two straight parallel conductors of infinite length, of negligible circular cross section, and placed one metre apart in vacuum, would produce between these conductors a force equal to $2\cdot10^{-7}$ newton per metre of length.'' This means that the ``absolute'' ampere is a derived unit, since its definition is in terms of the mechanical force between two wires through equation (A.4) below.\fn{The proportionality constant $k_2$ in (A.4) is thereby given the magnitude $k_2=10^{-7}$ in the SI system. The \emph{dimensions} of the ``absolute'' ampere, as distinct from its magnitude, depend on the dimensions assigned $k_2$. In the conventional SI system of electromagnetic units, electric current ($I$) is arbitrarily chosen as a \emph{fourth} basic dimension. Consequently charge has dimensions $It$, and $k_2$ has dimensions of $mlI^{-2}t^{-2}$. If $k_2$ is taken to be dimensionless, then current has the dimensions $m^{1/2}l^{1/2}t^{-1}$. The question of whether a fourth basic dimension like current is introduced or whether electromagnetic quantities have dimensions given by powers (sometimes fractional) of the three basic mechanical dimensions is a purely subjective matter and has no fundamental significance.} The ``absolute'' ampere is, by this definition, exactly one-tenth of the em unit of current, the abampere.
+
+Since 1948 the internationally accepted system of electromagnetic standards has been based on the meter, the kilogram, the second, and the above definition of the absolute ampere plus other derived units for resistance, voltage, etc. This seems to be a desirable state of affairs. It avoids such difficulties as arose when, in 1894, by act of Congress (based on recommendations of an international commission of engineers and scientists), independent basic units of current, voltage, and resistance were defined in terms of three independent experiments (silver voltameter, Clark standard cell, specified column of mercury).\fn{See, for example, F. A. Laws, \emph{Electrical Measurements}, McGraw-Hill, New York (1917), pp.~705--706.} Soon afterward, because of systematic errors in the experiments outside the claimed accuracy, Ohm's law was no longer valid, by act of Congress!
+
+The Syst\`eme International d'Unit\'es (SI) has the unit of mass defined since 1889 by a platinum-iridium \emph{kilogram} prototype kept in S\`evres, France. In 1967 the SI \emph{second} was defined to be ``the duration of 9~192~631~770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the cesium-133 atom.'' The General Conference on Weights and Measures in 1983 adopted a definition of the \emph{meter} based on the speed of light, namely, the \emph{meter} is ``the length of the distance traveled in vacuum by light during a time 1/299~792~458 of a second.'' The speed of light is therefore no longer an experimental number; it is, by definition of the meter, exactly $c=299\,792\,458$~m/s. For electricity and magnetism, the Syst\`eme International adds the absolute ampere as an additional unit, as already noted. In practice, metrology laboratories around the world define the ampere through the units of electromotive force, the volt, and resistance, the ohm, as determined experimentally from the Josephson effect ($2e/h$) and the quantum Hall effect ($h/e^2$), respectively.\fn{For a general discussion of SI units in electricity and magnetism and the use of quantum phenomena to define standards, see B. W. Petley, in \emph{Metrology at the Frontiers of Physics and Technology}, eds.\ L. Corvini and T. J. Quinn, Proceedings of the International School of Physics ``Enrico Fermi,'' Course CX, 27 June--7 July 1989, North-Holland, Amsterdam (1992), pp.~33--61.}
+
+% Source PDF 802
+\section{Electromagnetic Units and Equations}
+\origpage{777}%
+In discussing the units and dimensions of electromagnetism we take as our starting point the traditional choice of length ($l$), mass ($m$), and time ($t$) as independent, basic dimensions. Furthermore, we make the commonly accepted definition of current as the time rate of change of charge ($I=dq/dt$). This means that the dimension of the ratio of charge and current is that of time.\fn{From the point of view of special relativity it would be more natural to give current the dimensions of charge divided by length. Then current density $J$ and charge density $\rho$ would have the same dimensions and would form a ``natural'' 4-vector. This is the choice made in a modified Gaussian system (see the footnote to Table~4, below).} The continuity equation for charge and current densities then takes the form:
+\begin{equation}
+\del\cdot\vect{J}+\pd{\rho}{t}=0
+\tag{A.1}
+\end{equation}
+To simplify matters we initially consider only electromagnetic phenomena in free space, apart from the presence of charges and currents.
+
+The basic physical law governing electrostatics is Coulomb's law on the force between two point charges $q$ and $q'$, separated by a distance $r$. In symbols this law is
+\begin{equation}
+F_1=k_1\,\frac{qq'}{r^2}
+\tag{A.2}
+\end{equation}
+The constant $k_1$ is a proportionality constant whose magnitude and dimensions \emph{either} are determined by the equation (if the magnitude and dimensions of the unit of charge have been specified independently) \emph{or} are chosen arbitrarily in order to define the unit of charge. Within our present framework all that is determined at the moment is that the product ($k_1qq'$) has the dimensions ($ml^3t^{-2}$).
+
+The electric field $\vect{E}$ is a derived quantity, customarily defined to be the force per unit charge. A more general definition would be that the electric field be numerically proportional to the force per unit charge, with a proportionality constant that is a universal constant perhaps having dimensions such that the electric field is dimensionally different from force per unit charge. There is, however, nothing to be gained by this extra freedom in the definition of $\vect{E}$, since $\vect{E}$ is the first derived field quantity to be defined. Only when we define other field quantities may it be convenient to insert dimensional proportionality constants in the definitions in order to adjust the dimensions and magnitude of these fields relative to the electric field. Consequently, with no significant loss of generality the electric field of a point charge $q$ may be defined from (A.2) as the force per unit charge,
+\begin{equation}
+E=k_1\,\frac{q}{r^2}
+\tag{A.3}
+\end{equation}
+All systems of units known to the author use this definition of electric field.
+
+For steady-state magnetic phenomena Amp\`ere's observations form a basis for specifying the interaction and defining the magnetic induction. According to Amp\`ere, the force per unit length between two infinitely long, parallel wires separated by a distance $d$ and carrying currents $I$ and $I'$ is
+\begin{equation}
+\frac{dF_2}{dl}=2k_2\,\frac{II'}{d}
+\tag{A.4}
+\end{equation}
+% Source PDF 803
+\origpage{778}%
+The constant $k_2$ is a proportionality constant akin to $k_1$ in (A.2). The dimensionless number 2 is inserted in (A.4) for later convenience in specifying $k_2$. Because of our choice of the dimensions of current and charge embodied in (A.1), the dimensions of $k_2$ relative to $k_1$ are determined. From (A.2) and (A.4) it is easily found that the ratio $k_1/k_2$ has the dimension of a velocity squared ($l^2t^{-2}$). Furthermore, by comparison of the magnitude of the two mechanical forces (A.2) and (A.4) for known charges and currents, the magnitude of the ratio $k_1/k_2$ in free space can be found. The numerical value is closely given by the square of the velocity of light in vacuum. Therefore in symbols we can write
+\begin{equation}
+\frac{k_1}{k_2}=c^2
+\tag{A.5}
+\end{equation}
+where $c$ stands for the velocity of light in magnitude and dimension.
+
+The magnetic induction $\vect{B}$ is derived from the force laws of Amp\`ere as being numerically proportional to the force per unit current with a proportionality constant $\alpha$ that may have certain dimensions chosen for convenience. Thus for a long straight wire carrying a current $I$, the magnetic induction $\vect{B}$ at a distance $d$ has the magnitude (and dimensions)
+\begin{equation}
+B=2k_2\alpha\,\frac{I}{d}
+\tag{A.6}
+\end{equation}
+The dimensions of the ratio of electric field to magnetic induction can be found from (A.1), (A.3), (A.5), and (A.6). The result is that ($E/B$) has the dimensions ($l/t\alpha$).
+
+The third and final relation in the specification of electromagnetic units and dimensions is Faraday's law of induction, which connects electric and magnetic phenomena. The observed law that the electromotive force induced around a circuit is proportional to the rate of change of magnetic flux through it takes on the differential form
+\begin{equation}
+\del\times\vect{E}+k_3\pd{\vect{B}}{t}=0
+\tag{A.7}
+\end{equation}
+where $k_3$ is a constant of proportionality. Since the dimensions of $\vect{E}$ relative to $\vect{B}$ are established, the dimensions of $k_3$ can be expressed in terms of previously defined quantities merely by demanding that both terms in (A.7) have the same dimensions. Then it is found that $k_3$ has the dimensions of $\alpha^{-1}$. Actually, $k_3$ is \emph{equal} to $\alpha^{-1}$. This is established on the basis of Galilean invariance in Section 5.15. But the easiest way to prove the equality is to write all the Maxwell equations in terms of the fields defined here:
+\begin{equation}
+\left.\begin{aligned}
+\del\cdot\vect{E}&=4\pi k_1\rho\\
+\del\times\vect{B}&=4\pi k_2\alpha\vect{J}+\frac{k_2\alpha}{k_1}\pd{\vect{E}}{t}\\
+\del\times\vect{E}+k_3\pd{\vect{B}}{t}&=0\\
+\del\cdot\vect{B}&=0
+\end{aligned}\right\}
+\tag{A.8}
+\end{equation}
+% Source PDF 804
+\origpage{779}%
+Then for source-free regions the two curl equations can be combined into the wave equation,
+\begin{equation}
+\nabla^2\vect{B}-k_3\,\frac{k_2\alpha}{k_1}\pdd{\vect{B}}{t}=0
+\tag{A.9}
+\end{equation}
+The velocity of propagation of the waves described by (A.9) is related to the combination of constants appearing there. Since this velocity is known to be that of light, we may write
+\begin{equation}
+\frac{k_1}{k_3k_2\alpha}=c^2
+\tag{A.10}
+\end{equation}
+Combining (A.5) with (A.10), we find
+\begin{equation}
+k_3=\frac{1}{\alpha}
+\tag{A.11}
+\end{equation}
+an equality holding for both magnitude and dimensions.
+
+\section{Various Systems of Electromagnetic Units}
+
+The various systems of electromagnetic units differ in their choices of the magnitudes and dimensions of the various constants above. Because of relations (A.5) and (A.11) there are only two constants (e.g., $k_2$, $k_3$) that can (and must) be chosen arbitrarily. It is convenient, however, to tabulate all four constants ($k_1$, $k_2$, $\alpha$, $k_3$) for the commoner systems of units. These are given in Table~1. We note that, apart from dimensions, the em units and SI units are very similar, differing only in various powers of 10 in their mechanical and electromagnetic units. The Gaussian and Heaviside--Lorentz systems differ only by factors of $4\pi$.
+
+\begin{table}[htb]
+  \small\renewcommand{\arraystretch}{1.15}
+  \tabcaption{1}{Magnitudes and Dimensions of the Electromagnetic Constants for Various Systems of Units}
+  \tabletext{The dimensions are given after the numerical values. The symbol $c$ stands for the velocity of light in vacuum ($c\simeq2.998\times10^{10}$~cm/s $\simeq2.998\times10^8$~m/s). The first four systems of units use the centimeter, gram, and second as their fundamental units of length, mass, and time ($l$, $m$, $t$). The SI system uses the meter, kilogram, and second, plus current ($I$) as a fourth dimension, with the ampere as unit.}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+  \midrule
+  \textbf{System} & $\bm{k_1}$ & $\bm{k_2}$ & $\bm{\alpha}$ & $\bm{k_3}$\\
+  \midrule
+  Electrostatic (esu) & $1$ & $c^{-2}(t^2l^{-2})$ & $1$ & $1$\\
+  Electromagnetic (emu) & $c^2(l^2t^{-2})$ & $1$ & $1$ & $1$\\
+  Gaussian & $1$ & $c^{-2}(t^2l^{-2})$ & $c(lt^{-1})$ & $c^{-1}(tl^{-1})$\\[.6ex]
+  Heaviside--Lorentz & $\dfrac{1}{4\pi}$ & $\dfrac{1}{4\pi c^2}\,(t^2l^{-2})$ & $c(lt^{-1})$ & $c^{-1}(tl^{-1})$\\[2ex]
+  SI & $\dfrac{1}{4\pi\epsilon_0}=10^{-7}c^2$ & $\dfrac{\mu_0}{4\pi}\equiv10^{-7}$ & $1$ & $1$\\[1.2ex]
+   & $(ml^3t^{-4}I^{-2})$ & $(mlt^{-2}I^{-2})$\\
+  \bottomrule
+  \end{tabular*}
+\end{table}
+
+% Source PDF 805
+\origpage{780}%
+Only in the Gaussian (and Heaviside--Lorentz) system does $k_3$ have dimensions. It is evident from (A.7) that, with $k_3$ having dimensions of a reciprocal velocity, $\vect{E}$ and $\vect{B}$ have the same dimensions. Furthermore, with $k_3=c^{-1}$, (A.7) shows that for electromagnetic waves in free space $\vect{E}$ and $\vect{B}$ are equal in magnitude as well.
+
+For SI units, (A.10) reads $1/(\mu_0\epsilon_0)=c^2$. With $c$ now defined as a nine-digit number and $k_2\equiv\mu_0/4\pi=10^{-7}$~\emph{H/m}, also by definition, $10^7$ times the constant $k_1$ in Coulomb's law is
+\[
+\frac{10^7}{4\pi\epsilon_0}=c^2=89~875~517~873~681~764
+\]
+an exact 17-digit number (approximately $8.9876\times10^{16}$). Use of the speed of light without error to define the meter in terms of the second removes the anomaly in SI units of having one of the fundamental proportionality constants $\epsilon_0$ with experimental errors. Note that, although the right-hand side above is the square of the speed of light, the \emph{dimensions} of $\epsilon_0$ (as distinct from its magnitude) are not seconds squared per meter squared because the numerical factor on the left has the dimensions of $\mu_0^{-1}$. The dimensions of $1/\epsilon_0$ and $\mu_0$ are given in Table~1. It is conventional to express the dimensions of $\epsilon_0$ as farads per meter and those of $\mu_0$ as henrys per meter. With $k_3=1$ and dimensionless, $\vect{E}$ and $c\vect{B}$ have the same dimensions in SI units; for a plane wave in vacuum they are equal in magnitude.
+
+Only electromagnetic fields in free space have been discussed so far. Consequently only the two fundamental fields $\vect{E}$ and $\vect{B}$ have appeared. There remains the task of defining the macroscopic field variables $\vect{D}$ and $\vect{H}$. If the averaged electromagnetic properties of a material medium are described by a macroscopic polarization $\vect{P}$ and a magnetization $\vect{M}$, the general form of the definitions of $\vect{D}$ and $\vect{H}$ are
+\begin{equation}
+\left.\begin{aligned}
+\vect{D}&=\epsilon_0\vect{E}+\lambda\vect{P}\\
+\vect{H}&=\frac{1}{\mu_0}\,\vect{B}-\lambda'\vect{M}
+\end{aligned}\right\}
+\tag{A.12}
+\end{equation}
+where $\epsilon_0$, $\mu_0$, $\lambda$, $\lambda'$ are proportionality constants. Nothing is gained by making $\vect{D}$ and $\vect{P}$ or $\vect{H}$ and $\vect{M}$ have different dimensions. Consequently $\lambda$ and $\lambda'$ are chosen as pure numbers ($\lambda=\lambda'=1$ in rationalized systems, $\lambda=\lambda'=4\pi$ in unrationalized systems). But there is the choice as to whether $\vect{D}$ and $\vect{P}$ will differ in dimensions from $\vect{E}$, and $\vect{H}$ and $\vect{M}$ differ from $\vect{B}$. This choice is made for convenience and simplicity, usually to make the macroscopic Maxwell equations have a relatively simple, neat form. Before tabulating the choices made for different systems, we note that for linear, isotropic media the constitutive relations are always written
+\begin{equation}
+\left.\begin{aligned}
+\vect{D}&=\epsilon\vect{E}\\
+\vect{B}&=\mu\vect{H}
+\end{aligned}\right\}
+\tag{A.13}
+\end{equation}
+Thus in (A.12) the constants $\epsilon_0$ and $\mu_0$ are the vacuum values of $\epsilon$ and $\mu$. The relative permittivity of a substance (often called the \emph{dielectric constant}) is defined as the dimensionless ratio ($\epsilon/\epsilon_0$), while the relative permeability (often called the \emph{permeability}) is defined as ($\mu/\mu_0$).
+
+Table~2 displays the values of $\epsilon_0$ and $\mu_0$, the defining equations for $\vect{D}$ and $\vect{H}$, the macroscopic forms of the Maxwell equations, and the Lorentz force equation
+% Source PDF 806 (Table 2, printed sideways) and 807
+\origpage{782}%
+in the five common systems of units of Table~1. For each system of units the continuity equation for charge and current is given by (A.1), as can be verified from the first pair of the Maxwell equations in the table in each case.\fn{Some workers employ a modified Gaussian system of units in which current is defined by $I=(1/c)(dq/dt)$. Then the current density $\vect{J}$ in Table~2 must be replaced by $c\vect{J}$, and the continuity equation is $\del\cdot\vect{J}+(1/c)(\partial\rho/\partial t)=0$. See also the footnote to Table~4.} Similarly, in all systems the statement of Ohm's law is $\vect{J}=\sigma\vect{E}$, where $\sigma$ is the conductivity.
+
+\begin{sidewaystable}
+  \origpage{781}%
+  \small\renewcommand{\arraystretch}{1.1}
+  \setlength{\tabcolsep}{5pt}
+  \newlength{\sysgap}\setlength{\sysgap}{2.4ex}
+  \tabcaption{2}{Definitions of $\epsilon_0$, $\mu_0$, $\vect{D}$, $\vect{H}$, Macroscopic Maxwell Equations, and Lorentz Force Equation in Various Systems of Units}
+  \begin{tabular}{@{}l|c|c|l|l@{\quad}l@{\quad}l@{\quad}l|c@{}}
+  \specialrule{.08em}{0pt}{0pt}
+  \multicolumn{9}{@{}l@{}}{\rule[-1.2ex]{0pt}{3.8ex}Where necessary the dimensions of quantities are given in parentheses. The symbol $c$ stands for the velocity of light in vacuum with dimensions ($lt^{-1}$).}\\
+  \hline
+  & & & & \multicolumn{4}{c|}{} & \rule{0pt}{3ex}\textbf{Lorentz}\\
+  & & & & \multicolumn{4}{c|}{} & \textbf{Force per}\\
+  \textbf{System} & $\bm{\epsilon_0}$ & $\bm{\mu_0}$ & \multicolumn{1}{c|}{$\vect{D}$, $\vect{H}$} & \multicolumn{4}{c|}{\textbf{Macroscopic Maxwell Equations}} & \textbf{Unit Charge}\\[.6ex]
+  \hline
+  \rule{0pt}{4.4ex}Electrostatic & $1$ & $c^{-2}$ & $\vect{D}=\vect{E}+4\pi\vect{P}$
+    & $\del\cdot\vect{D}=4\pi\rho$ & $\del\times\vect{H}=4\pi\vect{J}+\dfrac{\partial\vect{D}}{\partial t}$ & $\del\times\vect{E}+\dfrac{\partial\vect{B}}{\partial t}=0$ & $\del\cdot\vect{B}=0$ & $\vect{E}+\vect{v}\times\vect{B}$\\
+  \quad(esu) & & $(t^2l^{-2})$ & $\vect{H}=c^2\vect{B}-4\pi\vect{M}$ & & & & &\\[\sysgap]
+  Electromagnetic & $c^{-2}$ & $1$ & $\vect{D}=\dfrac{1}{c^2}\,\vect{E}+4\pi\vect{P}$
+    & $\del\cdot\vect{D}=4\pi\rho$ & $\del\times\vect{H}=4\pi\vect{J}+\dfrac{\partial\vect{D}}{\partial t}$ & $\del\times\vect{E}+\dfrac{\partial\vect{B}}{\partial t}=0$ & $\del\cdot\vect{B}=0$ & $\vect{E}+\vect{v}\times\vect{B}$\\[1.2ex]
+  \quad(emu) & $(t^2l^{-2})$ & & $\vect{H}=\vect{B}-4\pi\vect{M}$ & & & & &\\[\sysgap]
+  Gaussian & $1$ & $1$ & $\vect{D}=\vect{E}+4\pi\vect{P}$
+    & $\del\cdot\vect{D}=4\pi\rho$ & $\del\times\vect{H}=\dfrac{4\pi}{c}\,\vect{J}+\dfrac{1}{c}\dfrac{\partial\vect{D}}{\partial t}$ & $\del\times\vect{E}+\dfrac{1}{c}\dfrac{\partial\vect{B}}{\partial t}=0$ & $\del\cdot\vect{B}=0$ & $\vect{E}+\dfrac{\vect{v}}{c}\times\vect{B}$\\
+   & & & $\vect{H}=\vect{B}-4\pi\vect{M}$ & & & & &\\[\sysgap]
+  Heaviside-- & $1$ & $1$ & $\vect{D}=\vect{E}+\vect{P}$
+    & $\del\cdot\vect{D}=\rho$ & $\del\times\vect{H}=\dfrac{1}{c}\left(\vect{J}+\dfrac{\partial\vect{D}}{\partial t}\right)$ & $\del\times\vect{E}+\dfrac{1}{c}\dfrac{\partial\vect{B}}{\partial t}=0$ & $\del\cdot\vect{B}=0$ & $\vect{E}+\dfrac{\vect{v}}{c}\times\vect{B}$\\
+  \quad Lorentz & & & $\vect{H}=\vect{B}-\vect{M}$ & & & & &\\[\sysgap]
+  SI & $\dfrac{10^7}{4\pi c^2}$ & $4\pi\times10^{-7}$ & $\vect{D}=\epsilon_0\vect{E}+\vect{P}$
+    & $\del\cdot\vect{D}=\rho$ & $\del\times\vect{H}=\vect{J}+\dfrac{\partial\vect{D}}{\partial t}$ & $\del\times\vect{E}+\dfrac{\partial\vect{B}}{\partial t}=0$ & $\del\cdot\vect{B}=0$ & $\vect{E}+\vect{v}\times\vect{B}$\\[1ex]
+   & \rule[-4ex]{0pt}{6ex}$(I^2t^4m^{-1}l^{-3})$ & $(mlI^{-2}t^{-2})$ & $\vect{H}=\dfrac{1}{\mu_0}\,\vect{B}-\vect{M}$ & & & & &\\
+  \specialrule{.08em}{0pt}{0pt}
+  \end{tabular}
+\end{sidewaystable}
+
+\section{Conversion of Equations and Amounts Between SI Units and Gaussian Units}
+
+The two systems of electromagnetic units in most common use today are the SI and Gaussian systems. The SI system has the virtue of overall convenience in
+% Source PDF 808 (Table 4) and 809
+\origpage{784}%
+practical, large-scale phenomena, especially in engineering applications. The Gaussian system is more suitable for microscopic problems involving the electrodynamics of individual charged particles, etc. Previous editions have used Gaussian units throughout, apart from Chapter~8, where factors in square brackets could be omitted for the reader wishing SI units. In this edition, SI units are employed exclusively in the first 10 chapters. For the relativistic electrodynamics of the latter part of the book, we retain Gaussian units as a matter of convenience. A reminder of the units being used appears at the top of every left-hand page, with the designation, \textbf{Chapter Heading---SI} or \textbf{Chapter Heading---G}. Some may feel it awkward to have two systems of units in use, but the reality is that scientists must be conversant in many languages---SI units are rarely used for electromagnetic interactions in quantum mechanics, but atomic or Hartree units are, and similarly in other fields.
+
+\begin{table}[p]
+  \small\renewcommand{\arraystretch}{1.25}
+  \tabcaption{3}{Conversion Table for Symbols and Formulas}
+  \tabletext{The symbols for mass, length, time, force, and other not specifically electromagnetic quantities are unchanged. To convert any equation in SI variables to the corresponding equation in Gaussian quantities, on both sides of the equation replace the relevant symbols listed below under ``SI'' by the corresponding ``Gaussian'' symbols listed on the left. The reverse transformation is also allowed. Residual powers of $\mu_0\epsilon_0$ should be eliminated in favor of the speed of light ($c^2\mu_0\epsilon_0=1$). Since the length and time symbols are unchanged, quantities that differ dimensionally from one another only by powers of length and/or time are grouped together where possible.}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
+  \midrule
+  \textbf{Quantity} & \textbf{Gaussian} & \textbf{SI}\\
+  \midrule
+  Velocity of light & $c$ & $(\mu_0\epsilon_0)^{-1/2}$\\
+  Electric field (potential, voltage) & $\vect{E}(\Phi,V)/\sqrt{4\pi\epsilon_0}$ & $\vect{E}(\Phi,V)$\\
+  Displacement & $\sqrt{\epsilon_0/4\pi}\;\vect{D}$ & $\vect{D}$\\
+  Charge density (charge, current density, & $\sqrt{4\pi\epsilon_0}\;\rho(q,\vect{J},I,\vect{P})$ & $\rho(q,\vect{J},I,\vect{P})$\\[-.6ex]
+  \quad current, polarization)\\
+  Magnetic induction & $\sqrt{\mu_0/4\pi}\;\vect{B}$ & $\vect{B}$\\
+  Magnetic field & $\vect{H}/\sqrt{4\pi\mu_0}$ & $\vect{H}$\\
+  Magnetization & $\sqrt{4\pi/\mu_0}\;\vect{M}$ & $\vect{M}$\\
+  Conductivity & $4\pi\epsilon_0\sigma$ & $\sigma$\\
+  Dielectric constant & $\epsilon_0\epsilon$ & $\epsilon$\\
+  Magnetic permeability & $\mu_0\mu$ & $\mu$\\
+  Resistance (impedance) & $R(Z)/4\pi\epsilon_0$ & $R(Z)$\\
+  Inductance & $L/4\pi\epsilon_0$ & $L$\\
+  Capacitance & $4\pi\epsilon_0C$ & $C$\\
+  \bottomrule
+  \end{tabular*}
+  \[
+  \begin{aligned}
+  c&=2.997~924~58\times10^8~\text{m/s}\\
+  \epsilon_0&=8.854~187~8\ldots\times10^{-12}~\text{F/m}\\
+  \mu_0&=1.256~637~0\ldots\times10^{-6}~\text{H/m}\\
+  \sqrt{\frac{\mu_0}{\epsilon_0}}&=376.730~3\ldots~\Omega
+  \end{aligned}
+  \]
+\end{table}
+
+\begin{table}[p]
+  \small
+  \origpage{783}%
+  \tabcaption{4}{Conversion Table for Given Amounts of a Physical Quantity}
+  \tabletext{The table is arranged so that a given amount of some physical quantity, expressed as so many SI or Gaussian units of that quantity, can be expressed as an equivalent number of units in the other system. Thus the entries in each row stand for the same amount, expressed in different units. All factors of 3 (apart from exponents) should, for accurate work, be replaced by (2.997~924~58), arising from the numerical value of the velocity of light. For example, in the row for displacement ($D$), the entry ($12\pi\times10^5$) is actually ($2.997~924~58\times4\pi\times10^5$) and ``9'' is actually $10^{-16}\,c^2=8.987~55\ldots\,$. Where a name for a unit has been agreed on or is in common usage, that name is given. Otherwise, one merely reads so many Gaussian units, or SI units.}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lclll@{}}
+  \midrule
+  \textbf{Physical Quantity} & \textbf{Symbol} & \multicolumn{1}{c}{\textbf{SI}} & \multicolumn{2}{c}{\textbf{Gaussian}}\\
+  \midrule
+  Length & $l$ & 1 meter (m) & $10^2$ & centimeters (cm)\\
+  Mass & $m$ & 1 kilogram (kg) & $10^3$ & grams (g)\\
+  Time & $t$ & 1 second (s) & $1$ & second (s)\\
+  Frequency & $\nu$ & 1 hertz (Hz) & $1$ & hertz (Hz)\\
+  Force & $F$ & 1 newton (N) & $10^5$ & dynes\\
+  $\begin{array}{@{}l@{}}\text{Work}\\\text{Energy}\end{array}$ & $\left.\begin{array}{@{}c@{}}W\\U\end{array}\right\}$ & 1 joule (J) & $10^7$ & ergs\\
+  Power & $P$ & 1 watt (W) & $10^7$ & ergs s$^{-1}$\\
+  Charge & $q$ & 1 coulomb (C) & $3\times10^9$ & statcoulombs\\
+  Charge density & $\rho$ & 1 C m$^{-3}$ & $3\times10^3$ & statcoul cm$^{-3}$\\
+  Current & $I$ & 1 ampere (A) & $3\times10^9$ & statamperes\\
+  Current density & $J$ & 1 A m$^{-2}$ & $3\times10^5$ & statamp cm$^{-2}$\\
+  Electric field & $E$ & 1 volt m$^{-1}$ (Vm$^{-1}$) & $\frac13\times10^{-4}$ & statvolt cm$^{-1}$\\
+  Potential & $\Phi$, $V$ & 1 volt (V) & $\frac{1}{300}$ & statvolt\\[.4ex]
+  Polarization & $P$ & 1 C m$^{-2}$ & $3\times10^5$ & dipole moment cm$^{-3}$\\
+  Displacement & $D$ & 1 C m$^{-2}$ & $12\pi\times10^5$ & statvolt cm$^{-1}$\\
+   & & & & \quad(statcoul cm$^{-2}$)\\
+  Conductivity & $\sigma$ & 1 siemens m$^{-1}$ & $9\times10^9$ & s$^{-1}$\\
+  Resistance & $R$ & 1 ohm ($\Omega$) & $\frac19\times10^{-11}$ & s cm$^{-1}$\\
+  Capacitance & $C$ & 1 farad (F) & $9\times10^{11}$ & cm\\
+  Magnetic flux & $\phi$, $F$ & 1 weber (Wb) & $10^8$ & gauss cm$^2$ or maxwells\\
+  Magnetic induction & $B$ & 1 tesla (T) & $10^4$ & gauss (G)\\
+  Magnetic field & $H$ & 1 A m$^{-1}$ & $4\pi\times10^{-3}$ & oersted (Oe)\\
+  Magnetization & $M$ & 1 A m$^{-1}$ & $10^{-3}$ & magnetic moment cm$^{-3}$\\
+  Inductance\textsuperscript{*} & $L$ & 1 henry (H) & $\frac19\times10^{-11}$\\
+  \bottomrule
+  \end{tabular*}
+  \par\smallskip\footnotesize
+  \textsuperscript{*}There is some confusion about the unit of inductance in Gaussian units. This stems from the use by some authors of a modified system of Gaussian units in which current is measured in electromagnetic units, so that the connection between charge and current is $I_m=(1/c)(dq/dt)$. Since inductance is defined through the induced voltage $V=L(dI/dt)$ or the energy $U=\frac12LI^2$, the choice of current defined in Section~2 means that our Gaussian unit of inductance is equal in magnitude and dimensions ($t^2l^{-1}$) to the electrostatic unit of inductance. The electromagnetic current $I_m$ is related to our Gaussian current $I$ by the relation $I_m=(1/c)I$. From the energy definition of inductance, we see that the electromagnetic inductance $L_m$ is related to our Gaussian inductance $L$ through $L_m=c^2L$. Thus $L_m$ has the dimensions of length. The modified Gaussian system generally uses the electromagnetic unit of inductance, as well as current. Then the voltage relation reads $V=(L_m/c)(dI_m/dt)$. The numerical connection between units of inductance is
+  \[
+  1~\text{henry}=\tfrac19\times10^{-11}~\text{Gaussian (es) unit}=10^9~\text{emu}
+  \]
+\end{table}
+
+Tables 3 and 4 are designed for general use in conversion from one system to the other. Table~3 is a conversion scheme for \emph{symbols and equations} that allows the reader to convert any equation from the Gaussian system to the SI system and vice versa. Simpler schemes are available for conversion only \emph{from} the SI system \emph{to} the Gaussian system, and other general schemes are possible. But by keeping all mechanical quantities unchanged, the recipe in Table~3 allows the straightforward conversion of quantities that arise from an interplay of electromagnetic and mechanical forces (e.g., the fine structure constant $e^2/\hbar c$ and the plasma frequency $\omega_p^2=4\pi ne^2/m$) without additional considerations. Table~4 is a conversion table for units to allow the reader to express a given amount of any physical entity as a certain number of SI units or cgs-Gaussian units.

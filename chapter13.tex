@@ -1,0 +1,1119 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 13: Collisions, Energy Loss, and Scattering of Charged Particles; Cherenkov and Transition Radiation (book pages 624--660, source PDF 649--685)
+% Source PDF 649
+% Short running head as printed.
+\let\fullchaptermark\chaptermark
+\renewcommand{\chaptermark}[1]{\fullchaptermark{Energy Loss, Scattering; Cherenkov and Transition Radiation}}
+\chapter{Collisions, Energy Loss, and Scattering of Charged Particles; Cherenkov and Transition Radiation}
+\let\chaptermark\fullchaptermark
+\origpage{624}%
+In this chapter we consider collisions between swiftly moving, charged particles, with special emphasis on the exchange of energy between collision partners and on the accompanying deflections from the incident direction. We also treat Cherenkov radiation and transition radiation, phenomena associated with charged particles in uniform motion through material media.
+
+A fast charged particle incident on matter makes collisions with the atomic electrons and nuclei. If the particle is heavier than an electron (mu or pi meson, K~meson, proton, etc.), the collisions with electrons and with nuclei have different consequences. The light electrons can take up appreciable amounts of energy from the incident particle without causing significant deflections, whereas the massive nuclei absorb very little energy but because of their greater charge cause scattering of the incident particle. Thus loss of energy by the incident particle occurs almost entirely in collisions with electrons. The deflection of the particle from its incident direction results, on the other hand, from essentially elastic collisions with the atomic nuclei. The scattering is confined to rather small angles, so that a heavy particle keeps a more or less straight-line path while losing energy until it nears the end of its range. For incident electrons both energy loss and scattering occur in collisions with the atomic electrons. Consequently the path is much less straight. After a short distance, electrons tend to diffuse into the material, rather than go in a rectilinear path.
+
+The subject of energy loss and scattering is an important one and is discussed in several books (see references at the end of the chapter) where numerical tables and graphs are presented. Consequently our discussion emphasizes the physical ideas involved, rather than the exact numerical formulas. Indeed, a full quantum-mechanical treatment is needed to obtain exact results, even though all the essential features are classical or semiclassical in origin. All the orders of magnitude of the quantum effects are easily derivable from the uncertainty principle, as will be seen.
+
+We begin by considering the simple problem of energy transfer to a free electron by a fast heavy particle. Then the effects of a binding force on the electron are explored, and the classical Bohr formula for energy loss is obtained. A description of quantum modifications and the effect of the polarization of the medium is followed by a discussion of the closely related phenomenon of Cherenkov radiation in transparent materials. Then the elastic scattering of incident particles by nuclei and multiple scattering are presented. Finally, we treat
+% Source PDF 650
+\origpage{625}%
+transition radiation by a particle passing from one medium to another of different optical properties.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Energy Loss in Hard Collisions}}
+\section{Energy Transfer in a Coulomb Collision Between Heavy Incident Particle and Stationary Free Electron; Energy Loss in Hard Collisions}
+\let\sectionmark\fullsectionmark
+
+A swift particle of charge $ze$ and mass $M$ (energy $E=\gamma Mc^2$, momentum $P=\gamma\beta Mc$) collides with an atomic electron of charge $-e$ and mass $m$. For energetic collisions the binding of the electron in the atom can be neglected; the electron can be considered free and initially at rest in the laboratory. For all incident particles except electrons and positrons, $M\gg m$. Then the collision is best viewed as elastic Coulomb scattering in the rest frame of the incident particle. The well-known Rutherford scattering formula is
+\begin{equation}
+\frac{d\sigma}{d\Omega}=\left(\frac{ze^2}{2pv}\right)^2\operatorname{cosec}^4\frac{\theta}{2}
+\tag{13.1}
+\end{equation}
+where $p=\gamma\beta mc$ and $v=\beta c$ are the momentum and speed of the electron in the rest frame of the heavy particle (exact in the limit $M/m\to\infty$). The cross section can be given a Lorentz-invariant form by relating the scattering angle to the 4-momentum transfer squared, $Q^2=-(p-p')^2$. For elastic scattering, $Q^2=4p^2\sin^2(\theta/2)$. The result is
+\begin{equation}
+\frac{d\sigma}{dQ^2}=4\pi\left(\frac{ze^2}{\beta cQ^2}\right)^2
+\tag{13.2}
+\end{equation}
+where $\beta c$, the relative speed in each particle's rest frame, is found from $\beta^2=1-(Mmc^2/P\cdot p)^2$.
+
+The cross section for a given energy loss $T$ by the incident particle, that is, the kinetic energy imparted to the initially stationary electron, is proportional to (13.2). If we evaluate the invariant $Q^2$ in the electron's rest frame, we find $Q^2=2mT$. With $Q^2$ replaced by $2mT$, (13.2) becomes
+\begin{equation}
+\frac{d\sigma}{dT}=\frac{2\pi z^2e^4}{mc^2\beta^2T^2}
+\tag{13.3}
+\end{equation}
+Equation (13.3) is the cross section per unit energy interval for energy loss $T$ by the massive incident particle in a Coulomb collision with a free stationary electron. Its range of validity for actual collisions in matter is
+\[
+T_{\min}<T<T_{\max}
+\]
+with $T_{\min}$ set by our neglect of binding ($T_{\min}\gtrsim\hbar\avg{\omega}$ where $\hbar\avg{\omega}$ is an estimate of the mean effective atomic binding energy) and $T_{\max}$ governed by kinematics. We can find $T_{\max}$ by recognizing that the most energetic collision in the rest frame of the incident particle occurs when the electron reverses its direction. After such a collision, the electron has energy $E'=\gamma mc^2$ and momentum $p'=\gamma\beta mc$ in the direction of the incident particle's velocity in the laboratory. The boost to the laboratory gives
+\begin{equation}
+T_{\max}=E-mc^2=\gamma(E'+\beta cp')-mc^2=2\gamma^2\beta^2mc^2
+\tag{13.4}
+\end{equation}
+% Source PDF 651
+\origpage{626}%
+We note in passing that (13.4) is not correct if the incident particle has too high an energy. The exact answer for $T_{\max}$ has a factor in the denominator, $D=1+2mE/M^2c^2+m^2/M^2$. For muons ($M/m\approx207$), the denominator must be taken into account if the energy is comparable to 44~GeV or greater. For protons that energy is roughly 340~GeV. For equal masses, it is easy to see that $T_{\max}=(\gamma-1)mc^2$.
+
+When the spin of the electron is taken into account, there is a quantum-mechanical correction to the energy loss cross section, namely, a factor of $1-\beta^2\sin^2(\theta/2)=(1-\beta^2\,T/T_{\max})$:
+\begin{equation}
+\left(\frac{d\sigma}{dT}\right)_{qm}=\frac{2\pi z^2e^4}{mc^2\beta^2T^2}\left(1-\beta^2\,\frac{T}{T_{\max}}\right)
+\tag{13.5}
+\end{equation}
+
+The energy loss per unit distance in collisions with energy transfer greater than $\varepsilon$ for a heavy particle passing through matter with $N$ atoms per unit volume, each with $Z$ electrons, is given by the integral,
+\begin{equation}
+\begin{aligned}
+\frac{dE}{dx}\,(T>\varepsilon)&=NZ\int_\varepsilon^{T_{\max}}T\,\frac{d\sigma}{dT}\,dT\\
+&=2\pi NZ\,\frac{z^2e^4}{mc^2\beta^2}\left[\ln\!\left(\frac{2\gamma^2\beta^2mc^2}{\varepsilon}\right)-\beta^2\right]
+\end{aligned}
+\tag{13.6}
+\end{equation}
+In the result (13.6) we assumed $\varepsilon\ll T_{\max}$ and used (13.5) for the energy-transfer cross section. The small term, $-\beta^2$, in the square brackets is the relativistic spin contribution. Equation (13.6) represents the energy loss in close collisions. It is only valid provided $\varepsilon\gg\hbar\avg{\omega}$ because binding has been ignored.
+
+\medskip
+\begingroup\small
+An alternative, classical or semiclassical approach throws a different light on the physics of energy loss. In the rest frame of the heavy particle the incident electron approaches at impact parameter $b$. There is a one-to-one correspondence between $b$ and the scattering angle $\theta$ (see Problem 13.1). The energy transfer $T$ can be written as
+\[
+T(b)=\frac{2z^2e^4}{mv^2}\cdot\frac{1}{b^2+b_{\min}^{(c)2}}
+\]
+with $b_{\min}^{(c)}=ze^2/pv$. For $b\gg b_{\min}^{(c)}$ the energy transfer varies as $b^{-2}$, implying that, if the energy transfer is greater than $\varepsilon$, the impact parameter must be less than the maximum,
+\[
+b_{\max}^{(c)}(\varepsilon)\approx\left(\frac{2z^2e^4}{mv^2\varepsilon}\right)^{1/2}
+\]
+When the heavy particle passes through matter it ``sees'' electrons at all possible impact parameters, with weighting according to the area of an annulus, $2\pi b\,db$. The classical energy loss per unit distance for collisions with transfer greater than $\varepsilon$ is therefore
+\begin{equation}
+\frac{dE}{dx}\,(T>\varepsilon)=2\pi NZ\int_0^{b_{\max}^{(c)}(\varepsilon)}T(b)b\,db=2\pi NZ\,\frac{z^2e^4}{mc^2\beta^2}\ln\!\left[\left(\frac{b_{\max}^{(c)}(\varepsilon)}{b_{\min}^{(c)}}\right)^2\right]
+\tag{13.7}
+\end{equation}
+Substitution of $b_{\max}$ and $b_{\min}$ leads directly to (13.6), apart from the relativistic spin correction. That we obtain the same result (for a spinless particle) quantum mechanically and classically is a consequence of the validity of the Rutherford cross section in both regimes.
+
+If we wish to find a classical result for the \emph{total} energy loss per unit distance, we must address the influence of atomic binding. Electronic binding can be characterized by the
+% Source PDF 652
+\origpage{627}%
+frequency of motion $\avg{\omega}$ or its reciprocal, the period. The incident heavy particle produces appreciable time-varying electromagnetic fields at the atom for a time $\Delta t\approx b/\gamma v$ [see (11.153)]. If the characteristic time $\Delta t$ is long compared to the atomic period, the atom responds adiabatically---it stretches slowly during the encounter and returns to normal, without appreciable energy being transferred. On the other hand, if $\Delta t$ is very short compared to the characteristic period, the electron can be treated as almost free. The dividing line is $\avg{\omega}\Delta t\approx1$, implying a maximum effective impact parameter
+\begin{equation}
+b_{\max}^{(c)}\approx\frac{\gamma v}{\avg{\omega}}
+\tag{13.8}
+\end{equation}
+beyond which no significant energy transfer is possible. Explicit illustration of this cutoff for a charge bound harmonically is found in Problems 13.2 and 13.3.
+
+If (13.8) is used in (13.7) instead of $b_{\max}^{(c)}(\varepsilon)$, the total classical energy loss per unit distance is approximately
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{\text{classical}}=2\pi NZ\,\frac{z^2e^4}{mc^2\beta^2}\ln(B_c^2)
+\tag{13.9}
+\end{equation}
+where
+\begin{equation}
+B_c=\lambda\,\frac{\gamma^2\beta^3mc^3}{ze^2\avg{\omega}}=\lambda\,\frac{\gamma^2\beta^2mc^2}{\eta\hbar\avg{\omega}}
+\tag{13.10}
+\end{equation}
+In (13.10) we have inserted a numerical constant $\lambda$ of the order of unity to allow for our uncertainty in $b_{\max}^{(c)}$. The parameter $\eta=ze^2/\hbar v$ is a characteristic of quantum-mechanical Coulomb scattering: $\eta\ll1$ is the strongly quantum limit; $\eta\gg1$ is the classical limit.
+
+Equation (13.9) with (13.10) contains the essentials of the classical energy loss formula derived by Niels Bohr (1915). With many different electronic frequencies, $\avg{\omega}$ is the geometric mean of all the frequencies $\omega_j$, weighted with the oscillator strength $f_j$:
+\begin{equation}
+Z\ln\avg{\omega}=\sum_jf_j\ln\omega_j
+\tag{13.11}
+\end{equation}
+Equation (13.10) is valid for $\eta>1$ (relatively slow alpha particles, heavy nuclei) but overestimates the energy loss when $\eta<1$ (muons, protons, even fast alpha particles). We see below that when $\eta<1$ the correct result sets $\eta=1$ in (13.10).
+\par\endgroup
+\medskip
+
+\section{Energy Loss from Soft Collisions; Total Energy Loss}
+
+The energy loss in collisions with energy transfers less than $\varepsilon$, including those small compared to electronic binding energies, really can be treated properly only by quantum mechanics, although after the fact we can ``explain'' the result in semiclassical language. The result, first obtained by Bethe (1930), is
+\begin{equation}
+\frac{dE}{dx}\,(T<\varepsilon)=2\pi NZ\,\frac{z^2e^4}{mc^2\beta^2}\,\{\ln[B_q^2(\varepsilon)]-\beta^2\}
+\tag{13.12}
+\end{equation}
+where
+\begin{equation}
+B_q(\varepsilon)=\frac{\gamma v(2m\varepsilon)^{1/2}}{\hbar\avg{\omega}}
+\tag{13.13}
+\end{equation}
+The effective excitation energy $\hbar\avg{\omega}$ is given by (13.11), but now with the proper quantum-mechanical oscillator strengths and frequency differences for the atom, including the contribution from the continuum. The upper limit $\varepsilon$ on the energy
+% Source PDF 653
+\origpage{628}%
+transfers is assumed to be beyond the limit of appreciable oscillator strength. Such a limit is consonant with the lower limit $\varepsilon$ in Section 13.1, chosen to make the electron essentially free.
+
+The total energy loss per unit length is given by the sum of (13.6) and (13.12):
+\begin{equation}
+\frac{dE}{dx}=4\pi NZ\,\frac{z^2e^4}{mc^2\beta^2}\,\{\ln(B_q)-\beta^2\}
+\tag{13.14}
+\end{equation}
+where
+\begin{equation}
+B_q=\frac{2\gamma^2\beta^2mc^2}{\hbar\avg{\omega}}
+\tag{13.15}
+\end{equation}
+
+The general behavior of both the classical and quantum-mechanical energy loss formulas is illustrated in Fig.~13.1.\ednote{The ordinate labels of Fig.~13.1 are printed as $10^{-0}$, $10^{-1}$, $10^{-2}$ from bottom to top; the plotted values (minimum about 1.7, as the text says) require $10^0$, $10^1$, $10^2$.} They are functions only of the speed of the incident heavy particle, the mass and charge of the electron, and the mean excitation energy $\hbar\avg{\omega}$. For low energies ($\gamma\beta<1$) the main dependence is as $1/\beta^2$, while at high energies the slow variation is proportional to $\ln(\gamma)$. The minimum value of $dE/dx$ occurs at $\gamma\beta\approx3$. The coefficient in (13.12) and (13.14) is numerically equal to $0.150\,z^2(2Z/A)\rho$ MeV/cm, where $Z$ is the atomic number and $A$ the mass number of the material, while $\rho$ (g/cm$^3$) is its density. Since $2Z/A\approx1$, the energy loss in MeV$\cdot$(cm$^2$/g) for a singly charged particle in aluminum is approximately what is shown in Fig.~13.1. For aluminum the minimum energy loss is roughly 1.7~MeV$\cdot$(cm$^2$/g); for lead, it is 1.2~MeV$\cdot$(cm$^2$/g). At high energies corrections to the behavior in Fig.~13.1 occur. The energy loss becomes heavy-particle specific, through the mass-dependent denominator $D$ in $T_{\max}$, and
+% Source PDF 654
+\origpage{629}%
+has a different energy variation and dependence on the material, because of the density effect discussed in Section 13.3.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-01}
+  \figcaption{13.1}{Energy loss as a function of $\gamma\beta$ of the incident heavy particle. The solid curve is the total energy loss (13.14) with $\hbar\avg{\omega}=160$~eV (aluminum). The dashed curve is the energy loss in soft collisions (13.12) with $\varepsilon=10$~keV. The ordinate scale corresponds to the curly-bracketed quantities in (13.12) and (13.14), multiplied by 0.15.}
+\end{figure}
+
+The restricted energy loss shown in Fig.~13.1 is applicable to the energy loss inferred from tracks in photographic emulsions. Electrons with energies greater than about 10~keV have sufficient range to escape from silver bromide grains. The density of blackening along a track is therefore related to the restricted energy loss. Note that it increases more slowly than the total for large $\gamma\beta$---as $\ln(\gamma)$ rather than $\ln(\gamma^2)$. A semiclassical explanation is given below.
+
+\medskip
+\begingroup\small
+Comparison of $B_q$ with the classical $B_c$ (13.10) shows that their ratio is $\eta=ze^2/\hbar v$. To understand how this factor arises, we turn to semiclassical arguments. $B_c$ is the ratio of $b_{\max}^{(c)}$ (13.8) to $b_{\min}^{(c)}=ze^2/\gamma mv^2$. The uncertainty principle dictates a different $b_{\min}$ for $\eta<1$. In the rest frame of the heavy particle the electron has momentum $p=\gamma mv$. If it is described by a transversely localized wave packet (to define its impact parameter as well as possible), the spread in transverse momenta $\Delta p$ around zero must satisfy $\Delta p\ll p$; otherwise, its longitudinal direction would be ill-defined. This limit on $\Delta p$ translates into an uncertainty $\Delta b$ in impact parameter, $\Delta b\gg\hbar/p$, or in other words, an effective quantum-mechanical lower limit,
+\begin{equation}
+b_{\min}^{(q)}=\frac{\hbar}{\gamma mv}
+\tag{13.16}
+\end{equation}
+Evidently, in calculating energy loss as an integral over impact parameters, the larger of the two minimum impact parameters should be used. The ratio $b_{\min}^{(c)}/b_{\min}^{(q)}=\eta$. When $\eta>1$, the classical lower limit applies; for $\eta<1$, (13.16) applies and (13.15) is the correct expression for $B$.
+
+The value of $B_q(\varepsilon)$ in (13.12) can also be understood in terms of impact parameters. The soft collisions contributing to (13.12) come semiclassically from the more distant collisions. The momentum transfer $\delta p$ to the struck electron in such collisions is related to the energy transfer $T$ according to $\delta p=(2mT)^{1/2}$. On the other hand, the localized electron wave packet has a spread $\Delta p$ in transverse momenta. To be certain that the collision produces an energy transfer less than $\varepsilon$, we must have $\Delta p<\delta p_{\max}=(2m\varepsilon)^{1/2}$, hence $\Delta b>\hbar/(2m\varepsilon)^{1/2}$. The effective minimum impact parameter for soft collisions with energy transfer less than $\varepsilon$ is therefore
+\begin{equation}
+b_{\min}^{(q)}(\varepsilon)\approx\frac{\hbar}{(2m\varepsilon)^{1/2}}
+\tag{13.17}
+\end{equation}
+For collisions so limited in impact parameter between (13.17) and $b_{\max}=\gamma v/\avg{\omega}$, we find
+\[
+B_q(\varepsilon)\approx\frac{\gamma v(2m\varepsilon)^{1/2}}{\hbar\avg{\omega}}
+\]
+in agreement with Bethe's result.
+\par\endgroup
+\medskip
+
+The semiclassical discussion of the minimum and maximum impact parameters elucidates the reason for the difference in the logarithmic growth between the restricted and total energy losses. At high energies the dominant energy dependence is through $dE/dx\propto\ln(B)\approx\ln(b_{\max}/b_{\min})$. For the total energy loss, the maximum impact parameter is proportional to $\gamma$, while the quantum-mechanical minimum impact parameter (13.16) is inversely proportional to $\gamma$. The ratio varies as $\gamma^2$. For energy loss restricted to energy transfers less than $\varepsilon$, the minimum impact parameter (13.17) is independent of $\gamma$, leading to $B_q(\varepsilon)\propto\gamma$.
+
+% Source PDF 655
+\origpage{630}%
+Despite its attractiveness in making clear the physics, the semiclassical description in terms of impact parameters contains a conceptual difficulty that warrants discussion. Classically, the energy transfer $T$ in each collision is related directly to the impact parameter $b$. When $b\gg b_{\min}^{(c)}$, $T(b)\approx2z^2e^4/mv^2b^2$ (Problem 13.1). With increasing $b$ the energy transfer decreases rapidly until at $b=b_{\max}\approx\gamma v/\avg{\omega}$ it becomes
+\begin{equation}
+T(b_{\max})\approx\frac{z^2}{\gamma^2}\left(\frac{v_0}{v}\right)^4\left(\frac{\hbar\avg{\omega}}{I_{\text{H}}}\right)\hbar\avg{\omega}
+\tag{13.18}
+\end{equation}
+Here $v_0=c/137$ is the orbital speed of an electron in the ground state of hydrogen and $I_{\text{H}}=13.6$~eV its ionization potential. Since empirically $\hbar\avg{\omega}\leq ZI_{\text{H}}$, we see that for a fast particle ($v\gg v_0$) the classical energy transfer (13.18) is much smaller than the ionization potential, indeed, smaller than the minimum possible atomic excitation.
+
+We know, however, that energy must be transferred to the atom in discrete quantum jumps. A tiny amount of energy such as (13.18) simply cannot be absorbed by the atom. We might argue that the classical expression for $T(b)$ should be employed only if it is large compared to some typical excitation energy of the atom. This requirement would set quite a different upper limit on the impact parameters from $b_{\max}\approx\gamma v/\avg{\omega}$ and lead to wrong results. Could $b_{\max}$ nevertheless be wrong? After all, it came from consideration of the time dependence of the electric and magnetic fields (11.152), without consideration of the system being affected. No, time-dependent perturbations of a quantum system cause significant excitation only if they possess appreciable Fourier components with frequencies comparable to $1/\hbar$ times the lowest energy difference. That was the ``adiabatic'' argument that led to $b_{\max}$ in the first place. The solution to this conundrum lies in another direction. The classical expressions must be interpreted in a statistical sense.
+
+The classical concept of the transfer of a small amount of energy in every collision is incorrect quantum-mechanically. Instead, while \emph{on the average} over many collisions, a small energy is transferred, the small average results from appreciable amounts of energy transferred in a very small fraction of those collisions. In most collisions no energy is transferred. It is only in a statistical sense that the quantum-mechanical mechanism of discrete energy transfers and the classical process with a continuum of possible energy transfers can be reconciled. The detailed numerical agreement for the averages (but not for the individual amounts) stems from the quantum-mechanical definitions of the oscillator strengths $f_j$ and resonant frequencies $\omega_j$ entering $\avg{\omega}$. A meaningful semiclassical description requires (a) the statistical interpretation and (b) the use of the uncertainty principle to set appropriate minimum impact parameters.
+
+The discussion so far has been about energy loss by a heavy particle of mass $M\gg m$. For electrons ($M=m$), kinematic modifications occur in the energy loss in hard collisions. The maximum energy loss is $T_{\max}=(\gamma-1)mc^2$. The argument of the logarithm in (13.6) becomes $(\gamma-1)mc^2/\varepsilon$. The Bethe expression (13.12) for soft collisions remains the same. The total energy loss for electrons therefore has $B_q$ (13.15) replaced by
+\begin{equation}
+B_q(\text{electrons})=\frac{\sqrt{2}\,\gamma\beta\sqrt{\gamma-1}\,mc^2}{\hbar\avg{\omega}}\approx\frac{\sqrt{2}\,\gamma^{3/2}\,mc^2}{\hbar\avg{\omega}}
+\tag{13.19}
+\end{equation}
+% Source PDF 656
+\origpage{631}%
+the last form applicable for relativistic energies. There are spin and exchange effects in addition to the kinematic change, but the dominant effect is in the argument of the logarithm; the other effects only contribute to the added constant.
+
+The expressions for $dE/dx$ represent the \emph{average} collisional energy loss per unit distance by a particle traversing matter. Because the number of collisions per unit distance is finite, even though large, and the spectrum of possible energy transfers in individual collisions is wide, there are fluctuations around the average. These fluctuations produce straggling in energy or range for a particle traversing a certain thickness of matter. If the number of collisions is large enough and the mean energy loss not too great, the final energies of a beam of initially monoenergetic particles of energy $E_0$ are distributed in Gaussian fashion about the mean $\overline{E}$. With Poisson statistics for the number of collisions producing a given energy transfer $T$, it can be shown (see, e.g., \emph{Bohr}, Section 2.3, or \emph{Rossi}, Section 2.7) that the mean square deviation in energy from the mean is
+\begin{equation}
+\Omega^2=2\pi NZz^2e^4(\gamma^2+1)t
+\tag{13.20}
+\end{equation}
+where $t$ is the thickness traversed. This result holds provided $\Omega\ll\overline{E}$ \emph{and} $\Omega\ll(E_0-\overline{E})$, and also $\Omega\gg T_{\max}\approx2\gamma^2\beta^2mc^2$. For ultrarelativistic particles the last condition ultimately fails. Then the distribution in energies is not Gaussian, but is described by the Landau curve. The interested reader may consult the references at the end of the chapter for further details.
+
+\section{Density Effect in Collisional Energy Loss}
+
+For particles that are not too relativistic, the observed energy loss is given accurately by (13.14) [or by (13.9) if $\eta>1$] for particles of all kinds in media of all types. For ultrarelativistic particles, however, the observed energy loss is less than predicted by (13.14), especially for dense substances. In terms of Fig.~13.1 of $(dE/dx)$, the observed energy loss increases beyond the minimum with a slope of roughly one-half that of the theoretical curve, corresponding to only one power of $\gamma$ in the argument of the logarithm in (13.14) instead of two. In photographic emulsions the energy loss, as measured from grain densities, barely increases above the minimum to a plateau extending to the highest known energies. This again corresponds to a reduction of one power of $\gamma$, this time in $B_q(\epsilon)$ (13.13).
+
+This reduction in energy loss, known as the density effect, was first treated theoretically by Fermi (1940). In our discussion so far we have tacitly made one assumption that is not valid in dense substances. We have assumed that it is legitimate to calculate the effect of the incident particle's fields on one electron in one atom at a time, and then sum up incoherently the energy transfers to all the electrons in all the atoms with $b_{\min}<b<b_{\max}$. Now $b_{\max}$ is very large compared to atomic dimensions, especially for large $\gamma$. Consequently in dense media there are many atoms lying between the incident particle's trajectory and the typical atom in question if $b$ is comparable to $b_{\max}$. These atoms, influenced themselves by the fast particle's fields, will produce perturbing fields at the chosen atom's position, modifying its response to the fields of the fast particle. Said in another way, in dense media the dielectric polarization of the material alters the particle's fields from their free-space values to those characteristic of macroscopic
+% Source PDF 657
+\origpage{632}%
+fields in a dielectric. This modification of the fields due to polarization of the medium must be taken into account in calculating the energy transferred in distant collisions. For close collisions the incident particle interacts with only one atom at a time. Then the free-particle calculation without polarization effects will apply. The dividing impact parameter between close and distant collisions is of the order of atomic dimensions. Since the joining of two logarithms is involved in calculating the sum, the dividing value of $b$ need not be specified with great precision.
+
+We will determine the energy loss in distant collisions ($b\geq a$), assuming that the fields in the medium can be calculated in the continuum approximation of a macroscopic dielectric constant $\epsilon(\omega)$. If $a$ is of the order of atomic dimensions, this approximation will not be good for the closest of the distant collisions, but will be valid for the great bulk of the collisions.
+
+The problem of finding the electric field in the medium due to the incident fast particle moving with constant velocity can be solved most readily by Fourier transforms. If the potentials $A_\mu(x)$ and source density $J_\mu(x)$ are transformed in space and time according to the general rule,
+\begin{equation}
+F(\vect{x},t)=\frac{1}{(2\pi)^2}\int d^3k\int d\omega\,F(\vect{k},\omega)e^{i\vect{k}\cdot\vect{x}-i\omega t}
+\tag{13.21}
+\end{equation}
+then the transformed wave equations become
+\begin{equation}
+\begin{aligned}
+\left[k^2-\frac{\omega^2}{c^2}\,\epsilon(\omega)\right]\Phi(\vect{k},\omega)&=\frac{4\pi}{\epsilon(\omega)}\,\rho(\vect{k},\omega)\\[.5ex]
+\left[k^2-\frac{\omega^2}{c^2}\,\epsilon(\omega)\right]\vect{A}(\vect{k},\omega)&=\frac{4\pi}{c}\,\vect{J}(\vect{k},\omega)
+\end{aligned}
+\tag{13.22}
+\end{equation}
+The dielectric constant $\epsilon(\omega)$ appears characteristically in positions dictated by the presence of $\vect{D}$ in the Maxwell equations. The Fourier transforms of
+\begin{equation}
+\begin{aligned}
+&&\rho(\vect{x},t)&=ze\,\delta(\vect{x}-\vect{v}t)\\
+\makebox[0pt][l]{\hspace*{-10em}\text{and}}&&\\
+&&\vect{J}(\vect{x},t)&=\vect{v}\rho(\vect{x},t)
+\end{aligned}
+\tag{13.23}
+\end{equation}
+are readily found to be
+\begin{equation}
+\begin{aligned}
+\rho(\vect{k},\omega)&=\frac{ze}{2\pi}\,\delta(\omega-\vect{k}\cdot\vect{v})\\
+\vect{J}(\vect{k},\omega)&=\vect{v}\rho(\vect{k},\omega)
+\end{aligned}
+\tag{13.24}
+\end{equation}
+From (13.22) we see that the Fourier transforms of the potentials are
+\begin{equation}
+\begin{aligned}
+&&\Phi(\vect{k},\omega)&=\frac{2ze}{\epsilon(\omega)}\cdot\frac{\delta(\omega-\vect{k}\cdot\vect{v})}{k^2-\dfrac{\omega^2}{c^2}\,\epsilon(\omega)}\\
+\makebox[0pt][l]{\hspace*{-10em}\text{and}}&&\\
+&&\vect{A}(\vect{k},\omega)&=\epsilon(\omega)\,\frac{\vect{v}}{c}\,\Phi(\vect{k},\omega)
+\end{aligned}
+\tag{13.25}
+\end{equation}
+% Source PDF 658
+\origpage{633}%
+From the definitions of the electromagnetic fields in terms of the potentials we obtain their Fourier transforms:
+\begin{equation}
+\left.\begin{aligned}
+\vect{E}(\vect{k},\omega)&=i\left[\frac{\omega\epsilon(\omega)}{c}\,\frac{\vect{v}}{c}-\vect{k}\right]\Phi(\vect{k},\omega)\\[.5ex]
+\vect{B}(\vect{k},\omega)&=i\epsilon(\omega)\vect{k}\times\frac{\vect{v}}{c}\,\Phi(\vect{k},\omega)
+\end{aligned}\right\}
+\tag{13.26}
+\end{equation}
+In calculating the energy loss to an electron in an atom at impact parameter $b$, we evaluate
+\begin{equation}
+\Delta E=-e\int_{-\infty}^\infty\vect{v}\cdot\vect{E}\,dt=2e\Real\int_0^\infty i\omega\vect{x}(\omega)\cdot\vect{E}^*(\omega)\,d\omega
+\tag{13.27}
+\end{equation}
+where $\vect{x}(\omega)$ is the Fourier transform in time of the electron's coordinate and $\vect{E}(\omega)$ is the Fourier transform in time of the electromagnetic fields at a perpendicular distance $b$ from the path of the particle moving along the $x$ axis. Thus the required electric field is
+\begin{equation}
+\vect{E}(\omega)=\frac{1}{(2\pi)^{3/2}}\int d^3k\,\vect{E}(\vect{k},\omega)e^{ibk_2}
+\tag{13.28}
+\end{equation}
+where the observation point has coordinates $(0,b,0)$. To illustrate the determination of $\vect{E}(\omega)$ we consider the calculation of $E_1(\omega)$, the component of $\vect{E}$ parallel to $\vect{v}$. Inserting the explicit forms from (13.25) and (13.26), we obtain
+\begin{equation}
+E_1(\omega)=\frac{2ize}{\epsilon(\omega)(2\pi)^{3/2}}\int d^3k\,e^{ibk_2}\left[\frac{\omega\epsilon(\omega)v}{c^2}-k_1\right]\frac{\delta(\omega-vk_1)}{k^2-\dfrac{\omega^2}{c^2}\,\epsilon(\omega)}
+\tag{13.29}
+\end{equation}
+The integral over $dk_1$ can be done immediately. Then
+\[
+E_1(\omega)=-\frac{2ize\omega}{(2\pi)^{3/2}v^2}\left[\frac{1}{\epsilon(\omega)}-\beta^2\right]\int_{-\infty}^\infty dk_2\,e^{ibk_2}\int_{-\infty}^\infty\frac{dk_3}{k_2^2+k_3^2+\lambda^2}
+\]
+where
+\begin{equation}
+\lambda^2=\frac{\omega^2}{v^2}-\frac{\omega^2}{c^2}\,\epsilon(\omega)=\frac{\omega^2}{v^2}\,[1-\beta^2\epsilon(\omega)]
+\tag{13.30}
+\end{equation}
+The integral over $dk_3$ has the value $\pi/(\lambda^2+k_2^2)^{1/2}$, so that $E_1(\omega)$ can be written
+\begin{equation}
+E_1(\omega)=-\frac{ize\omega}{\sqrt{2\pi}\,v^2}\left[\frac{1}{\epsilon(\omega)}-\beta^2\right]\int_{-\infty}^\infty\frac{e^{ibk_2}}{(\lambda^2+k_2^2)^{1/2}}\,dk_2
+\tag{13.31}
+\end{equation}
+The remaining integral is a representation of a modified Bessel function.\fn{See, for example, \emph{Abramowitz and Stegun} (p.~376, formula 9.6.25); \emph{Magnus, Oberhettinger, and Soni} (Chapter XI), or Bateman Manuscript Project, \emph{Table of Integral Transforms}, Vol.~1 (Chapters I--III).} The result is
+\begin{equation}
+E_1(\omega)=-\frac{ize\omega}{v^2}\left(\frac{2}{\pi}\right)^{1/2}\left[\frac{1}{\epsilon(\omega)}-\beta^2\right]K_0(\lambda b)
+\tag{13.32}
+\end{equation}
+% Source PDF 659
+\origpage{634}%
+where the square root of (13.30) is chosen so that $\lambda$ lies in the fourth quadrant. A similar calculation yields the other fields:
+\begin{equation}
+\left.\begin{aligned}
+E_2(\omega)&=\frac{ze}{v}\left(\frac{2}{\pi}\right)^{1/2}\frac{\lambda}{\epsilon(\omega)}\,K_1(\lambda b)\\
+B_3(\omega)&=\epsilon(\omega)\beta E_2(\omega)
+\end{aligned}\right\}
+\tag{13.33}
+\end{equation}
+In the limit $\epsilon(\omega)\to1$ it is easily seen that fields (13.32) and (13.33) reduce to the results of Problem 13.3.
+
+To find the energy transferred to the atom at impact parameter $b$ we merely write down the generalization of (13.27):
+\[
+\Delta E(b)=2e\sum_jf_j\Real\int_0^\infty i\omega\vect{x}_j(\omega)\cdot\vect{E}^*(\omega)\,d\omega
+\]
+where $\vect{x}_j(\omega)$ is the amplitude of the $j$th type of electron in the atom. Rather than use (7.50) for $\vect{x}_j(\omega)$ we express the sum of dipole moments in terms of the molecular polarizability and so the dielectric constant. Thus
+\[
+-e\sum_jf_j\vect{x}_j(\omega)=\frac{1}{4\pi N}\,[\epsilon(\omega)-1]\vect{E}(\omega)
+\]
+where $N$ is the number of atoms per unit volume. Then the energy transfer can be written
+\begin{equation}
+\Delta E(b)=\frac{1}{2\pi N}\Real\int_0^\infty-i\omega\epsilon(\omega)\,|\vect{E}(\omega)|^2\,d\omega
+\tag{13.34}
+\end{equation}
+
+The energy loss per unit distance in collisions with impact parameter $b\geq a$ is evidently
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{b>a}=2\pi N\int_a^\infty\Delta E(b)b\,db
+\tag{13.35}
+\end{equation}
+If fields (13.32) and (13.33) are inserted into (13.34) and (13.35), we find, after some calculation, the expression due to Fermi,
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{b>a}=\frac{2}{\pi}\,\frac{(ze)^2}{v^2}\Real\int_0^\infty i\omega\lambda^*aK_1(\lambda^*a)K_0(\lambda a)\left(\frac{1}{\epsilon(\omega)}-\beta^2\right)d\omega
+\tag{13.36}
+\end{equation}
+where $\lambda$ is given by (13.30). This result can be obtained more elegantly by calculating the electromagnetic energy flow through a cylinder of radius $a$ around the path of the incident particle. By conservation of energy this is the energy lost per unit time by the incident particle. Thus
+\[
+\left(\frac{dE}{dx}\right)_{b>a}=\frac{1}{v}\,\frac{dE}{dt}=-\frac{c}{4\pi v}\int_{-\infty}^\infty2\pi aB_3E_1\,dx
+\]
+The integral over $dx$ at one instant of time is equivalent to an integral at one point on the cylinder over all time. Using $dx=v\,dt$, we have
+\[
+\left(\frac{dE}{dx}\right)_{b>a}=-\frac{ca}{2}\int_{-\infty}^\infty B_3(t)E_1(t)\,dt
+\]
+% Source PDF 660
+\origpage{635}%
+In the standard way this can be converted into a frequency integral,
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{b>a}=-ca\Real\int_0^\infty B_3^*(\omega)E_1(\omega)\,d\omega
+\tag{13.37}
+\end{equation}
+With fields (13.32) and (13.33) this gives the Fermi result (13.36).
+
+The Fermi expression (13.36) bears little resemblance to our earlier results for energy loss. But under conditions where polarization effects are unimportant it yields the same results as before. For example, for nonrelativistic particles ($\beta\ll1$) it is clear from (13.30) that $\lambda\simeq\omega/v$, independent of $\epsilon(\omega)$. Then in (13.36) the modified Bessel functions are real. Only the imaginary part of $1/\epsilon(\omega)$ contributes to the integral. If we neglect the polarization correction of Section 4.5 to the internal field at an atom, the dielectric constant can be written
+\begin{equation}
+\epsilon(\omega)\simeq1+\frac{4\pi Ne^2}{m}\sum_j\frac{f_j}{\omega_j^2-\omega^2-i\omega\Gamma_j}
+\tag{13.38}
+\end{equation}
+where we have used the dipole moment expression (7.50). Assuming that the second term is small, the imaginary part of $1/\epsilon(\omega)$ can be readily calculated and substituted into (13.36). Then the integral over $d\omega$ can be performed in the narrow-resonance approximation. If the small-argument limits of the Bessel functions are used, the nonrelativistic form of (13.9) emerges, with $B_c=v/a\avg{\omega}$. If the departure of $\lambda$ from $\omega/\gamma v$ in (13.30) is neglected, (13.9) emerges with $B_c=\gamma v/a\avg{\omega}$.
+
+The density effect evidently comes from the presence of complex arguments in the modified Bessel functions, corresponding to taking into account $\epsilon(\omega)$ in (13.30). Since $\epsilon(\omega)$ there is multiplied by $\beta^2$, it is clear that the density effect can be really important only at high energies. The detailed calculations for all energies with some explicit expression such as (13.38) for $\epsilon(\omega)$ are quite complicated and not particularly informative. We content ourselves with the extreme relativistic limit ($\beta\simeq1$). Furthermore, since the important frequencies in the integral over $d\omega$ are optical frequencies and the radius $a$ is of the order of atomic dimensions, $|\lambda a|\sim(\omega a/c)\ll1$. Consequently we can approximate the Bessel functions by their small-argument limits (3.103). Then in the relativistic limit the Fermi expression (13.36) is
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{b>a}\simeq\frac{2}{\pi}\,\frac{(ze)^2}{c^2}\Real\int_0^\infty i\omega\left(\frac{1}{\epsilon(\omega)}-1\right)\left\{\ln\!\left(\frac{1.123c}{\omega a}\right)-\frac{1}{2}\ln[1-\epsilon(\omega)]\right\}d\omega
+\tag{13.39}
+\end{equation}
+It is worthwhile right here to point out that the argument of the second logarithm is actually $[1-\beta^2\epsilon(\omega)]$. In the limit $\epsilon=1$, this log term gives a factor $\gamma$ in the combined logarithm, corresponding to the old result (13.9). Provided $\epsilon(\omega)\ne1$, we can write this factor as $[1-\epsilon(\omega)]$, thereby removing one power of $\gamma$ from the logarithm, in agreement with experiment.
+
+The integral in (13.39) with $\epsilon(\omega)$ given by (13.38) can be performed most easily by using Cauchy's theorem to change the integral over positive real $\omega$ to one over positive imaginary $\omega$, minus one over a quarter-circle at infinity. The integral along the imaginary axis gives no contribution. Provided the $\Gamma_j$ in (13.38)
+% Source PDF 661
+\origpage{636}%
+are assumed constant, the result of the integration over the quarter-circle can be written in the simple form:
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{b>a}=\frac{(ze)^2\omega_p^2}{c^2}\ln\!\left(\frac{1.123c}{a\omega_p}\right)
+\tag{13.40}
+\end{equation}
+where $\omega_p$ is the electronic plasma frequency
+\begin{equation}
+\omega_p^2=\frac{4\pi NZe^2}{m}
+\tag{13.41}
+\end{equation}
+The corresponding relativistic expression without the density effect is
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{b>a}\simeq\frac{(ze)^2\omega_p^2}{c^2}\ln\!\left(\frac{1.123\gamma c}{a\avg{\omega}}\right)
+\tag{13.42}
+\end{equation}
+We see that the density effect produces a simplification in that the asymptotic energy loss no longer depends on the details of atomic structure through $\avg{\omega}$ (13.11), but only on the number of electrons per unit volume through $\omega_p$. Two substances having very different atomic structures will produce the same energy loss for ultrarelativistic particles provided their densities are such that the density of electrons is the same in each.
+
+Since there are numerous calculated curves of energy loss based on Bethe's formula (13.14), it is often convenient to tabulate the decrease in energy loss due to the density effect. This is just the difference between (13.40) and (13.42):
+\begin{equation}
+\lim_{\beta\to1}\Delta\!\left(\frac{dE}{dx}\right)=-\frac{(ze)^2\omega_p^2}{c^2}\ln\!\left(\frac{\gamma\omega_p}{\avg{\omega}}\right)
+\tag{13.43}
+\end{equation}
+% Source PDF 662
+\origpage{637}%
+For photographic emulsions, the relevant energy loss is given by (13.12) and (13.13) with $\varepsilon\simeq10$~keV. With the density correction applied, this becomes constant at high energies with the value,
+\begin{equation}
+\frac{dE(\epsilon)}{dx}\to\frac{(ze)^2\omega_p^2}{2c^2}\ln\!\left(\frac{2mc^2\varepsilon}{\hbar^2\omega_p^2}\right)
+\tag{13.44}
+\end{equation}
+For silver bromide, $\hbar\omega_p\simeq48$~eV. Then for singly charged particles (13.44), divided by the density, has the value of approximately 1.02~MeV$\,\cdot\,$(cm$^2$/g). This energy loss is in good agreement with experiment, and corresponds to an increase above the minimum value of less than 10\%. Figure 13.2 shows total energy loss and loss from transfers of less than 10~keV for a typical substance. The dashed curve is the Bethe curve for total energy loss without correction for density effect.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-02}
+  \figcaption{13.2}{Energy loss, including the density effect. The dashed curve is the total energy loss without density correction. The solid curves have the density effect incorporated, the upper one being the total energy loss and the lower one the energy loss due to individual energy transfers of less than 10~keV.}
+\end{figure}
+
+\section{Cherenkov Radiation}
+
+The density effect in energy loss is intimately connected to the coherent response of a medium to the passage of a relativistic particle that causes the emission of Cherenkov radiation. They are, in fact, the same phenomenon in different limiting circumstances. The expression (13.36), or better, (13.37), represents the energy lost by the particle into regions a distance greater than $b=a$ away from its path. By varying $a$ we can examine how the energy is deposited throughout the medium. In (13.39) we have considered $a$ to be atomic dimensions and assumed $|\lambda a|\ll1$. Now we take the opposite limit. If $|\lambda a|\gg1$, the modified Bessel functions can be approximated by their asymptotic forms. Then the fields (13.32) and (13.33) become
+\begin{equation}
+\begin{aligned}
+E_1(\omega,b)&\to i\,\frac{ze\omega}{c^2}\left[1-\frac{1}{\beta^2\epsilon(\omega)}\right]\frac{e^{-\lambda b}}{\sqrt{\lambda b}}\\
+E_2(\omega,b)&\to\frac{ze}{v\epsilon(\omega)}\sqrt{\frac{\lambda}{b}}\,e^{-\lambda b}\\
+B_3(\omega,b)&\to\beta\epsilon(\omega)E_2(\omega,b)
+\end{aligned}
+\tag{13.45}
+\end{equation}
+The integrand in (13.37) in this limit is
+\begin{equation}
+(-caB_3^*E_1)\to\frac{z^2e^2}{c^2}\left(-i\sqrt{\frac{\lambda^*}{\lambda}}\,\right)\omega\left[1-\frac{1}{\beta^2\epsilon(\omega)}\right]e^{-(\lambda+\lambda^*)a}
+\tag{13.46}
+\end{equation}
+The real part of this expression, integrated over frequencies, gives the energy deposited far from the path of the particle. If $\lambda$ has a positive real part, as is generally true, the exponential factor in (13.46) will cause the expression to vanish rapidly at large distances. All the energy is deposited near the path. This is not true only when $\lambda$ \emph{is purely imaginary}. Then the exponential is unity; the expression is independent of $a$; \emph{some of the energy escapes} to infinity \emph{as radiation}. From (13.30) it can be seen that $\lambda$ can be purely imaginary if $\epsilon(\omega)$ is real (no absorption) and $\beta^2\epsilon(\omega)>1$. Actually, mild absorption can be allowed for, but
+% Source PDF 663
+\origpage{638}%
+in the interests of simplicity we will assume that $\epsilon(\omega)$ is essentially real from now on. The condition $\beta^2\epsilon(\omega)>1$ can be written in the more transparent form,
+\begin{equation}
+v>\frac{c}{\sqrt{\epsilon(\omega)}}
+\tag{13.47}
+\end{equation}
+This shows that \emph{the speed of the particle must be larger than the phase velocity} of the electromagnetic fields at frequency $\omega$ in order \emph{to have emission of Cherenkov radiation} of that frequency.
+
+Consideration of the phase of $\lambda$ as $\beta^2\epsilon$ changes from less than unity to greater than unity, assuming that $\epsilon(\omega)$ has an infinitesimal positive imaginary part when $\omega>0$, shows that
+\[
+\lambda=-i\,|\lambda|\qquad\text{for }\beta^2\epsilon>1
+\]
+This means that $(\lambda^*/\lambda)^{1/2}=i$ and (13.46) is real and independent of $a$. Equation (13.37) then represents the energy radiated as Cherenkov radiation per unit distance along the path of the particle:
+\begin{equation}
+\left(\frac{dE}{dx}\right)_{\text{rad}}=\frac{(ze)^2}{c^2}\int_{\epsilon(\omega)>(1/\beta^2)}\omega\left(1-\frac{1}{\beta^2\epsilon(\omega)}\right)d\omega
+\tag{13.48}
+\end{equation}
+The integrand obviously gives the differential spectrum in frequency. This is the Frank--Tamm result, first published in 1937 in an explanation of the radiation observed by Cherenkov in 1934. The radiation is evidently not emitted uniformly in frequency. It tends to be emitted in bands situated somewhat below regions of anomalous dispersion, where $\epsilon(\omega)>\beta^{-2}$, as indicated in Fig.~13.3. Of course, if $\beta\simeq1$ the regions where $\epsilon(\omega)>\beta^{-2}$ may be quite extensive.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-03}
+  \figcaption{13.3}{Cherenkov band. Radiation is emitted only in shaded frequency range, where $\epsilon(\omega)>\beta^{-2}$.}
+\end{figure}
+
+Another characteristic feature of Cherenkov radiation is its angle of emission. At large distances from the path the fields become transverse radiation fields. The direction of propagation is given by $\vect{E}\times\vect{B}$. As shown in Fig.~13.4, the angle $\theta_C$ of emission of Cherenkov radiation relative to the velocity of the particle is given by
+\begin{equation}
+\tan\theta_C=-\frac{E_1}{E_2}
+\tag{13.49}
+\end{equation}
+From the far fields (13.45) we find
+\begin{equation}
+\cos\theta_C=\frac{1}{\beta\sqrt{\epsilon(\omega)}}
+\tag{13.50}
+\end{equation}
+% Source PDF 664
+\origpage{639}%
+The criterion $\beta^2\epsilon>1$ can now be rephrased as the requirement that the emission angle $\theta_C$ be a physical angle with cosine less than unity. In passing we note from Fig.~13.4 that Cherenkov radiation is completely linearly polarized in the plane containing the direction of observation and the path of the particle.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-04}
+  \figcaption{13.4}{}
+\end{figure}
+
+The emission angle $\theta_C$ can be interpreted qualitatively in terms of a ``shock'' wavefront akin to the familiar shock wave (sonic boom) produced by an aircraft in supersonic flight. In Figure 13.5 are sketched two sets of successive spherical wavelets moving out with speed $c/\sqrt{\epsilon}$ from successive instantaneous positions of a particle moving with constant velocity $v$. On the left $v$ is assumed to be less than, and on the right greater than, $c/\sqrt{\epsilon}$. For $v>c/\sqrt{\epsilon}$ the wavelets interfere so as to produce a ``shock'' front or wake behind the particle, the angle of which is readily seen to be the complement of $\theta_C$. An observer at rest sees a wavefront moving in the direction of $\theta_C$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-05}
+  \figcaption{13.5}{Cherenkov radiation. Spherical wavelets of fields of a particle traveling less than and greater than the velocity of light in the medium. For $v>c/\sqrt{\epsilon}$, an electromagnetic ``shock'' wave appears, moving in the direction given by the Cherenkov angle $\theta_C$.}
+\end{figure}
+
+The qualitative behavior shown in Fig.~13.5 can be given quantitative treat%
+% Source PDF 665
+\origpage{640}%
+ment by examining the potentials $\Phi(\vect{x},t)$ or $\vect{A}(\vect{x},t)$ constructed from (13.25) with (13.21). For example, the vector potential takes the form,
+\[
+\vect{A}(\vect{x},t)=\frac{2ze}{(2\pi)^2}\,\bvec{\beta}\int d^3k\,\frac{e^{ik_1(x-vt)}e^{i\vect{k}_\perp\cdot\bvec{\rho}}}{k_1^2(1-\beta^2\epsilon)+k_\perp^2}
+\]
+where $\epsilon=\epsilon(k_1v)$, while $\bvec{\rho}$ and $\vect{k}_\perp$ are transverse coordinates. With the unrealistic, but tractable, approximation that $\epsilon$ is a constant the integral can be done in closed form. In the Cherenkov regime ($\beta^2\epsilon>1$) the denominator has poles on the path of integration. Choosing the contour for the $k_1$ integration so that the potential vanishes for points ahead of the particle ($x-vt>0$), the result is found to be
+\begin{equation}
+\vect{A}(\vect{x},t)=\bvec{\beta}\,\frac{2ze}{\sqrt{(x-vt)^2-(\beta^2\epsilon-1)\rho^2}}
+\tag{13.51}
+\end{equation}
+inside the Cherenkov cone and zero outside. Note that $\vect{A}$ is singular along the shock front, as suggested by the wavelets in Fig.~13.5. The expression (13.51) can be taken as indicative only. The dielectric constant does vary with $\omega=k_1v$. This functional dependence will remove the mathematical singularity in (13.51).
+
+The properties of Cherenkov radiation can be utilized to measure velocities of fast particles. If the particles of a given velocity pass through a medium of known dielectric constant $\epsilon$, the light is emitted at the Cherenkov angle (13.50). Thus a measurement of the angle allows determination of the velocity. Since the dielectric constant of a medium in general varies with frequency, light of different colors is emitted at somewhat different angles. Narrow-band filters may be employed to select a small interval of frequency and so improve the precision of velocity measurement. For very fast particles ($\beta\lesssim1$) a gas may be used to provide a dielectric constant differing only slightly from unity and having $(\epsilon-1)$ variable over wide limits by varying the gas pressure. Counting devices using Cherenkov radiation are employed extensively in high-energy physics, as instruments for velocity measurements, as mass analyzers when combined with momentum analysis, and as discriminators against unwanted slow particles.
+
+\section{Elastic Scattering of Fast Charged Particles by Atoms}
+
+In Section 13.1 we considered the scattering of electrons by an incident heavy particle in that particle's rest frame in order to treat energy transfers to the electrons. We now turn to the elastic scattering that accompanies passage of swift particles, whether heavy or light, through matter because of interaction with the atoms. Charged particles are elastically scattered by the time-averaged potential created by the atomic nucleus and its associated electrons. The potential is roughly Coulombic in character but is modified at large distances by the screening effect of the electrons and at short distances by the finite size of the nucleus.
+
+For a pure Coulomb field, the scattering cross section is given by the Rutherford formula (13.1), modified at large angles by spin-dependent corrections [see above (13.5)]. At small angles, all particles, regardless of spin, scatter according to the small-angle Rutherford expression
+\begin{equation}
+\frac{d\sigma}{d\Omega}\approx\left(\frac{2zZe^2}{pv}\right)^2\cdot\frac{1}{\theta^4}
+\tag{13.52}
+\end{equation}
+% Source PDF 666
+\origpage{641}%
+Even at $\theta=\pi/2$, the small-angle result is within 30\% of the exact Rutherford formula. Such accuracy is sufficient for present purposes.
+
+The singular nature of (13.52) as $\theta\to0$ is a consequence of the infinite range of the Coulomb potential. Because of electronic screening, the differential scattering cross section is finite at $\theta=0$. A simple classical impact parameter calculation (following Problem 13.1b) with a Coulomb force cutoff sharply at $r=a$ gives a small-angle cross section
+\begin{equation}
+\frac{d\sigma}{d\Omega}\approx\left(\frac{2zZe^2}{pv}\right)^2\cdot\frac{1}{(\theta^2+\theta_{\min}^2)^2}
+\tag{13.53}
+\end{equation}
+where $\theta_{\min}$ is the classical cutoff angle,
+\begin{equation}
+\theta_{\min}^{(c)}=\frac{2zZe^2}{pva}
+\tag{13.54}
+\end{equation}
+A better form of screened Coulomb interaction is $V(r)=(zZe^2/r)e^{-r/a}$, with $a\approx1.4\,a_0Z^{-1/3}$ (from a rough fit to the Thomas--Fermi atomic potential). A classical calculation with such a potential gives a small-angle cross section for $\theta\to0$ that rises less rapidly than $\theta^{-4}$, but still is singular at $\theta=0$. Quantum mechanically, either the Born approximation or a WKB eikonal approach yields a small-angle cross section of the form (13.53) with $\theta_{\min}$ the quantum-mechanical cutoff angle
+\begin{equation}
+\theta_{\min}^{(q)}=\frac{\hbar}{pa}\approx\frac{Z^{1/3}}{192}\cdot\frac{mc}{p}
+\tag{13.55}
+\end{equation}
+where $p$ is the incident momentum ($p=\gamma Mv$), and $m$ is the electron's mass. In passing, we note that the ratio of classical to quantum-mechanical angles $\theta_{\min}$ is $\eta=zZe^2/\hbar v$, in agreement with the corresponding ratio of minimum impact parameters [see below (13.16)]. For fast particles in all but the highest $Z$ substances, $\eta<1$; the quantum-mechanical expression (13.55) should be used for $\theta_{\min}$.
+
+At comparatively large angles (but still small in actual magnitude) the scattering cross section departs from (13.53) because of the finite size of the nucleus. For charged leptons (e, $\mu$, $\tau$) the influence of the finite size is a purely electromagnetic effect, but for hadrons ($\pi$, K, p, $\alpha$, etc.) specifically strong-interaction effects also arise. Since the gross overall effect is to lower the cross section below (13.53) at larger angles for whatever reason, we examine only the electromagnetic aspect. The charge distribution of the atomic nucleus can be approximated crudely by a uniform volume distribution inside a sphere of radius $R$, falling sharply to zero outside. The electrostatic potential inside the nucleus is parabolic in shape with a finite value at $r=0$:
+\begin{equation}
+V(r)=\left\{\begin{gathered}
+\frac{3zZe^2}{2R}\left(1-\frac{r^2}{3R^2}\right)\\[.5ex]
+\frac{zZe^2}{r}
+\end{gathered}\right.
+\qquad\text{for}\qquad
+\begin{gathered}
+\vphantom{\left(\frac{r^2}{3R^2}\right)}r<R\\[.5ex]
+\vphantom{\frac{zZe^2}{r}}r>R
+\end{gathered}
+\tag{13.56}
+\end{equation}
+The classical scattering cross section from such a potential exhibits singular behavior at a maximum angle given approximately by the classical formula (13.54),
+% Source PDF 667
+\origpage{642}%
+but with $a\to R$. This phenomenon is a consequence of the scattering angle $\theta(b)=\Delta p(b)/p$ vanishing at $b=0$, rising to a maximum at just less than $b=R$, and falling again for larger $b$. The maximum translates into a vanishing derivative $d\theta/db$ and so an infinite differential cross section. The bizarre classical behavior is the vestige of what occurs quantum mechanically. The wave nature of the incident particle makes the nuclear scattering very much like the scattering of electromagnetic waves by localized scatterers, discussed in Chapter 10. At short wavelengths, the scattering is diffractive, confined to an angular range $\Delta\theta\approx1/kR$ where $k=p/\hbar$. Depending on the radial dependence of the localized interaction, the scattering cross section may exhibit wiggles or secondary maxima and minima, but it will fall rapidly below the point Coulomb result at larger angles. Said another way, in perturbation theory the scattering amplitude is the product of the Coulomb amplitude for a point charge and a form factor $F(Q^2)$ that is the spatial Fourier transform of the charge distribution. The form factor is defined to be unity at $Q^2=0$, but becomes rapidly smaller for $(QR)>1$. Whatever the viewpoint, the finite nuclear size sets an effective upper limit of the scattering,
+\begin{equation}
+\theta_{\max}\approx\frac{\hbar}{pR}\approx\frac{274}{A^{1/3}}\cdot\frac{mc}{p}
+\tag{13.57}
+\end{equation}
+The final expression is based on the estimate, $R=1.4\,A^{1/3}\times10^{-15}$~m. We note that $\theta_{\max}\gg\theta_{\min}$ for all physical values of $Z$ and $A$. If the incident momentum is so small that $\theta_{\max}\geq1$, the nuclear size has no appreciable effect on the scattering. For an aluminum target, $\theta_{\max}=1$ when $p\approx50$~MeV/$c$, corresponding to 50~MeV kinetic energy for electrons and 1.3~MeV for protons. Only at higher energies are nuclear-sized effects important. At $p\approx50$~MeV/$c$, $\theta_{\min}\approx10^{-4}$ radian in aluminum.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-06}
+  \figcaption{13.6}{Atomic scattering, including effects of electronic screening at small angles and finite nuclear size at large angles.}
+\end{figure}
+
+The general behavior of the scattering cross section is shown in Fig.~13.6. The dot-dash curve is the small-angle Rutherford formula (13.52); the solid curve shows the qualitative behavior of the cross section including screening and finite nuclear size. The total scattering cross section can be obtained by integrating (13.53) over the total solid angle,
+\begin{equation}
+\sigma=\int\frac{d\sigma}{d\Omega}\sin\theta\,d\theta\,d\phi\approx2\pi\left(\frac{2zZe^2}{pv}\right)^2\cdot\int_0^\infty\frac{\theta\,d\theta}{(\theta^2+\theta_{\min}^2)^2}
+\tag{13.58}
+\end{equation}
+% Source PDF 668
+\origpage{643}%
+The result is
+\begin{equation}
+\sigma\approx\pi\left(\frac{2zZe^2}{pv}\right)^2\cdot\theta_{\min}^{-2}=\pi a^2\left(\frac{2zZe^2}{\hbar v}\right)^2
+\tag{13.59}
+\end{equation}
+The final expression is obtained by use of (13.55) for $\theta_{\min}$. It shows that at high velocities the total scattering cross section can be far smaller than the classical geometrical area $\pi a^2$ of the atom.
+
+\section{Mean Square Angle of Scattering; Angular Distribution of Multiple Scattering}
+
+Rutherford scattering is confined to very small angles even for a point Coulomb field, and for fast particles $\theta_{\text{max}}$ is small compared to unity. Thus there is a very large probability for small-angle scattering. A particle traversing a finite thickness of matter will undergo very many small-angle deflections and will generally emerge at a small angle that is the cumulative statistical superposition of a large number of deflections. Only rarely will the particle be deflected through a large angle; since these events are infrequent, such a particle will have made only one such collision. This circumstance allows us to divide the angular range into two regions---one region at comparatively large angles, which contains only the single scatterings, and one region at very small angles, which contains the multiple or compound scatterings. The complete distribution in angle can be approximated by considering the two regions separately. The intermediate region of so-called plural scattering must allow a smooth transition from small to large angles.
+
+The important quantity in the multiple-scattering region, where there is a large succession of small-angle deflections symmetrically distributed about the incident direction, is the mean square angle for a single scattering. This is defined by
+\begin{equation}
+\avg{\theta^2}=\frac{\displaystyle\int\theta^2\,\od{\sigma}{\Omega}\,d\Omega}{\displaystyle\int\od{\sigma}{\Omega}\,d\Omega}
+\tag{13.60}
+\end{equation}
+With the approximations of Section 13.5 we obtain
+\begin{equation}
+\avg{\theta^2}=2\theta_{\text{min}}^2\ln\left(\frac{\theta_{\text{max}}}{\theta_{\text{min}}}\right)
+\tag{13.61}
+\end{equation}
+If the quantum value (13.55) of $\theta_{\text{min}}$ is used along with $\theta_{\text{max}}$ (13.57), then with $A\simeq2Z$, (13.61) has the numerical form:
+\begin{equation}
+\avg{\theta^2}\simeq4\theta_{\text{min}}^2\ln(204Z^{-1/3})
+\tag{13.62}
+\end{equation}
+If nuclear size is unimportant (generally only of interest for electrons, and perhaps other particles at very low energies), $\theta_{\text{max}}$ should be put equal to unity in (13.61). Then instead of $(204Z^{-1/3})$, the argument of the logarithm in (13.62) becomes $\left(\dfrac{192}{Z^{1/3}}\,\dfrac{p}{mc}\right)^{1/2}$.
+
+% Source PDF 669
+\origpage{644}%
+\begin{figure}[htb]
+  \centering\input{figures/fig13-07}
+  \figcaption{13.7}{}
+\end{figure}
+
+It is often desirable to use the projected angle of scattering $\theta'$, the projection being made on some convenient plane such as the plane of a photographic emulsion or a bubble chamber, as shown in Fig.~13.7. For small angles it is easy to show that
+\begin{equation}
+\avg{\theta'^2}=\tfrac12\avg{\theta^2}
+\tag{13.63}
+\end{equation}
+
+In each collision the angular deflections obey the Rutherford formula (13.52) suitably cut off at $\theta_{\text{min}}$ and $\theta_{\text{max}}$, with average value zero (when viewed relative to the forward direction, or as a projected angle) and mean square angle $\avg{\theta^2}$ given by (13.61). Since the successive collisions are independent events, the central-limit theorem of statistics can be used to show that for a large number $n$ of such collisions the distribution in angle will be approximately Gaussian around the forward direction with a mean square angle $\avg{\Theta^2}=n\avg{\theta^2}$. The number of collisions occurring as the particle traverses a thickness $t$ of material containing $N$ atoms per unit volume is
+\begin{equation}
+n=N\sigma t\simeq\pi N\left(\frac{2zZe^2}{pv}\right)^2\frac{t}{\theta_{\text{min}}^2}
+\tag{13.64}
+\end{equation}
+This means that the mean square angle of the Gaussian is
+\begin{equation}
+\avg{\Theta^2}\simeq2\pi N\left(\frac{2zZe^2}{pv}\right)^2\ln\left(\frac{\theta_{\text{max}}}{\theta_{\text{min}}}\right)t
+\tag{13.65}
+\end{equation}
+Or, using (13.62) for $\avg{\theta^2}$,
+\begin{equation}
+\avg{\Theta^2}\simeq4\pi N\left(\frac{2zZe^2}{pv}\right)^2\ln(204Z^{-1/3})\,t
+\tag{13.66}
+\end{equation}
+The mean square angle increases linearly with the thickness $t$. But for reasonable thicknesses such that the particle does not lose appreciable energy, the Gaussian will still be peaked at very small forward angles. Parenthetically, we remark that the numerical coefficient in the logarithm can differ from author to author---for
+% Source PDF 670
+\origpage{645}%
+example, \emph{Rossi} has 175 instead of 204. We also note that in practice the Gaussian approximation holds only for large $n$---see the last paragraph of this section for some elaboration on this point.
+
+The multiple-scattering distribution for the projected angle of scattering is
+\begin{equation}
+P_M(\theta')\,d\theta'=\frac{1}{\sqrt{\pi\avg{\Theta^2}}}\exp\left(-\frac{\theta'^2}{\avg{\Theta^2}}\right)d\theta'
+\tag{13.67}
+\end{equation}
+where both positive and negative values of $\theta'$ are considered. The small-angle Rutherford formula (13.52) can be expressed in terms of the projected angle as
+\begin{equation}
+\od{\sigma}{\theta'}=\frac{\pi}{2}\left(\frac{2zZe^2}{pv}\right)^2\frac{1}{\theta'^3}
+\tag{13.68}
+\end{equation}
+This gives a single-scattering distribution for the projected angle:
+\begin{equation}
+P_S(\theta')\,d\theta'=Nt\,\od{\sigma}{\theta'}\,d\theta'=\frac{\pi}{2}\,Nt\left(\frac{2zZe^2}{pv}\right)^2\frac{d\theta'}{\theta'^3}
+\tag{13.69}
+\end{equation}
+The single-scattering distribution is valid only for angles large compared to $\avg{\Theta^2}^{1/2}$ and contributes a tail to the Gaussian distribution.
+
+If we express angles in terms of the relative projected angle,
+\begin{equation}
+\alpha=\frac{\theta'}{\avg{\Theta^2}^{1/2}}
+\tag{13.70}
+\end{equation}
+the multiple- and single-scattering distributions can be written
+\begin{equation}
+\begin{aligned}
+P_M(\alpha)\,d\alpha&=\frac{1}{\sqrt{\pi}}\,e^{-\alpha^2}\,d\alpha\\[1ex]
+P_S(\alpha)\,d\alpha&=\frac{1}{8\ln(204Z^{-1/3})}\,\frac{d\alpha}{\alpha^3}
+\end{aligned}
+\tag{13.71}
+\end{equation}
+where (13.66) has been used for $\avg{\Theta^2}$. We note that the relative amounts of multiple and single scatterings are independent of thickness in these units, and depend only on $Z$. Even this $Z$ dependence is not marked. The factor $8\ln(204Z^{-1/3})$ has the value 36 for $Z=13$ (aluminum) and the value 31 for $Z=82$ (lead). Figure 13.8 shows the general behavior of the scattering distribution as a function of $\alpha$. The transition from multiple to single scattering occurs in the neighborhood of $\alpha\simeq2.5$. At this point the Gaussian has a value of 1/600 times its peak value. Thus the single-scattering distribution gives only a very small tail on the multiple-scattering curve.
+
+There are two things that cause departures from the simple behavior shown in Fig.~13.8. The Gaussian shape is the limiting form of the angular distribution for very large $n$. If the thickness $t$ is such that $n$ (13.64) is not very large (i.e., $n\lesssim200$), the distribution follows the single-scattering curve to smaller angles than $\alpha\simeq2.5$, and is more sharply peaked at zero angle than a Gaussian.\fn{For numerical evaluation for very thin samples (e.g., gases), see P. Sigmund and K. B. Winterbon, \emph{Nucl.\ Instrum.\ Methods} \textbf{119}, 541--557 (1974).} On the other hand, if the thickness is great enough, the mean square angle $\avg{\Theta^2}$ becomes comparable with the angle $\theta_{\text{max}}$ (13.57) which limits the angular width of the single-scattering distribution. For greater thicknesses the multiple-scattering
+% Source PDF 671
+\origpage{646}%
+curve extends in angle beyond the single-scattering region, so that there is no single-scattering tail on the distribution (see Problem 13.8).
+
+\begin{figure}[htb]
+  \centering\input{figures/fig13-08}
+  \figcaption{13.8}{Multiple- and single-scattering distributions of projected angle. In the region of plural scattering ($\alpha\sim2$--3) the dashed curve indicates the smooth transition from the small-angle multiple scattering (approximately Gaussian in shape) to the wide-angle single scattering (proportional to $\alpha^{-3}$).}
+\end{figure}
+
+\section{Transition Radiation}
+
+A charged particle in uniform motion in a straight line in free space does not radiate. It was shown in Section 13.4, however, that a particle moving at constant velocity can radiate if it is in a material medium and is moving with a speed greater than the phase velocity of light in that medium. This radiation, with its characteristic angle of emission, $\theta_C=\sec^{-1}(\beta\epsilon^{1/2})$, is Cherenkov radiation. There is another type of radiation, \emph{transition radiation}, first noted by Ginsburg and Frank in 1946, that is emitted whenever a charged particle passes suddenly from one medium into another. Far from the boundary in the first medium, the particle has certain fields characteristic of its motion and of that medium. Later, when it is deep in the second medium, it has fields appropriate to its motion and that medium. Even if the motion is uniform throughout, the initial and final fields will be different if the two media have different electromagnetic properties. Evidently the fields must reorganize themselves as the particle approaches and passes through the interface. In this process of reorganization some pieces of the fields are shaken off as transition radiation.
+
+% Source PDF 672
+\origpage{647}%
+\begin{figure}[htb]
+  \centering\input{figures/fig13-09}
+  \figcaption{13.9}{A charged particle of charge $ze$ and velocity $\vect{v}$ is normally incident along the $z$ axis on a uniform semi-infinite dielectric medium occupying the half-space $z>0$. The transition radiation is observed at angle $\theta$ with respect to the direction of motion of the particle, as specified by the wave vector $\vect{k}$ and associated polarization vectors $\bvec{\epsilon}_a$ and $\bvec{\epsilon}_b$.}
+\end{figure}
+
+Important features of transition radiation can be understood without elaborate calculation.\fn{The need for a qualitative discussion has been impressed on me by numerous questions from colleagues near and far and by V. F. Weisskopf on the occasion of a seminar by him where he presented a similar discussion.} We consider a relativistic particle with charge $ze$ and speed $v=\beta c$ normally incident along the $z$ axis from vacuum $(z<0)$ on a uniform semi-infinite medium $(z>0)$ with index of refraction $n(\omega)$, as indicated in Fig.~13.9. The moving fields of the charged particle induce a time-dependent polarization $\vect{P}(\vect{x}',t)$ in the medium. The polarization emits radiation. The radiated fields from different points in space combine coherently in the neighborhood of the path and for a certain depth in the medium, giving rise to transition radiation with a characteristic angular distribution and intensity.
+
+The angular distribution and the \emph{formation length $D$} are a direct consequence of the requirement of coherence for appreciable radiated intensity. The exciting fields of the incident particle are given by (11.152). The dependence at a point $\vect{x}'=(z',\rho',\phi')$ on inverse powers of $[\rho'^2+\gamma^2(z'-vt)^2]$ implies that a Fourier component of frequency $\omega$ (a) will move in the $z$ direction with velocity $\vect{v}$ and so have an amplitude proportional to $e^{i\omega z'/v}$, and (b) will have significant magnitude radially from the path only out to distances of the order of $\rho'_{\text{max}}\simeq\gamma v/\omega$. On the
+% Source PDF 673
+\origpage{648}%
+other hand, the time-dependent polarization at $\vect{x}'$ generates a wave whose form in the radiation zone is
+\[
+A=\frac{e^{ikr}}{r}\exp[-ik(z'\cos\theta+\rho'\sin\theta\cos\phi')]
+\]
+where $A$ is proportional to the driving field of the incident particle, $k=n(\omega)\omega/c$ and it is assumed that the radiation is observed in the $x$-$z$ plane and in the forward hemisphere. Appreciable coherent superposition from different points in the medium will occur provided the product of the driving fields of the particle and the generated wave does not change its phase significantly over the region. The relevant factor in the amplitude is
+\begin{multline*}
+\exp\left(i\,\frac{\omega}{v}\,z'\right)\exp\left[-i\,\frac{\omega}{c}\,n(\omega)\cos\theta\,z'\right]\exp\left[-i\,\frac{\omega}{c}\,n(\omega)\rho'\sin\theta\cos\phi'\right]\\
+=\exp\left\{i\,\frac{\omega}{c}\left[\frac{1}{\beta}-n(\omega)\cos\theta\right]z'\right\}\exp\left[-i\,\frac{\omega}{c}\,n(\omega)\rho'\sin\theta\cos\phi'\right]
+\end{multline*}
+In the radial direction coherence will be maintained only if the phase involving $\rho'$ is unity or less in the region $0<\rho'\lesssim\rho'_{\text{max}}$ where the exciting field is appreciable. Thus radiation will not be appreciable unless
+\[
+\frac{\omega}{c}\,n(\omega)\,\frac{\gamma v}{\omega}\sin\theta\lesssim1
+\]
+or
+\begin{equation}
+n(\omega)\gamma\theta\lesssim1
+\tag{13.72}
+\end{equation}
+for $\gamma\gg1$. The angular distribution is therefore confined to the forward cone, $\gamma\theta\lesssim1$, as in all relativistic emission processes.
+
+The $z'$-dependent factor in the amplitude is
+\[
+\exp\left\{i\,\frac{\omega}{c}\left[\frac{1}{\beta}-n(\omega)\cos\theta\right]z'\right\}
+\]
+The depth $d(\omega)$ up to which coherence is maintained is therefore
+\[
+\frac{\omega}{c}\left[\frac{1}{\beta}-n(\omega)\cos\theta\right]d(\omega)\simeq1
+\]
+We approximate $n(\omega)\simeq1-(\omega_p^2/2\omega^2)$ for frequencies above the optical region where Cherenkov radiation does not occur, $\beta^{-1}\simeq1+1/2\gamma^2$ for a relativistic particle, and $\cos\theta\simeq1$, to obtain
+\begin{equation}
+d(\nu)\simeq\frac{2\gamma c/\omega_p}{\nu+\nu^{-1}}
+\tag{13.73}
+\end{equation}
+where we have introduced a dimensionless frequency variable,
+\begin{equation}
+\nu=\frac{\omega}{\gamma\omega_p}
+\tag{13.74}
+\end{equation}
+% Source PDF 674
+\origpage{649}%
+We define the \emph{formation length} $D$ as the largest value of $d(\nu)$ as a function of $\nu$:
+\begin{equation}
+D=d(1)=\frac{\gamma c}{\omega_p}
+\tag{13.75}
+\end{equation}
+For substances with densities of order of unity, the plasma frequency is $\omega_p\simeq3\times10^{16}\ \text{s}^{-1}$, corresponding to an energy $\hbar\omega_p\simeq20$ eV. Thus $c/\omega_p\simeq10^{-6}$ cm and even for $\gamma\gtrsim10^3$ the formation length $D$ is only tens of micrometers. In air at NTP it is a factor of 30 larger because of the reduced density.
+
+The coherence volume adjacent to the particle's path and the surface from which transition radiation of frequency $\omega$ comes is evidently
+\[
+V(\omega)\sim\pi\rho_{\text{max}}^2(\omega)\,d(\omega)\sim2\pi\gamma\left(\frac{c}{\omega_p}\right)^3\frac{1}{\nu(1+\nu^2)}
+\]
+This volume decreases in size rapidly for $\nu>1$. We can therefore expect that in the absence of compensating factors, the spectrum of transition radiation will extend up to, but not appreciably beyond, $\nu\simeq1$.
+
+We have obtained some insight into the mechanism of transition radiation and its main features. It is confined to small angles in the forward direction $(\gamma\theta\lesssim1)$. It is produced by coherent radiation of the time-varying polarization in a small volume adjacent to the particle's path and at depths into the medium up to the formation length $D$. Its spectrum extends up to frequencies of the order of $\omega\sim\gamma\omega_p$. It is possible to continue these qualitative arguments and obtain an estimate of the total energy radiated, but the exercise begins to have the appearance of virtuosity based on hindsight. Instead, we turn to an actual calculation of the phenomenon.
+
+An exact calculation of transition radiation is complicated. Some references are given at the end of the chapter. We content ourselves with an approximate calculation that is adequate for most applications and is physically transparent. It is based on the observation that for frequencies above the optical resonance region, the index of refraction is not far from unity. The incident particle's fields at such frequencies are not significantly different in the medium and in vacuum. This means that the Fourier component of the induced polarization $\vect{P}(\vect{x}',\omega)$ can be evaluated approximately by
+\begin{equation}
+\vect{P}(\vect{x}',\omega)\simeq\left[\frac{\epsilon(\omega)-1}{4\pi}\right]\vect{E}_i(\vect{x}',\omega)
+\tag{13.76}
+\end{equation}
+where $\vect{E}_i$ is the Fourier transform of the electric field of the incident particle in vacuum. The \emph{propagation} of the wave radiated by the polarization must be described properly, however, with the wave number $k=\omega n(\omega)/c$ appropriate to the medium. This is because phase differences are important, as already seen in the qualitative discussion.
+
+The dipole radiation field from the polarization $\vect{P}(\vect{x}',\omega)\,d^3x'$ in the volume element $d^3x'$ at $\vect{x}'$ is, according to (9.18),
+\[
+d\vect{E}_{\text{rad}}=\frac{e^{ikR}}{R}\,(\vect{k}\times\vect{P})\times\vect{k}\,d^3x'
+\]
+% Source PDF 675
+\origpage{650}%
+where $\vect{k}$ is the wave vector in the direction of observation and $R\simeq r-\uvec{k}\cdot\vect{x}'$. With the substitution of (13.76) and an integration over the half-space $z'>0$, the total radiated field at frequency $\omega$ is
+\[
+\vect{E}_{\text{rad}}=\frac{e^{ikr}}{r}\left[\frac{\epsilon(\omega)-1}{4\pi}\right]k^2\int_{z'>0}(\uvec{k}\times\vect{E}_i)\times\uvec{k}e^{-i\vect{k}\cdot\vect{x}'}\,d^3x'
+\]
+With the approximation,
+\begin{equation}
+\epsilon(\omega)\simeq1-\frac{\omega_p^2}{\omega^2}
+\tag{13.77}
+\end{equation}
+the radiated field for $\omega>\omega_p$ becomes
+\begin{equation}
+\vect{E}_{\text{rad}}\simeq\frac{e^{ikr}}{r}\left(\frac{-\omega_p^2}{4\pi c^2}\right)\int_{z'>0}(\uvec{k}\times\vect{E}_i)\times\uvec{k}e^{-i\vect{k}\cdot\vect{x}'}\,d^3x'
+\tag{13.78}
+\end{equation}
+From equations given later [see (14.52) and (14.60)], this means that the energy radiated has the differential spectrum in an angle and energy,
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{c}{32\pi^3}\left(\frac{\omega_p}{c}\right)^4\left|\int_{z>0}[\uvec{k}\times\vect{E}_i(\vect{x},\omega)]\times\uvec{k}e^{-i\vect{k}\cdot\vect{x}}\,d^3x\right|^2
+\tag{13.79}
+\end{equation}
+Note that the driving fields $\vect{E}_i$ are defined by the Fourier transform of the fields of Section 11.10. In our approximation it is not necessary to use the more elaborate fields of Sections 13.3 and 13.4. In the notation of Fig.~13.9 the incident fields are (see Problems 13.2 and 13.3)
+\begin{equation}
+\begin{aligned}
+E_\rho(\vect{x},\omega)&=\sqrt{\frac{2}{\pi}}\,\frac{ze\omega}{\gamma v^2}\,e^{i\omega z/v}K_1\left(\frac{\omega\rho}{\gamma v}\right)\\[1ex]
+E_z(\vect{x},\omega)&=-i\sqrt{\frac{2}{\pi}}\,\frac{ze\omega}{\gamma^2v^2}\,e^{i\omega z/v}K_0\left(\frac{\omega\rho}{\gamma v}\right)
+\end{aligned}
+\tag{13.80}
+\end{equation}
+The integral in (13.79) can be evaluated as follows. We first exploit the fact that the $z$ dependence of $\vect{E}_i$ is only via the factor $e^{i\omega z/v}$, and write
+\begin{align*}
+\vect{F}&\equiv\int_{z>0}[\uvec{k}\times\vect{E}_i(\vect{x},\omega)]\times\uvec{k}e^{-i\vect{k}\cdot\vect{x}}\,d^3x\\
+&=\int dx\int dy\,[\uvec{k}\times\vect{E}_i]_{z=0}\times\uvec{k}\,e^{-ikx\sin\theta}\int_0^\infty dz\,\exp\left[i\left(\frac{\omega}{v}-k\cos\theta\right)z\right]\\[1ex]
+&=\frac{i\left\{1-\exp\left[i\left(\dfrac{\omega}{v}-k\cos\theta\right)Z\right]\right\}}{\dfrac{\omega}{v}-k\cos\theta}\int dx\int dy\,[\uvec{k}\times\vect{E}_i]_{z=0}\times\uvec{k}\,e^{-ikx\sin\theta}
+\end{align*}
+The upper limit $Z$ on the $z$ integration is a formal device to show that the contributions from different $z$ values add constructively and cause the amplitude to grow until $Z\gtrsim D$. Beyond the depth $D$ the rapidly rotating phase prevents further enhancement. For effectively semi-infinite media (slabs of thickness large compared
+% Source PDF 676
+\origpage{651}%
+with $D$) we drop the oscillating exponential in $Z$ on physical grounds\fn{A less cavalier treatment of the dependence on thickness is necessary for foils that are not thick compared to $D$, or when a stack of foils is employed. See Problems 13.13 and 13.14.} and obtain, for a \emph{single interface},
+\[
+\vect{F}=\frac{i}{\left(\dfrac{\omega}{v}-k\cos\theta\right)}\iint dx\,dy\,[\uvec{k}\times\vect{E}_i]_{z=0}\times\uvec{k}\,e^{-ikx\sin\theta}
+\]
+The electric field transverse to $\uvec{k}$ can be expressed in terms of the components $E_\rho$, $E_z$ and the polarization vectors $\bvec{\epsilon}_a$ and $\bvec{\epsilon}_b$ shown in Fig.~13.9 as
+\[
+[\uvec{k}\times\vect{E}_i]\times\uvec{k}=(E_\rho\cos\theta\cos\phi-E_z\sin\theta)\bvec{\epsilon}_a+E_\rho\sin\phi\,\bvec{\epsilon}_b
+\]
+where $\theta$ is the polar angle of $\uvec{k}$ and the prime has been dropped from the azimuthal angle of integration. The component parallel to $\bvec{\epsilon}_b$ integrates to zero because it is odd in $y$. Thus, substituting from (13.80), we have
+\begin{align*}
+\vect{F}&=\frac{i\bvec{\epsilon}_a}{\left(\dfrac{\omega}{v}-k\cos\theta\right)}\iint dx\,e^{-ikx\sin\theta}\left[\cos\theta\,\frac{x}{\sqrt{x^2+y^2}}\,E_\rho-\sin\theta E_z\right]_{z=0}\\[1ex]
+&=\frac{i\bvec{\epsilon}_a}{\left(\dfrac{\omega}{v}-k\cos\theta\right)}\,\sqrt{\frac{2}{\pi}}\,\frac{ze\omega}{\gamma v^2}\iint dx\,dy\,e^{-ikx\sin\theta}\\
+&\quad\times\left[\cos\theta\,\frac{x}{\sqrt{x^2+y^2}}\,K_1\left(\frac{\omega}{\gamma v}\sqrt{x^2+y^2}\right)+i\,\frac{\sin\theta}{\gamma}\,K_0\left(\frac{\omega}{\gamma v}\sqrt{x^2+y^2}\right)\right]
+\end{align*}
+The first term%
+\ednote{The first line of the display above is printed without the $dy$ of its double integral: $\iint dx\,dy\,e^{-ikx\sin\theta}[\ldots]$, as in the second line.}
+can be transformed by an integration by parts in $x$, using
+\[
+\frac{x}{\sqrt{x^2+y^2}}\,K_1\left(\frac{\omega}{\gamma v}\sqrt{x^2+y^2}\right)=-\frac{\gamma v}{\omega}\,\pd{}{x}\,K_0\left(\frac{\omega}{\gamma v}\sqrt{x^2+y^2}\right)
+\]
+so that
+\[
+\vect{F}=\bvec{\epsilon}_a\sqrt{\frac{2}{\pi}}\;\frac{ze\sin\theta\left(k\cos\theta-\dfrac{\omega}{v\gamma^2}\right)}{v\left(\dfrac{\omega}{v}-k\cos\theta\right)}\iint dx\,dy\,e^{-ikx\sin\theta}K_0\left(\frac{\omega}{\gamma v}\sqrt{x^2+y^2}\right)
+\]
+The remaining integral can be evaluated from the cosine transform,
+\begin{equation}
+\int_0^\infty K_0(\beta\sqrt{z^2+t^2})\cos(\alpha z)dz=\frac{\pi}{2\sqrt{\alpha^2+\beta^2}}\exp(-|t|\sqrt{\alpha^2+\beta^2})
+\tag{13.81}
+\end{equation}
+The result for $\vect{F}$ is
+\begin{equation}
+\vect{F}=\bvec{\epsilon}_a\,\frac{2\sqrt{2\pi}\;ze\sin\theta\left(k\cos\theta-\dfrac{\omega}{v\gamma^2}\right)}{v\left(\dfrac{\omega}{v}-k\cos\theta\right)\left(\dfrac{\omega^2}{\gamma^2v^2}+k^2\sin^2\theta\right)}
+\tag{13.82}
+\end{equation}
+% Source PDF 677
+\origpage{652}%
+In the approximation of relativistic motion $(\gamma\gg1)$, small angles $(\theta\ll1)$, and high frequencies $(\omega\gg\omega_p)$, this becomes
+\begin{equation}
+\vect{F}\simeq\bvec{\epsilon}_a4\sqrt{2\pi}\,\frac{ze}{c}\left(\frac{c}{\omega_p}\right)^2\frac{\gamma}{\nu^2}\,\frac{\sqrt{\eta}}{\left(1+\dfrac{1}{\nu^2}+\eta\right)(1+\eta)}
+\tag{13.83}
+\end{equation}
+where $\nu$ is the dimensionless frequency variable (13.74) and $\eta=(\gamma\theta)^2$ is an appropriate angular variable. With $d\Omega=d\phi\,d(\cos\theta)\simeq d\phi\,d\eta/2\gamma^2$, the energy distribution in $\nu$ and $\eta$ is
+\begin{equation}
+\begin{aligned}
+\frac{d^2I}{d\nu\,d\eta}&=\frac{\pi}{\gamma^2}\cdot\gamma\omega_p\cdot\frac{d^2I}{d\omega\,d\Omega}\\[1ex]
+&\simeq\frac{z^2e^2\gamma\omega_p}{\pi c}\cdot\left[\frac{\eta}{\nu^4\left(1+\dfrac{1}{\nu^2}+\eta\right)^2(1+\eta)^2}\right]
+\end{aligned}
+\tag{13.84}
+\end{equation}
+Angular distributions for fixed $\nu$ values are shown in Fig.~13.10. At low frequencies the spectrum peaks at $\eta\simeq1$ and then falls relatively slowly as $\eta^{-1}$ until the value $\eta=\nu^{-2}$ is reached. Then it falls off as $\eta^{-3}$. For $\nu\gtrsim1$, the spectrum peaks at $\eta\gtrsim\tfrac13$ and falls at $\eta^{-3}$ for $\eta\gg1$. At $\eta=0$ the denominator in (13.84) is
+% Source PDF 678
+\origpage{653}%
+$(1+\nu^2)^2$, showing that for $\nu\gg1$ there is negligible intensity at any angle [cf.\ coherence volume $V(\omega)$, above].
+
+\begin{figure}[htb]
+  \centering\input{figures/fig13-10}
+  \figcaption{13.10}{Angular distributions of transition radiation at $\nu=0.1$, $\nu=1$ and $\nu\gg1$. The solid curves are the normalized angular distributions, that is, the ratio of (13.84) to (13.87). The dashed curve is $\nu^4$ times that ratio in the limit $\nu\to\infty$.}
+\end{figure}
+
+The energy spectrum, integrated over the angular variable $\eta$, is
+\begin{equation}
+\od{I}{\nu}=\frac{z^2e^2\gamma\omega_p}{\pi c}\left[(1+2\nu^2)\ln\left(1+\frac{1}{\nu^2}\right)-2\right]
+\tag{13.85}
+\end{equation}
+It has the small and large $\nu$ limits,
+\begin{equation}
+\od{I}{\nu}\simeq\frac{z^2e^2\gamma\omega_p}{\pi c}
+\begin{cases}
+2\ln(1/e\nu),&\quad\nu\ll1\\[1ex]
+\dfrac{1}{6\nu^4},&\quad\nu\gg1
+\end{cases}
+\tag{13.86}
+\end{equation}
+The energy spectrum is shown on a log-log plot in Fig.~13.11. The spectrum diverges logarithmically at low frequencies, where our approximate treatment fails in any event, but it has a finite integral. The total energy emitted in transition radiation per interface is
+\begin{equation}
+I=\int_0^\infty\od{I}{\nu}\,d\nu=\frac{z^2e^2\gamma\omega_p}{3c}=\frac{z^2}{3(137)}\,\gamma\hbar\omega_p
+\tag{13.87}
+\end{equation}
+
+\begin{figure}[htb]
+  \centering\input{figures/fig13-11}
+  \figcaption{13.11}{Normalized frequency distribution $(1/I)(dI/d\nu)$ of transition radiation as a function of $\nu=\omega/\gamma\omega_p$. The dashed curves are the two approximate expressions in (13.86).}
+\end{figure}
+
+% Source PDF 679
+\origpage{654}%
+\noindent From Fig.~13.11 we can estimate that about half the energy is emitted in the range $0.1\le\nu\le1$. In quantum language, we say that an appreciable fraction of the energy appears as comparatively energetic photons. For example, with $\gamma=10^3$ and $\hbar\omega_p=20$ eV, these quanta are in the soft x-ray region of 2 to 20 keV.
+
+The presence of the factor of $\gamma$ in (13.87) makes transition radiation attractive as a mechanism for the identification of particles, and perhaps even measurement of their energies, at very high energies where other means are unavailable. The presence of the numerical factor $1/(3\times137)$ means that the probability of energetic photon emission per transit of an interface is very small. It is necessary to utilize a stack of many foils with gaps between. The foils can be quite thin, needing to be thick only compared to a formation length $D$ (13.75). Then a particle traversing each foil will emit \emph{twice} (13.87) in transition radiation (see Problem 13.13). A typical set-up might involve 200 Mylar foils of thickness 20 $\mu$m, with spacings 150--300 $\mu$m.\fn{Some examples of practical devices can be found in H. Pieharz, \emph{Nucl.\ Instrum.\ Methods A} \textbf{367}, 220 (1995), W. Br\"uckner et al., \emph{Nucl.\ Instrum.\ Methods A} \textbf{378}, 451 (1996), and J. Ruzicka, L. Krupa, and V. A. Fadejev, \emph{Nucl.\ Instrum.\ Methods A} \textbf{384}, 387 (1997).} The coherent superposition of the fields from the different interfaces, two for each foil, causes a modulation of the energy and angular distributions (see Problem 13.14).
+
+\readings
+
+The problems of the penetration of particles through matter interested Niels Bohr all his life. A lovely presentation of the whole subject, with characteristic emphasis on the interplay of classical and quantum-mechanical effects, appears in his comprehensive review article of 1948:
+\begin{reflist}
+\item Bohr
+\end{reflist}
+
+Numerical tables and graphs of energy-loss data, as well as key formulas, are given by
+\begin{reflist}
+\item Rossi, Chapter 2
+\item Segre, article by H. A. Bethe and J. Ashkin
+\end{reflist}
+\noindent See also
+\begin{reflist}
+\item U. Fano, \emph{Annu.\ Rev.\ Nucl.\ Sci.}\ \textbf{13}, 1 (1963).
+\end{reflist}
+\noindent Rossi gives a semiclassical treatment of energy loss and scattering similar to ours. He also considers the question of fluctuations in energy loss, including the Landau--Symon theory.
+
+The density effect on the energy loss by extremely relativistic particles is discussed, with numerous results for different substances in graphical form, by
+\begin{reflist}
+\item R. M. Sternheimer, in \emph{Methods of Experimental Physics}, Vol.\ 5A, \emph{Nuclear Physics, Part A}, eds.\ L. C. L. Yuan and C. S. Wu, Academic Press, New York (1961), pp.~4--55.
+\end{reflist}
+
+Cherenkov radiation is discussed in many places. Its application to particle detectors is described in the book by Yuan and Wu, just mentioned, and also in
+\begin{reflist}
+\item D. M. Ritson, ed., \emph{Techniques in High Energy Physics}, Interscience, New York (1961).
+\end{reflist}
+
+Transition radiation is reviewed with extensive bibliographies by
+\begin{reflist}
+\item I. M. Frank, \emph{Usp.\ Fiz.\ Nauk} \textbf{87}, 189 (1965) [transl.\ \emph{Sov.\ Phys.\ Usp.}\ \textbf{8}, 729 (1966)].
+\item F. G. Bass and V. M. Yakovenko, \emph{Usp.\ Fiz.\ Nauk} \textbf{86}, 189 (1965) [transl.\ \emph{Sov.\ Phys.\ Usp.}\ \textbf{8}, 420 (1965)].
+\end{reflist}
+% Source PDF 680
+\origpage{655}%
+\noindent The calculation of transition radiation from the traversal of interstellar dust grains by energetic particles, done in the same approximation as in Section 13.7, is given by
+\begin{reflist}
+\item L. Durand, \emph{Astrophys.\ J.}\ \textbf{182}, 417 (1973).
+\end{reflist}
+
+A review of both Cherenkov radiation and transition radiation with much history, is given by
+\begin{reflist}
+\item V. L. Ginsburg, \emph{Usp.\ Fiz.\ Nauk} \textbf{166}, 1033 (1996) [transl.\ \emph{Phys.\ Usp.}\ \textbf{39}, 973 (1996)].
+\end{reflist}
+\noindent For current applications of both Cherenkov and transition radiation, however, the reader must turn to specialized journals such as \emph{Nuclear Instruments and Methods A}. Volume 367 of that journal (1995), a conference proceedings, contains descriptions of several particle physics detectors based on these and other principles.
+
+\problems
+\begin{problemlist}
+\problem{13.1} If the light particle (electron) in the Coulomb scattering of Section 13.1 is treated classically, scattering through an angle $\theta$ is correlated uniquely to an incident trajectory of impact parameter $b$ according to
+\[
+b=\frac{ze^2}{pv}\cot\frac{\theta}{2}
+\]
+where $p=\gamma mv$ and the differential scattering cross section is $\dfrac{d\sigma}{d\Omega}=\dfrac{b}{\sin\theta}\left|\dfrac{db}{d\theta}\right|$.
+\begin{parts}
+\item Express the invariant momentum transfer squared in terms of impact parameter and show that the energy transfer $T(b)$ is
+\[
+T(b)=\frac{2z^2e^4}{mv^2}\cdot\frac{1}{b^2+b_{\text{min}}^{(c)2}}
+\]
+where $b_{\text{min}}^{(c)}=ze^2/pv$ and $T(0)=T_{\text{max}}=2\gamma^2\beta^2mc^2$.
+\item Calculate the small transverse impulse $\Delta p$ given to the (nearly stationary) light particle by the transverse electric field (11.152) of the heavy particle $q=ze$ as it passes by at large impact parameter $b$ in a (nearly) straight line path at speed $v$. Find the energy transfer $T\approx(\Delta p)^2/2m$ in terms of $b$. Compare with the exact classical result of part a. Comment.
+\end{parts}
+
+\problem{13.2} Time-varying electromagnetic fields $\vect{E}(\vect{x},t)$ and $\vect{B}(\vect{x},t)$ of finite duration act on a charged particle of charge $e$ and mass $m$ bound harmonically to the origin with natural frequency $\omega_0$ and small damping constant $\Gamma$. The fields may be caused by a passing charged particle or some other external source. The charge's motion in response to the fields is nonrelativistic and small in amplitude compared to the scale of spatial variation of the fields (dipole approximation). Show that the energy transferred to the oscillator in the limit of very small damping is
+\[
+\Delta E=\frac{\pi e^2}{m}\,|\vect{E}(\omega_0)|^2
+\]
+where $\vect{E}(\omega)$ is the symmetric Fourier transform of $\vect{E}(0,t)$:
+\[
+\vect{E}(0,t)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\vect{E}(\omega)e^{-i\omega t}\,d\omega;\qquad
+\vect{E}(\omega)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\vect{E}(0,t)e^{i\omega t}\,dt
+\]
+
+\problem{13.3}%
+% Source PDF 681
+\origpage{656}%
+The external fields of Problem 13.2 are caused by a charge $ze$ passing the origin in a straight-line path at speed $v$ and impact parameter $b$. The fields are given by (11.152).
+\begin{parts}
+\item Evaluate the Fourier transforms for the perpendicular and parallel components of the electric field at the origin and show that
+\[
+E_\perp(\omega)=\frac{ze}{bv}\left(\frac{2}{\pi}\right)^{1/2}\xi K_1(\xi);\qquad
+E_\parallel(\omega)=-i\,\frac{ze}{\gamma bv}\left(\frac{2}{\pi}\right)^{1/2}\xi K_0(\xi)
+\]
+where $\xi=\omega b/\gamma v$, and $K_\nu(\xi)$ is the modified Bessel function of the second kind and order $\nu$. [See references to tables of Fourier transforms in Section 13.3.]
+\item Using the result of Problem 13.2, write down the energy transfer $\Delta E$ to a harmonically bound charged particle. From the limiting forms of the modified Bessel functions for small and large argument, show that your result agrees with the appropriate limit of $T(b)$ in Problem 13.1 on the one hand and the arguments at the end of Section 13.1 on the adiabatic behavior for $b\gg\gamma v/\omega_0$ on the other.
+\end{parts}
+
+\problem{13.4}
+\begin{parts}
+\item Taking $\hbar\avg{\omega}=12Z$ eV in the quantum-mechanical energy-loss formula, calculate the rate of energy loss (in MeV/cm) in air at NTP, aluminum, copper, and lead for a proton and a mu meson, each with kinetic energies of 10, 100, 1000 MeV.
+\item Convert your results to energy loss in units of MeV\,$\cdot$\,(cm$^2$/g) and compare the values obtained in different materials. Explain why all the energy losses in MeV-(cm$^2$/g) are within a factor of 2 of each other, whereas the values in MeV/cm differ greatly.
+\end{parts}
+
+\problem{13.5} Consider the energy loss by close collisions of a fast, but nonrelativistic, heavy particle of charge $ze$ passing through an electronic plasma. Assume that the screened Coulomb interaction $V(r)=ze^2\exp(-k_{\text{D}}r)/r$, where $k_{\text{D}}$ is the Debye screening parameter, acts between the electrons and the incident particle.
+\begin{parts}
+\item Show that the energy transfer in a collision at impact parameter $b$ is given approximately by
+\[
+\Delta E(b)\simeq\frac{2(ze^2)^2}{mv^2}\,k_{\text{D}}^2K_1^2(k_{\text{D}}b)
+\]
+where $m$ is the electron mass and $v$ is the velocity of the incident particle.
+\item Determine the energy loss per unit distance traveled for collisions with impact parameter greater than $b_{\text{min}}$. Assuming $k_{\text{D}}b_{\text{min}}\ll1$, show that
+\[
+\left(\od{E}{x}\right)_{k_{\text{D}}b<1}\simeq\frac{(ze)^2}{v^2}\,\omega_p^2\ln\left(\frac{1}{1.47k_{\text{D}}b_{\text{min}}}\right)
+\]
+where $b_{\text{min}}$ is given by the larger of the classical and quantum minimum impact parameters [(13.16) and above].
+\end{parts}
+
+\problem{13.6} The energy loss in a plasma from distant collisions can be found with Fermi's method for the density effect. Consider the nonrelativistic limit of (13.36) with the relative dielectric constant of a plasma given by (7.59) augmented by some damping,
+\[
+\varepsilon(\omega)=1-\frac{\omega_p^2}{\omega^2+i\omega\Gamma}
+\]
+% Source PDF 682
+\origpage{657}%
+Assume that the arguments of the Bessel functions are small (corresponding to a speed of the incident particle large compared to thermal speeds in the plasma).
+\begin{parts}
+\item Show that the energy loss (13.36) for $k_{\text{D}}b>1$ becomes
+\[
+\left(\od{E}{x}\right)_{k_{\text{D}}b>1}\approx\frac{2z^2e^2}{\pi v^2}\int_0^\infty\Real\left(\frac{i\omega}{\varepsilon(\omega)}\right)\ln\left(\frac{1.123k_{\text{D}}v}{\omega}\right)d\omega
+\]
+\item With the assumption that $\Gamma\ll\omega_p$ in $\varepsilon(\omega)$, show that the formula of part a yields
+\[
+\left(\od{E}{x}\right)_{k_{\text{D}}b>1}\approx\frac{z^2e^2}{v^2}\,\omega_p^2\ln\left(\frac{1.123k_{\text{D}}v}{\omega_p}\right)
+\]
+Combine with the close-collision result of Problem 13.5 to find the total energy loss of a nonrelativistic particle passing through a plasma,
+\[
+\left(\od{E}{x}\right)\approx\frac{z^2e^2}{v^2}\,\omega_p^2\ln\left(\frac{\Lambda v}{\omega_pb_{\text{min}}}\right)
+\]
+where $\Lambda$ is a number of order unity. The presence of $\omega_p$ in the logarithm suggests that the energy loss may be quantized in units of $\hbar\omega_p$. In fact, electrons passing through thin metallic foils do show this discreteness in energy loss, allowing determination of effective plasma frequencies in metals. [See H. Raether, \emph{Springer Tracts in Modern Physics}, Vol.\ 38, ed.\ G. H\"ohler, Springer-Verlag, Berlin (1965), pp.~84--157.]
+\end{parts}
+
+\problem{13.7} With the same approximations as were used to discuss multiple scattering, show that the \emph{projected} transverse displacement $y$ (see Fig.~13.7) of an incident particle is described approximately by a Gaussian distribution,
+\[
+P(y)\,dy=A\exp\left[\frac{-y^2}{2\avg{y^2}}\right]dy
+\]
+where the mean square displacement is $\avg{y^2}=(x^2/6)\avg{\Theta^2}$, $x$ being the thickness of the material traversed and $\avg{\Theta^2}$ the mean square angle of scattering.
+
+\problem{13.8} If the finite size of the nucleus is taken into account in the ``single-scattering'' tail of the multiple-scattering distribution, there is a critical thickness $x_c$ beyond which the single-scattering tail is absent.
+\begin{parts}
+\item Define $x_c$ in a reasonable way and calculate its value (in cm) for aluminum and lead, assuming that the incident particle is relativistic.
+\item For these thicknesses calculate the number of collisions that occur and determine whether the Gaussian approximation is valid.
+\end{parts}
+
+\problem{13.9} Assuming that Plexiglas or Lucite has an index of retraction%
+\ednote{Printed ``retraction''; ``refraction'' is meant.}
+of 1.50 in the visible region, compute the angle of emission of visible Cherenkov radiation for electrons and protons as a function of their kinetic energies in MeV. Determine how many quanta with wavelengths between 4000 and 6000~\AA\ are emitted per centimeter of path in Lucite by a 1 MeV electron, a 500 MeV proton, and a 5 GeV proton.
+
+\problem{13.10} A particle of charge $ze$ moves along the $z$ axis with constant speed $v$, passing $z=0$ at $t=0$. The medium through which the particle moves is described by a dielectric constant $\epsilon(\omega)$.
+\begin{parts}
+\item Beginning with the potential $\Phi(\vect{k},\omega)$ of (13.25), show that the potential of frequency $\omega$ is given as a function of spatial coordinate $\vect{x}$ by
+\[
+\Phi(\omega,\vect{x})=\frac{ze}{v\epsilon(\omega)}\sqrt{\frac{2}{\pi}}\,K_0\left(\frac{|\omega|\,\rho}{v}\sqrt{1-\beta^2\epsilon}\right)e^{i\omega z/v}
+\]
+% Source PDF 683
+\origpage{658}%
+where $z$ and $\rho=\sqrt{x^2+y^2}$ are the cylindrical coordinates of the observation point.
+\item Assuming that $\epsilon$ is independent of frequency and that $\beta^2\epsilon<1$, take the Fourier transform with respect to $\omega$ of the expression in part a and obtain $\Phi(\vect{x},t)$. Calculate the electric and magnetic fields and compare them to the vacuum fields (11.152). Show that, among other things, the vacuum factor $\gamma$ is replaced by $\Gamma=(1-\beta^2\epsilon)^{-1/2}$.
+\item Repeat the calculations of parts a and b with $\beta^2\epsilon>1$. Show that now
+\[
+\Phi(\omega,\vect{x})=\frac{ze}{v\epsilon(\omega)}\sqrt{\frac{\pi}{2}}\,e^{i\omega z/v}\left[-N_0\left(\frac{|\omega|\,\rho}{v}\sqrt{\beta^2\epsilon-1}\right)\pm iJ_0\left(\frac{|\omega|\,\rho}{v}\sqrt{\beta^2\epsilon-1}\right)\right]
+\]
+for $\omega\gtrless0$. Calculate the remaining Fourier transform to obtain $\Phi(\vect{x},t)$. Relate your answer to the result given in Section 13.4 for $\vect{A}(\vect{x},t)$.
+\end{parts}
+
+\problem{13.11} A magnetic monopole with magnetic charge $g$ passes through matter and loses energy by collisions with electrons, just as does a particle with electric charge $ze$.
+\begin{parts}
+\item In the same approximation as presented in Section 13.1, show that the energy loss per unit distance is given approximately by (13.14), but with $ze\to\beta g$, yielding
+\[
+\left(\od{E}{x}\right)_{\substack{\text{magnetic}\\ \text{monopole}}}\simeq4\pi NZ\,\frac{g^2e^2}{mc^2}\ln\left(\frac{2\gamma^2mv^2}{\hbar\avg{\omega}}\right)
+\]
+\item With the Dirac quantization condition (6.153) determining the magnetic charge, what $z$ value is necessary for an ordinary charged particle in order that it lose energy at relativistic speeds at the same rate as a monopole? Sketch for the magnetic monopole a curve of $dE/dx$ equivalent to Fig.~13.1 and comment on the differences.
+\end{parts}
+
+\problem{13.12} A relativistic particle of charge $ze$ moves along the $z$ axis with a constant speed $\beta c$. The half-space $z\le0$ is filled with a uniform isotropic dielectric medium with plasma frequency $\omega_1$, and the space $z>0$ with a similar medium whose plasma frequency is $\omega_2$. Discuss the emission of transition radiation as the particle traverses the interface, using the approximation of Section 13.7.
+\begin{parts}
+\item Show that the radiation intensity per unit circular frequency interval and per unit solid angle is given approximately by
+\[
+\frac{d^2I}{d\omega\,d\Omega}\simeq\frac{z^2e^2\theta^2}{\pi^2c}\left|\frac{1}{\dfrac{1}{\gamma^2}+\dfrac{\omega_1^2}{\omega^2}+\theta^2}-\frac{1}{\dfrac{1}{\gamma^2}+\dfrac{\omega_2^2}{\omega^2}+\theta^2}\right|^2
+\]
+where $\theta$ is the angle of emission relative to the velocity of the particle and $\gamma=(1-\beta^2)^{-1/2}$.
+\item Show that the total energy radiated is
+\[
+I\simeq\frac{z^2e^2}{3c}\cdot\frac{(\omega_1-\omega_2)^2}{(\omega_1+\omega_2)}\cdot\gamma
+\]
+\end{parts}
+
+\problem{13.13} Consider the transition radiation emitted by a relativistic particle traversing a dielectric foil of thickness $a$ perpendicular to its path. Assuming that reflections can be ignored because
+\[
+|[n(\omega)-1]/[n(\omega)+1]|
+\]
+is very small, show that the differential angular and frequency spectrum is given by the single-interface result (13.84) times the factor,
+\[
+\mathcal{F}=4\sin^2\Theta,\quad\text{with}\quad\Theta=\nu\left(1+\frac{1}{\nu^2}+\eta\right)\frac{a}{4D}
+\]
+% Source PDF 684
+\origpage{659}%
+Here $D=\gamma c/\omega_p$ is the formation length, $\nu=\omega/\gamma\omega_p$, and $\eta=(\gamma\theta)^2$. Provided $a\gg D$, the factor $\mathcal{F}$ oscillates extremely rapidly in angle or frequency, averaging to $\avg{\mathcal{F}}=2$. For such foils the smoothed intensity distribution is just twice that for a single interface. Frequency distributions for different values of $\Gamma=2D/a$ are displayed in Fig.~1 of G. B. Yodh, X. Artru, and R. Ramaty, \emph{Astrophys.\ J.}\ \textbf{181}, 725 (1973).
+
+\problem{13.14} Transition radiation is emitted by a relativistic particle traversing normally a uniform array of $N$ dielectric foils, each of thickness $a$, separated by air gaps (effectively vacuum), each of length $b$. Assume that multiple reflections can be neglected for the whole stack. This requires
+\[
+\left|\frac{n(\omega)-1}{n(\omega)+1}\right|\simeq\frac{\omega_p^2}{4\omega^2}\ll\frac{1}{N}
+\]
+\begin{parts}
+\item Show that if the dielectric constant of the medium varies in the $z$ direction as $\epsilon(\omega,z)=1-(\omega_p^2/\omega^2)\rho(z)$, the differential spectrum of transition radiation is given approximately by the single-interface result (13.84) times
+\[
+\mathcal{F}=\left|\mu\int dz\,\rho(z)e^{i\omega z/v}\exp\left(-i\cos\theta\int^zk(z')\,dz'\right)\right|^2
+\]
+where $\rho(0)=1$ by convention, $\mu=\omega/v-k(0)\cos\theta$, and $k(z)=(\omega/c)\sqrt{\epsilon(\omega,z)}$.
+\item Show that for the stack of $N$ foils
+\[
+\mathcal{F}=4\sin^2\Theta\,\frac{\sin^2[N(\Theta+\Psi)]}{\sin^2[\Theta+\Psi]}
+\]
+where $\Theta$ is defined in Problem 13.13 and $\Psi=\nu(1+\eta)(b/4D)$. Compare G. M. Garibyan, \emph{Zh.\ Eksp.\ Teor.\ Fiz.}\ \textbf{60}, 39 (1970) [transl.\ \emph{Sov.\ Phys.\ JETP} \textbf{33}, 23 (1971)].
+\par\hspace*{1.5em}The practical theory of multilayered transition radiation detectors is treated in great detail by X. Artru, G. B. Yodh, and G. Mennessier, \emph{Phys.\ Rev.\ D} \textbf{12}, 1289 (1975).
+\end{parts}
+
+\problem{13.15}
+\begin{parts}
+\item Find the number $N_\gamma$ of transition radiation quanta with frequencies greater than $\omega_p$ emitted per interface, starting from the energy spectrum (13.85). Show that for $\gamma\gg1$,
+\[
+N_\gamma=\frac{z^2e^2}{\pi\hbar c}\left[(\ln\gamma-1)^2+\frac{\pi^2}{12}\right]
+\]
+where terms of order $1/\gamma^2$ have been neglected.
+\item Using the result from part a for the number of photons and the value $\hbar\omega_p=20$ eV, find the mean energy of the photons (in keV) for $\gamma=10^3$, $10^4$, $10^5$.
+\end{parts}
+
+\problem{13.16} A highly relativistic neutral particle of mass $m$ possessing a magnetic moment $\mu$ parallel to its direction of motion emits transition radiation as it crosses at right angles a plane interface from vacuum into a dielectric medium characterized at high frequencies by a plasma frequency $\omega_p$. The magnetic moment $\mu$ is defined in the particle's rest frame. [The particle could be a neutron or, of more potential interest, a neutrino with a small mass.]
+\begin{parts}
+\item Show that the intensity of transition radiation is given by (13.79), provided the electric field of the incident particle $\vect{E}_i$, is given by $(\beta\mu/\gamma ze)$ times the partial derivative in the $z$ direction of $E_\rho$ in (13.80). Note that the electric field actually points azimuthally, but this affects only the polarization of the radiation, not its intensity.
+% Source PDF 685
+\origpage{660}%
+\item Show that in the combined limit of $\gamma\gg1$ and $\omega\gg\omega_p$, the intensity distributions in angle and frequency are given by (13.84) and (13.85), each multiplied by $(\mu\omega/ze\gamma c)^2$.
+\item By expressing $\mu$ in units of the Bohr magneton $\mu_{\text{B}}=e\hbar/2m_{\text{e}}c$ and the plasma frequency in atomic units ($\hbar\omega_0=e^2/a_0=27.2$ eV), show that the ratio of frequency distributions of transition radiation emitted by the magnetic moment to that emitted by an electron with the same speed is
+\[
+\frac{dI_\mu(\nu)}{dI_{\text{e}}(\nu)}=\frac{\alpha^4}{4}\left(\frac{\mu}{\mu_{\text{B}}}\right)^2\left(\frac{\hbar\omega_p}{\hbar\omega_0}\right)^2\cdot\nu^2
+\]
+where $\alpha=1/137$ is the fine structure constant and $\nu=\omega/\gamma\omega_p$ is the dimensionless frequency variable.
+\item Calculate the total energy of transition radiation, imposing conservation of energy, that is, $\nu\leqq\nu_{\text{max}}=mc^2/\hbar\omega_p$. [This constraint will give only a crude estimate of the energy in the quantum regime where $\nu_{\text{max}}<1$ because the derivation is classical throughout.] Show that the ratio of total energies for the magnetic moment and an electron of the same speed can be written as
+\[
+\frac{I_\mu}{I_{\text{e}}}=\frac{\alpha^4}{20}\left(\frac{\mu}{\mu_{\text{B}}}\right)^2\left(\frac{\hbar\omega_p}{\hbar\omega_0}\right)^2\cdot G(\nu_{\text{max}})
+\]
+where $G\approx1$ for $\nu_{\text{max}}\gg1$ and $G\approx(10\,\nu_{\text{max}}^3/\pi)\cdot[\ln(1/\nu_{\text{max}})-2/3]$ for $\nu_{\text{max}}\ll1$. For fixed particle energy and magnetic moment, how does the actual amount of radiated energy vary with the particle's mass for very small mass?
+\end{parts}
+\emph{Hint:} the integrals of Section 2.7 of Gradshteyn and Ryzhik may be of use, although integration by parts is effective.
+
+\end{problemlist}

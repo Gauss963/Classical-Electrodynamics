@@ -1,0 +1,1169 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 15: Bremsstrahlung, Method of Virtual Quanta, Radiative Beta Processes (book pages 708--744, source PDF 733--769)
+% Source PDF 733
+\chapter{Bremsstrahlung, Method of Virtual Quanta, Radiative Beta Processes}
+\origpage{708}%
+In Chapter 14 we discussed radiation by accelerated charges in a general way, deriving formulas for frequency and angular distributions, and presenting examples of radiation by both nonrelativistic and relativistic charged particles in external fields. This chapter is devoted to problems of emission of electromagnetic radiation by charged particles in atomic and nuclear processes.
+
+Particles passing through matter are scattered and lose energy by collisions, as described in detail in Chapter 13. In these collisions the particles undergo acceleration; hence they emit electromagnetic radiation. The radiation emitted during atomic collisions is customarily called \emph{bremsstrahlung} (braking radiation) because it was first observed when high-energy electrons were stopped in a thick metallic target. For nonrelativistic particles the loss of energy by radiation is negligible compared with the collisional energy loss, but for ultrarelativistic particles radiation can be the dominant mode of energy loss.
+
+Our discussion begins with consideration of the radiation spectrum at very low frequencies where a general expression can be derived, valid quantum mechanically as well as classically. The angular distribution, the polarization, and the integrated intensity of radiation emitted in collisions of a general sort are treated before turning to the specific phenomenon of bremsstrahlung in Coulomb collisions. When appropriate, quantum-mechanical modifications are incorporated by treating the kinematics correctly (including the energy and momentum of the photon). All important quantum effects are included in this way, sometimes leading to the exact quantum-mechanical result. Relativistic effects, which can cause significant changes in the results, are discussed in detail.
+
+The creation or annihilation of charged particles is another process in which radiation is emitted. Such processes are purely quantum mechanical in origin. There can be no attempt at a classical explanation of the basic phenomena. But given that the process does occur, we may legitimately ask about the spectrum and intensity of electromagnetic radiation accompanying it. The sudden creation of a fast electron in nuclear beta decay, for example, can be viewed for our purposes as the violent acceleration of a charged particle initially at rest to some final velocity in a very short time interval, or, alternatively, as the sudden switching on of the charge of the moving particle in the same short interval. We discuss nuclear beta decay and orbital-electron capture in these terms in Sections 15.6 and 15.7.
+
+In some radiative processes like bremsstrahlung it is possible to account for the major quantum-mechanical effects merely by treating the conservation of energy and momentum properly in determining the maximum and minimum
+% Source PDF 734
+\origpage{709}%
+effective momentum transfers. In other processes like radiative beta decay the quantum effects are more serious. Phase-space modifications occur that have no classical basis. Radiation is emitted in ways that are obscure and not easily related to the acceleration of a charge. Generally, our results are limited to the region of ``soft'' photons, that is, photons whose energies are small compared to the total energy available. At the upper end of the frequency spectrum our semiclassical expressions can be expected to have only qualitative validity.
+
+\section{Radiation Emitted During Collisions}
+
+If a charged particle makes a collision, it undergoes acceleration and emits radiation. If its collision partner is also a charged particle, they both emit radiation, and a coherent superposition of the radiation fields must be made. Since the amplitude of the radiation fields depends on the charge times the acceleration, the lighter particle will radiate more, provided the charges are not too dissimilar. In many applications the mass of one collision partner is much greater than the mass of the other. Then for the emission of radiation it is sufficient to treat the collision as the interaction of the lighter of the two particles with a fixed field of force. We will consider only this situation, leaving more involved cases to the problems at the end of the chapter.
+
+\subsection*{A. Low-Frequency Limit}
+
+From (14.65) and (14.66) we see that the intensity of radiation emitted by a particle of charge $ze$ during the collision can be expressed as
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{z^2e^2}{4\pi^2c}\left|\int\frac{d}{dt}\left[\frac{\vect{n}\times(\vect{n}\times\bvec{\beta})}{1-\vect{n}\cdot\bvec{\beta}}\right]e^{i\omega(t-\vect{n}\cdot\vect{r}(t)/c)}\,dt\right|^2
+\tag{15.1}
+\end{equation}
+Let us suppose that the collision has a duration $\tau$ during which significant acceleration occurs and that the collision changes the particle's velocity from an initial value $c\bvec{\beta}$ to a final value $c\bvec{\beta}'$. The spectrum of radiation at finite frequencies will depend on the details of the collision, but its form at low frequencies depends only on the initial and final velocities. In the limit $\omega\to0$ the exponential factor in (15.1) is equal to unity. Then the integrand is a perfect differential. The spectrum of radiation with polarization $\bvec{\epsilon}$ is therefore
+\begin{equation}
+\lim_{\omega\to0}\frac{d^2I}{d\omega\,d\Omega}=\frac{z^2e^2}{4\pi^2c}\left|\bvec{\epsilon}^*\cdot\left(\frac{\bvec{\beta}'}{1-\vect{n}\cdot\bvec{\beta}'}-\frac{\bvec{\beta}}{1-\vect{n}\cdot\bvec{\beta}}\right)\right|^2
+\tag{15.2}
+\end{equation}
+
+The result (15.2) is very general and holds quantum mechanically as well as classically. To establish the connection to the quantum-mechanical form, we first convert (15.2) into a spectrum of photons. The energy of a photon of frequency $\omega$ is $\hbar\omega$. By dividing (15.2) by $\hbar^2\omega$ we therefore obtain the differential \emph{number} spectrum per unit \emph{energy} interval and per unit solid angle of \emph{``soft'' photons} ($\hbar\omega\to0$) of polarization $\bvec{\epsilon}$:
+\begin{equation}
+\lim_{\hbar\omega\to0}\frac{d^2N}{d(\hbar\omega)\,d\Omega_\gamma}=\frac{z^2\alpha}{4\pi^2\hbar\omega}\left|\bvec{\epsilon}^*\cdot\left(\frac{\bvec{\beta}'}{1-\vect{n}\cdot\bvec{\beta}'}-\frac{\bvec{\beta}}{1-\vect{n}\cdot\bvec{\beta}}\right)\right|^2
+\tag{15.3}
+\end{equation}
+% Source PDF 735
+\origpage{710}%
+where $\alpha=e^2/\hbar c\simeq1/137$ is the fine structure constant if $e$ is the proton's charge. The subscript $\gamma$ on the solid-angle element serves to remind us that it is the solid angle into which the photon goes. The spectrum (15.3) is to be interpreted as follows. Suppose that the collision is caused by an external potential or other interaction. Let the cross section for scattering that causes a change in velocity $c\bvec{\beta}\to c\bvec{\beta}'$ be denoted by $d\sigma/d\Omega_p$, where $p$ stands for particle. Then the cross section for scattering and at the same time for producing a soft photon of energy $\hbar\omega$, per unit energy interval and per unit solid angle, is
+\begin{equation}
+\frac{d^3\sigma}{d\Omega_p\,d(\hbar\omega)\,d\Omega_\gamma}=\left[\lim_{\hbar\omega\to0}\frac{d^2N}{d(\hbar\omega)\,d\Omega_\gamma}\right]\cdot\frac{d\sigma}{d\Omega_p}
+\tag{15.4}
+\end{equation}
+The expression (15.3) can be made to appear more relativistically covariant by introducing the energy-momentum 4-vectors of the photon, $k^\mu=(\hbar/c)(\omega,\omega\vect{n})$, and of the particle, $p^\mu=Mc(\gamma,\gamma\bvec{\beta})$. It is also valuable to make use of the Lorentz-invariant phase space $d^3k/k_0$ to write a manifestly invariant expression,\fn{The fact that $\omega^{-2}$ times $d^2I/d\omega\,d\Omega$ is a Lorentz invariant is not restricted to the limit of $\omega\to0$. We find this result useful in some of our later discussions.}
+\begin{equation}
+\frac{d^3N}{(d^3k/k_0)}\equiv\frac{c^2}{\hbar\omega}\,\frac{d^2N}{d(\hbar\omega)\,d\Omega_\gamma}=\frac{c^2}{\hbar(\hbar\omega)^2}\,\frac{d^2I}{d\omega\,d\Omega_\gamma}
+\tag{15.5}
+\end{equation}
+Then we find from (15.3),
+\begin{equation}
+\lim_{\hbar\omega\to0}\frac{d^3N}{(d^3k/k_0)}=\frac{z^2\alpha}{4\pi^2}\left|\frac{\epsilon^*\cdot p'}{k\cdot p'}-\frac{\epsilon^*\cdot p}{k\cdot p}\right|^2
+\tag{15.6}
+\end{equation}
+where the various scalar products are 4-vector scalar products [in the radiation gauge, $\epsilon^\mu=(0,\bvec{\epsilon})$]. That (15.6) emerges from a quantum-mechanical calculation can be made plausible by considering Fig.~15.1. The upper diagram indicates the scattering process without emission of radiation. The lower three diagrams have scattering and also photon emission. Their contributions add coherently. The two diagrams on the left have the photon emitted by the external lines, that is, before
+% Source PDF 736
+\origpage{711}%
+or after the collision; both involve propagators for the particle between the scattering vertex and the photon vertex of the form
+\[
+\frac{1}{(p\pm k)^2-M^2}=\frac{1}{\pm2p\cdot k}
+\]
+In the limit $\omega\to0$ these propagators make the contributions from these two diagrams singular and provide the $(\hbar\omega)^{-1}$ in (15.3). On the other hand, the diagram on the right has the photon emitted from the interior of the scattering vertex. Its contribution is finite as $\omega\to0$ and so is negligible compared to the first two. The explicit calculation yields (15.4) with (15.6) in the limit that the energy and the momentum of the photon can be neglected in the kinematics. Soft photon emission occurs only from the external lines in any process and is given by the classical result.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-01}
+  \figcaption{15.1}{Quantum-mechanical diagrams describing the scattering of a particle without photon emission (top) and with the emission of a photon (bottom).}
+\end{figure}
+
+\subsection*{B. Polarization and Spectrum Integrated over Angles}
+
+Some limiting forms of (15.2) are of interest. If the particle moves \emph{nonrelativistically} before and after the collision, then the factors in the denominators can be put equal to unity. The radiated intensity becomes
+\begin{equation}
+\lim_{\omega\to0}\frac{d^2I_{NR}}{d\omega\,d\Omega}=\frac{z^2e^2}{4\pi^2c}\,|\bvec{\epsilon}^*\cdot\Delta\bvec{\beta}|^2
+\tag{15.7}
+\end{equation}
+where $\Delta\bvec{\beta}=\bvec{\beta}'-\bvec{\beta}$ is the change in velocity in the collision. This is just a dipole radiation pattern and gives, when summed over polarizations, and integrated over angles, the total energy radiated per unit frequency interval per nonrelativistic collision,
+\begin{equation}
+\lim_{\omega\to0}\frac{dI_{NR}}{d\omega}=\frac{2z^2e^2}{3\pi c}\,|\Delta\bvec{\beta}|^2
+\tag{15.8}
+\end{equation}
+For \emph{relativistic} motion in which the change in velocity $\Delta\bvec{\beta}$ is small, (15.2) can be approximated to lowest order in $\Delta\bvec{\beta}$ as
+\begin{equation}
+\lim_{\omega\to0}\frac{d^2I}{d\omega\,d\Omega}\simeq\frac{z^2e^2}{4\pi^2c}\left|\bvec{\epsilon}^*\cdot\left(\frac{\Delta\bvec{\beta}+\vect{n}\times(\bvec{\beta}\times\Delta\bvec{\beta})}{(1-\vect{n}\cdot\bvec{\beta})^2}\right)\right|^2
+\tag{15.9}
+\end{equation}
+where $c\bvec{\beta}$ is the initial (or average) velocity.
+
+We now consider the explicit forms of the angular distribution of radiation emitted with a definite state of polarization. In collision problems it is usual that the direction of the incident particle is known and the direction of the radiation is known, but the deflected particle's direction, and consequently that of $\Delta\bvec{\beta}$, are not known. Consequently the plane containing the incident beam direction and the direction of the radiation is a natural one with respect to which one specifies the state of polarization of the radiation.
+
+For simplicity we consider a small angle deflection so that $\Delta\bvec{\beta}$ is approximately perpendicular to the incident direction. Figure 15.2 shows the vectorial relationships. Without loss of generality $\vect{n}$, the observation direction, is chosen in the $x$-$z$ plane, making an angle $\theta$ with the incident beam. The change in velocity $\Delta\bvec{\beta}$ lies in the $x$-$y$ plane, making an angle $\phi$ with the $x$ axis. Since the direction
+% Source PDF 737
+\origpage{712}%
+of the scattered particle is not observed, we will average over $\phi$. The unit vectors $\bvec{\epsilon}_\parallel$ and $\bvec{\epsilon}_\perp$ are polarization vectors parallel and perpendicular to the plane containing $\bvec{\beta}$ and $\vect{n}$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-02}
+  \figcaption{15.2}{}
+\end{figure}
+
+We leave to Problem 15.6 the demonstration that (15.9) gives the expressions (averaged over $\phi$)
+\begin{equation}
+\begin{aligned}
+\lim_{\omega\to0}\frac{d^2I_\parallel}{d\omega\,d\Omega}&=\frac{z^2e^2}{8\pi^2c}\,|\Delta\bvec{\beta}|^2\,\frac{(\beta-\cos\theta)^2}{(1-\beta\cos\theta)^4}\\[1ex]
+\lim_{\omega\to0}\frac{d^2I_\perp}{d\omega\,d\Omega}&=\frac{z^2e^2}{8\pi^2c}\,|\Delta\bvec{\beta}|^2\,\frac{1}{(1-\beta\cos\theta)^2}
+\end{aligned}
+\tag{15.10}
+\end{equation}
+for the low-frequency limits for the two states of linear polarization. These angular distributions are valid for small-angle collisions of all types. The polarization $P(\theta)$, defined as $(d^2I_\perp-d^2I_\parallel)/(d^2I_\perp+d^2I_\parallel)$, vanishes at $\theta=0$, has a maximum value of $+1$ at $\cos\theta=\beta$, and decreases monotonically for larger angles. For $\gamma\gg1$, it has the form, $P(\theta)\simeq2\gamma^2\theta^2/(1+\gamma^4\theta^4)$. This qualitative behavior is observed experimentally,\fn{Some data for electron bremsstrahlung are given by W. Lichtenberg, A. Przybylski, and M. Scheer, \emph{Phys.\ Rev.\ A} \textbf{11}, 480 (1975).} but departures from the $\omega\to0$ limit are significant even for $\omega/\omega_{\text{max}}=0.1$.
+
+The sum of the two terms in (15.10) gives the angular distribution of soft radiation emitted in an arbitrary small-angle collision ($\Delta\bvec{\beta}$ small in magnitude and perpendicular to the incident direction). For relativistic motion the distribution is strongly peaked in the forward direction in the by-now familiar fashion, with a mean angle of emission of the order of $\gamma^{-1}=Mc^2/E$. Explicitly, in the limit $\gamma\gg1$ we have
+\begin{equation}
+\lim_{\omega\to0}\frac{d^2I}{d\omega\,d\Omega}\simeq\frac{z^2e^2\gamma^4\,|\Delta\bvec{\beta}|^2}{\pi^2c}\,\frac{(1+\gamma^4\theta^4)}{(1+\gamma^2\theta^2)^4}
+\tag{15.11}
+\end{equation}
+The total intensity per unit frequency interval for arbitrary velocity is found by elementary integration from (15.10) to be
+\[
+\lim_{\omega\to0}\frac{dI}{d\omega}=\frac{2}{3\pi}\,\frac{z^2e^2}{c}\,\gamma^2\,|\Delta\bvec{\beta}|^2
+\]
+% Source PDF 738
+\origpage{713}%
+For nonrelativistic motion this reduces to (15.8). Since the particle's momentum is $\vect{p}=\gamma Mc\bvec{\beta}$, this result can be written as
+\begin{equation}
+\lim_{\omega\to0}\frac{dI}{d\omega}=\frac{2}{3\pi}\,\frac{z^2e^2}{M^2c^3}\,Q^2
+\tag{15.12}
+\end{equation}
+where $Q=|\vect{p}'-\vect{p}|$ is the magnitude of the momentum transfer in the collision.
+
+Equations (15.10) and (15.12) are valid relativistically, as well as nonrelativistically, provided the change in velocity is not too large. For relativistic motion the criterion is
+\begin{equation}
+|\Delta\bvec{\beta}|<\frac{2}{\gamma}\qquad\text{or}\qquad Q<2Mc
+\tag{15.13}
+\end{equation}
+This can be seen from (15.2). If the two velocities $\bvec{\beta}$ and $\bvec{\beta}'$ have an angle $|\Delta\bvec{\beta}|/\beta$ between them of more than $2/\gamma$, the two terms in the amplitude will not interfere. When the direction of emission $\vect{n}$ is such that one of them is large, the other is negligible. The angular distribution will be two searchlight beams, one centered along $\bvec{\beta}$ and the other along $\bvec{\beta}'$, each given by the absolute square of one term. The radiated intensity integrated over angles is then approximately
+\begin{equation}
+\lim_{\substack{\omega\to0\\ Q>2Mc}}\frac{dI}{d\omega}\simeq\frac{4z^2e^2}{\pi c}\ln\,(Q/Mc)
+\tag{15.14}
+\end{equation}
+For $Q>2Mc$ the radiated intensity of soft photons is logarithmically dependent on $Q^2$, in contrast to the linear increase with $Q^2$ shown by (15.12) for smaller momentum transfers. For nonrelativistic motion the momentum transfers are always less than the limit of (15.13). The intensity is therefore given by (15.12) for all momentum transfers.
+
+\subsection*{C. Qualitative Behavior at Finite Frequencies}
+
+So far we have concentrated on the very-low-frequency limit of (15.1). It is time to consider the qualitative behavior of the spectrum at finite frequencies. The phase factor in (15.1) controls the behavior at finite frequencies. Appreciable radiation occurs only when the phase changes relatively little during the collision. If the coordinate $\vect{r}(t)$ of the particle is written as
+\[
+\vect{r}(t)=\vect{r}(0)+\int_0^t c\bvec{\beta}(t')\,dt'
+\]
+then, apart from a constant, the phase of the integrand in (15.1) is
+\[
+\Phi(t)=\omega\left(t-\vect{n}\cdot\int_0^t\bvec{\beta}(t')\,dt'\right)
+\]
+If we imagine that the collision occurs during a time $\tau$ and that $\bvec{\beta}$ changes relatively smoothly from its initial to final value, the criterion for appreciable radiation is
+\begin{equation}
+\omega\tau(1-\vect{n}\cdot\avg{\bvec{\beta}})<1
+\tag{15.15}
+\end{equation}
+% Source PDF 739
+\origpage{714}%
+where $\avg{\bvec{\beta}}=(1/\tau)\displaystyle\int_0^\tau\bvec{\beta}(t)\,dt$ is the average value of $\bvec{\beta}$ during the collision. For nonrelativistic collisions this reduces to
+\[
+\omega\tau<1
+\]
+At low frequencies the radiated intensity is given by (15.7), but for $\omega\tau>1$ the oscillating phase factor will cause the integral to be much smaller than when $\omega=0$. The intensity will thus fall rapidly to zero for $\omega>1/\tau$. For relativistic motion the situation is more complex. For small $|\Delta\bvec{\beta}|$ but with $\gamma\gg1$ the criterion (15.15) is approximately
+\begin{equation}
+\frac{\omega\tau}{2\gamma^2}\,(1+\gamma^2\theta^2)<1
+\tag{15.16}
+\end{equation}
+Now there is angular dependence. For $\omega\tau<1$, there is significant radiation at all angles that matter. For $\omega\tau$ on the range, $1<\omega\tau<\gamma^2$, there is appreciable radiation only out to angles of the order of $\theta_{\text{max}}$, where $\theta_{\text{max}}^2=1/\omega\tau$. For $\omega\tau>\gamma^2$, (15.16) is not satisfied at any angle. Hence the spectrum of radiation in relativistic collisions is given approximately by (15.11) and (15.12) provided $\omega\tau\ll\gamma^2$, but modifications occur in the angular distribution as $\omega\tau$ approaches $\gamma^2$, and the intensity at all angles decreases rapidly for $\omega\gtrsim\gamma^2/\tau$.
+
+\section{Bremsstrahlung in Coulomb Collisions}
+
+The most common situation in which a continuum of radiation is emitted is in the collision of a fast particle with an atom. Because of its greater charge, the nucleus is more effective at producing deflections of the incident particle than the electrons. Consequently we ignore the effects of the electrons for the present and consider the radiation emitted in the collision of a particle of charge $ze$, mass $M$, and initial velocity $c\bvec{\beta}$ with the Coulomb field of a fixed point charge $Ze$.
+
+The elastic scattering of a charged particle by a static Coulomb field is given by the Rutherford formula (see Section 13.1):
+\begin{equation}
+\frac{d\sigma_s}{d\Omega'}=\left(\frac{2zZe^2}{pv}\right)^2\cdot\frac{1}{(2\sin\theta'/2)^4}
+\tag{15.17}
+\end{equation}
+where $\theta'$ is the scattering angle of the particle. This cross section is correct nonrelativistically at all angles, and is true quantum mechanically for the relativistic small-angle scattering of any particle. It is convenient to express (15.17) as a cross section for scattering per unit interval in momentum transfer $Q$. For elastic scattering,
+\begin{equation}
+Q^2=4p^2\sin^2(\theta'/2)=2p^2(1-\cos\theta')
+\tag{15.18}
+\end{equation}
+With $d\Omega'=d\phi'\,d\cos\theta'=-Q\,d\phi'\,dQ/p^2$, integration over azimuth of (15.17) gives
+\begin{equation}
+\frac{d\sigma_s}{dQ}=8\pi\left(\frac{zZe^2}{\beta c}\right)^2\cdot\frac{1}{Q^3}
+\tag{15.19}
+\end{equation}
+
+% Source PDF 740
+\origpage{715}%
+In a Coulomb collision with momentum transfer $Q$ the incident particle is accelerated and emits radiation. From Section 15.1 we know that the angular distribution is given by (15.10), at least for small deflections, and the integrated intensity by (15.12). Since the angular distributions have already been discussed, we focus on the frequency spectrum, integrated over angles. In analogy with (15.4) we define the \emph{differential radiation cross section},
+\begin{equation}
+\frac{d^2\chi}{d\omega\,dQ}=\frac{dI(\omega,Q)}{d\omega}\cdot\frac{d\sigma_s}{dQ}\,(Q)
+\tag{15.20}
+\end{equation}
+where $dI(\omega,Q)/d\omega$ is the energy radiated per unit frequency interval in a collision with momentum transfer $Q$. The differential radiation cross section has dimensions of (area $\times$ energy/frequency $\times$ momentum). The cross section for photon emission per unit energy interval is obtained by dividing by $\hbar^2\omega$.
+
+The low-frequency radiation spectrum is given by (15.12), provided $Q$ is not too large. Inserting both (15.12) and (15.19) into (15.20) we obtain
+\begin{equation}
+\frac{d^2\chi}{d\omega\,dQ}=\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\frac{1}{\beta^2}\cdot\frac{1}{Q}
+\tag{15.21}
+\end{equation}
+This result is valid at frequencies and momentum transfers low enough to ensure that the criteria of Section 15.1 are satisfied. The radiation cross section integrated over momentum transfers is
+\begin{equation}
+\begin{aligned}
+\frac{d\chi}{d\omega}&\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\cdot\frac{1}{\beta^2}\int_{Q_{\text{min}}}^{Q_{\text{max}}}\frac{dQ}{Q}\\
+\mathllap{\text{or}\hspace{6em}}&\\
+\frac{d\chi}{d\omega}&\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\cdot\frac{1}{\beta^2}\ln\left(\frac{Q_{\text{max}}}{Q_{\text{min}}}\right)
+\end{aligned}
+\tag{15.22}
+\end{equation}
+In summing over momentum transfers we have incorporated the limitations on the range of validity of (15.21) by means of maximum and minimum values of $Q$. At any given frequency (15.21) describes approximately the differential radiation cross section for only a limited range of $Q$. Outside that range the cross section falls below the estimate (15.21) because one or the other of the factors in (15.20) is much smaller than (15.12) or (15.19) (or zero). This effectively limits the range of $Q$ and leads to (15.22). Determination of the values of $Q_{\text{max}}$ and $Q_{\text{min}}$ for different physical circumstances is our next task.
+
+\subsection*{A. Classical Bremsstrahlung}
+
+In our discussion of energy loss in Chapter 13 we saw that classical considerations were applicable provided
+\[
+\eta=\frac{zZe^2}{\hbar v}>1
+\]
+For particles of modest charges this means $\beta\ll1$. In this nonrelativistic limit the maximum effective momentum transfer is not restricted by failure of (15.12). The only limit is kinematic. From (15.18) we see that
+\begin{equation}
+Q_{\text{max}}=2p=2Mv
+\tag{15.23}
+\end{equation}
+% Source PDF 741
+\origpage{716}%
+The lower limit on $Q$ is determined classically by the relation between frequency and collision time that must be satisfied if there is to be significant radiation. From Section 11.10 and Problem 13.1 we have
+\[
+\frac{1}{\tau}\simeq\frac{v}{b},\qquad Q\simeq\frac{2zZe^2}{bv}
+\]
+so that the condition $\omega<1/\tau$ can be written in terms of $Q$ as
+\begin{equation}
+Q>Q_{\text{min}}^{(c)}=\frac{2zZe^2\omega}{v^2}
+\tag{15.24}
+\end{equation}
+The \emph{classical} radiation cross section is therefore
+\begin{equation}
+\frac{d\chi_c}{d\omega}\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\cdot\frac{1}{\beta^2}\cdot\ln\left(\frac{\lambda Mv^3}{zZe^2\omega}\right)
+\tag{15.25}
+\end{equation}
+where $\lambda$ is a number of order unity that takes into account our ignorance of exactly how the intensity falls to zero around $\omega\tau=1$. This cross section is meaningful only provided the argument of the logarithm is greater than unity. There is thus an upper limit $\omega_{\text{max}}^{(c)}$ on the frequency spectrum. Phrased in terms of a photon energy it is
+\begin{equation}
+\hbar\omega_{\text{max}}^{(c)}=\frac{2\lambda}{\eta}\left(\frac{Mv^2}{2}\right)
+\tag{15.26}
+\end{equation}
+Since $\eta$ is large compared to unity in this classical situation, we find that the range of photon energies is limited to very soft quanta whose energies are all very small compared to the kinetic energy of the incident particle. For $\eta=10$ the classical spectrum is shown in Fig.~15.3, with $\lambda=2$ (chosen so that for $\eta=1$ and $\omega=0$ the classical and quantum-mechanical cross sections agree).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-03}
+  \figcaption{15.3}{Radiation cross section (energy $\times$ area/unit frequency) for nonrelativistic Coulomb collisions as a function of frequency in units of the maximum frequency ($E/\hbar$). The classical spectrum is confined to very low frequencies. The curve marked ``Bethe--Heitler'' is the quantum-mechanical Born approximation result, i.e., (15.29) with $\lambda'=1$.}
+\end{figure}
+
+% Source PDF 742
+\origpage{717}%
+\subsection*{B. Nonrelativistic Bremsstrahlung}
+
+In the classical limit the energy and the momentum of the photon were not considered. A posteriori such neglect was justified because (15.26) shows that the spectrum is confined to very low-energy photons. But for fast, though still nonrelativistic, particles with $\eta<1$, it is necessary to consider conservation of energy and momentum including the photon. For scattering by a fixed (or massive) center of force, the conservation requirements are
+\begin{equation}
+\begin{aligned}
+E&=E'+\hbar\omega\\
+Q^2&=(\vect{p}-\vect{p}'-\vect{k})^2\simeq(\vect{p}-\vect{p}')^2
+\end{aligned}
+\tag{15.27}
+\end{equation}
+where $E=p^2/2M$ and $E'=p'^2/2M$ are the \emph{kinetic} energies of the particle before and after the collision, $\hbar\omega$ and $\vect{k}=\hbar\omega\vect{n}/c$ are the energy and momentum of the photon, and $Q$ is the momentum transfered to the scattering center, as before. The reader can verify that the neglect of the photon's momentum $\vect{k}$ in the second expression for $Q^2$ is justified independently of the directions of the momenta provided the particles are nonrelativistic.
+
+The maximum momentum transfer effective for radiation is again that allowed by the kinematics. Similarly the minimum effective $Q$ is determined by the kinematics and not by the collision time.\fn{For soft photons $Q_{\text{min}}=p-p'$ can be approximated by $Q_{\text{min}}\simeq2\hbar\omega/v$, while the classical expression (15.24) is $Q_{\text{min}}^{(c)}=2\eta\hbar\omega/v$. With $\eta<1$, the quantum-mechanical $Q_{\text{min}}$ is larger than the classical and so governs the lower cutoff in $Q$. For more energetic photons $(p-p')$ is even larger. In relativistic collisions $Q_{\text{min}}^{(c)}$ is $\gamma^{-3}$ times its nonrelativistic value and so is much smaller than the quantum minimum [see (15.33)].} From the second equation in (15.27) we obtain
+\begin{equation}
+\frac{Q_{\text{max}}}{Q_{\text{min}}}=\frac{p+p'}{p-p'}=\frac{(\sqrt{E}+\sqrt{E-\hbar\omega})^2}{\hbar\omega}
+\tag{15.28}
+\end{equation}
+The second form is obtained by using conservation of energy. The radiation cross section (15.22) is therefore
+\begin{equation}
+\frac{d\chi_{NR}}{d\omega}\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\cdot\frac{1}{\beta^2}\cdot\ln\left[\frac{\lambda'(\sqrt{E}+\sqrt{E-\hbar\omega})^2}{\hbar\omega}\right]
+\tag{15.29}
+\end{equation}
+where again $\lambda'$ is a number expected to be of order unity. Actually, with $\lambda'=1$, (15.29) is exactly the quantum-mechanical result in the Born approximation, first calculated by Bethe and Heitler (1934). The shape of the radiation cross section as a function of frequency is shown in Fig.~15.3.
+
+The fact that we have obtained the correct quantum-mechanical Born approximation cross section by semiclassical arguments in which the quantum aspects were included only in the kinematics can be understood from the considerations of Section 15.1, especially Fig.~15.1. In the Born approximation the scattering vertex, drawn as a blob there to indicate complicated things going on, reduces to a point vertex like the photon-particle vertices. The third diagram at the bottom is absent. Only the external lines radiate; the amplitude is given by (15.6); the exact kinematics and phase space conspire to yield (15.29).
+
+The radiation cross section $d\chi/d\omega$ depends on the properties of the particles involved in the collision as $Z^2z^4/M^2$, showing that the emission of radiation is most important for electrons in materials of high atomic number. The total energy
+% Source PDF 743
+\origpage{718}%
+lost in radiation by a particle traversing unit thickness of matter containing $N$ fixed charges $Ze$ (atomic nuclei) per unit volume is
+\[
+\frac{dE_{\text{rad}}}{dx}=N\int_0^{\omega_{\text{max}}}\frac{d\chi(\omega)}{d\omega}\,d\omega
+\]
+Using (15.29) for $d\chi/d\omega$ and converting to the variable of integration $x=(\hbar\omega/E)$, we can write the radiative energy loss as
+\begin{equation}
+\frac{dE_{\text{rad}}}{dx}=\frac{16}{3}\,NZ\left(\frac{Ze^2}{\hbar c}\right)\frac{z^4e^4}{Mc^2}\int_0^1\ln\left(\frac{1+\sqrt{1-x}}{\sqrt{x}}\right)dx
+\tag{15.30}
+\end{equation}
+The dimensionless integral has the value unity. For comparison we write the ratio of radiative energy loss to collision energy loss (13.14):
+\begin{equation}
+\frac{dE_{\text{rad}}}{dE_{\text{coll}}}\simeq\frac{4}{3\pi}\,z^2\,\frac{Z}{137}\,\frac{m}{M}\left(\frac{v}{c}\right)^2\frac{1}{\ln B_q}
+\tag{15.31}
+\end{equation}
+For nonrelativistic particles ($v\ll c$) the radiative loss is completely negligible compared to the collision loss. The fine structure constant ($e^2/\hbar c=1/137$) enters characteristically whenever there is emission of radiation as an additional step beyond the basic process (here the deflection of the particle in the nuclear Coulomb field). The factor $m/M$ appears because the radiative loss involves the acceleration of the incident particle, while the collision loss involves the acceleration of an electron.
+
+\subsection*{C. Relativistic Bremsstrahlung}
+
+For relativistic particles the limits obtained from conservation of energy must be modified. The changes are of two sorts. The first is that the maximum effective $Q$ value is no longer determined by kinematics. It was shown in Section 15.1 that (15.12) is valid only for $Q<2Mc$. For larger $Q$ the radiated intensity is logarithmic in $Q$ and given by (15.14). Because of the $Q^{-3}$ behavior of (15.19) this means that $Q_{\text{max}}$ in (15.22) is
+\begin{equation}
+Q_{\text{max}}\simeq2Mc
+\tag{15.32}
+\end{equation}
+The second modification is that the photon's \emph{momentum} can no longer be ignored in determining the minimum momentum transfer from (15.27). The minimum clearly occurs when all three momenta are parallel:
+\[
+Q_{\text{min}}=p-p'-k
+\]
+For relativistic motion of the particle both initially and finally (even though the photon may carry off appreciable energy), we can approximate $cp\simeq E-M^2c^4/2E$, $cp'\simeq E'-M^2c^4/2E'$, where now $E$ and $E'$ are the total energies. Then we obtain
+\begin{equation}
+Q_{\text{min}}\simeq\frac{M^2c^3\hbar\omega}{2EE'}
+\tag{15.33}
+\end{equation}
+With (15.32) and (15.33), the radiation cross section (15.22) becomes
+\begin{equation}
+\frac{d\chi_R}{d\omega}\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\ln\left(\frac{\lambda''EE'}{Mc^2\hbar\omega}\right)
+\tag{15.34}
+\end{equation}
+% Source PDF 744
+\origpage{719}%
+with the customary $\lambda''$ of order unity. This result is the same as is obtained quantum mechanically in the relativistic limit, provided the photon energy satisfies $\hbar\omega\ll E$. In the limit of $E,E'\gg Mc^2$, the quantum formula is
+\begin{equation}
+\left(\frac{d\chi_R}{d\omega}\right)_{\text{Born}}\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\left(1-\frac{\hbar\omega}{E}+\frac{3\hbar^2\omega^2}{4E^2}\right)\left[\ln\left(\frac{2EE'}{Mc^2\hbar\omega}\right)-\frac{1}{2}\right]
+\tag{15.35}
+\end{equation}
+
+We note in passing that since $Q_{\text{max}}\simeq2Mc$, the small change in velocity $\Delta\bvec{\beta}$ always lies in the plane perpendicular to the incident direction in a relativistic collision. The angular distribution of the radiation is thus given by (15.11). The \emph{doubly differential} radiation cross section for energy radiated per unit frequency interval and per unit solid angle for $\hbar\omega\ll E$ is then
+\begin{equation}
+\frac{d^2\chi_R}{d\omega\,d\Omega_\gamma}\simeq\left[\frac{3}{2\pi}\,\gamma^2\,\frac{(1+\gamma^4\theta^4)}{(1+\gamma^2\theta^2)^4}\right]\cdot\frac{d\chi_R}{d\omega}
+\tag{15.36}
+\end{equation}
+where $\theta$ is the angle of emission of the photon and $d\chi_R/d\omega$ is given by (15.34). The smallness of $Q_{\text{max}}/p$ justifies the use of the relativistic Rutherford formula (15.19) without quantum-mechanical corrections for spin.
+
+\subsection*{D. Relativistic Bremsstrahlung by a Lorentz Transformation}
+
+It is instructive to consider the calculation of relativistic bremsstrahlung from a somewhat different point of view. Suppose that instead of using the laboratory frame where the force center is at rest we view the process as taking place in the rest frame $K'$ of the initial particle. The emission process as it appears in the two frames is indicated schematically in Fig.~15.4. A small-angle deflection in the laboratory corresponds to nonrelativistic motion during the whole collision in the frame $K'$. The differential radiated intensity in $K'$ is thus given by the sum of the two terms in (15.10) with $\beta=0$:
+\[
+\frac{d^2I'}{d\omega'\,d\Omega'}=\frac{z^2e^2}{8\pi^2c}\,|\Delta\bvec{\beta}'|^2\,(1+\cos^2\theta')
+\]
+where primes denote quantities evaluated in the frame $K'$. The change in velocity can be written for nonrelativistic motion as $\Delta\bvec{\beta}'=\Delta\vect{p}'/Mc$, where $\Delta\vect{p}'$ is the change of momentum in $K'$. For a small deflection in the laboratory, $\Delta\vect{p}'$ is perpendicular to the direction of motion and so is the same in the laboratory as in
+% Source PDF 745
+\origpage{720}%
+$K'$. Its magnitude is the momentum transfer $Q$. The radiated energy spectrum can therefore be written as
+\[
+\frac{d^2I'}{d\omega'\,d\Omega'}=\frac{z^2e^2}{8\pi^2c}\left(\frac{Q}{Mc}\right)^2(1+\cos^2\theta')
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-04}
+  \figcaption{15.4}{Radiation emitted during relativistic collisions viewed from the laboratory (nucleus at rest) and the frame $K'$ (incident particle essentially at rest).}
+\end{figure}
+
+\noindent The triply differential radiation cross section for emission of radiation per unit frequency interval, per unit solid angle, and per unit interval in momentum transfer is, in analogy to (15.20),
+\begin{equation}
+\frac{d^3\chi'}{d\omega'\,d\Omega'\,dQ}=\frac{z^2e^2}{8\pi^2c}\left(\frac{Q}{Mc}\right)^2\cdot\frac{d\sigma_s}{dQ}\cdot(1+\cos^2\theta')
+\tag{15.37}
+\end{equation}
+This is the cross section in frame $K'$. No primes appear on $d\sigma_s/dQ$ or on $Q^2$ because to the extent that $\vect{Q}$ is transverse, these quantities are obviously invariant under Lorentz transformations.\fn{Actually, we can use the manifestly invariant 4-momentum transfer whose square is given by $Q^2=-(p_1-p_2)^2=(\vect{p}_1-\vect{p}_2)^2-(E_1-E_2)^2/c^2$. For elastic scattering by a massive center of force, $E_1=E_2$, and for small angles and very high energies, the energy difference term can be neglected even for inelastic collisions.}
+
+The emission of radiation in the frame $K'$ appears as simple dipole radiation in (15.37). To obtain the cross section in the laboratory we must make a Lorentz transformation. In Section 15.1 we saw that (15.5) is a Lorentz-invariant quantity. With what has just been said about $d\sigma_s/dQ$, it is clear that the equation relating the differential cross sections in the two frames is
+\begin{equation}
+\frac{1}{\omega^2}\,\frac{d^3\chi}{d\omega\,d\Omega\,dQ}=\frac{1}{\omega'^2}\,\frac{d^3\chi'}{d\omega'\,d\Omega'\,dQ}
+\tag{15.38}
+\end{equation}
+Thus the triply differential cross section in the laboratory is
+\begin{equation}
+\frac{d^3\chi}{d\omega\,d\Omega\,dQ}=\frac{2}{3\pi}\cdot\frac{z^2e^2}{c}\left(\frac{Q}{Mc}\right)^2\cdot\frac{d\sigma_s}{dQ}\cdot\left[\frac{3}{16\pi}\left(\frac{\omega}{\omega'}\right)^2(1+\cos^2\theta')\right]
+\tag{15.39}
+\end{equation}
+The quantities in the square brackets must, of course, be expressed in terms of (unprimed) laboratory quantities. The relativistic Doppler shift formulas are
+\[
+\omega=\gamma\omega'(1+\beta\cos\theta')
+\]
+and
+\[
+\omega'=\gamma\omega(1-\beta\cos\theta)
+\]
+Combining the two equations we obtain
+\begin{equation}
+\begin{aligned}
+\frac{\omega}{\omega'}&=\frac{1}{\gamma(1-\beta\cos\theta)}\simeq\frac{2\gamma}{1+\gamma^2\theta^2}\\
+\mathllap{\text{and}\hspace{8em}}&\\
+\cos\theta'&=\frac{\cos\theta-\beta}{1-\beta\cos\theta}\simeq\frac{1-\gamma^2\theta^2}{1+\gamma^2\theta^2}
+\end{aligned}
+\tag{15.40}
+\end{equation}
+% Source PDF 746
+\origpage{721}%
+The approximations on the right are appropriate for small angles around the incident direction in the laboratory. With these approximate forms, the square-bracketed quantity in (15.39) becomes
+\[
+\left[\frac{3}{16\pi}\left(\frac{\omega}{\omega'}\right)^2(1+\cos^2\theta')\right]\simeq\left[\frac{3\gamma^2}{2\pi}\,\frac{(1+\gamma^4\theta^4)}{(1+\gamma^2\theta^2)^4}\right]
+\]
+which is exactly the normalized expression in (15.36). [Use of the exact forms from (15.40) leads to the sum of the two terms in (15.10).] With the Rutherford cross section (15.19), or some other collision cross section for $d\sigma_s/dQ$, if appropriate, we obtain from (15.39) the relativistic bremsstrahlung results as before.
+
+The Doppler shift formulas illustrate an important point. Photons of energies $\hbar\omega'$ in $K'$, emitted at essentially any angle in that frame, appear in the laboratory within the forward cone and with energies of the order of $\hbar\omega\sim\gamma\hbar\omega'$. Thus energetic photons in the laboratory energy range $Mc^2\ll\hbar\omega\ll\gamma Mc^2$ come from soft quanta with $\hbar\omega'\ll Mc^2$ in the rest frame of the incident particle.
+
+\section{Screening Effects; Relativistic Radiative Energy Loss}
+
+In the treatment of bremsstrahlung so far we have ignored the effects of the atomic electrons. As direct contributors to the acceleration of the incident particle they can be safely ignored, since their contribution per atom is of the order of $Z^{-1}$ times the nuclear one. But they have an indirect effect through their screening of the nuclear charge. The potential energy of the incident particle in the field of the atom can be approximated by the Yukawa form, $V(r)=(zZe^2/r)\exp(-r/a)$, with $a\simeq1.4a_0Z^{-1/3}$. Instead of (15.17) the scattering cross section is (13.53) with $\theta_{\text{min}}$ given by (13.55). In terms of momentum transfer (15.19) is replaced by
+\begin{equation}
+\frac{d\sigma_s}{dQ}=8\pi\left(\frac{zZe^2}{\beta c}\right)^2\cdot\frac{Q}{(Q^2+Q_s^2)^2}
+\tag{15.41}
+\end{equation}
+where
+\begin{equation}
+Q_s=p\theta_{\text{min}}^{(q)}=\frac{\hbar}{a}\simeq\frac{Z^{1/3}}{192}\,mc
+\tag{15.42}
+\end{equation}
+is the momentum transfer associated with the screening radius $a$. Note that $m$ is the electronic mass.
+
+The calculation of bremsstrahlung proceeds as at the beginning of Section 15.2, but with the replacement in (15.22),
+\[
+\int_{Q_{\text{min}}}^{Q_{\text{max}}}\frac{dQ}{Q}\to\int_{Q_{\text{min}}}^{Q_{\text{max}}}\frac{Q^3\,dQ}{(Q^2+Q_s^2)^2}
+\]
+With the assumption that $Q_{\text{max}}$ is very large compared with both $Q_{\text{min}}$ and $Q_s$, we find that the logarithm in (15.22) is replaced by
+\begin{equation}
+\ln\left(\frac{Q_{\text{max}}}{Q_{\text{min}}}\right)\to\ln\left(\frac{Q_{\text{max}}}{\sqrt{Q_{\text{min}}^2+Q_s^2}}\right)-\frac{Q_s^2}{2(Q_{\text{min}}^2+Q_s^2)}
+\tag{15.43}
+\end{equation}
+% Source PDF 747
+\origpage{722}%
+For $Q_{\text{min}}\gg Q_s$ the effects of screening are unimportant and the results of the preceding section are unaffected. But for $Q_{\text{min}}\lesssim Q_s$, important modifications occur.
+
+From (15.23), (15.28), and (15.32) we see that $Q_{\text{max}}$ can be written in all circumstances as
+\begin{equation}
+Q_{\text{max}}\simeq2Mv
+\tag{15.44}
+\end{equation}
+while from (15.28) and (15.33) we find $Q_{\text{min}}$ values,
+\begin{equation}
+\left.\begin{aligned}
+Q_{\text{min}}^{(NR)}&=p-p'\simeq\frac{2\hbar\omega}{v}\\[1ex]
+Q_{\text{min}}^{(R)}&\simeq\frac{\hbar\omega}{2\gamma\gamma'c}\simeq\frac{\hbar\omega}{2\gamma^2c}
+\end{aligned}\right\}
+\tag{15.45}
+\end{equation}
+The approximations on the right are applicable for soft photons. (Note that, up to factors of 2 in the logarithms, a universal formula for $Q_{\text{min}}$ for soft photons is $Q_{\text{min}}\simeq\hbar\omega/\gamma^2v$.) Since both values of $Q_{\text{min}}$ are proportional to $\omega$ for soft photons, it is clear that \emph{there will always be a frequency below which screening effects are important.} With $Q_s$ given by (15.42), the ratio of $Q_{\text{min}}$ to $Q_s$ for nonrelativistic bremsstrahlung is
+\[
+\frac{Q_{\text{min}}^{(NR)}}{Q_s}\simeq\frac{384}{Z^{1/3}}\cdot\frac{\hbar\omega}{mvc}=\frac{192M\beta}{mZ^{1/3}}\cdot\frac{\hbar\omega}{(\hbar\omega)_{\text{max}}}
+\]
+where $(\hbar\omega)_{\text{max}}=Mv^2/2$. Except for extremely slow speeds, the frequency at which $Q_{\text{min}}^{(NR)}\lesssim Q_s$ is a tiny fraction of the maximum. For example, with 100~keV electrons on a gold target ($Z=79$), only for $\omega/\omega_{\text{max}}<0.04$ is screening important. For particles heavier than electrons the factor $M/m$ makes screening totally insignificant in nonrelativistic bremsstrahlung.
+
+For relativistic bremsstrahlung, however, screening effects can be important. The ratio of $Q_{\text{min}}$ to $Q_s$ is now
+\[
+\frac{Q_{\text{min}}^{(R)}}{Q_s}\simeq\frac{96\hbar\omega}{\gamma\gamma'mc^2Z^{1/3}}=\frac{96M}{\gamma'mZ^{1/3}}\cdot\frac{\hbar\omega}{(\hbar\omega)_{\text{max}}}
+\]
+where $(\hbar\omega)_{\text{max}}=\gamma Mc^2$. The presence of the factor $\gamma'$ in the denominator implies that at sufficiently high energies $Q_{\text{min}}^{(R)}$ can be less than $Q_s$ for essentially the whole range of frequencies [if $\omega/\omega_{\text{max}}=x$, then $\gamma'=(1-x)\gamma$]. Then the \emph{screening is} said to be \emph{complete}. The incident energies for complete screening are defined as $E\gg E_s$, where the critical energy $E_s$ is
+\begin{equation}
+E_s=\left(\frac{192M}{mZ^{1/3}}\right)Mc^2
+\tag{15.46}
+\end{equation}
+For energies large compared to $E_s$, $Q_{\text{min}}$ can be neglected compared to $Q_s$ in (15.43) at all frequencies except the very tip of the spectrum. The radiation cross section in the complete screening limit is thus the constant value,
+\begin{equation}
+\frac{d\chi}{d\omega}\simeq\frac{16}{3}\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\ln\left(\frac{233M}{mZ^{1/3}}\right)
+\tag{15.47}
+\end{equation}
+% Source PDF 748
+\origpage{723}%
+The numerical coefficient in the logarithm is subject to some uncertainty, of course. Bethe and Heitler found a result with 183 instead of 233 in the logarithm and with the polynomial $(1-\hbar\omega/E+3\hbar^2\omega^2/4E^2)$ of (15.35) multiplying it.
+
+For electrons, $E_s\simeq42$~MeV in aluminum ($Z=13$) and 23~MeV in lead ($Z=82$). The corresponding values for mu mesons are $2\times10^6$~MeV and $10^6$~MeV. Because of the factor $M/m$, screening is important only for electrons. When $E>E_s$, the radiation cross section is given by the constant value (15.47) for all frequencies. Figure 15.5 shows the radiation cross section (15.47) in the limit of complete screening, as well as the corresponding Bethe--Heitler result. Their proper quantum treatment involves the slowly varying polynomial, which changes from unity at $\omega=0$ to 0.75 at $\omega=\omega_{\text{max}}$. For cosmic-ray electrons and for electrons from most high-energy electron accelerators, the bremsstrahlung is in the complete screening limit. Thus the photon spectrum shows a typical $(\hbar\omega)^{-1}$ behavior.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-05}
+  \figcaption{15.5}{Radiation cross section in the complete screening limit. The constant value is the semiclassical result. The curve marked ``Bethe--Heitler'' is the quantum-mechanical Born approximation.}
+\end{figure}
+
+The radiative energy loss was considered in the nonrelativistic limit in Section 15.2.B and was found to be negligible compared to the energy loss by collisions. For ultrarelativistic particles, especially electrons, this is no longer true. The radiative energy loss is given approximately in the limit $\gamma\gg1$ by
+\[
+\frac{dE_{\text{rad}}}{dx}\simeq\frac{16}{3}\,N\,\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\int_0^{\gamma Mc^2/\hbar}\ln\left(\frac{Q_{\text{max}}}{\sqrt{Q_{\text{min}}^2+Q_s^2}}\right)d\omega
+\]
+For negligible screening we find approximately
+\[
+\frac{dE_{\text{rad}}}{dx}\simeq\frac{16}{3}\,N\,\frac{Z^2e^2}{\hbar c}\left(\frac{z^2e^2}{Mc^2}\right)^2\ln\,(\lambda\gamma)\gamma Mc^2
+\]
+For higher energies where complete screening occurs this is modified to
+\begin{equation}
+\frac{dE_{\text{rad}}}{dx}\simeq\left[\frac{16}{3}\,N\,\frac{Z^2e^2}{\hbar c}\left(\frac{z^2e^2}{Mc^2}\right)^2\ln\left(\frac{233M}{Z^{1/3}m}\right)\right]\gamma Mc^2
+\tag{15.48}
+\end{equation}
+showing that eventually the radiative loss is proportional to the particle's energy.\fn{With the Bethe--Heitler energy dependence shown in Fig.~15.5, the coefficient 16/3 is replaced by 4; if atomic electrons are counted, the factor of $Z^2$ is replaced by $Z(Z+1)$.}
+
+The comparison of radiative loss to collision loss now becomes
+\[
+\frac{dE_{\text{rad}}}{dE_{\text{coll}}}\simeq\frac{4}{3\pi}\left(\frac{Zz^2}{137}\right)\frac{m}{M}\,\frac{\ln\left(\dfrac{233M}{Z^{1/3}m}\right)}{\ln B_q}\,\gamma
+\]
+% Source PDF 749
+\origpage{724}%
+The value of $\gamma$ for which this ratio is unity depends on the particle and on $Z$. For electrons it is $\gamma\sim200$ for air and $\gamma\sim20$ for lead. At higher energies, the radiative energy loss is larger than the collision loss and for ultrarelativistic particles is the dominant loss mechanism.
+
+At energies where the radiative energy loss is dominant, the complete screening result (15.48) holds. Then it is useful to introduce a unit of length $X_0$, called the \emph{radiation length}, which is the distance a particle travels while its energy falls to $e^{-1}$ of its initial value. By conservation of energy, we may rewrite (15.48) as
+\[
+\frac{dE}{dx}=-\frac{E}{X_0}
+\]
+with solution
+\[
+E(x)=E_0e^{-x/X_0}
+\]
+where the radiation length $X_0$ (including quantum corrections, \emph{loc.\ cit.\@}) is
+\begin{equation}
+X_0=\left[4N\,\frac{Z(Z+1)e^2}{\hbar c}\left(\frac{z^2e^2}{Mc^2}\right)^2\ln\left(\frac{233M}{Z^{1/3}m}\right)\right]^{-1}
+\tag{15.49}
+\end{equation}
+For electrons, some representative values of $X_0$ are 37~g/cm$^2$ (310~m) in air at NTP, 24~g/cm$^2$ (8.9~cm) in aluminum, and 5.8~g/cm$^2$ (0.51~cm) in lead. In studying the passage of cosmic-ray or man-made high-energy particles through matter, the radiation length $X_0$ is a convenient unit to employ, since not only the radiative energy loss is governed by it, but also the production of electron-positron pairs by the radiated photons, and so the whole development of the electronic cascade shower.
+
+\section{Weizs\"acker--Williams Method of Virtual Quanta}
+
+The emission of bremsstrahlung and other processes involving the electromagnetic interaction of relativistic particles can be viewed in a way that is very helpful in providing physical insight into the processes. This point of view is called the \emph{method of virtual quanta}. It exploits the similarity between the fields of a rapidly moving charged particle and the fields of a pulse of radiation (see Section 11.10) and correlates the effects of the collision of the relativistic charged particle with some system with the corresponding effects produced by the interaction of radiation (the virtual quanta) with the same system. The method was developed independently by C. F. Weizs\"acker and E. J. Williams in 1934. Ten years earlier Enrico Fermi had used essentially the same idea to relate the energy loss by ionization to the absorption of x-rays by atoms (see Problem 15.12).
+
+In any given collision we define an ``incident particle'' and a ``struck system.'' The perturbing fields of the incident particle are replaced by an equivalent pulse of radiation that is analyzed into a frequency spectrum of virtual quanta. Then the effects of the quanta (either scattering or absorption) on the struck system are calculated. In this way the charged-particle interaction is correlated with the photon interaction. Table 15.1 lists a few typical correspondences and specifies the incident particle and struck system. From the table we see that the struck system is not always the target in the laboratory. For bremsstrahlung the struck
+% Source PDF 750
+\origpage{725}%
+system is the lighter of the two collision partners, since its radiation scattering power is greater. For bremsstrahlung in electron-electron collision it is necessary from symmetry to take the sum of two contributions where each electron in turn is the struck system at rest initially in some reference frame.
+
+\begin{table}[htbp]
+  \small
+  \newcolumntype{H}[1]{>{\raggedright\arraybackslash\hangindent=1.2em\hangafter=1 }p{#1}}
+  \tabcaption{15.1}{Correspondences Between Charged Particle Interactions and Photon Interactions}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}H{4cm}H{2.5cm}H{2.6cm}H{3.9cm}@{\hspace{.4cm}}>{\centering\arraybackslash}p{1.5cm}@{}}
+  \toprule
+  \textbf{Particle Process} & \multicolumn{1}{c}{\textbf{\shortstack{Incident\\Particle}}} & \multicolumn{1}{c}{\textbf{\shortstack{Struck\\System}}}
+    & \multicolumn{1}{c}{\textbf{Radiative Process}} & $\bvec{b}_{\textbf{min}}$\\
+  \midrule
+  Bremsstrahlung in electron (light particle)-nucleus collision & Nucleus & Electron (light particle mass~$M$)
+    & Scattering of virtual photons of nuclear Coulomb field by the electron (light particle) & $\hbar/2Mv$\\
+  \addlinespace[.8ex]
+  Collisional ionization of atoms (in distant collisions) & Incident particle & Atom
+    & Photoejection of atomic electrons by virtual quanta & $a$\\
+  \addlinespace[.8ex]
+  \multicolumn{5}{@{}l@{}}{$\left.\kern-\nulldelimiterspace
+    \begin{tabular}{@{}H{4cm}H{2.5cm}H{2.6cm}H{3.9cm}@{}}
+    Electron disintegration of nuclei & Electron \mbox{(mass $m$)} & Nucleus & Photodisintegration of nuclei by virtual quanta\\
+    \addlinespace[.8ex]
+    Production of pions in electron-nuclear collisions & Electron \mbox{(mass $m$)} & Nucleus & Photoproduction of pions by virtual quanta interactions with nucleus
+    \end{tabular}\right\}$\hfill\makebox[1.5cm]{\begin{tabular}{@{}c@{}}Larger\\ of\\ $\hbar/\gamma mv$\\ and $R$\end{tabular}}}\\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+The chief assumption in the method of virtual quanta is that the effects of the various frequency components of equivalent radiation add incoherently. This will be true provided the perturbing effect of the fields is small, and is consistent with our assumption in Section 15.2.D that the motion of the particle in the frame $K'$ was nonrelativistic throughout the collision.
+
+It is convenient in the discussion of the Weizs\"acker--Williams method to use the language of impact parameters rather than momentum transfers in order to make use of results on the Fourier transforms of fields obtained in previous chapters. The connection between the two approaches is via the uncertainty-principle relation,
+\[
+b\sim\frac{\hbar}{Q}
+\]
+With the expression (15.44) for $Q_{\text{max}}$ in bremsstrahlung, we see that the minimum impact parameter effective in producing radiation is
+\begin{equation}
+b_{\text{min}}\simeq\frac{\hbar}{Q_{\text{max}}}\simeq\frac{\hbar}{2Mv}
+\tag{15.50}
+\end{equation}
+as listed in Table 15.1. The maximum impact parameters corresponding to the $Q_{\text{min}}$ values of (15.45) do not need to be itemized. The spectrum of virtual quanta automatically incorporates the cutoff equivalent to $Q_{\text{min}}$.
+
+The spectrum of equivalent radiation for an independent particle of charge
+% Source PDF 751
+\origpage{726}%
+$q$, velocity $v\simeq c$, passing a struck system $S$ at impact parameter $b$, can be found from the fields of Section 11.10:
+\[
+\begin{aligned}
+E_2(t)&=q\,\frac{\gamma b}{(b^2+\gamma^2v^2t^2)^{3/2}}\\
+B_3(t)&=\beta E_2(t)\\
+E_1(t)&=-q\,\frac{\gamma vt}{(b^2+\gamma^2v^2t^2)^{3/2}}
+\end{aligned}
+\]
+For $\beta\simeq1$ the fields $E_2(t)$ and $B_3(t)$ are completely equivalent to a pulse of plane-polarized radiation $P_1$ incident on $S$ in the $x_1$ direction, as shown in Fig.~15.6. There is no magnetic field to accompany $E_1(t)$ and so form a proper pulse of radiation $P_2$ incident along the $x_2$ direction, as shown. Nevertheless, if the motion of the charged particles in $S$ is nonrelativistic in this coordinate frame, we can add the necessary magnetic field to create the pulse $P_2$ without affecting the physical problem because the particles in $S$ respond only to electric forces. Even if the particles in $S$ are influenced by magnetic forces, the additional magnetic field implied by replacing $E_1(t)$ by the radiation pulse $P_2$ is not important, since the pulse $P_2$ will be seen to be of minor importance anyway.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-06}
+  \figcaption{15.6}{Relativistic charged particle passing the struck system $S$ and the equivalent pulses of radiation.}
+\end{figure}
+
+From the discussion Section 14.5, especially equations (14.51), (14.52), and (14.60), it is evident that the equivalent pulse $P_1$ has a frequency spectrum (energy per unit area per unit frequency interval) $dI_1(\omega,b)/d\omega$ given by
+\begin{equation}
+\frac{dI_1}{d\omega}\,(\omega,b)=\frac{c}{2\pi}\,|E_2(\omega)|^2
+\tag{15.51a}
+\end{equation}
+where $E_2(\omega)$ is the Fourier transform (14.54) of $E_2(t)$. Similarly the pulse $P_2$ has the frequency spectrum
+\begin{equation}
+\frac{dI_2}{d\omega}\,(\omega,b)=\frac{c}{2\pi}\,|E_1(\omega)|^2
+\tag{15.51b}
+\end{equation}
+The Fourier integrals, calculated in Chapter 13, are given by (13.80). The two frequency spectra are
+\begin{equation}
+\left.\begin{aligned}
+&\frac{dI_1(\omega,b)}{d\omega}\\[1ex]
+&\frac{dI_2(\omega,b)}{d\omega}
+\end{aligned}\right\}
+=\frac{1}{\pi^2}\,\frac{q^2}{c}\left(\frac{c}{v}\right)^2\frac{1}{b^2}
+\left\{\begin{aligned}
+&\left(\frac{\omega b}{\gamma v}\right)^2K_1^2\left(\frac{\omega b}{\gamma v}\right)\\
+&\frac{1}{\gamma^2}\left(\frac{\omega b}{\gamma v}\right)^2K_0^2\left(\frac{\omega b}{\gamma v}\right)
+\end{aligned}\right.
+\tag{15.52}
+\end{equation}
+% Source PDF 752
+\origpage{727}%
+We note that the intensity of the pulse $P_2$ involves a factor $\gamma^{-2}$ and so is of little importance for ultrarelativistic particles. The shapes of these spectra are shown in Fig.~15.7. The behavior is easily understood if one recalls that the fields of pulse $P_1$ are bell-shaped in time with a width $\Delta t\sim b/\gamma v$. Thus the frequency spectrum will contain all frequencies up to a maximum of order $\omega_{\text{max}}\sim1/\Delta t$. On the other hand, the fields of pulse $P_2$ are similar to one cycle of a sine wave of frequency $\omega\sim\gamma v/b$. Consequently its spectrum will contain only a modest range of frequencies centered around $\gamma v/b$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-07}
+  \figcaption{15.7}{Frequency spectra of the two equivalent pulses of radiation.}
+\end{figure}
+
+In collision problems we must sum the frequency spectra (15.52) over the various possible impact parameters. This gives the energy per unit frequency interval present in the equivalent radiation field. As always in such problems we must specify a minimum impact parameter $b_{\text{min}}$. The method of virtual quanta will be useful only if $b_{\text{min}}$ can be so chosen that for impact parameters greater than $b_{\text{min}}$ the effects of the incident particle's fields can be represented accurately by the effects of equivalent pulses of radiation, while for small impact parameters the effects of the particle's fields can be neglected or taken into account by other means. Setting aside for the moment how we choose the proper value of $b_{\text{min}}$ in general [(15.50) is valid for bremsstrahlung], we can write down the frequency spectrum integrated over possible impact parameters,
+\begin{equation}
+\frac{dI}{d\omega}\,(\omega)=2\pi\int_{b_{\text{min}}}^\infty\left[\frac{dI_1}{d\omega}\,(\omega,b)+\frac{dI_2}{d\omega}\,(\omega,b)\right]b\,db
+\tag{15.53}
+\end{equation}
+where we have combined the contributions of pulses $P_1$ and $P_2$. The result is
+\begin{equation}
+\frac{dI}{d\omega}\,(\omega)=\frac{2}{\pi}\,\frac{q^2}{c}\left(\frac{c}{v}\right)^2\left\{xK_0(x)K_1(x)-\frac{v^2}{2c^2}\,x^2[K_1^2(x)-K_0^2(x)]\right\}
+\tag{15.54}
+\end{equation}
+where
+\begin{equation}
+x=\frac{\omega b_{\text{min}}}{\gamma v}
+\tag{15.55}
+\end{equation}
+% Source PDF 753
+\origpage{728}%
+For low frequencies ($\omega\ll\gamma v/b_{\text{min}}$) the energy per unit frequency interval reduces to
+\begin{equation}
+\frac{dI}{d\omega}\,(\omega)\simeq\frac{2}{\pi}\,\frac{q^2}{c}\left(\frac{c}{v}\right)^2\left[\ln\left(\frac{1.123\gamma v}{\omega b_{\text{min}}}\right)-\frac{v^2}{2c^2}\right]
+\tag{15.56}
+\end{equation}
+whereas for high frequencies ($\omega\gg\gamma v/b_{\text{min}}$) the spectrum falls off exponentially as
+\begin{equation}
+\frac{dI}{d\omega}\,(\omega)\simeq\frac{q^2}{c}\left(\frac{c}{v}\right)^2\left(1-\frac{v^2}{2c^2}\right)\exp\left(-\frac{2\omega b_{\text{min}}}{\gamma v}\right)
+\tag{15.57}
+\end{equation}
+Figure 15.8 shows an accurate plot of $I(\omega)$ (15.54) for $v\simeq c$, as well as the low-frequency approximation (15.56). We see that the energy spectrum consists predominantly of low-frequency quanta with a tail extending up to frequencies of the order of $2\gamma v/b_{\text{min}}$.
+
+\begin{figure}[!htb]
+  \centering\input{figures/fig15-08}
+  \figcaption{15.8}{Frequency spectrum of virtual quanta for a relativistic particle, with the energy per unit frequency $dI(\omega)/d\omega$ in units of $q^2/\pi c$ and the frequency in units of $\gamma v/b_{\text{min}}$. The number of virtual quanta per unit energy interval is obtained by dividing by $\hbar^2\omega$.}
+\end{figure}
+
+The number spectrum of virtual quanta $N(\hbar\omega)$ is obtained by using the relation
+\[
+\frac{dI}{d\omega}\,(\omega)\,d\omega=\hbar\omega N(\hbar\omega)\,d(\hbar\omega)
+\]
+Thus the number of virtual quanta per unit energy interval in the low-frequency limit is
+\begin{equation}
+N(\hbar\omega)\simeq\frac{2}{\pi}\left(\frac{q^2}{\hbar c}\right)\left(\frac{c}{v}\right)^2\frac{1}{\hbar\omega}\left[\ln\left(\frac{1.123\gamma v}{\omega b_{\text{min}}}\right)-\frac{v^2}{2c^2}\right]
+\tag{15.58}
+\end{equation}
+
+% Source PDF 754
+\origpage{729}%
+The choice of minimum impact parameter $b_{\text{min}}$ must be considered. In bremsstrahlung, $b_{\text{min}}=\hbar/2Mv$, where $M$ is the mass of the lighter particle, as already discussed. For collisional ionization of atoms, $b_{\text{min}}\simeq a$, the atomic radius, with closer impacts treated as collisions between the incident particle and free electrons. In electron disintegration of nuclei or electron production of mesons from nuclei, the wave nature of the particle whose fields provide the virtual quanta sets the effective minimum impact parameter. In these circumstances, $b_{\text{min}}=\hbar/\gamma Mv$ or $b_{\text{min}}=R$, the nuclear radius, whichever is larger. The values are summarized in Table 15.1.
+
+The quantum-mechanical version\fn{R. H. Dalitz and D. R. Yennie, \emph{Phys.\ Rev.} \textbf{105}, 1598 (1957).} of the Weizs\"acker--Williams method of virtual quanta for ultrarelativistic spin $\frac{1}{2}$ electrons ($\beta\to1$) replaces the square-bracketed quantity in (15.58)---``the logarithm''---by
+\begin{equation}
+L=\left(\frac{E^2+E'^2}{2E^2}\right)\ln\left(\frac{2EE'}{mc^2\hbar\omega}\right)-\frac{(E+E')^2}{4E^2}\ln\left(\frac{E+E'}{\hbar\omega}\right)-\frac{E'}{2E}
+\tag{15.59}
+\end{equation}
+where $E$ and $E'=E-\hbar\omega$ are the initial and final energies of the electron. In the limit $\hbar\omega\ll E$, ``the logarithm'' reduces to
+\[
+L\approx(1-\hbar\omega/E)\ln\,(E/mc^2)-\frac{1}{2}+O\left[\frac{(\hbar\omega)^2}{E^2},\frac{(\hbar\omega)^2}{E^2}\ln\left(\frac{E^2}{mc^2\hbar\omega}\right)\right]
+\]
+which is consistent with (15.58) with $b_{\text{min}}\approx c/\omega=\lambdabar$, the wavelength (divided by $2\pi$) of the virtual photon. The quantum-mechanical version finds extensive application in the so-called two-photon processes in electron-positron collisions.\fn{H. Terazawa, \emph{Rev.\ Mod.\ Phys.} \textbf{45}, 615 (1973).}
+
+\section{Bremsstrahlung as the Scattering of Virtual Quanta}
+
+The emission of bremsstrahlung in a collision between an incident relativistic particle of charge $ze$ and mass $M$ and an atomic nucleus of charge $Ze$ can be viewed as the scattering of the virtual quanta in the nuclear Coulomb field by the incident particle in the coordinate system $K'$, where the incident particle is at rest. The spectrum of virtual quanta $dI'(\omega')/d\omega'$ is given by (15.54) with $q=Ze$. The minimum impact parameter is $\hbar/2Mv$, so that the frequency spectrum extends up to $\omega'\sim\gamma Mc^2/\hbar$.
+
+The virtual quanta are scattered by the incident particle (the struck system in $K'$) according to the Thomson cross section (14.125) at low frequencies. Thus, in the frame $K'$ and for frequencies small compared to $Mc^2/\hbar$, the differential radiation cross section is approximately
+\[
+\frac{d\chi'}{d\omega'\,d\Omega'}\simeq\left(\frac{z^2e^2}{Mc^2}\right)^2\cdot\tfrac{1}{2}(1+\cos^2\theta')\cdot\frac{dI'}{d\omega'}
+\]
+Since the spectrum of virtual quanta extends up to $\gamma Mc^2/\hbar$, the approximation (15.56) can be used for $dI'(\omega')/d\omega'$ in the region $\omega'\ll Mc^2/\hbar$. Thus the radiation cross section in $K'$ becomes
+\begin{equation}
+\frac{d\chi'}{d\omega'\,d\Omega'}\simeq\frac{1}{\pi}\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2(1+\cos^2\theta')\cdot\ln\left(\frac{\lambda\gamma Mc^2}{\hbar\omega'}\right)
+\tag{15.60}
+\end{equation}
+% Source PDF 755
+\origpage{730}%
+The cross section in the laboratory can be obtained in the same fashion as in Section 15.2.D. Using (15.38) and the Doppler formulas (15.40) we find
+\begin{equation}
+\frac{d\chi}{d\omega\,d\Omega}\simeq\frac{16}{3}\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{Mc^2}\right)^2\ln\left(\frac{2\lambda\gamma^2Mc^2}{\hbar\omega(1+\gamma^2\theta^2)}\right)\cdot\left[\frac{3\gamma^2(1+\gamma^4\theta^4)}{2\pi(1+\gamma^2\theta^2)^4}\right]
+\tag{15.61}
+\end{equation}
+This is essentially the same cross section as (15.36). Upon integration over angles of emission, it yields an expression equal to the soft-photon limit of (15.34).
+
+Equations (15.60) and (15.61) are based on the Thomson scattering cross section and so are restricted to $\omega'<Mc^2/\hbar$ in the rest frame $K'$. Of course, as observed in Section 15.2.D, such soft photons transform into energetic photons in the laboratory. But the spectrum of virtual quanta contains frequencies up to $\omega'\simeq\gamma Mc^2/\hbar$. For such frequencies the scattering of radiation is not given by the Thomson cross section, but rather by (14.127) for spinless struck particles or the Klein--Nishina formula for particles of spin $\tfrac{1}{2}$. The angular distribution of scattering of such photons is altered from the dipole form of (15.60), as is shown in Fig.~14.18. More important, the total cross section for scattering decreases rapidly for frequencies larger than $Mc^2/\hbar$, as can be seen from (14.128). This shows that in the frame $K'$ the bremsstrahlung quanta are confined to a frequency range $0<\omega'\lesssim Mc^2/\hbar$, even though the spectrum of virtual quanta in the nuclear Coulomb field extends to much higher frequencies. The restricted spectrum in $K'$ is required physically by conservation of energy, since in the laboratory system where $\omega\simeq\gamma\omega'$ the frequency spectrum is limited to $0<\omega<(\gamma Mc^2/\hbar)$. A detailed treatment using the angular distribution of scattering from the Klein--Nishina formula yields a bremsstrahlung cross section in complete agreement with the Bethe--Heitler formulas (Weizs\"acker, 1934).
+
+The effects of screening on the bremsstrahlung spectrum can be discussed in terms of the Weizs\"acker--Williams method. For a screened Coulomb potential the spectrum of virtual quanta is modified from (15.56). The argument of the logarithm is changed to a constant, as discussed in Section 15.3.
+
+Further applications of the method of virtual quanta to such problems as collisional ionization of atoms and electron disintegration of nuclei are deferred to the problems at the end of the chapter.
+
+\section{Radiation Emitted During Beta Decay}
+
+In the process of beta decay an unstable nucleus with atomic number $Z$ transforms spontaneously into another nucleus of atomic number $(Z\pm1)$ while emitting an electron ($\mp\mathrm{e}$) and a neutrino. The process is written symbolically as
+\begin{equation}
+Z\to(Z\pm1)+\mathrm{e}^{\mp}+\nu
+\tag{15.62}
+\end{equation}
+The energy released in the decay is shared almost entirely by the electron and the neutrino, with the recoiling nucleus getting a completely negligible share because of its very large mass. Even without knowledge of why or how beta decay takes place, we can anticipate that the sudden creation of a rapidly moving charged particle will be accompanied by the emission of radiation. As mentioned in the introduction, either we can think of the electron initially at rest and being accelerated violently during a short time interval to its final velocity, or we can imagine that its charge is suddenly turned on in the same short time interval. The
+% Source PDF 756
+\origpage{731}%
+heavy nucleus receives a negligible acceleration and so does not contribute to the radiation.
+
+For purposes of calculation we can assume that at $t=0$ an electron is created at the origin with a constant velocity $\vect{v}=c\bvec{\beta}$. Then from (15.1) or (15.2) the intensity distribution of radiation is given by
+\begin{equation}
+\frac{dI}{d\omega\,d\Omega}=\frac{e^2}{4\pi^2c}\left|\frac{\bvec{\epsilon}^*\cdot\bvec{\beta}}{1-\vect{n}\cdot\bvec{\beta}}\right|^2
+\tag{15.63}
+\end{equation}
+This is the low-frequency limit of the energy spectrum. The intensity will decrease from this value at frequencies that violate the condition (15.15). Although it is difficult to be precise about the value of $\avg{\bvec{\beta}}$ that appears there, if the formation process is imagined to involve a velocity-versus-time curve, such as is sketched in Fig.~15.9, the value of $\avg{\beta}$ should not be greater than $\tfrac{1}{2}$. In that case, the criterion (15.15) is equivalent to $\omega\tau<1$. The formation time $\tau$ can be estimated from the uncertainty principle to be
+\begin{equation}
+\tau\sim\frac{\hbar}{\Delta E}\sim\frac{\hbar}{E}
+\tag{15.64}
+\end{equation}
+since in the act of beta decay an electron of total energy $E$ is suddenly created. This estimate of $\tau$ implies the frequencies for appreciable radiation are limited to $\omega<E/\hbar$. This is just the limit imposed by conservation of energy. The radiation is seen from (15.63) to be linearly polarized in the plane containing the velocity vector of the electron and the direction of observation. The differential distribution in spherical coordinates is
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2}{4\pi^2c}\,\beta^2\,\frac{\sin^2\theta}{(1-\beta\cos\theta)^2}
+\tag{15.65}
+\end{equation}
+while the total intensity per unit frequency interval is
+\begin{equation}
+\frac{dI}{d\omega}(\omega)=\frac{e^2}{\pi c}\left[\frac{1}{\beta}\ln\left(\frac{1+\beta}{1-\beta}\right)-2\right]
+\tag{15.66}
+\end{equation}
+For $\beta\ll1$, (15.66) reduces to $dI/d\omega\simeq2e^2\beta^2/3\pi c$, showing that for low-energy beta particles the radiated intensity is negligible.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-09}
+  \figcaption{15.9}{}
+\end{figure}
+
+The intensity distribution (15.66) is a typical bremsstrahlung spectrum with number of photons per unit energy range given by
+\begin{equation}
+N(\hbar\omega)=\frac{e^2}{\pi\hbar c}\left(\frac{1}{\hbar\omega}\right)\left[\frac{1}{\beta}\ln\left(\frac{1+\beta}{1-\beta}\right)-2\right]
+\tag{15.67}
+\end{equation}
+% Source PDF 757
+\origpage{732}%
+It sometimes bears the name \emph{inner bremsstrahlung} to distinguish it from bremsstrahlung emitted by the same beta particle in passing through matter.
+
+The total energy radiated is approximately
+\begin{equation}
+E_{\text{rad}}=\int_0^{\omega_{\text{max}}}\frac{dI}{d\omega}(\omega)\,d\omega\simeq\frac{e^2}{\pi\hbar c}\left[\frac{1}{\beta}\ln\left(\frac{1+\beta}{1-\beta}\right)-2\right]E
+\tag{15.68}
+\end{equation}
+For very fast beta particles, the ratio of energy going into radiation to the particle energy is
+\begin{equation}
+\frac{E_{\text{rad}}}{E}\simeq\frac{2}{\pi}\frac{e^2}{\hbar c}\left[\ln\left(\frac{2E}{mc^2}\right)-1\right]
+\tag{15.69}
+\end{equation}
+This shows that the radiated energy is a very small fraction of the total energy released in beta decay, even for the most energetic beta processes ($E_{\text{max}}\sim30mc^2$). Nevertheless, the radiation can be observed and provides useful information for nuclear physicists.
+
+In the actual beta process the energy release is shared by the electron and the neutrino so that the electron has a whole spectrum of energies up to some maximum. Then the radiation spectrum (15.66) must be averaged over the energy distribution of the beta particles. Furthermore, a quantum-mechanical treatment leads to modifications near the upper end of the photon spectrum. These are important details for quantitative comparison with experiment. But the origins of the radiation and its semiquantitative description are given adequately by our classical calculation.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Radiation Emitted During Orbital-Electron Capture}}
+\section{Radiation Emitted During Orbital-Electron Capture: Disappearance of Charge and Magnetic Moment}
+\let\sectionmark\fullsectionmark
+
+In beta emission the sudden creation of a fast electron gives rise to radiation. In orbital-electron capture the sudden disappearance of an electron does likewise. Orbital-electron capture is the process whereby an orbital electron around an unstable nucleus of atomic number $Z$ is captured by the nucleus, which is transformed into another nucleus with atomic number $(Z-1)$, with the simultaneous emission of a neutrino that carries off the excess energy. The process can be written symbolically as
+\begin{equation}
+Z+e^-\to(Z-1)+\nu
+\tag{15.70}
+\end{equation}
+Since a virtually undetectable neutrino carries away the decay energy if there is no radiation, the spectrum of photons accompanying orbital-electron capture is of great importance in yielding information about the energy release.
+
+As a simplified model we consider an electron moving in a circular atomic orbit of radius $a$ with a constant angular velocity $\omega_0$. The orbit lies in the $x$-$y$ plane, as shown in Fig.~15.10, with the nucleus at the center. The observation direction $\vect{n}$ is defined by the polar angle $\theta$ and lies in the $x$-$z$ plane. The velocity of the electron is
+\begin{equation}
+\vect{v}(t)=-\bvec{\epsilon}_1\omega_0a\sin(\omega_0t+\alpha)+\bvec{\epsilon}_2\omega_0a\cos(\omega_0t+\alpha)
+\tag{15.71}
+\end{equation}
+% Source PDF 758
+\origpage{733}%
+where $\alpha$ is an arbitrary phase angle. If the electron vanishes at $t=0$, the frequency spectrum of emitted radiation (14.67) is approximately\fn{To conform to the admonition following (14.67), we should multiply the velocity (15.71) by a factor such as $(1-e^{t/\tau})\theta(-t)$ in order to bring the velocity to zero continuously in a short time $\tau$ near $t=0$. The reader may verify that in the limit $\omega_0\tau\ll1$ and $\omega\tau\ll1$ the results given below emerge.}
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2\omega^2}{4\pi^2c^3}\left|\int_{-\infty}^0\vect{n}\times[\vect{n}\times\vect{v}(t)]e^{i\omega t}\,dt\right|^2
+\tag{15.72}
+\end{equation}
+where we have assumed that $(\omega a/c)\ll1$ (dipole approximation) and put the retardation factor equal to unity. The integral in (15.72) can be written
+\begin{equation}
+\int_{-\infty}^0dt=-\omega_0a(\bvec{\epsilon}_\perp I_1+\bvec{\epsilon}_\parallel\cos\theta I_2)
+\tag{15.73}
+\end{equation}
+where
+\begin{equation}
+\left.\begin{aligned}
+I_1&=\int_{-\infty}^0\cos(\omega_0t+\alpha)e^{i\omega t}\,dt\\
+I_2&=\int_{-\infty}^0\sin(\omega_0t+\alpha)e^{i\omega t}\,dt
+\end{aligned}\right\}
+\tag{15.74}
+\end{equation}
+and $\bvec{\epsilon}_\perp$, $\bvec{\epsilon}_\parallel$ are unit polarization vectors perpendicular and parallel to the plane containing $\vect{n}$ and the $z$ axis. The integrals are elementary and lead to an intensity distribution,
+\begin{equation}
+\begin{aligned}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2\omega^2}{4\pi^2c^3}\frac{\omega_0^2a^2}{(\omega^2-\omega_0^2)^2}\,[&(\omega^2\cos^2\alpha+\omega_0^2\sin^2\alpha)\\
+&+\cos^2\theta(\omega^2\sin^2\alpha+\omega_0^2\cos^2\alpha)]
+\end{aligned}
+\tag{15.75}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-10}
+  \figcaption{15.10}{}
+\end{figure}
+
+\noindent
+Since the electron can be captured from any position around the orbit, we average over the phase angle $\alpha$. Then the intensity distribution is
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2}{4\pi^2c}\left(\frac{\omega_0a}{c}\right)^2\frac{\omega^2(\omega^2+\omega_0^2)}{(\omega^2-\omega_0^2)^2}\cdot\frac{1}{2}\,(1+\cos^2\theta)
+\tag{15.76}
+\end{equation}
+
+The total energy radiated per unit frequency interval is
+\begin{equation}
+\frac{dI(\omega)}{d\omega}=\frac{2}{3\pi}\frac{e^2}{c}\left(\frac{\omega_0a}{c}\right)^2\left[\frac{\omega^2(\omega_0^2+\omega^2)}{(\omega^2-\omega_0^2)^2}\right]
+\tag{15.77}
+\end{equation}
+% Source PDF 759
+\origpage{734}%
+while the number of photons per unit energy interval is
+\begin{equation}
+N(\hbar\omega)=\frac{2}{3\pi}\left(\frac{e^2}{\hbar c}\right)\left(\frac{\omega_0a}{c}\right)^2\left[\frac{\omega^2(\omega_0^2+\omega^2)}{(\omega^2-\omega_0^2)^2}\right]\frac{1}{\hbar\omega}
+\tag{15.78}
+\end{equation}
+For $\omega\gg\omega_0$ the square-bracketed quantity approaches unity. Then the spectrum is a typical bremsstrahlung spectrum. But for $\omega\simeq\omega_0$ the intensity is very large (infinite in our approximation). The behavior of the photon spectrum is shown in Fig.~15.11. The singularity at $\omega=\omega_0$ may seem alarming, but it is really quite natural and expected. If the electron were to keep orbiting forever, the radiation spectrum would be a sharp line at $\omega=\omega_0$. The sudden termination of the periodic motion produces a broadening of the spectrum in the neighborhood of the characteristic frequency.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-11}
+  \figcaption{15.11}{Spectrum of photons emitted in orbital-electron capture because of disappearance of the charge of the electron.}
+\end{figure}
+
+Quantum mechanically, the radiation arises when an $l=1$ electron (mainly from the $2p$ orbit) makes a virtual radiative transition to an $l=0$ state, from which it can be absorbed by the nucleus. Thus the frequency $\omega_0$ must be identified with the frequency of the characteristic $2p\to1s$ x-ray, $\hbar\omega_0\simeq(3Z^2e^2/8a_0)$. Similarly the orbit radius is actually a transitional dipole moment. With the estimate $a\simeq a_0/Z$, where $a_0$ is the Bohr radius, the photon spectrum (15.78) is
+\begin{equation}
+N(\hbar\omega)\simeq\frac{3}{32\pi}Z^2\left(\frac{e^2}{\hbar c}\right)^3\frac{1}{\hbar\omega}\left[\frac{\omega^2(\omega^2+\omega_0^2)}{(\omega^2-\omega_0^2)^2}\right]
+\tag{15.79}
+\end{equation}
+The essential characteristics of this spectrum are its strong peaking at the x-ray energy and its dependence on atomic number as $Z^2$.
+
+So far we have considered the radiation that accompanies the disappearance of the charge of an orbital electron in the electron-capture process. An electron possesses a magnetic moment as well as a charge. The disappearance of the magnetic moment also gives rise to radiation, but with a spectrum of quite different character. The intensity distribution in angle and frequency for a point magnetic moment in nonrelativistic motion is given in Problem 14.19a. The electronic magnetic moment can be treated as a constant vector in space until its
+% Source PDF 760
+\origpage{735}%
+disappearance at $t=0$. Then, in the dipole approximation, the appropriate intensity distribution is
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{\omega^4}{4\pi^2c^3}\left|\int_{-\infty}^0\vect{n}\times\bvec{\mu}\,e^{i\omega t}\,dt\right|^2
+\tag{15.80}
+\end{equation}
+which gives
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{\omega^2}{4\pi^2c^3}\,\mu^2\sin^2\Theta
+\tag{15.81}
+\end{equation}
+where $\Theta$ is the angle between $\bvec{\mu}$ and the observation direction $\vect{n}$.
+
+In a semiclassical sense the electronic magnetic moment can be thought of as having a magnitude $\mu=\sqrt{3}(e\hbar/2mc)$, but being observed only through its projection $\mu_z=\pm(e\hbar/2mc)$ on an arbitrary axis. The moment can be thought of as precessing around the axis at an angle $\alpha=\tan^{-1}\sqrt{2}$, so that on the average only the component of the moment along the axis survives. It is easy to show that on averaging over this precession $\sin^2\Theta$ in (15.81) becomes equal to its average value of $\tfrac{2}{3}$, independent of observation direction. Thus the angular and frequency spectrum becomes
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2}{8\pi^2c}\left(\frac{\hbar\omega}{mc^2}\right)^2
+\tag{15.82}
+\end{equation}
+The total energy radiated per unit frequency interval is
+\begin{equation}
+\frac{dI}{d\omega}=\frac{e^2}{2\pi c}\left(\frac{\hbar\omega}{mc^2}\right)^2
+\tag{15.83}
+\end{equation}
+while the corresponding number of photons per unit energy interval is
+\begin{equation}
+N(\hbar\omega)=\frac{e^2}{2\pi\hbar c}\frac{\hbar\omega}{(mc^2)^2}
+\tag{15.84}
+\end{equation}
+
+These spectra are very different in their frequency dependence from a bremsstrahlung spectrum. They increase with increasing frequency, apparently without limit. Of course, we have been forewarned that our classical results are valid only in the low-frequency limit. We can imagine that some sort of uncertainty-principle argument such as was used in Section 15.6 for radiative beta decay holds here and that conservation of energy, at least, is guaranteed. Actually, modifications arise because a neutrino is always emitted in the electron-capture process. The probability of emission of the neutrino can be shown to depend on the square of its energy $E_\nu$. When no photon is emitted, the neutrino has the full decay energy $E_\nu=E_0$. But when a photon of energy $\hbar\omega$ accompanies it, the neutrino's energy is reduced to $E_\nu'=E_0-\hbar\omega$. Then the probability of neutrino emission is reduced by a factor,
+\begin{equation}
+\left(\frac{E_\nu'}{E_\nu}\right)^2=\left(1-\frac{\hbar\omega}{E_0}\right)^2
+\tag{15.85}
+\end{equation}
+This means that our classical spectra (15.83) and (15.84) must be corrected by multiplication with (15.85) to take into account the kinematics of the neutrino emission. The modified classical photon spectrum is
+\begin{equation}
+N(\hbar\omega)=\frac{e^2}{2\pi\hbar c}\frac{\hbar\omega}{(mc^2)^2}\left(1-\frac{\hbar\omega}{E_0}\right)^2
+\tag{15.86}
+\end{equation}
+% Source PDF 761
+\origpage{736}%
+This is essentially the correct quantum-mechanical result. A comparison of the corrected distribution (15.86) and the classical one (15.84) is shown in Fig.~15.12. Evidently the neutrino-emission probability is crucial in obtaining the proper behavior of the photon energy spectrum. For the customary bremsstrahlung spectra such correction factors are less important because the bulk of the radiation is emitted in photons with energies much smaller than the maximum allowable value.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-12}
+  \figcaption{15.12}{Spectrum of photons emitted in orbital-electron capture because of disappearance of the magnetic moment of the electron.}
+\end{figure}
+
+The total radiation emitted in orbital-electron capture is the sum of the contributions from the disappearance of the electric charge and of the magnetic moment. From the different behaviors of (15.79) and (15.86) we see that the upper end of the spectrum will be dominated by the magnetic-moment contribution
+% Source PDF 762
+\origpage{737}%
+unless the energy release is very small, whereas the lower end of the spectrum will be dominated by the electric-charge term, especially for high $Z$. Figure 15.13 shows a typical combined spectrum for $Z\sim20$--30. Observations on a number of nuclei confirm the general features of the spectra and allow determination of the energy release $E_0$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig15-13}
+  \figcaption{15.13}{Typical photon spectrum for radiative orbital-electron capture with energy release $E_0$, showing the contributions from the disappearance of the electronic charge and magnetic moment.}
+\end{figure}
+
+\readings
+
+Classical bremsstrahlung is discussed briefly by
+\begin{reflist}
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Section 9.4
+\item Panofsky and Phillips, Section 19.6
+\end{reflist}
+\noindent
+A semiclassical discussion analogous to ours, but using impact parameters throughout and much briefer, appears in
+\begin{reflist}
+\item Rossi, Section 2.12
+\end{reflist}
+
+Bremsstrahlung can be described accurately only by a proper quantum-mechanical treatment. The standard reference is
+\begin{reflist}
+\item Heitler
+\end{reflist}
+
+The method of virtual quanta (Weizs\"acker--Williams method) has only one proper reference, the classic article by
+\begin{reflist}
+\item Williams
+\end{reflist}
+\noindent
+Short discussions appear in
+\begin{reflist}
+\item Heitler, Appendix 6
+\item Panofsky and Phillips, Section 18.5
+\end{reflist}
+\noindent
+The quantum-mechanical form of the method of virtual quanta is described in detail in Terazawa (\emph{op.\ cit.})
+
+\noindent
+The work of Fermi that predates by 10 years the Weizs\"acker--Williams treatment is
+\begin{reflist}
+\item E. Fermi, \emph{Z. Phys.}\ \textbf{29}, 315 (1924).
+\end{reflist}
+\noindent
+The limitations of Fermi's approach to energy loss were clarified through the use of quantum mechanics by
+\begin{reflist}
+\item E. J. Williams, \emph{Proc.\ R. Soc.\ London} \textbf{A139}, 163 (1933).
+\end{reflist}
+
+Among the quantum-mechanical treatments of radiative beta processes having comparisons with experiment in some cases, are those by
+\begin{reflist}
+\item C. S. W. Chang and D. L. Falkoff, \emph{Phys.\ Rev.}, \textbf{76}, 365 (1949).
+\item P. C. Martin and R. J. Glauber, \emph{Phys.\ Rev.}, \textbf{109}, 1307 (1958).
+\item Siegbahn, Chapter XX (III) by C. S. Wu.
+\end{reflist}
+
+An important topic not mentioned so far is the production of coherent bremsstrahlung beams from high-energy electrons on crystals. Under proper conditions roughly monochromatic, highly polarized photon beams can be produced. A review of the theory and experiment is given by
+\begin{reflist}
+\item G. Diambrini Palazzi, \emph{Rev.\ Mod.\ Phys.}\ \textbf{40}, 611 (1968).
+\end{reflist}
+
+\problems
+
+\begin{problemlist}
+\problem{15.1} In radiative collision problems it is useful to have the radiation amplitude expressed explicitly as an integral involving the accelerations of the particles, as in (14.65), for example. In the nonrelativistic limit, particles do not move rapidly or far during the period of acceleration; only the lowest order velocity and retardation effects need be kept in an approximate description.
+% Source PDF 763
+\origpage{738}%
+\begin{parts}
+\item Show that the integral (times $e$) in (14.65), which is, apart from an inessential phase, $cR$ times the Fourier transform of the Li\'enard--Wiechert electric field at distance $R$, can be expanded in inverse powers of $c$ (remembering that $\beta=v/c$ and $k=\omega/c$) as follows:
+\[
+\vect{J}=e\int dt\,e^{i\omega t}(\dot{\bvec{\beta}}_\perp+\beta_\parallel\dot{\bvec{\beta}}_\perp+\dot{\beta}_\parallel\bvec{\beta}_\perp-ikr_\parallel\dot{\bvec{\beta}}_\perp+\cdots)
+\]
+or
+\[
+\vect{J}=e\int dt\,e^{i\omega t}\left(\dot{\bvec{\beta}}_\perp+\frac{d}{dt}(\beta_\parallel\bvec{\beta}_\perp)-ikr_\parallel\dot{\bvec{\beta}}_\perp+\cdots\right)
+\]
+where $\beta_\parallel=\bvec{\beta}\cdot\vect{n}$, $r_\parallel=\vect{r}\cdot\vect{n}$, and $\bvec{\beta}_\perp=(\vect{n}\times\bvec{\beta})\times\vect{n}$. Neglected terms are of order $1/c^3$ and higher.
+\item Show that the first term in part a corresponds to the electric dipole approximation, while the next terms are the magnetic dipole and the electric quadrupole contributions. [Some integrations by parts are required, with a convergence factor $e^{-\epsilon|t|}$ to give meaning to the integrals, as discussed following (14.67).] For a group of charges, show that the generalization of part a can be written as
+\[
+\vect{J}=\frac{1}{c}\int dt\,e^{i\omega t}\left(\frac{d^2\vect{p}_\perp(t)}{dt^2}+\frac{d^2\vect{m}(t)}{dt^2}\times\vect{n}+\frac{1}{6c}\frac{d^3\vect{Q}_\perp}{dt^3}(\vect{n},t)+\cdots\right)
+\]
+and the radiated intensity per unit solid angle and per unit frequency as
+\[
+\frac{d^2I}{d\omega\,d\Omega}=\frac{1}{4\pi^2c^3}\left|\int dt\,e^{i\omega t}\left(\frac{d^2\vect{p}_\perp(t)}{dt^2}+\frac{d^2\vect{m}(t)}{dt^2}\times\vect{n}+\frac{1}{6c}\frac{d^3\vect{Q}_\perp}{dt^3}(\vect{n},t)+\cdots\right)\right|^2
+\]
+where
+\[
+\vect{p}=\sum_jq_j\vect{r}_j,\qquad\vect{m}=\sum_jq_j\frac{\vect{r}_j\times\bvec{\beta}_j}{2},\qquad Q_{\alpha\beta}=\sum_jq_j(3x_{j\alpha}x_{j\beta}-r_j^2\,\delta_{\alpha\beta})
+\]
+and the vector $\vect{Q}(\vect{n})$ has components, $Q_\alpha=\Sigma_\beta Q_{\alpha\beta}n_\beta$. Relate to the treatment of multipole radiation in Sections 9.2 and 9.3 and Problem 9.7.
+\end{parts}
+
+\problem{15.2} A nonrelativistic particle of charge $e$ and mass $m$ collides with a fixed, smooth, hard sphere of radius $R$. Assuming that the collision is elastic, show that in the dipole approximation (neglecting retardation effects) the classical differential cross section for the emission of photons per unit solid angle per unit energy interval is
+\[
+\frac{d^2\sigma}{d\Omega\,d(\hbar\omega)}=\frac{R^2}{12\pi}\frac{e^2}{\hbar c}\left(\frac{v}{c}\right)^2\frac{1}{\hbar\omega}(2+3\sin^2\theta)
+\]
+where $\theta$ is measured relative to the incident direction. Sketch the angular distribution. Integrate over angles to get the total bremsstrahlung cross section. Qualitatively, what factor (or factors) govern the upper limit to the frequency spectrum?
+
+\problem{15.3} Treat Problem 15.2 without the assumption of nonrelativistic motion, using (15.2) and assuming the elastic impact is of negligible duration. Show that the cross section for photon emission is now
+\[
+\frac{d^2\sigma}{d\Omega\,d(\hbar\omega)}=\frac{R^2}{4\pi}\frac{e^2}{\hbar c}\frac{\beta^2}{\hbar\omega}\left[\frac{\sin^2\theta}{(1-\beta\cos\theta)^2}+\frac{1}{\beta^3}\ln\left(\frac{1+\beta}{1-\beta}\right)-\frac{2}{\beta^2}\right]
+\]
+
+% Source PDF 764
+\origpage{739}%
+\problem{15.4} A group of charged particles with charges $e_j$ and coordinates $\vect{r}_j(t)$ undergo interactions and are accelerated only during a time $-\tau/2<t<\tau/2$, during which their velocities change from $c\bvec{\beta}_j$ to $c\bvec{\beta}_j'$.
+\begin{parts}
+\item Show that for $\omega\tau\ll1$ the intensity of radiation emitted with polarization $\bvec{\epsilon}$ per unit solid angle and unit frequency interval is
+\[
+\frac{d^2I}{d\omega\,d\Omega}=\frac{1}{4\pi^2c}\,|\bvec{\epsilon}^*\cdot\vect{E}|^2
+\]
+where
+\[
+\vect{E}=\sum_je_j\left(\frac{\bvec{\beta}_j'}{1-\vect{n}\cdot\bvec{\beta}_j'}-\frac{\bvec{\beta}_j}{1-\vect{n}\cdot\bvec{\beta}_j}\right)e^{-i\omega\vect{n}\cdot\vect{r}_j(0)/c}
+\]
+\item An $\omega^0$ meson of mass 784 MeV decays into $\pi^+\pi^-$ and $e^+e^-$ with branching ratios of $1.3\times10^{-2}$ and $8\times10^{-5}$, respectively. Show that for both decay modes the frequency spectrum of radiated energy at low frequencies is
+\[
+\frac{dI}{d\omega}=\frac{e^2}{\pi c}\left[\left(\frac{1+\beta^2}{\beta}\right)\ln\left(\frac{1+\beta}{1-\beta}\right)-2\right]\simeq\frac{4e^2}{\pi c}\left[\ln\left(\frac{M_\omega}{m}\right)-\frac{1}{2}\right]
+\]
+where $M_\omega$ is the mass of the $\omega^0$ meson and $m$ is the mass of one of the decay products. Evaluate approximately the \emph{total} energy radiated in each decay by integrating the spectrum up to the maximum frequency allowed kinematically. What fraction of the rest energy of the $\omega^0$ is it in each decay?
+\end{parts}
+
+\problem{15.5} A situation closely related to that of Problem 15.4b is the emission of radiation caused by the disappearance of charges and magnetic moments in the annihilation of electrons and positrons to form hadrons in high-energy storage ring experiments. If the differential cross section for the process $e^+e^-\to$ hadrons is $d\sigma_0$, \emph{without} the emission of photons, calculate the cross section for the same process accompanied by a \emph{soft} photon ($\hbar\omega\to0$) in the energy interval $d(\hbar\omega)$ around $\hbar\omega$. Compare your results with the quantum-mechanical expressions:
+\begin{align*}
+\frac{d^2\sigma}{d\Omega\,d(\hbar\omega)}&=\frac{\alpha}{\pi^2}\frac{d\sigma_0(s')}{\hbar\omega}\sqrt{\frac{s'^2-4m^2s'}{s^2-4m^2s}}\cdot\frac{\left[\beta^2\sin^2\theta+\dfrac{\hbar^2\omega^2}{s'+2m^2}(1-\beta^4\cos^4\theta)\right]}{(1-\beta^2\cos^2\theta)^2}\\[1ex]
+\frac{d\sigma}{d(\hbar\omega)}&=\frac{4\alpha}{\pi}\frac{d\sigma_0(s')}{\hbar\omega}\sqrt{\frac{s'^2-4m^2s'}{s^2-4m^2s}}\left\{\frac{1}{2}\left[\frac{1+\beta^2}{2\beta}\ln\left(\frac{1+\beta}{1-\beta}\right)-1\right]\right.\\
+&\hphantom{{}={}}\left.{}+\frac{\hbar^2\omega^2}{s'+2m^2}\left[\frac{1}{\beta}\ln\left(\frac{1+\beta}{1-\beta}\right)-1\right]\right\}
+\end{align*}
+where $s=(p_1+p_2)^2$, $s'=(p_1+p_2-k)^2$, $\beta={}$electron $v/c$ in c.m.\ frame. Neglect the emission of radiation by any of the hadrons, all assumed to be much heavier than the electrons.
+
+The factors proportional to $\omega^2$ in the numerators of these expressions can be attributed to the disappearance of the magnetic moments. If you have not included such contributions in your semiclassical calculation, you may consider doing so.
+
+\problem{15.6} For the soft-photon limit of radiation emitted when there is a small change $\bvec{\Delta\beta}$ of velocity, (15.9) applies, with convenient polarization vectors shown in Fig.~15.2.
+\begin{parts}
+\item Show that
+\begin{align*}
+\bvec{\epsilon}_\parallel\cdot[\bvec{\Delta\beta}+\vect{n}\times(\bvec{\beta}\times\bvec{\Delta\beta})]&=|\bvec{\Delta\beta}|(\beta-\cos\theta)\cos\phi\\
+\bvec{\epsilon}_\perp\cdot[\bvec{\Delta\beta}+\vect{n}\times(\bvec{\beta}\times\bvec{\Delta\beta})]&=|\bvec{\Delta\beta}|(1-\beta\cos\theta)\sin\phi
+\end{align*}
+leading to (15.10) after averaging over $\phi$.
+% Source PDF 765
+\origpage{740}%
+\item Show that in the limit $\gamma\gg1$ and $\theta\ll1$
+\[
+\lim_{\omega\to0}\frac{d^2I}{d\omega\,d\Omega}\approx\frac{z^2e^2\gamma^4\,|\bvec{\Delta\beta}|^2}{2\pi^2c}\cdot\left[\frac{(\gamma^2\theta^2-1)^2}{(1+\gamma^2\theta^2)^4}+\frac{1}{(1+\gamma^2\theta^2)^2}\right]
+\]
+where the first (second) term in square brackets corresponds to the parallel (perpendicular) polarization. This expression leads immediately to (15.11).
+\item Show that the result of part b gives the expression for $P(\theta)$ given following (15.10).
+\item Show that the angular integral of (15.11) or the answer in part b can be written
+\[
+\lim_{\omega\to0}\frac{dI}{d\omega}\approx\frac{z^2e^2\gamma^2\,|\bvec{\Delta\beta}|^2}{\pi c}\cdot\int_1^\infty\frac{dy}{y^4}(2-2y+y^2)=\frac{2}{3}\frac{z^2e^2\gamma^2\,|\bvec{\Delta\beta}|^2}{\pi c}
+\]
+\end{parts}
+
+\problem{15.7} Consider the radiation emitted in nuclear fission by the sudden creation of two fragments of charge and mass ($Z_1e$, $A_1m$) and ($Z_2e$, $A_2m$) recoiling in opposite directions with total c.m.s.\ kinetic energy $E$. Treat the nuclei as point charges and their motion after the very short initial period of acceleration is nonrelativistic, but keep terms up to second order in $1/c$, as in Problem 15.1. For simplicity, assume that the fragments move with constant speeds in opposite directions away from the origin for $t>0$. The relative speed is $c\beta$.
+\begin{parts}
+\item Using the appropriate generalization of Problem 15.1a, show that the intensity of radiation per unit solid angle and per unit photon energy in the c.m.\ system is
+\[
+\frac{d^2I}{d(\hbar\omega)\,d\Omega}=\frac{\alpha\beta^2\sin^2\theta}{4\pi^2}\,|p+q\beta\cos\theta|^2
+\]
+where $\theta$ is the angle between the line of recoil and the direction of observation, and
+\[
+\alpha=\frac{e^2}{\hbar c};\qquad p=\frac{Z_1A_2-Z_2A_1}{A_1+A_2};\qquad q=\frac{Z_1A_2^2+Z_2A_1^2}{(A_1+A_2)^2}
+\]
+Show that the radiated energy per unit photon energy is
+\[
+\frac{dI}{d(\hbar\omega)}=\frac{2\alpha\beta^2}{3\pi}\left(p^2+\frac{\beta^2q^2}{5}\right)
+\]
+where the first term is the electric dipole and the second the quadrupole radiation.
+\item As an example of the asymmetric fission of $^{235}$U by thermal neutrons, take $Z_1=36$, $A_1=95$ (krypton), $Z_2=56$, $A_2=138$ (barium) (three neutrons are emitted during fission), with $E=170$ MeV and $mc^2=931.5$ MeV. What are the values of $p^2$ and $q^2$? Determine the total amount of energy (in MeV) radiated by this ``inner bremsstrahlung'' process, with the substitution, $\beta^2\to\beta^2(1-\hbar\omega/E)$, as a crude way to incorporate conservation of energy. What are the relative amounts of energy radiated in the dipole and quadrupole modes? In actual fission, roughly 7 MeV of electromagnetic energy is radiated within $10^{-8}$ s. How does your estimate compare? If it is much smaller or larger, attempt to explain.
+\end{parts}
+
+\problem{15.8} Two identical point particles of charge $q$ and mass $m$ interact by means of a short-range repulsive interaction that is equivalent to a hard sphere of radius $R$ in their relative separation. Neglecting the electromagnetic \emph{interaction} between the two particles, determine the radiation cross section in the center-of-mass system for a
+% Source PDF 766
+\origpage{741}%
+collision between these identical particles to the lowest nonvanishing approximation. Show that the differential cross section for emission of photons per unit solid angle per unit energy interval is
+\[
+\frac{d^2\sigma}{d(\hbar\omega)\,d\Omega}=\left(\frac{q^2}{\hbar c}\right)\cdot\frac{\beta^2R^2}{48\pi}\cdot\frac{1}{\hbar\omega}\left[\beta^2\left(\frac{2}{5}+3\sin^2\theta\cos^2\theta\right)+\left(\frac{\omega R}{c}\right)^2\left(1-\frac{3}{8}\sin^4\theta\right)\right]
+\]
+where $\theta$ is measured relative to the incident direction and $c\beta$ is the relative speed. By integration over the angles of emission, show that the total cross section for radiation per unit photon energy $\hbar\omega$ is
+\[
+\frac{d\sigma}{d(\hbar\omega)}=\left(\frac{q^2}{\hbar c}\right)\cdot\frac{\beta^2R^2}{15}\cdot\frac{1}{\hbar\omega}\left[\beta^2+\left(\frac{\omega R}{c}\right)^2\right]
+\]
+Compare these results with that of Problem 15.2 as to frequency dependence, relative magnitude, etc.
+
+\problem{15.9} A particle of charge $ze$, mass $m$, and nonrelativistic velocity $v$ is deflected in a screened Coulomb field, $V(r)=Zze^2e^{-\alpha r}/r$, and consequently emits radiation. Discuss the radiation with the approximation that the particle moves in an almost straight-line trajectory past the force center.
+\begin{parts}
+\item Show that, if the impact parameter is $b$, the energy radiated per unit frequency interval is
+\[
+\frac{dI}{d\omega}(\omega,b)=\frac{8}{3\pi}\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{mc^2}\right)^2\left(\frac{c}{v}\right)^2\alpha^2K_1^2(\alpha b)
+\]
+for $\omega\ll v/b$, and negligible for $\omega\gg v/b$.
+\item Show that the radiation cross section is
+\[
+\frac{d\chi(\omega)}{d\omega}\simeq-\frac{16}{3}\frac{Z^2e^2}{c}\left(\frac{z^2e^2}{mc^2}\right)^2\left(\frac{c}{v}\right)^2\left\{\frac{x^2}{2}\left[K_0^2(x)-K_1^2(x)+\frac{2K_0(x)K_1(x)}{x}\right]\right\}_{x_1}^{x_2}
+\]
+where $x_1=\alpha b_{\text{min}}$, $x_2=\alpha b_{\text{max}}$.
+\item With $b_{\text{min}}=\hbar/mv$, $b_{\text{max}}=v/\omega$, and $\alpha^{-1}=1.4a_0Z^{-1/3}$, determine the radiation cross section in the two limits, $x_2\ll1$ and $x_2\gg1$. Compare your results with the ``screening'' and ``no screening'' limits of the text.
+\end{parts}
+
+\problem{15.10} A particle of charge $ze$, mass $m$, and velocity $v$ is deflected in a hyperbolic path by a fixed repulsive Coulomb potential, $V(r)=Zze^2/r$. Assume the nonrelativistic dipole approximation (but no further approximations).
+\begin{parts}
+\item Show that the energy radiated per unit frequency interval by the particle when initially incident at impact parameter $b$ is
+\[
+\frac{d}{d\omega}I(\omega,b)=\frac{8}{3\pi}\frac{(zea\omega)^2}{c^3}e^{-(\pi\omega/\omega_0)}\left\{\left[K_{i\omega/\omega_0}'\left(\frac{\omega\epsilon}{\omega_0}\right)\right]^2+\frac{\epsilon^2-1}{\epsilon^2}\left[K_{i\omega/\omega_0}\left(\frac{\omega\epsilon}{\omega_0}\right)\right]^2\right\}
+\]
+\item Show that the radiation cross section is
+\[
+\frac{d}{d\omega}\chi(\omega)=\frac{16}{3}\frac{(zeav)^2}{c^3}e^{-(\pi\omega/\omega_0)}\frac{\omega}{\omega_0}K_{i\omega/\omega_0}\left(\frac{\omega}{\omega_0}\right)\left[-K_{i\omega/\omega_0}'\left(\frac{\omega}{\omega_0}\right)\right]
+\]
+\item Prove that the radiation cross section reduces to that obtained in the text for classical bremsstrahlung for $\omega\ll\omega_0$. What is the limiting form for $\omega\gg\omega_0$?
+\item What modifications occur for an attractive Coulomb interaction?\par
+\hspace*{1.5em}The hyperbolic path may be described by
+\[
+x=a(\epsilon+\cosh\xi),\qquad y=-b\sinh\xi,\qquad\omega_0t=(\xi+\epsilon\sinh\xi)
+\]
+where $a=Zze^2/mv^2$, $\epsilon=\sqrt{1+(b/a)^2}$, $\omega_0=v/a$.
+\end{parts}
+
+% Source PDF 767
+\origpage{742}%
+\problem{15.11} Using the method of virtual quanta, discuss the relationship between the cross section for photodisintegration of a nucleus and electrodisintegration of a nucleus.
+\begin{parts}
+\item Show that, for electrons of energy $E=\gamma mc^2\gg mc^2$, the electron disintegration cross section is approximately:
+\[
+\sigma_{\text{el}}(E)\simeq\frac{2}{\pi}\frac{e^2}{\hbar c}\int_{\omega_T}^{E/\hbar}\sigma_{\text{photo}}(\omega)\ln\left(\frac{k\gamma^2mc^2}{\hbar\omega}\right)\frac{d\omega}{\omega}
+\]
+where $\hbar\omega_T$ is the threshold energy for the process and $k$ is a constant of order unity.
+\item Assuming that $\sigma_{\text{photo}}(\omega)$ has the resonance shape:
+\[
+\sigma_{\text{photo}}(\omega)\simeq\frac{A}{2\pi}\frac{e^2}{Mc}\frac{\Gamma}{(\omega-\omega_0)^2+(\Gamma/2)^2}
+\]
+where the width $\Gamma$ is small compared to $(\omega_0-\omega_T)$, sketch the behavior of $\sigma_{\text{el}}(E)$ as a function of $E$ and show that for $E\gg\hbar\omega_0$,
+\[
+\sigma_{\text{el}}(E)\simeq\frac{2}{\pi}\left(\frac{e^2}{\hbar c}\right)\frac{Ae^2}{Mc}\frac{1}{\omega_0}\ln\left(\frac{kE^2}{mc^2\hbar\omega_0}\right)
+\]
+\item In the limit of a very narrow resonance, the photonuclear cross section can be written as $\sigma_{\text{photo}}(\omega)=(Ae^2/Mc)\,\delta(\omega-\omega_0)$. Then the result of part b would represent the electrodisintegration cross section for $E>\hbar\omega_0$. The corresponding bremsstrahlung-induced cross section is given in the same approximation by (15.47), multiplied by $(Ae^2/Mc\hbar\omega_0)$, where $Z$ is the atomic number of the radiator. Comparisons of the electron- and bremsstrahlung-induced disintegration cross sections of a number of nuclei are given by E. Wolynec et al.\ \emph{Phys.\ Rev.\ C} \textbf{11}, 1083 (1975). Calculate the quantity called $F$ as a function of $E$ (with a giant dipole resonance energy $\hbar\omega_0\approx20$ MeV) and compare its magnitude and energy dependence (at the high energy end) with the data in Figures 1--5 of Wolynec et al. The comparison is only qualitative at $E\approx\hbar\omega_0$ because of the breadth of the dipole resonance. [$F$ is the ratio of the bremsstrahlung-induced cross section in units of $Z^2r_0^2$ to the electrodisintegration cross section.]
+\end{parts}
+
+\problem{15.12} A fast particle of charge $ze$, mass $M$, and velocity $v$, collides with a hydrogen-like atom with one electron of charge $-e$, mass $m$, bound to a nuclear center of charge $Ze$. The collisions can be divided into two kinds: close collisions where the particle passes through the atom ($b<d$), and distant collisions where the particle passes by outside the atom ($b>d$). The atomic ``radius'' $d$ can be taken as $a_0/Z$. For the close collisions the interaction of the incident particle and the electron can be treated as a two-body collision and the energy transfer calculated from the Rutherford cross section. For the distant collisions the excitation and ionization of the atom can be considered the result of the photoelectric effect by the virtual quanta of the incident particle's fields.
+
+For simplicity assume that for photon energies $Q$ greater than the ionization potential $I$ the photoelectric cross section is
+\[
+\sigma_\gamma(Q)=\frac{8\pi^2}{137}\left(\frac{a_0}{Z}\right)^2\left(\frac{I}{Q}\right)^3
+\]
+(This obeys the empirical $Z^4\lambda^3$ law for x-ray absorption and has a coefficient adjusted to satisfy the dipole sum rule, $\int\sigma_\gamma(Q)\,dQ=2\pi^2e^2\hbar/mc$.)
+% Source PDF 768
+\origpage{743}%
+\begin{parts}
+\item Calculate the differential cross sections $d\sigma/dQ$ for energy transfer $Q$ for close and distant collisions (write them as functions of $Q/I$ as far as possible and in units of $2\pi z^2e^4/mv^2I^2$). \emph{Plot} the two distributions for $Q/I>1$ for nonrelativistic motion of the incident particle and $\tfrac{1}{2}mv^2=10^3I$.
+\item Show that the number of distant collisions measured by the integrated cross section is much larger than the number of close collisions, but that the energy transfer per collision is much smaller. Show that the energy loss is divided approximately equally between the two kinds of collisions, and verify that your total energy loss is in essential agreement with Bethe's result (13.14).
+\end{parts}
+
+\problem{15.13} In the decay of a pi meson at rest a mu meson and a neutrino are created. The total kinetic energy available is $(m_\pi-m_\mu)c^2=34$ MeV. The mu meson has a kinetic energy of 4.1 MeV. Determine the number of quanta emitted per unit energy interval because of the sudden creation of the moving mu meson. Assuming that the photons are emitted perpendicular to the direction of motion of the mu meson (actually it is a $\sin^2\theta$ distribution), show that the maximum photon energy is 17 MeV. Find how many quanta are emitted with energies greater than one-tenth of the maximum, and compare your result with the observed ratio of radiative pi-mu decays. [$1.24\pm0.25\times10^{-4}$ for muons with kinetic energy less than 3.4 MeV. See also H. Primakoff, \emph{Phys.\ Rev.}, \textbf{84}, 1255 (1951).]
+
+\problem{15.14} In internal conversion, the nucleus makes a transition from one state to another and an orbital electron is ejected. The electron has a kinetic energy equal to the transition energy minus its binding energy. For a conversion line of 1 MeV determine the number of quanta emitted per unit energy because of the sudden ejection of the electron. What fraction of the electrons will have energies less than 99\% of the total energy? Will this low-energy tail on the conversion line be experimentally observable?
+
+\problem{15.15} One of the decay modes of a K$^+$ meson is the three-pion decay, $\mathrm{K}^+\to\pi^+\pi^+\pi^-$. The energy release is 75 MeV, small enough that the pions can be treated nonrelativistically in rough approximation.
+\begin{parts}
+\item Show that the differential spectrum of radiated intensity at low frequencies in the K meson rest frame is approximately
+\[
+\frac{d^2I}{d\omega\,d\Omega}\simeq\frac{2e^2}{\pi^2c}\cdot\frac{T_-}{m_\pi c^2}\cdot\sin^2\theta
+\]
+where $T_-$ is the kinetic energy of the negative pion and $\theta$ is the angle of emission of the photon relative to the momentum of the negative pion.
+\item Estimate the branching ratio for emission of a photon of energy greater than $\Delta$ relative to the nonradiative three-pion decay. What is its numerical value for $\Delta=1$ MeV? 10 MeV? Compare with experiment (${\sim}2\times10^{-3}$ for $\Delta=11$ MeV).
+\end{parts}
+
+\problem{15.16} One of the decay modes of the charged K meson ($M_{\text{K}}=493.7$ MeV) is $\mathrm{K}^+\to\pi^+\pi^0$ ($M_{\pi^+}=139.6$ MeV, $M_{\pi^0}=135.0$ MeV). Inner bremsstrahlung is emitted by the creation of the positive pion. A study of this radiative decay mode was made by Edwards et al.\ [\emph{Phys.\ Rev.}\ \textbf{D5}, 2720 (1972)].
+\begin{parts}
+\item Calculate the classical distribution in angle and frequency of soft photons and compare with the data of Fig.~6 of Edwards et al. Compute the classical distribution also for $\beta=0.71$, corresponding to a charged pion of kinetic energy 58 MeV, and compare.
+% Source PDF 769
+\origpage{744}%
+\item Estimate the number of radiative decays for charged pion kinetic energies on the interval, 55 MeV${}\le T_\pi\le90$ MeV, as a fraction of \emph{all} K$^+$ decays (the $\pi^+\pi^0$ decay mode is 21\% of all decays). You can treat the kinematics, including the photon, correctly, or you can approximate reality with an idealization that has the neutral pion always with the same momentum and the photon and the charged pion with parallel momenta (see part a for justification of this assumption). This idealization permits you to correlate directly the limits on the charged pion's kinetic energy with that of the photon. Compare your estimate with the experimental value for the branching ratio for $\pi^+\pi^0\gamma$ (with the limited range of $\pi^+$ energies) of $(2.75\pm0.15)\times10^{-4}$.
+\end{parts}
+\end{problemlist}

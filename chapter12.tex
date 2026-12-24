@@ -1,0 +1,1607 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 12: Dynamics of Relativistic Particles and Electromagnetic Fields (book pages 579--623, source PDF 604--648)
+% Source PDF 604
+\chapter{Dynamics of Relativistic Particles and Electromagnetic Fields}
+\origpage{579}%
+The kinematics of the special theory of relativity was developed in Chapter 11. We now turn to the question of dynamics. In the first part of the chapter we discuss the dynamics of charged particle motion in external electromagnetic fields. The Lagrangian approach to the equations of motion is presented mainly to introduce the concept of a Lorentz invariant action from which covariant dynamical equations can be derived. The transition to a Hamiltonian, with the definition of the canonical momentum, is then discussed. Several sections are devoted to the motion of a charged particle in electric and magnetic fields. Our treatment of motion in a uniform static magnetic field is followed by consideration of motion in a combination of electric and magnetic fields. Then the secular changes (drifts) of a particle's orbit caused by nonuniform magnetic fields and the adiabatic invariance of the linked flux are discussed. The problem of a relativistic Lagrangian for a system of interacting charged particles is addressed, and it is shown that to order $v^2/c^2$ it is possible to eliminate retardation effects and write a Lagrangian (the Darwin Lagrangian) in terms of the instantaneous positions and velocities of the particles.
+
+In the last five sections of the chapter the emphasis is on fields. First, the Maxwell equations are derived from a suitable Lagrangian. Then, a modified Lagrangian describing a ``photon'' with mass is presented and its consequences in resonant circuits, transmission lines, and cavities described, as well as its manifestation in superconductors. A covariant generalization of the Hamiltonian for fields is next discussed, along with the conservation laws of energy, momentum, and angular momentum for fields, both source free and in interaction with charged particles. The chapter ends with a derivation of the invariant Green functions that form the basis of the solution of the wave equation with a given 4-vector current density as source.
+
+% the running head is shortened as in the book
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Lagrangian and Hamiltonian for a Relativistic Charged Particle}}
+\section{Lagrangian and Hamiltonian for a Relativistic Charged Particle in External Electromagnetic Fields}
+\let\sectionmark\fullsectionmark
+
+The equations of motion
+\begin{align}
+\od{\vect{p}}{t}&=e\left[\vect{E}+\frac{\vect{u}}{c}\times\vect{B}\right]\tag{12.1}\\
+\od{E}{t}&=e\vect{u}\cdot\vect{E}\tag{12.2}
+\end{align}
+% Source PDF 605
+\origpage{580}%
+for a particle of charge $e$ in \emph{external} fields $\vect{E}$ and $\vect{B}$ can be written in the covariant form (11.144):
+\begin{equation}
+\od{U^\alpha}{\tau}=\frac{e}{mc}\,F^{\alpha\beta}U_\beta
+\tag{12.3}
+\end{equation}
+where $m$ is the mass, $\tau$ is the proper time, and $U^\alpha=(\gamma c,\gamma\vect{u})=p^\alpha/m$ is the 4-velocity of the particle.
+
+Although the equations of motion (12.1) and (12.2) are sufficient to describe the general motion of a charged particle in external electromagnetic fields (neglecting the emission of radiation), it is useful to consider the formulation of the dynamics from the viewpoint of Lagrangian and Hamiltonian mechanics. The Lagrangian treatment of mechanics is based on the principle at least action or Hamilton's principle. In nonrelativistic mechanics the system is described by generalized coordinates $q_i(t)$ and velocities $\dot{q}_i(t)$. The Lagrangian $L$ is a functional of $q_i$ and $\dot{q}_i$ and perhaps the time explicitly and the action $A$ is defined as the time integral of $L$ along a possible path of the system. The \emph{principle of least action} states that the motion of a mechanical system is such that in going from a configuration $a$ at time $t_1$ to a configuration $b$ at time $t_2$, the action
+\begin{equation}
+A=\int_{t_1}^{t_2}L[q_i(t),\dot{q}_i(t),t]\,dt
+\tag{12.4}
+\end{equation}
+is an extremum. By considering small variations of the coordinates and velocities away from the actual path and requiring $\delta A=0$, one obtains (see \emph{Goldstein}, Chapter 2) the Euler--Lagrange equations of motion,
+\begin{equation}
+\od{}{t}\left(\pd{L}{\dot{q}_i}\right)-\pd{L}{q_i}=0
+\tag{12.5}
+\end{equation}
+
+We wish to extend the formalism to relativistic particle motion in a manner consistent with the special theory of relativity and leading for charged particles in external fields to (12.1) and (12.2) or (12.3). There are several levels of sophistication possible. The least sophisticated and most familiar treatment continues with ordinary coordinates, velocities, and time and generalizes from the nonrelativistic domain in a straightforward way. More sophisticated is a manifestly covariant discussion. We first present the elementary approach and then indicate the manifestly covariant treatment.
+
+\subsection*{A. Elementary Approach to a Relativistic Lagrangian}
+
+To obtain a relativistic Lagrangian for a particle in external fields we first consider the question of the Lorentz transformation properties of the Lagrangian. From the first postulate of special relativity the action integral must be a Lorentz scalar because the equations of motion are determined by the extremum condition, $\delta A=0$. If we introduce the particle's proper time $\tau$ into (12.4) through $dt=\gamma\,d\tau$, the action integral becomes
+\begin{equation}
+A=\int_{\tau_1}^{\tau_2}\gamma L\,d\tau
+\tag{12.6}
+\end{equation}
+Since proper time is invariant the condition that $A$ also be invariant requires that $\gamma L$ \emph{be Lorentz invariant.}
+
+The Lagrangian for a free particle can be a function of the velocity of the particle and its mass, but cannot depend on its position. The only Lorentz invariant
+% Source PDF 606
+\origpage{581}%
+function of the velocity available is $U_\alpha U^\alpha=c^2$. Thus we conclude that the Lagrangian for a free particle is proportional to $\gamma^{-1}=\sqrt{1-\beta^2}$. It is easily seen that
+\begin{equation}
+L_{\text{free}}=-mc^2\sqrt{1-\frac{u^2}{c^2}}
+\tag{12.7}
+\end{equation}
+is the proper multiple of $\gamma^{-1}$ to yield, through (12.5), the free-particle equation of motion,
+\begin{equation}
+\od{}{t}\,(\gamma m\vect{u})=0
+\tag{12.8}
+\end{equation}
+
+The action (12.6) is proportional to the integral of the proper time over the path from the initial proper time $\tau_1$ to the final proper time $\tau_2$. This integral is Lorentz invariant, but it depends on the path taken. For purposes of calculation, consider a reference frame in which the particle is initially at rest. From definition (11.26) of proper time it is clear that, if the particle stays at rest in that frame, the integral over proper time will be larger than if it moves with a nonzero velocity along its path. Consequently we see that a straight world line joining the initial and final points of the path gives the maximum integral over proper time or, with the negative sign in (12.7), a minimum for the action integral. This motion at constant velocity is, of course, the solution of the free-particle equation of motion.
+
+The general requirement that $\gamma L$ be Lorentz invariant allows us to determine the Lagrangian for a relativistic charged particle in external electromagnetic fields, provided we know something about the Lagrangian (or equations of motion) for nonrelativistic motion in static fields. A slowly moving charged particle is influenced predominantly by the electric field that is derivable from the scalar potential $\Phi$. The potential energy of interaction is $V=e\Phi$. Since the nonrelativistic Lagrangian is $(T-V)$, the interaction part $L_{\text{int}}$ of the relativistic Lagrangian must reduce in the nonrelativistic limit to
+\begin{equation}
+L_{\text{int}}\to L_{\text{int}}^{NR}=-e\Phi
+\tag{12.9}
+\end{equation}
+Our problem thus becomes that of finding a Lorentz invariant expression for $\gamma L_{\text{int}}$ that reduces to (12.9) for nonrelativistic velocities. Since $\Phi$ is the time component of the 4-vector potential $A^\alpha$, we anticipate that $\gamma L_{\text{int}}$ will involve the scalar product of $A^\alpha$ with some 4-vector. The only other 4-vectors available are the momentum and position vectors of the particle. Since gamma times the Lagrangian must be translationally invariant as well as Lorentz invariant, it cannot involve the coordinates explicitly. Hence the interaction Lagrangian must be\fn{Without appealing to the nonrelativistic limit, this form of $L_{\text{int}}$ can be written down by demanding that $\gamma L_{\text{int}}$ be a Lorentz invariant that is (1) linear in the charge of the particle, (2) linear in the electromagnetic potentials, (3) translationally invariant, and (4) a function of no higher than the first time derivative of the particle coordinates. The reader may consider the possibility of an interaction Lagrangian satisfying these conditions, but linear in the field strengths $F^{\alpha\beta}$, rather than the potentials $A^\alpha$.}
+\begin{equation}
+L_{\text{int}}=-\frac{e}{\gamma c}\,U_\alpha A^\alpha
+\tag{12.10}
+\end{equation}
+or
+\begin{equation}
+L_{\text{int}}=-e\Phi+\frac{e}{c}\,\vect{u}\cdot\vect{A}
+\tag{12.11}
+\end{equation}
+% Source PDF 607
+\origpage{582}%
+The combination of (12.7) and (12.11) yields the complete relativistic Lagrangian for a charged particle:
+\begin{equation}
+L=-mc^2\sqrt{1-\frac{u^2}{c^2}}+\frac{e}{c}\,\vect{u}\cdot\vect{A}-e\Phi
+\tag{12.12}
+\end{equation}
+Verification that (12.12) does indeed lead to the Lorentz force equation will be left as an exercise for the reader. Use must be made of the convective derivative $[d/dt=(\partial/\partial t)+\vect{u}\cdot\del]$ and the standard definitions of the fields in terms of the potentials.
+
+The canonical momentum $\vect{P}$ conjugate to the position coordinate $\vect{x}$ is obtained by the definition,
+\begin{equation}
+P_i\equiv\pd{L}{u_i}=\gamma mu_i+\frac{e}{c}\,A_i
+\tag{12.13}
+\end{equation}
+Thus the conjugate momentum is
+\begin{equation}
+\vect{P}=\vect{p}+\frac{e}{c}\,\vect{A}
+\tag{12.14}
+\end{equation}
+where $\vect{p}=\gamma m\vect{u}$ is the ordinary kinetic momentum. The Hamiltonian $H$ is a function of the coordinate $\vect{x}$ and its conjugate momentum $\vect{P}$ and is a constant of the motion if the Lagrangian is not an explicit function of time. The Hamiltonian is defined in terms of the Lagrangian as
+\begin{equation}
+H=\vect{P}\cdot\vect{u}-L
+\tag{12.15}
+\end{equation}
+The velocity $\vect{u}$ must be eliminated from (12.15) in favor of $\vect{P}$ and $\vect{x}$. From (12.13) or (12.14) we find that
+\begin{equation}
+\vect{u}=\frac{c\vect{P}-e\vect{A}}{\sqrt{\left(\vect{P}-\dfrac{e\vect{A}}{c}\right)^2+m^2c^2}}
+\tag{12.16}
+\end{equation}
+When this is substituted into (12.15) and into $L$ (12.12), the Hamiltonian takes on the form:
+\begin{equation}
+H=\sqrt{(c\vect{P}-e\vect{A})^2+m^2c^4}+e\Phi
+\tag{12.17}
+\end{equation}
+Again the reader may verify that Hamilton's equations of motion can be combined to yield the Lorentz force equation. Equation (12.17) is an expression for the total energy $W$ of the particle. It differs from the free-particle energy by the addition of the potential energy $e\Phi$ and by the replacement $\vect{p}\to[\vect{P}-(e/c)\vect{A}]$. These two modifications are actually only one 4-vector change. This can be seen by transposing $e\Phi$ in (12.17) and squaring both sides. Then
+\begin{equation}
+(W-e\Phi)^2-(c\vect{P}-e\vect{A})^2=(mc^2)^2
+\tag{12.18}
+\end{equation}
+This is just the 4-vector scalar product,
+\begin{equation}
+p_\alpha p^\alpha=(mc)^2
+\tag{12.19}
+\end{equation}
+where
+\begin{equation}
+p^\alpha\equiv\left(\frac{E}{c},\vect{p}\right)=\left(\frac{1}{c}\,(W-e\Phi),\vect{P}-\frac{e}{c}\,\vect{A}\right)
+\tag{12.20}
+\end{equation}
+% Source PDF 608
+\origpage{583}%
+We see that the total energy $W/c$ acts as the time component of a canonically conjugate 4-momentum $P^\alpha$ of which $\vect{P}$ given by (12.14) is the space part. A manifestly covariant approach, discussed in the following paragraphs and also in Problem 12.1 leads naturally to this 4-momentum.
+
+In passing we remark on the question of gauge transformations. Obviously the equations of motion (12.1) and (12.2) are invariant under a gauge transformation of the potentials. Since the Lagrangian (12.10) involves the potentials explicitly, it is not invariant. In spite of this lack of invariance of $L$ under gauge transformations it can be shown (Problem 12.2) that the change in the Lagrangian is of such a form (a total time derivative) that it does not alter the action integral or the equations of motion.
+
+\subsection*{B. Manifestly Covariant Treatment of the Relativistic Lagrangian}
+
+To make a manifestly covariant description, the customary variables $\vect{x}$ and $\vect{u}$ are replaced by the 4-vectors $x^\alpha$ and $U^\alpha$. The free-particle Lagrangian (12.7) can be written in terms of $U^\alpha$ as
+\begin{equation}
+L_{\text{free}}=-\frac{mc}{\gamma}\,\sqrt{U_\alpha U^\alpha}
+\tag{12.21}
+\end{equation}
+Then the action integral (12.6) would be
+\begin{equation}
+A=-mc\int_{\tau_1}^{\tau_2}\sqrt{U_\alpha U^\alpha}\,d\tau
+\tag{12.22}
+\end{equation}
+This manifestly invariant form might be thought to provide the starting point for a variational calculation leading to the equation of motion, $dU^\alpha/d\tau=0$. There is, however, the equation of constraint,
+\begin{equation}
+U_\alpha U^\alpha=c^2
+\tag{12.23}
+\end{equation}
+or the equivalent constraint,
+\begin{equation}
+U_\alpha\,\od{U^\alpha}{\tau}=0
+\tag{12.24}
+\end{equation}
+on the equations of motion. This can be incorporated by the Lagrange multiplier technique, but we pursue a different, equivalent procedure. The integrand in (12.22) is
+\[
+\sqrt{U_\alpha U^\alpha}\,d\tau=\sqrt{\od{x_\alpha}{\tau}\,\od{x^\alpha}{\tau}}\,d\tau=\sqrt{g^{\alpha\beta}\,dx_\alpha\,dx_\beta}
+\]
+that is, the infinitesimal length element in 4-space. This suggests that the action integral (12.22) be replaced by
+\begin{equation}
+A=-mc\int_{s_1}^{s_2}\sqrt{g^{\alpha\beta}\,\od{x_\alpha}{s}\,\od{x_\beta}{s}}\,ds
+\tag{12.25}
+\end{equation}
+where the 4-vector coordinate of the particle is $x^\alpha(s)$, with $s$ a parameter that is a monotonically increasing function of $\tau$, but otherwise arbitrary. The action integral is an integral along the world line of the particle, and the principle of least action is the statement that the actual path is the longest path, namely the
+% Source PDF 609
+\origpage{584}%
+goedesic.\fn{The geodesic is the longest path or longest proper time for timelike separation of events. See \emph{Rohrlich}, pp.~277--278.} The Lagrangian variables are now $x^\alpha$ and ``the velocity'' $dx^\alpha/ds$, but $s$ is considered as arbitrary. Only after the calculus of variations has been completed do we identify
+\begin{equation}
+\sqrt{g^{\alpha\beta}\,\od{x_\alpha}{s}\,\od{x_\beta}{s}}\,ds=c\,d\tau
+\tag{12.26}
+\end{equation}
+and so impose the constraint (12.23). A straightforward variational calculation with (12.25) yields the Euler--Lagrange equations,
+\begin{equation}
+mc\,\od{}{s}\left[\frac{dx^\alpha/ds}{\left(\dfrac{dx_\beta}{ds}\,\dfrac{dx^\beta}{ds}\right)^{1/2}}\right]=0
+\tag{12.27}
+\end{equation}
+or
+\begin{equation}
+m\,\odd{x^\alpha}{\tau}=0
+\tag{12.28}
+\end{equation}
+as expected for free-particle motion.
+
+For a charged particle in an external field the form of the Lagrangian (12.11) suggests that the manifestly covariant form of the action integral is
+\begin{equation}
+A=-\int_{s_1}^{s_2}\left[mc\sqrt{g^{\alpha\beta}\,\od{x_\alpha}{s}\,\od{x_\beta}{s}}+\frac{e}{c}\,\od{x_\alpha}{s}\,A^\alpha(x)\right]ds
+\tag{12.29}
+\end{equation}
+Hamilton's principle yields the Euler--Lagrange equations,
+\begin{equation}
+\od{}{s}\left[\frac{\partial\tilde{L}}{\partial\left(\dfrac{dx_\alpha}{ds}\right)}\right]-\partial^\alpha\tilde{L}=0
+\tag{12.30}
+\end{equation}
+where the Lagrangian is
+\begin{equation}
+\tilde{L}=-\left[mc\sqrt{g^{\alpha\beta}\,\od{x_\alpha}{s}\,\od{x_\beta}{s}}+\frac{e}{c}\,\od{x_\alpha}{s}\,A^\alpha(x)\right]
+\tag{12.31}
+\end{equation}
+Explicitly, (12.30), upon division by the square root and use of (12.26), becomes
+\[
+m\,\odd{x^\alpha}{\tau}+\frac{e}{c}\,\od{A^\alpha(x)}{\tau}-\frac{e}{c}\,\od{x_\beta}{\tau}\,\partial^\alpha A^\beta(x)=0
+\]
+Since $dA^\alpha/d\tau=(dx_\beta/d\tau)\,\partial^\beta A^\alpha$, this equation can be written as
+\begin{equation}
+m\,\odd{x^\alpha}{\tau}=\frac{e}{c}\,(\partial^\alpha A^\beta-\partial^\beta A^\alpha)\,\od{x_\beta}{\tau}
+\tag{12.32}
+\end{equation}
+which is the covariant equation of motion (12.3) in different notation.
+
+The transition to the conjugate momenta and a Hamiltonian is simple enough, but has problems of interpretation. The conjugate momentum 4-vector is defined by
+\begin{equation}
+P^\alpha=-\frac{\partial\tilde{L}}{\partial\left(\dfrac{dx_\alpha}{ds}\right)}=mU^\alpha+\frac{e}{c}\,A^\alpha
+\tag{12.33}
+\end{equation}
+% Source PDF 610
+\origpage{585}%
+The minus sign is introduced so that (12.33) conforms with (12.14); its origin can be traced to the properties of the Lorentz space-time. A Hamiltonian can be defined by
+\begin{equation}
+\tilde{H}=P_\alpha U^\alpha+\tilde{L}
+\tag{12.34}
+\end{equation}
+Elimination of $U^\alpha$ by means of (12.33) leads to the expression,
+\begin{equation}
+\tilde{H}=\frac{1}{m}\left(P_\alpha-\frac{eA_\alpha}{c}\right)\left(P^\alpha-\frac{eA^\alpha}{c}\right)-c\sqrt{\left(P_\alpha-\frac{e}{c}\,A_\alpha\right)\left(P^\alpha-\frac{e}{c}\,A^\alpha\right)}
+\tag{12.35}
+\end{equation}
+Hamilton's equations are
+\begin{equation}
+\begin{aligned}
+&&\od{x^\alpha}{\tau}&=\pd{\tilde{H}}{P_\alpha}=\frac{1}{m}\left(P^\alpha-\frac{e}{c}\,A^\alpha\right)\\
+&\text{and}\qquad\qquad&&\\
+&&\od{P^\alpha}{\tau}&=-\pd{\tilde{H}}{x_\alpha}=\frac{e}{mc}\left(P_\beta-\frac{eA_\beta}{c}\right)\partial^\alpha A^\beta
+\end{aligned}
+\tag{12.36}
+\end{equation}
+where we have made use of the constraint $\left(P_\alpha-\dfrac{e}{c}\,A_\alpha\right)\left(P^\alpha-\dfrac{e}{c}\,A^\alpha\right)=m^2c^2$ \emph{after} differentiation. These two equations can be immediately shown to be equivalent to the Euler--Langrange equation (12.32).
+
+While the Hamiltonian above is formally satisfactory, it has several problems. The first is that it is by definition a Lorentz scalar, not an energylike quantity. Second, use of (12.23) and (12.33) shows that $\tilde{H}\equiv 0$. Clearly, such a Hamiltonian formulation differs considerably from the familiar nonrelativistic version. The reader can refer to \emph{Barut} (pp.~68~ff.)\ for a discussion of this and other alternative Hamiltonians.
+
+\section{Motion in a Uniform, Static Magnetic Field}
+
+As a first important example of the dynamics of charged particles in electromagnetic fields we consider the motion in a uniform, static, magnetic induction $\vect{B}$. The equations of motion (12.1) and (12.2) are
+\begin{equation}
+\od{\vect{p}}{t}=\frac{e}{c}\,\vect{v}\times\vect{B},\qquad\od{E}{t}=0
+\tag{12.37}
+\end{equation}
+where here the particle's velocity is denoted by $\vect{v}$. Since the energy is constant in time, the magnitude of the velocity is constant and so is $\gamma$. Then the first equation can be written
+\begin{equation}
+\od{\vect{v}}{t}=\vect{v}\times\bvec{\omega}_B
+\tag{12.38}
+\end{equation}
+where
+\begin{equation}
+\bvec{\omega}_B=\frac{e\vect{B}}{\gamma mc}=\frac{ec\vect{B}}{E}
+\tag{12.39}
+\end{equation}
+is the gyration or precession frequency. The motion described by (12.38) is a circular motion perpendicular to $\vect{B}$ and a uniform translation parallel to $\vect{B}$. The solution for the velocity is easily shown to be
+\begin{equation}
+\vect{v}(t)=v_\parallel\bvec{\epsilon}_3+\omega_Ba(\bvec{\epsilon}_1-i\bvec{\epsilon}_2)e^{-i\omega_Bt}
+\tag{12.40}
+\end{equation}
+% Source PDF 611
+\origpage{586}%
+where $\bvec{\epsilon}_3$ is a unit vector parallel to the field, $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$ are the other orthogonal unit vectors, $v_\parallel$ is the velocity component along the field, and $a$ is the gyration radius. The convention is that the real part of the equation is to be taken. Then one can see that (12.40) represents a \emph{counterclockwise rotation} (for positive charge $e$) when viewed in the direction of $\vect{B}$. Another integration yields the displacement of the particle,
+\begin{equation}
+\vect{x}(t)=\vect{X}_0+v_\parallel t\bvec{\epsilon}_3+ia(\bvec{\epsilon}_1-i\bvec{\epsilon}_2)e^{-i\omega_Bt}
+\tag{12.41}
+\end{equation}
+The path is a helix of radius $a$ and pitch angle $\alpha=\tan^{-1}(v_\parallel/\omega_Ba)$. The magnitude of the gyration radius $a$ depends on the magnetic induction $\vect{B}$ and the transverse momentum $\vect{p}_\perp$ of the particle. From (12.39) and (12.40) it is evident that
+\[
+cp_\perp=eBa
+\]
+This form is convenient for the determination of particle momenta. The radius of curvature of the path of a charged particle in a known $B$ allows the determination of its momentum. For particles with charge the same in magnitude as the electronic charge, the momentum can be written numerically as
+\begin{equation}
+p_\perp(\text{MeV}/c)=3.00\times10^{-4}Ba\text{ (gauss-cm)}=300\;Ba\text{ (tesla-m)}
+\tag{12.42}
+\end{equation}
+
+\section{Motion in Combined, Uniform, Static Electric and Magnetic Fields}
+
+We now consider a charged particle moving in a combination of electric and magnetic fields $\vect{E}$ and $\vect{B}$, both uniform and static, but in general not parallel. As an important special case, \emph{perpendicular fields} will be treated first. The energy equation (12.2) shows that the particle's energy is not constant in time. Consequently we cannot obtain a simple equation for the velocity, as was done for a static magnetic field. But an appropriate Lorentz transformation simplifies the equations of motion. Consider a Lorentz transformation to a coordinate frame $K'$ moving with a velocity $\vect{u}$ with respect to the original frame. Then the Lorentz force equation for the particle in $K'$ is
+\[
+\od{\vect{p}'}{t'}=e\left(\vect{E}'+\frac{\vect{v}'\times\vect{B}'}{c}\right)
+\]
+where the primed variables are referred to the system $K'$. The fields $\vect{E}'$ and $\vect{B}'$ are given by relations (11.149) with $\vect{v}$ replaced by $\vect{u}$. Let us first suppose that $|\vect{E}|<|\vect{B}|$. If $\vect{u}$ is now chosen perpendicular to the orthogonal vectors $\vect{E}$ and $\vect{B}$,
+\begin{equation}
+\vect{u}=c\,\frac{\vect{E}\times\vect{B}}{B^2}
+\tag{12.43}
+\end{equation}
+we find the fields in $K'$ to be
+\begin{equation}
+\begin{alignedat}{2}
+\vect{E}'_\parallel&=0,&\qquad\vect{E}'_\perp&=\gamma\left(\vect{E}+\frac{\vect{u}}{c}\times\vect{B}\right)=0\\
+\vect{B}'_\parallel&=0,&\vect{B}'_\perp&=\frac{1}{\gamma}\,\vect{B}=\left(\frac{B^2-E^2}{B^2}\right)^{1/2}\vect{B}
+\end{alignedat}
+\tag{12.44}
+\end{equation}
+% Source PDF 612
+\origpage{587}%
+where $\parallel$ and $\perp$ refer to the direction of $\vect{u}$. In the frame $K'$ the only field acting is a static magnetic field $\vect{B}'$ which points in the same direction as $\vect{B}$, but is weaker than $\vect{B}$ by a factor $\gamma^{-1}$. Thus the motion in $K'$ is the same as that considered in Section 12.2, namely a spiraling around the lines of force. As viewed from the original coordinate system, this gyration is accompanied by a uniform ``drift'' $\vect{u}$ perpendicular to $\vect{E}$ and $\vect{B}$ given by (12.43). This drift is sometimes called the $E\times B$ \emph{drift}. The drift can be understood qualitatively by noting that a particle that starts gyrating around $\vect{B}$ is accelerated by the electric field, gains energy, and so moves in a path with a larger radius for roughly half of its cycle. On the other half, the electric field decelerates it, causing it to lose energy and so move in a tighter arc. The combination of arcs produces a translation perpendicular to $\vect{E}$ and $\vect{B}$ as shown in Fig.~12.1. The direction of drift is independent of the sign of the charge of the particle.
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-01}
+  \figcaption{12.1}{$\vect{E}\times\vect{B}$ drift of charged particles in crossed fields.}
+\end{figure}
+
+The drift velocity $\vect{u}$ (12.43) has physical meaning only if it is less than the velocity of light, i.e., only if $|\vect{E}|<|\vect{B}|$. If $|\vect{E}|>|\vect{B}|$, the electric field is so strong that the particle is continually accelerated in the direction of $\vect{E}$ and its average energy continues to increase with time. To see this we consider a Lorentz transformation from the original frame to a system $K''$ moving with a velocity
+\begin{equation}
+\vect{u}'=c\,\frac{\vect{E}\times\vect{B}}{E^2}
+\tag{12.45}
+\end{equation}
+relative to the first. In this frame the electric and magnetic fields are
+\begin{equation}
+\begin{alignedat}{2}
+\vect{E}''_\parallel&=0,&\qquad\vect{E}''_\perp&=\frac{1}{\gamma'}\,\vect{E}=\left(\frac{E^2-B^2}{E^2}\right)^{1/2}\vect{E}\\
+\vect{B}''_\parallel&=0,&\vect{B}''_\perp&=\gamma'\left(\vect{B}-\frac{\vect{u}'\times\vect{E}}{c}\right)=0
+\end{alignedat}
+\tag{12.46}
+\end{equation}
+Thus in the system $K''$ the particle is acted on by a purely electrostatic field which causes hyperbolic motion with ever-increasing velocity (see Problem 12.3).
+
+The fact that a particle can move through crossed $\vect{E}$ and $\vect{B}$ fields with the uniform velocity $u=cE/B$ provides the possibility of selecting charged particles according to velocity. If a beam of particles having a spread in velocities is normally incident on a region containing uniform crossed electric and magnetic fields, only those particles with velocities equal to $cE/B$ will travel without deflection. Suitable entrance and exit slits will then allow only a very narrow band of velocities around $cE/B$ to be transmitted, the resolution depending on the geometry, the velocities desired, and the field strengths. When combined with momentum selectors, such as a deflecting magnet, these $\vect{E}\times\vect{B}$ velocity selectors
+% Source PDF 613
+\origpage{588}%
+can extract a very pure and monoenergetic beam of particles of a definite mass from a mixed beam of particles with different masses and momenta. Large-scale devices of this sort are commonly used to provide experimental beams of particles produced in high-energy accelerators.
+
+If $\vect{E}$ has a component parallel to $\vect{B}$, the behavior of the particle cannot be understood in such simple terms as above. The scalar produce $\vect{E}\cdot\vect{B}$ is a Lorentz invariant quantity (see Problem 11.14), as is $(B^2-E^2)$. When the fields were perpendicular $(\vect{E}\cdot\vect{B}=0)$, it was possible to find a Lorentz frame where $\vect{E}=0$ if $|\vect{B}|>|\vect{E}|$, or $\vect{B}=0$ if $|\vect{E}|>|\vect{B}|$. In those coordinate frames the motion was relatively simple. If $\vect{E}\cdot\vect{B}\neq 0$, electric and magnetic fields will exist simultaneously in all Lorentz frames, the angle between the fields remaining acute or obtuse depending on its value in the original coordinate frame. Consequently motion in combined fields must be considered. When the fields are static and uniform, it is a straightforward matter to obtain a solution for the motion in Cartesian components. This will be left for Problem 12.6.
+
+\section{Particle Drifts in Nonuniform, Static Magnetic Fields}
+
+In astrophysical and thermonuclear applications it is of considerable interest to know how particles behave in magnetic fields that vary in space. Often the variations are gentle enough that a perturbation solution to the motion, first given by Alfv\'en, is an adequate approximation. ``Gentle enough'' generally means that the distance over which $\vect{B}$ changes appreciably in magnitude or direction is large compared to the gyration radius $a$ of the particle. Then the lowest order approximation to the motion is a spiraling around the lines of force at a frequency given by the local value of the magnetic induction. In the next approximation, the orbit undergoes slow changes that can be described as a drifting of the guiding center.
+
+The first type of spatial variation of the field to be considered is a gradient perpendicular to the direction of $\vect{B}$. Let the gradient at the point of interest be in the direction of the unit vector $\vect{n}$, with $\vect{n}\cdot\vect{B}=0$. Then, to first order, the gyration frequency can be written
+\begin{equation}
+\bvec{\omega}_B(\vect{x})=\frac{e}{\gamma mc}\,\vect{B}(\vect{x})\simeq\bvec{\omega}_0\left[1+\frac{1}{B_0}\left(\pd{B}{\xi}\right)_0\vect{n}\cdot\vect{x}\right]
+\tag{12.47}
+\end{equation}
+In (12.47) $\xi$ is the coordinate in the direction $\vect{n}$, and the expansion is about the origin of coordinates where $\omega_B=\omega_0$. Since the direction of $\vect{B}$ is unchanged, the motion parallel to $\vect{B}$ remains a uniform translation. Consequently we consider only modifications in the transverse motion. Writing $\vect{v}_\perp=\vect{v}_0+\vect{v}_1$, where $\vect{v}_0$ is the uniform-field transverse velocity and $\vect{v}_1$ is a small correction term, we can substitute (12.47) into the force equation
+\begin{equation}
+\od{\vect{v}_\perp}{t}=\vect{v}_\perp\times\bvec{\omega}_B(\vect{x})
+\tag{12.48}
+\end{equation}
+and, keeping only first-order terms, obtain the approximate result
+\begin{equation}
+\od{\vect{v}_1}{t}\simeq\left[\vect{v}_1+\vect{v}_0(\vect{n}\cdot\vect{x}_0)\,\frac{1}{B_0}\left(\pd{B}{\xi}\right)_0\right]\times\bvec{\omega}_0
+\tag{12.49}
+\end{equation}
+
+% Source PDF 614
+\origpage{589}%
+From (12.40) and (12.41) it is easy to see that for a uniform field the transverse velocity $\vect{v}_0$ and coordinate $\vect{x}_0$ are related by
+\begin{equation}
+\left.\begin{aligned}
+\vect{v}_0&=-\bvec{\omega}_0\times(\vect{x}_0-\vect{X})\\
+(\vect{x}_0-\vect{X})&=\frac{1}{\omega_0^2}\,(\bvec{\omega}_0\times\vect{v}_0)
+\end{aligned}\right\}
+\tag{12.50}
+\end{equation}
+where $\vect{X}$ is the center of gyration of the unperturbed circular motion ($\vect{X}=0$ here). If $(\bvec{\omega}_0\times\vect{v}_0)$ is eliminated in (12.49) in favor of $\vect{x}_0$, we obtain
+\begin{equation}
+\od{\vect{v}_1}{t}\simeq\left[\vect{v}_1-\frac{1}{B_0}\left(\pd{B}{\xi}\right)_0\bvec{\omega}_0\times\vect{x}_0(\vect{n}\cdot\vect{x}_0)\right]\times\bvec{\omega}_0
+\tag{12.51}
+\end{equation}
+This shows that apart from oscillatory terms, $\vect{v}_1$ has a nonzero average value.
+\begin{equation}
+\vect{v}_G\equiv\avg{\vect{v}_1}=\frac{1}{B_0}\left(\pd{B}{\xi}\right)_0\bvec{\omega}_0\times\avg{(\vect{x}_0)_\perp(\vect{n}\cdot\vect{x}_0)}
+\tag{12.52}
+\end{equation}
+To determine the average value of $(\vect{x}_0)_\perp(\vect{n}\cdot\vect{x}_0)$, it is necessary only to observe that the rectangular components of $(\vect{x}_0)_\perp$ oscillate sinusoidally with peak amplitude $a$ and a phase difference of $90^\circ$. Hence only the component of $(\vect{x}_0)_\perp$ parallel to $\vect{n}$ contributes to the average, and
+\begin{equation}
+\avg{(\vect{x}_0)_\perp(\vect{n}\cdot\vect{x}_0)}=\frac{a^2}{2}\,\vect{n}
+\tag{12.53}
+\end{equation}
+Thus the gradient drift velocity is given by
+\begin{equation}
+\vect{v}_G=\frac{a^2}{2}\,\frac{1}{B_0}\left(\pd{B}{\xi}\right)_0(\bvec{\omega}_0\times\vect{n})
+\tag{12.54}
+\end{equation}
+An alternative form, independent of coordinates, is
+\begin{equation}
+\frac{\vect{v}_G}{\omega_Ba}=\frac{a}{2B^2}\,(\vect{B}\times\del_\perp B)
+\tag{12.55}
+\end{equation}
+From (12.55) it is evident that, if the gradient of the field is such that $a\,|\del B/B|\ll 1$, the drift velocity is small compared to the orbital velocity $(\omega_Ba)$. The particle spirals rapidly while its center of rotation moves slowly perpendicular to both $\vect{B}$ and $\del B$. The sense of the drift for positive particles is given by (12.55). For negatively charged particles the sign of the drift velocity is opposite; the sign change comes from the definition of $\omega_B$. The gradient drift can be understood qualitatively from consideration of the variation of gyration radius as the particle moves in and out of regions of larger than average and smaller than average field strength. Figure 12.2 shows this qualitative behavior for both signs of charge.
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-02}
+  \figcaption{12.2}{Drift of charged particles due to transverse gradient of magnetic field.}
+\end{figure}
+
+Another type of field variation that causes a drifting of the particle's guiding center is curvature of the lines of force. Consider the two-dimensional field shown in Fig.~12.3. It is locally independent of $z$. Figure 12.3\emph{a} shows a constant, uniform magnetic induction $\vect{B}_0$, parallel to the $x$ axis. A particle spirals around the field lines with a gyration radius $a$ and a velocity $\omega_Ba$, while moving with a uniform velocity $v_\parallel$ along the lines of force. We wish to treat that motion as a zeroth-order approximation to the motion of the particle in the field shown in Fig.~12.3\emph{b}, where the lines of force are curved with a local radius of curvature $R$ that is large compared to $a$.
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-03}
+  \figcaption{12.3}{(\emph{a}) Particle moving in helical path along lines of uniform, constant magnetic induction. (\emph{b}) Curvature of lines of magnetic induction will cause drift perpendicular to the $x$-$y$ plane.}
+\end{figure}
+
+% Source PDF 615
+\origpage{590}%
+The first-order motion can be understood as follows. The particle tends to spiral around a field line, but the field line curves off to the side. As far as the motion of the guiding center is concerned, this is equivalent to a centrifugal acceleration of magnitude $v_\parallel^2/R$. This acceleration can be viewed as arising from an effective electric field
+\begin{equation}
+\vect{E}_{\text{eff}}=\frac{\gamma m}{e}\,\frac{\vect{R}}{R^2}\,v_\parallel^2
+\tag{12.56}
+\end{equation}
+in addition to the magnetic induction $\vect{B}_0$. From (12.43) we see that the combined effective electric field and the magnetic induction cause a \emph{curvature drift velocity,}
+\begin{equation}
+\vect{v}_C\simeq c\,\frac{\gamma m}{e}\,v_\parallel^2\,\frac{\vect{R}\times\vect{B}_0}{R^2B_0^2}
+\tag{12.57}
+\end{equation}
+With the definition of $\omega_B=eB_0/\gamma mc$, the curvature drift can be written
+\begin{equation}
+\vect{v}_C=\frac{v_\parallel^2}{\omega_BR}\left(\frac{\vect{R}\times\vect{B}_0}{RB_0}\right)
+\tag{12.58}
+\end{equation}
+The direction of drift is specified by the vector product, in which $\vect{R}$ is the radius vector \emph{from} the effective center of curvature \emph{to} the position of the charge. The sign in (12.58) is appropriate for positive charges and is independent of the sign of $v_\parallel$. For negative particles the opposite sign arises from $\omega_B$.
+
+A more straightforward, although pedestrian, derivation of (12.58) can be given by solving the Lorentz force equation directly. If we use cylindrical coordinates
+% Source PDF 616
+\origpage{591}%
+$(\rho,\phi,z)$ appropriate to Fig.~12.3\emph{b} with origin at the center of curvature, the magnetic induction has only a $\phi$ component, $B_\phi=B_0(R/\rho)$. Then the force equation can be easily shown to give the three equations:
+\begin{equation}
+\begin{aligned}
+\ddot{\rho}-\rho\dot{\phi}^2&=-\omega_B\,\frac{R}{\rho}\,\dot{z}\\
+\rho\ddot{\phi}+2\dot{\rho}\dot{\phi}&=0\\
+\ddot{z}&=\omega_B\,\frac{R}{\rho}\,\dot{\rho}
+\end{aligned}
+\tag{12.59}
+\end{equation}
+The second equation has a first integral, $\rho^2\dot{\phi}=Rv_\parallel$, a constant. The third equation has a first integral, $\dot{z}=\omega_B\ln(\rho/R)+v_0$, where $v_0$ is a constant of integration.\ednote{A factor $R$ is missing in the printed text: the third equation of (12.59) gives $\dot{z}=\omega_BR\ln(\rho/R)+v_0$, which leads to $\dot{z}\approx\omega_Bx+v_0$ below.} With the zeroth-order trajectory a helix with radius small compared to $R$, it is natural to write $\rho=R+x$ and expand $(\rho/R)^n$ and $\ln(\rho/R)$ in powers of $x/R$. Then $\dot{z}\approx\omega_Bx+v_0$, and the radial equation of motion can be approximated by
+\[
+\ddot{x}+\left(\omega_B^2+3\,\frac{v_\parallel^2}{R^2}\right)x\approx\frac{v_\parallel^2}{R}-\omega_Bv_0
+\]
+which describes simple harmonic oscillations in $x$ around a displaced equilibrium
+\[
+\avg{x}\approx\frac{v_\parallel^2}{\omega_B^2R}-\frac{v_0}{\omega_B}
+\]
+where we have assumed $v_\parallel\ll\omega_BR$. The mean value of $\dot{z}$ is then
+\begin{equation}
+\avg{\dot{z}}\approx v_0+\omega_B\avg{x}\approx\frac{v_\parallel^2}{\omega_BR}
+\tag{12.60}
+\end{equation}
+This is just the curvature drift given by (12.58).
+
+For regions of space in which there are no currents the gradient drift $\vect{v}_G$ (12.55) and the curvature drift $\vect{v}_C$ (12.58) can be combined into one simple form. This follows from the fact that for a two-dimensional field such as shown in Fig.~12.3\emph{b} $\del\times\vect{B}=0$ implies
+\[
+\frac{\del_\perp B}{B}=-\frac{\vect{R}}{R^2}
+\]
+Evidently then, for a two-dimensional field, the sum of $\vect{v}_G$ and $\vect{v}_C$ is a total drift velocity,
+\begin{equation}
+\vect{v}_D=\frac{1}{\omega_BR}\,(v_\parallel^2+\tfrac{1}{2}v_\perp^2)\left(\frac{\vect{R}\times\vect{B}}{RB}\right)
+\tag{12.61}
+\end{equation}
+where $v_\perp=\omega_Ba$ is the transverse velocity of gyration. For singly charged nonrelativistic particles in thermal equilibrium, the magnitude of the drift velocity is
+\begin{equation}
+v_D(\text{cm/s})=\frac{172\;T(\text{K})}{R(\text{m})\;B(\text{gauss})}
+\tag{12.62}
+\end{equation}
+
+The particle drifts implied by (12.61) are troublesome in certain types of thermonuclear machine designed to contain hot plasma. A possible configuration is a toroidal tube with a strong field supplied by solenoidal windings around the
+% Source PDF 617
+\origpage{592}%
+torus. With typical parameters of $R=1$ meter, $B=10^3$ gauss, particles in a 1 eV plasma ($T\simeq 10^4$ K) will have drift velocities $v_D\sim 1.8\times10^3$ cm/s. This means that they will drift out to the walls in a small fraction of a second. For hotter plasmas the drift rate is correspondingly greater. One way to prevent this first-order drift in toroidal geometries is to twist the torus into a figure eight. Since the particles generally make many circuits around the closed path before drifting across the tube, they feel no net curvature or gradient of the field. Consequently they experience no net drift, at least to first order in $1/R$. This method of eliminating drifts due to spatial variations of the magnetic field is used in the Stellarator type of thermonuclear machine, in which containment is attempted with a strong, externally produced, axial magnetic field.
+
+\section{Adiabatic Invariance of Flux Through Orbit of Particle}
+
+The various motions discussed in the preceding sections have been perpendicular to the lines of magnetic force. These motions, caused by electric fields or by the gradient or curvature of the magnetic field, arise because of the peculiarities of the magnetic-force term in the Lorentz force equation. To complete our general survey of particle motion in magnetic fields, we must consider motion parallel to the lines of force. It turns out that for slowly varying fields a powerful tool is the concept of adiabatic invariants. In celestial mechanics and in the old quantum theory, adiabatic invariants were useful in discussing perturbations on the one hand, and in deciding what quantities were to be quantized on the other. Our discussion will resemble most closely the celestial-mechanical problem, since we are interested in the behavior of a charged particle in slowly varying fields, which can be viewed as small departures from the simple, uniform, static field considered in Section 12.2.
+
+The concept of adiabatic invariance is introduced by considering the action integrals of a mechanical system. If $q_i$ and $p_i$ are the generalized canonical coordinates and momenta, then, for each coordinate which is periodic, the action integral $J_i$ is defined by
+\begin{equation}
+J_i=\oint p_i\,dq_i
+\tag{12.63}
+\end{equation}
+The integration is over a complete cycle of the coordinate $q_i$. For a given mechanical system with specified initial conditions the action integrals $J_i$ are constants. If now the properties of the system are changed in some way (e.g., a change in spring constant or mass of some particle), the question arises as to how the action integrals change. It can be proved\fn{See, for example, M. Born, \emph{The Mechanics of the Atom}, Bell, London (1927), or I. Percival and D. Richards, \emph{Introduction to Dynamics}, Cambridge University Press, Cambridge (1982), Section 9.4.} that, if the change in property is slow compared to the relevant periods of motion and is not related to the periods (such a change is called an \emph{adiabatic change}), the action integrals are invariant. This means that, if we have a certain mechanical system in some state of motion and we make an adiabatic change in some property so that after a long time we end up with a different mechanical system, the final motion of that different system will be such that the action integrals have the same values as in the initial
+% Source PDF 618
+\origpage{593}%
+system. Clearly this provides a powerful tool in examining the effects of slow changes in properties.
+
+For a charged particle in a uniform, static, magnetic induction $\vect{B}$, the transverse motion is periodic. The action integral for this transverse motion is
+\begin{equation}
+J=\oint\vect{P}_\perp\cdot d\vect{l}
+\tag{12.64}
+\end{equation}
+where $\vect{P}_\perp$ is the transverse component of the canonical momentum (12.14) and $d\vect{l}$ is a directed line element along the circular path of a particle. From (12.14) we find that
+\begin{equation}
+J=\oint\gamma m\vect{v}_\perp\cdot d\vect{l}+\frac{e}{c}\oint\vect{A}\cdot d\vect{l}
+\tag{12.65}
+\end{equation}
+Since $\vect{v}_\perp$ is parallel to $d\vect{l}$, we find
+\begin{equation}
+J=\oint\gamma m\omega_Ba^2\,d\theta+\frac{e}{c}\oint\vect{A}\cdot d\vect{l}
+\tag{12.66}
+\end{equation}
+Applying Stokes's theorem to the second integral and integrating over $\theta$ in the first integral, we obtain
+\begin{equation}
+J=2\pi\gamma m\omega_Ba^2+\frac{e}{c}\int_S\vect{B}\cdot\vect{n}\,da
+\tag{12.67}
+\end{equation}
+Since the line element $d\vect{l}$ in (12.64) is in a counterclockwise sense relative to $\vect{B}$, the unit vector $\vect{n}$ is antiparallel to $\vect{B}$. Hence the integral over the circular orbit subtracts from the first term. This gives
+\begin{equation}
+J=\gamma m\omega_B\pi a^2=\frac{e}{c}\,(B\pi a^2)
+\tag{12.68}
+\end{equation}
+making use of $\omega_B=eB/\gamma mc$. The quantity $B\pi a^2$ is the flux through the particle's orbit.
+
+If the particle moves through regions where the magnetic field strength varies slowly in space or time, the adiabatic invariance of $J$ means that the flux linked by the particle's orbit remains constant. If $B$ increases, the radius $a$ will decrease so that $B\pi a^2$ remains unchanged. This constancy of flux linked can be phrased in several ways involving the particle's orbit radius, its transverse momentum, its magnetic moment. These different statements take the forms:
+\begin{equation}
+\left.\begin{gathered}
+Ba^2\\
+p_\perp^2/B\\
+\gamma\mu
+\end{gathered}\right\}
+\qquad\text{are adiabatic invariants}
+\tag{12.69}
+\end{equation}
+where $\mu=(e\omega_Ba^2/2c)$ is the magnetic moment of the current loop of the particle in orbit. If there are only static magnetic fields present, the speed of the particle is constant and its total energy does not change. Then the magnetic moment $\mu$ is itself an adiabatic invariant. In time-varying fields or with static electric fields, $\mu$ is an adiabatic invariant only in the nonrelativistic limit.
+
+Let us now consider a simple situation in which a static magnetic field $\vect{B}$ acts
+% Source PDF 619
+\origpage{594}%
+mainly in the $z$ direction, but has a small positive gradient in that direction. Figure 12.4 shows the general behavior of the lines of force. In addition to the $z$ component of field there is a small radial component due to the curvature of the lines of force. For simplicity we assume cylindrical symmetry. Suppose that a particle is spiraling around the $z$ axis in an orbit of small radius with a transverse velocity $\vect{v}_{\perp0}$ and a component of velocity $v_{\parallel0}$ parallel to $\vect{B}$ at $z=0$, where the axial field strength is $B_0$. The speed of the particle is constant so that any position along the $z$ axis
+\begin{equation}
+v_\parallel^2+v_\perp^2=v_0^2
+\tag{12.70}
+\end{equation}
+where $v_0^2=v_{\perp0}^2+v_{\parallel0}^2$ is the square of the speed at $z=0$. If we assume that the flux linked is a constant of motion, then (12.69) allows us to write
+\begin{equation}
+\frac{v_\perp^2}{B}=\frac{v_{\perp0}^2}{B_0}
+\tag{12.71}
+\end{equation}
+where $B$ is the axial magnetic induction. Then we find the parallel velocity at any position along the $z$ axis given by
+\begin{equation}
+v_\parallel^2=v_0^2-v_{\perp0}^2\,\frac{B(z)}{B_0}
+\tag{12.72}
+\end{equation}
+Equation (12.72) for the velocity of the particle in the $z$ direction is equivalent to the first integral of Newton's equation of motion for a particle in a one-dimensional potential\fn{Note, however, that our discussion is fully relativistic. The analogy with one-dimensional nonrelativistic mechanics is only a formal one.}
+\[
+V(z)=\tfrac{1}{2}m\,\frac{v_{\perp0}^2}{B_0}\,B(z)
+\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-04}
+  \figcaption{12.4}{}
+\end{figure}%
+If $B(z)$ increases enough, eventually the right-hand side of (12.72) will vanish at some point $z=z_0$. This means that the particle spirals in an ever-tighter orbit along the lines of force, converting more and more translational energy into energy of rotation, until its axial velocity vanishes. Then it turns around, still spiraling in the same sense, and moves back in the negative $z$ direction. The particle is reflected by the magnetic field, as is shown schematically in Fig.~12.5.
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-05}
+  \figcaption{12.5}{Reflection of charged particle out of region of high field strength.}
+\end{figure}
+
+Equation (12.72) is a consequence of the assumption that $p_\perp^2/B$ is invariant. To show that at least to first order this invariance follows directly from the Lorentz force equation, we consider an explicit solution of the equations of motion.
+% Source PDF 620
+\origpage{595}%
+If the magnetic induction along the axis is $B(z)$, there will be a radial component of the field near the axis given by the divergence equation as
+\begin{equation}
+B_\rho(\rho,z)\simeq-\tfrac{1}{2}\rho\,\pd{B(z)}{z}
+\tag{12.73}
+\end{equation}
+where $\rho$ is the radius out from the axis. The $z$ component of the force equation is
+\begin{equation}
+\ddot{z}=\frac{e}{\gamma mc}\,(-\rho\dot{\phi}B_\rho)\simeq\frac{e}{2\gamma mc}\,\rho^2\dot{\phi}\,\pd{B(z)}{z}
+\tag{12.74}
+\end{equation}
+where $\dot{\phi}$ is the angular velocity around the $z$ axis. This can be written, correct to first order in the small variation of $B(z)$, as
+\begin{equation}
+\ddot{z}\simeq-\frac{v_{\perp0}^2}{2B_0}\,\pd{B(z)}{z}
+\tag{12.75}
+\end{equation}
+where we have used $\rho^2\dot{\phi}\simeq-(a^2\omega_B)_0=-(v_{\perp0}^2/\omega_{B0})$. Equation (12.75) has as its first integral (12.72), showing that to first order in small quantities the constancy of flux linking the orbit follows directly from the equations of motion.
+
+The adiabatic invariance of the flux linking an orbit is useful in discussing particle motions in all types of spatially varying magnetic fields. The simple example described above illustrates the principle of the ``magnetic mirror'': Charged particles are reflected by regions of strong magnetic field. This mirror property formed the basis of a theory of Fermi for the acceleration of cosmic-ray particles to very high energies in interstellar space by collisions with moving magnetic clouds. The mirror principle can be applied to the containment of a hot plasma for thermonuclear energy production. A magnetic bottle can be constructed with an axial field produced by solenoidal windings over some region of space, and additional coils at each end to provide a much higher field toward the ends. The lines of force might appear as shown in Fig.~12.6. Particles created or injected into the field in the central region will spiral along the axis, but will be reflected by the magnetic mirrors at each end. If the ratio of maximum field $B_m$ in the mirror to the field $B$ in the central region is very large, only particles with a very large component of velocity parallel to the axis can penetrate through the ends. From (12.72) it is evident that the criterion for trapping is
+\begin{equation}
+\left|\frac{v_{\parallel0}}{v_{\perp0}}\right|<\left(\frac{B_m}{B}-1\right)^{1/2}
+\tag{12.76}
+\end{equation}
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-06}
+  \figcaption{12.6}{Schematic diagram of ``mirror'' machine for the containment of a hot plasma.}
+\end{figure}%
+% Source PDF 621
+\origpage{596}%
+If the particles are injected into the apparatus, it is easy to satisfy requirement (12.76). Then the escape of particles is governed by the rate at which they are scattered by residual gas atoms, etc., in such a way that their velocity components violate (12.76).
+
+Another area of application of these principles is to terrestrial and stellar magnetic fields. The motion of charged particles in the magnetic dipole fields of the sun or earth can be understood in terms of the adiabatic invariant discussed here and the drift velocities of Section 12.4. Some aspects of this topic are left to Problems 12.9 and 12.10 on the trapped particles around the earth (the Van Allen belts).
+
+% the running head is shortened as in the book
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Darwin Lagrangian}}
+\section{Lowest Order Relativistic Corrections to the Lagrangian for Interacting Charge Particles: The Darwin Lagrangian}
+\let\sectionmark\fullsectionmark
+
+In Section 12.1 we discussed the general Lagrangian formalism for a relativistic particle in external electromagnetic fields described by the vector and scalar potentials, $\vect{A}$ and $\Phi$. The appropriate interaction Lagrangian was given by (12.11). If we now consider the problem of a conventional Lagrangian description of the interaction of two or more charged particles with each other, we see that it is possible only at nonrelativistic velocities. The Lagrangian is supposed to be a function of the instantaneous velocities and coordinates of all the particles. When the finite velocity of propagation of electromagnetic fields is taken into account, this is no longer possible, since the values of the potentials at one particle due to the other particles depend on their state of motion at ``retarded'' times. Only when the retardation effects can be neglected is a Lagrangian description in terms of instantaneous positions and velocities possible. In view of this one might think that a Lagrangian could be formulated only in the static limit, i.e., to zeroth order in $(v/c)$. We will now show, however, that lowest order relativistic corrections can be included, giving an approximate Lagrangian for interacting particles, correct to the order of $(v/c)^2$ inclusive.
+
+It is sufficient to consider two interacting particles with charges $q_1$ and $q_2$, masses $m_1$ and $m_2$, and coordinates $\vect{x}_1$ and $\vect{x}_2$. The relative separation is $\vect{r}=\vect{x}_1-\vect{x}_2$. The interaction Lagrangian in the static limit is just the negative of the electrostatic potential energy,
+\begin{equation}
+L_{\text{int}}^{\text{NR}}=-\frac{q_1q_2}{r}
+\tag{12.77}
+\end{equation}
+% Source PDF 622
+\origpage{597}%
+If attention is directed to the first particle, this can be viewed as the negative of the product of $q_1$ and the scalar potential $\Phi_{12}$ due to the second particle at the position of the first. This is of the same form as (12.9). If we wish to generalize beyond the static limit, we must, according to (12.11), determine both $\Phi_{12}$ and $\vect{A}_{12}$, at least to some degree of approximation. In general there will be relativistic corrections to both $\Phi_{12}$ and $\vect{A}_{12}$. But in the \emph{Coulomb gauge}, the scalar potential is given correctly to all orders in $v/c$ by the instantaneous Coulomb potential. Thus, if we calculate in that gauge, the scalar-potential contribution $\Phi_{12}$ is already known. All that needs to be considered is the vector potential $\vect{A}_{12}$.
+
+If only the lowest order relativistic corrections are desired, retardation effects can be neglected in computing $\vect{A}_{12}$. The reason is that the vector potential enters the Lagrangian (12.11) in the combination $q_1(\vect{v}_1/c)\cdot\vect{A}_{12}$. Since $\vect{A}_{12}$ itself is of the order of $v_2/c$, greater accuracy in calculating $\vect{A}_{12}$ is unnecessary. Consequently, we have the magnetostatic expression
+\begin{equation}
+\vect{A}_{12}\simeq\frac{1}{c}\int\frac{\vect{J}_t(\vect{x}')\,d^3x'}{|\vect{x}_1-\vect{x}'|}
+\tag{12.78}
+\end{equation}
+where $\vect{J}_t$ is the transverse part of the current due to the second particle, as discussed in Section 6.3. From equations (6.24)--(6.28) it can be shown that the transverse current is
+\begin{equation}
+\vect{J}_t(\vect{x}')=q_2\vect{v}_2\,\delta(\vect{x}'-\vect{x}_2)-\frac{q_2}{4\pi}\,\del'\left[\frac{\vect{v}_2\cdot(\vect{x}'-\vect{x}_2)}{|\vect{x}'-\vect{x}_2|^3}\right]
+\tag{12.79}
+\end{equation}
+When this is inserted in (12.78), the first term can be integrated immediately. Thus
+\[
+\vect{A}_{12}\simeq\frac{q_2\vect{v}_2}{cr}-\frac{q_2}{4\pi c}\int\frac{1}{|\vect{x}'-\vect{x}_1|}\,\del'\left[\frac{\vect{v}_2\cdot(\vect{x}'-\vect{x}_2)}{|\vect{x}'-\vect{x}_2|^3}\right]d^3x'
+\]
+By changing variables to $\vect{y}=\vect{x}'-\vect{x}_2$ and integrating by parts, the integral can be put in the form,
+\[
+\vect{A}_{12}\simeq\frac{q_2\vect{v}_2}{cr}-\frac{q_2}{4\pi c}\,\del_r\int\frac{\vect{v}_2\cdot\vect{y}}{y^3}\,\frac{1}{|\vect{y}-\vect{r}|}\,d^3y
+\]
+The integral can now be done in a straightforward manner to yield
+\[
+\vect{A}_{12}\simeq\frac{q_2}{c}\left[\frac{\vect{v}_2}{r}-\tfrac{1}{2}\del_r\left(\frac{\vect{v}_2\cdot\vect{r}}{r}\right)\right]
+\]
+The differentiation of the second term leads to the final result
+\begin{equation}
+\vect{A}_{12}\simeq\frac{q_2}{2cr}\left[\vect{v}_2+\frac{\vect{r}(\vect{v}_2\cdot\vect{r})}{r^2}\right]
+\tag{12.80}
+\end{equation}
+
+With expression (12.80) for the vector potential due to the second particle at the position of the first, the interaction Lagrangian for two charged particles, including lowest order relativistic effects, is
+\begin{equation}
+L_{\text{int}}=\frac{q_1q_2}{r}\left\{-1+\frac{1}{2c^2}\left[\vect{v}_1\cdot\vect{v}_2+\frac{(\vect{v}_1\cdot\vect{r})(\vect{v}_2\cdot\vect{r})}{r^2}\right]\right\}
+\tag{12.81}
+\end{equation}
+This interaction form was first obtained by Darwin in 1920. It is of importance in a quantum-mechanical discussion of relativistic corrections in two-electron
+% Source PDF 623
+\origpage{598}%
+atoms. In the quantum-mechanical problem the velocity vectors are replaced by their corresponding quantum-mechanical operators (Dirac $\alpha$'s). Then the interaction is known as the Breit interaction (1930).\fn{See H. A. Bethe and E. E. Salpeter, \emph{Quantum Mechanics of One- and Two-Electron Atoms}, Springer-Verlag, Berlin; Academic Press, New York (1957), pp.~170~ff.}
+
+For a system of interacting charged particles the complete Darwin Lagrangian, correct to order $1/c^2$ inclusive, can be written down by expanding the free-particle Lagrangian (12.7) for each particle and summing up all the interaction terms of the form (12.81). The result is
+\begin{equation}
+\begin{aligned}
+L_{\text{Darwin}}&=\frac{1}{2}\sum_i m_iv_i^2+\frac{1}{8c^2}\sum_i m_iv_i^4-\frac{1}{2}\mathop{{\sum}'}_{i,j}\frac{q_iq_i}{r_{ij}}\\
+&\quad+\frac{1}{4c^2}\mathop{{\sum}'}_{i,j}\frac{q_iq_j}{r_{ij}}\,[\vect{v}_i\cdot\vect{v}_j+(\vect{v}_i\cdot\uvec{r}_{ij})(\vect{v}_j\cdot\uvec{r}_{ij})]
+\end{aligned}
+\tag{12.82}
+\end{equation}
+where $r_{ij}=|\vect{x}_i-\vect{x}_j|$, $\uvec{r}_{ij}$ is a unit vector in the direction $\vect{x}_i-\vect{x}_j$, and the prime on the double summation indicates the omission of the (self-energy) terms, $i=j$.\ednote{In the third term of (12.82) the numerator printed as $q_iq_i$ should read $q_iq_j$, as follows from (12.81).} Although the Darwin Lagrangian has had its most celebrated application in the quantum-mechanical context of the Breit interaction, it has uses in the purely classical domain. Two examples are cited in the suggested reading at the end of the chapter. See also the problems.
+
+\section{Lagrangian for the Electromagnetic Field}
+
+In Section 12.1 we considered the Lagrangian formulation of the equations of motion of a charged particle in an external electromagnetic field. We now examine a Lagrangian description of the electromagnetic field in interaction with specified external sources of charge and current. The Lagrangian approach to continuous fields closely parallels the techniques used for discrete point particles.\fn{For more detail and or background than given in our abbreviated account, see \emph{Goldstein} (Chapter 12) or other references cited at the end of the chapter.} The finite number of coordinates $q_i(t)$ and $\dot{q}_i(t)$, $i=1,2,\ldots,n$, are replaced by an infinite number of degrees of freedom. Each point in space-time $x^\alpha$ corresponds to a finite number of values of the discrete index $i$. The generalized coordinate $q_i$ is replaced by a continuous field $\phi_k(x)$, with a discrete index $(k=1,2,\ldots,n)$ and a continuous index $(x^\alpha)$. The generalized velocity $\dot{q}_i$ is replaced by the 4-vector gradient, $\partial^\beta\phi_k$. The Euler--Lagrange equations follow from the stationary property of the action integral with respect to variations $\delta\phi_k$ and $\delta(\partial^\beta\phi_k)$ around the physical values. We thus have the following correspondences:
+\begin{equation}
+\begin{aligned}
+i&\to x^\alpha,k\\
+q_i&\to\phi_k(x)\\
+\dot{q}_i&\to\partial^\alpha\phi_k(x)\\
+L=\sum_i L_i(q_i,\dot{q}_i)&\to\int\mathcal{L}(\phi_k,\partial^\alpha\phi_k)\,d^3x\\
+\od{}{t}\left(\pd{L}{\dot{q}_i}\right)=\pd{L}{q_i}&\to\partial^\beta\,\frac{\partial\mathcal{L}}{\partial(\partial^\beta\phi_k)}=\pd{\mathcal{L}}{\phi_k}
+\end{aligned}
+\tag{12.83}
+\end{equation}
+% Source PDF 624
+\origpage{599}%
+where $\mathcal{L}$ is a Lagrangian \emph{density}, corresponding to a definite point in space-time and equivalent to the individual terms in a discrete particle Lagrangian like (12.82). For the electromagnetic field the ``coordinates'' and ``velocities'' are $A^\alpha$ and $\partial^\beta A^\alpha$.
+
+The action integral takes the form,
+\begin{equation}
+A=\iint\mathcal{L}\,d^3x\,dt=\int\mathcal{L}\,d^4x
+\tag{12.84}
+\end{equation}
+The Lorentz-invariant nature of the action is preserved provided the \emph{Lagrangian density $\mathcal{L}$ is a Lorentz scalar} (because the four-dimensional volume element is invariant). In analogy with the situation with discrete particles, we expect the free-field Lagrangian at least to be quadratic in the velocities, that is, $\partial^\beta A^\alpha$ or $F^{\alpha\beta}$. The only Lorentz-invariant quadratic forms are $F_{\alpha\beta}F^{\alpha\beta}$ and $F_{\alpha\beta}\mathcal{F}^{\alpha\beta}$ (see Problem 11.14). The latter is a scalar under proper Lorentz transformations, but a pseudoscalar under inversion. If we demand a scalar $\mathcal{L}$ under inversions as well as proper Lorentz transformations, we must have $\mathcal{L}_{\text{free}}$ as some multiple of $F_{\alpha\beta}F^{\alpha\beta}$. The interaction term in $\mathcal{L}$ involves the source densities. These are described by the current density 4-vector, $J^\alpha(x)$. From the form of the electrostatic and magnetostatic energies, or from the charged-particle interaction Lagrangian (12.10), we anticipate that $\mathcal{L}_{\text{int}}$ is a multiple of $J_\alpha A^\alpha$. With this motivation we postulate the electromagnetic Lagrangian density:
+\begin{equation}
+\mathcal{L}=-\frac{1}{16\pi}\,F_{\alpha\beta}F^{\alpha\beta}-\frac{1}{c}\,J_\alpha A^\alpha
+\tag{12.85}
+\end{equation}
+The coefficient and sign of the interaction terms is chosen to agree with (12.10); the sign and scale of the free Lagrangian is set by the definitions of the field strengths and the Maxwell equations.
+
+In order to use the Euler--Lagrange equation in the form given in (12.83), we substitute the definition of the fields and write
+\begin{equation}
+\mathcal{L}=-\frac{1}{16\pi}\,g_{\lambda\mu}g_{\nu\sigma}(\partial^\mu A^\sigma-\partial^\sigma A^\mu)(\partial^\lambda A^\nu-\partial^\nu A^\lambda)-\frac{1}{c}\,J_\alpha A^\alpha
+\tag{12.86}
+\end{equation}
+In calculating $\partial\mathcal{L}/\partial(\partial^\beta A^\alpha)$ care must be taken to pick up all the terms. There are four different terms, as can be seen from the following explicit calculation:
+\[
+\frac{\partial\mathcal{L}}{\partial(\partial^\beta A^\alpha)}=-\frac{1}{16\pi}\,g_{\lambda\mu}g_{\nu\sigma}\left\{\begin{aligned}
+&\phantom{{}+{}}\delta_\beta{}^\mu\;\delta_\alpha{}^\sigma F^{\lambda\nu}-\delta_\beta{}^\sigma\;\delta_\alpha{}^\mu F^{\lambda\nu}\\
+&{}+\delta_\beta{}^\lambda\;\delta_\alpha{}^\nu F^{\mu\sigma}-\delta_\beta{}^\nu\;\delta_\alpha{}^\lambda F^{\mu\sigma}
+\end{aligned}\right\}
+\]
+Because of the symmetry of $g_{\alpha\beta}$ and the antisymmetry of $F^{\alpha\beta}$, all four terms are equal and the derivative becomes
+\begin{equation}
+\frac{\partial\mathcal{L}}{\partial(\partial^\beta A^\alpha)}=-\frac{1}{4\pi}\,F_{\beta\alpha}=\frac{1}{4\pi}\,F_{\alpha\beta}
+\tag{12.87}
+\end{equation}
+The other part of the Euler--Lagrange equation is
+\begin{equation}
+\pd{\mathcal{L}}{A^\alpha}=-\frac{1}{c}\,J_\alpha
+\tag{12.88}
+\end{equation}
+Thus the equations of motion of the electromagnetic field are
+\begin{equation}
+\frac{1}{4\pi}\,\partial^\beta F_{\beta\alpha}=\frac{1}{c}\,J_\alpha
+\tag{12.89}
+\end{equation}
+% Source PDF 625
+\origpage{600}%
+These are recognized as a covariant form of the inhomogeneous Maxwell equations (11.141).
+
+The Lagrangian (12.85) yields the inhomogeneous Maxwell equations, but not the homogeneous ones. This is because the definition of the field strength tensor $F^{\alpha\beta}$ in terms of the 4-vector potential $A^\lambda$ was chosen so that the homogeneous equations were satisfied automatically (see Section 6.2). To see this in our present 4-tensor notation, consider the left-hand side of the homogeneous equations (11.142):
+\begin{align*}
+\partial_\alpha\mathcal{F}^{\alpha\beta}&=\tfrac{1}{2}\partial_\alpha\epsilon^{\alpha\beta\lambda\mu}F_{\lambda\mu}\\
+&=\partial_\alpha\epsilon^{\alpha\beta\lambda\mu}\partial_\lambda A_\mu\\
+&=\epsilon^{\alpha\beta\lambda\mu}\partial_\alpha\partial_\lambda A_\mu
+\end{align*}
+But the differential operator $\partial_\alpha\partial_\lambda$ is symmetric in $\alpha$ and $\lambda$ (assuming $A_\mu$ is well behaved), while $\epsilon^{\alpha\beta\lambda\mu}$ is antisymmetric in $\alpha$ and $\lambda$. Thus the contraction on $\alpha$ and $\lambda$ vanishes. The homogeneous Maxwell equations are satisfied trivially.
+
+The conservation of the source current density can be obtained from (12.89) by taking the 4-divergence of both sides:
+\[
+\frac{1}{4\pi}\,\partial^\alpha\partial^\beta F_{\beta\alpha}=\frac{1}{c}\,\partial^\alpha J_\alpha
+\]
+The left-hand side has a differential operator that is symmetric in $\alpha$ and $\beta$, while $F_{\beta\alpha}$ is antisymmetric. Again the contraction vanishes and we have
+\begin{equation}
+\partial^\alpha J_\alpha=0
+\tag{12.90}
+\end{equation}
+
+\section{Proca Lagrangian; Photon Mass Effects}
+
+The conventional Maxwell equations and the Lagrangian (12.85) are based on the hypothesis that the photon has zero mass. As discussed in the Introduction, it can always be asked what evidence there is for the masslessness of the photon or equivalently for the inverse square law of the Coulomb force and what consequences would result from a nonvanishing mass. A systematic technique for such considerations is the Lagrangian formulation. We modify the Lagrangian density (12.85) by adding a ``mass'' term. The resulting Lagrangian is known as the Proca Lagrangian, Proca having been the first to consider it (1930, 1936). The \emph{Proca Lagrangian} is
+\begin{equation}
+\mathcal{L}_{\text{Proca}}=-\frac{1}{16\pi}F_{\alpha\beta}F^{\alpha\beta}+\frac{\mu^2}{8\pi}A_\alpha A^\alpha-\frac{1}{c}J_\alpha A^\alpha
+\tag{12.91}
+\end{equation}
+The parameter $\mu$ has dimensions of inverse length and is the reciprocal Compton wavelength of the photon ($\mu=m_\gamma c/\hbar$). Instead of (12.89), the Proca equations of motion are
+\begin{equation}
+\partial^\beta F_{\beta\alpha}+\mu^2A_\alpha=\frac{4\pi}{c}J_\alpha
+\tag{12.92}
+\end{equation}
+with the same homogeneous equations, $\partial_\alpha\mathcal{F}^{\alpha\beta}=0$, as in the Maxwell theory. We observe that in the Proca equations the potentials as well as the fields enter. In
+% Source PDF 626
+\origpage{601}%
+contrast to the Maxwell equations, the potentials acquire real physical (observable) significance through the mass term. In the Lorenz gauge, now required by current conservation, (12.92) can be written
+\begin{equation}
+\Box A_\alpha+\mu^2A_\alpha=\frac{4\pi}{c}J_\alpha
+\tag{12.93}
+\end{equation}
+and in the static limit takes the form
+\[
+\nabla^2A_\alpha-\mu^2A_\alpha=-\frac{4\pi}{c}J_\alpha
+\]
+If the source is a point charge $q$ at rest at the origin, only the time component $A_0=\Phi$ is nonvanishing. It takes the spherically symmetric Yukawa form
+\begin{equation}
+\Phi(x)=q\,\frac{e^{-\mu r}}{r}
+\tag{12.94}
+\end{equation}
+This shows the characteristic feature of the photon mass. There is an exponential falloff of the static potentials and fields, with the $1/e$ distance equal to $\mu^{-1}$. As discussed in the Introduction and also in Problem 12.15, the exponential factor alters the character of the earth's magnetic field sufficiently to permit us to set quite stringent limits on the photon mass from geomagnetic data. It was at one time suggested\fn{P. A. Franken and G. W. Ampulski, \emph{Phys.\ Rev.\ Lett.}\ \textbf{26}, 115 (1971).} that relatively simple laboratory experiments using lumped $LC$ circuits could improve on even these limits, but the idea was conceptually flawed. There is enough subtlety involved that the subject is worth a brief discussion.\fn{Shortly after the idea was proposed, several analyses based on the Proca equations appeared. Some of these are A. S. Goldhaber and M. M. Nieto, \emph{Phys.\ Rev.\ Lett.}\ \textbf{26}, 1390 (1971); D. Park and E. R. Williams, \emph{Phys.\ Rev.\ Lett.}\ \textbf{26}, 1393 (1971); N. M. Kroll, \emph{Phys.\ Rev.\ Lett.}\ \textbf{26}, 1395 (1971); D. G. Boulware, \emph{Phys.\ Rev.\ Lett.}\ \textbf{27}, 55 (1971): N. M. Kroll, \emph{Phys.\ Rev.\ Lett.}\ \textbf{27}, 340 (1971).}
+
+The starting point of the argument is (12.93) in the absence of sources. If we assume harmonic time and space variation, the constraint equation on the frequency and wave number is
+\begin{equation}
+\omega^2=c^2k^2+\mu^2c^2
+\tag{12.95}
+\end{equation}
+This is the standard expression for the square of the energy (divided by $\hbar$) for a particle of momentum $\hbar k$ and mass $\mu\hbar/c$. Now consider some resonant system (cavity or lumped circuit). Suppose that when $\mu=0$ its resonant frequency is $\omega_0$, while for $\mu\neq0$ the resonant frequency is $\omega$. From the structure of (12.95) it is tempting to write the relation,
+\begin{equation}
+\omega^2=\omega_0^2+\mu^2c^2
+\tag{12.96}
+\end{equation}
+Evidently, the smaller the frequency, the larger the fractional difference between $\omega$ and $\omega_0$ for a given photon mass. This suggests an experiment with lumped $LC$ circuits. The scheme would be to measure the resonant frequencies of a sequence of circuits whose $\omega_0^2$ values are in known ratios. If the observed resonant frequencies are not in the same proportion, evidence for $\mu\neq0$ in (12.96) would be found. Franken and Ampulski compared two circuits, one with a certain inductance $L$ and a capacitance $C$, hence with $\omega_0^2=(LC)^{-1}$, and another with the same inductor, but two capacitances $C$ in parallel. The squares of the observed
+% Source PDF 627
+\origpage{602}%
+frequencies, corrected for resistive effects, were in the ratio 2:1 within errors. They thus inferred an upper limit on the photon mass, pointing out that in principle improvement of the accuracy by several orders of magnitude was possible if the idea was sound.
+
+What is wrong with the idea? The first observation is that \emph{lumped} circuits are by definition incapable of setting \emph{any} limit on the photon mass.\fn{I am indebted to E. M. Purcell for emphasizing that this is the point almost universally missed or at least glossed over in discussions of the Franken--Ampulski proposal.} The lumped circuit concept of a capacitance is a two-terminal box with the property that the current flow $I$ at one terminal and the voltage $V$ between the terminals are related by $I=C\,dV/dt$. Similarly a lumped inductance is a two-terminal box with the governing equation $V=-L\,dI/dt$. When two such boxes are connected, the currents and voltages are necessarily equal, and the combined system is described by the equation, $V+LC\,d^2V/dt^2=0$. The resonant frequency of a lumped $LC$ circuit is $\omega_0=(LC)^{-1/2}$, period.
+
+It is true, of course, that a given set of conducting surfaces or a given coil of wire will have different static properties of capacitance or inductance depending on whether $\mu=0$. The potentials and fields are all modified by exponential factors of the general form of (12.94). The question then arises as to whether one can set a meaningful limit on $\mu$ by means of a ``tabletop'' experiment, that is, an experiment not with lumped-circuit elements but with ones whose sizes are modest. The reader can verify, for example, that for a solid conducting sphere of radius $a$ at the center of a hollow conducting shell of inner radius $b$ held at zero potential, the capitance is increased by an amount $\mu^2a^2b/3$, provided $\mu b\ll1$. It then turns out that instead of the fractional difference,
+\begin{equation}
+\frac{\Delta\omega}{\omega_0}\simeq\frac{\mu^2c^2}{2\omega_0^2}
+\tag{12.97}
+\end{equation}
+that follows from (12.96) with $\omega_0^2=(LC)^{-1}$, the actual effect of the finite photon mass is
+\begin{equation}
+\frac{\Delta\omega}{\omega_0}=O(\mu^2d^2)
+\tag{12.98}
+\end{equation}
+where $d$ is a dimension characteristic of the circuit and $\omega_0$ is the resonant frequency for $\mu=0$. This makes a ``tabletop'' experiment possible in principle, but very insensitive in practice to a possible photon mass.
+
+Although the estimate (12.98) says it all, it is of interest to consider the effect of a finite photon mass for transmission lines, waveguides, or resonant cavities. For transmission lines, the effect of the photon mass is the same as for static lumped-circuit parameters. We recall from Chapter 8 that for $\mu=0$ the TEM modes of a transmission line are degenerate modes, with propagation at a phase velocity equal to the velocity of light. The situation does not alter if $\mu\neq0$. The only difference is that the \emph{transverse} behavior of the fields is governed by $(\nabla_t^2-\mu^2)\psi=0$ instead of the Laplace equation. The capacitance and inductance per unit length of the transmission line are altered by fractional amounts of order $\mu^2d^2$, but nothing else. (The result of Problem 5.29 still holds.)
+
+For TE and TM modes in a waveguide the situation is more complicated.
+% Source PDF 628
+\origpage{603}%
+The boundary conditions on fields and potentials must be considered with care. Analysis shows (see Kroll, \emph{op.\ cit.}) that TM modes have propagation governed by the naive equation (12.96), but that TE modes generally propagate differently. In any event, since the cutoff frequency of a guide is determined by its lateral dimensions, the generally incorrect estimate (12.97) becomes the same as the proper estimate (12.98).
+
+For resonant cavities a rigorous solution is complicated, but for small mass some simple results emerge. For example, for a rectangular cavity, (12.96) holds to a good approximation for modes with $l$, $m$, $n$ all different from zero, but fails if any mode number is zero. This is because the fields behave in the direction associated with vanishing $l$, $m$, or $n$ as static fields and the arguments already made apply. The low-frequency modes (Schumann resonances) of the earth-ionosphere cavity, discussed in Section 8.9, are of particular interest. These modes have a radial electric field and to the \emph{zeroth order} in $h/R$, where $h$ is the height of the ionosphere and $R$ the radius of the earth, are TEM modes in a parallel plate geometry. Thus their propagation, hence resonant frequencies, are unaltered from their $\mu=0$ values. To \emph{first order} in $h/R$ there \emph{is} a mass-dependent change in resonant frequency. The result (see Kroll's second paper cited above) is that (12.97) is modified on its right-hand side by a multiplicative factor $g\simeq0.44\;h/R$ for the lowest Schumann mode. With $h\simeq70$~km, $g\simeq5\times10^{-3}$. This means that the resonant frequency of $\omega_0\simeq50\text{ s}^{-1}$ is a factor of $(1/g)^{1/2}\simeq14$ less effective in setting a limit on the photon mass than naive considerations imply.
+
+\section{Effective ``Photon'' Mass in Superconductivity; London Penetration Depth}
+
+A counterpart of Proca electrodynamics is found in the London theory of the electromagnetic behavior of superconductors, formulated to explain the Meissner effect. The Meissner effect (1933) is the expulsion of a magnetic field from the interior of a superconducting material as it makes a transition from the normal state ($T>T_c$) to the superconducting state ($T<T_c$). If the field is applied after the material is superconducting, it does not penetrate into the sample, or rather, it penetrates a very small distance called the London penetration depth $\lambda_{\text{L}}$ (typically a few tens of nanometers). Rather than being a perfect conductor, a superconductor is perfectly diamagnetic. It is this phenomenon, which is a consequence of an effective ``photon'' mass for fields within a superconductor, that we explore briefly.
+
+We begin a simple phenomenological discussion by assuming that the current flow within a superconductor is caused by the nonrelativistic motion of charge carriers of charge $Q$, effective mass $m_Q$, and density $n_Q$. If the average local velocity of these carriers is $\vect{v}$, the current density is
+\[
+\vect{J}=Qn_Q\vect{v}
+\]
+In the presence of electromagnetic fields the current can be expressed in terms of the canonical momentum $\vect{P}$ through (12.14), $\vect{P}=m_Q\vect{v}+Q\vect{A}/c$:
+\[
+\vect{J}=\frac{Q}{m_Q}n_Q\vect{P}-\frac{Q^2}{m_Qc}n_Q\vect{A}
+\]
+% Source PDF 629
+\origpage{604}%
+The superconducting state is a coherent state of the charge carriers with vanishing canonical momentum. ($\vect{P}=0$ was an assumption by the Londons, but now has a firm quantum-mechanical foundation---see \emph{Kittel}, Chapter 12.) The effective current density within a superconductor is therefore
+\begin{equation}
+\vect{J}=-\frac{Q^2}{m_Qc}n_Q\vect{A}
+\tag{12.99}
+\end{equation}
+With this current density inserted in the Lorenz-gauge wave equation for $\vect{A}$ [(6.16), but in Gaussian units], the wave equation takes the Proca form (12.93), but with no source term:
+\[
+\nabla^2\vect{A}-\partial_0^2\vect{A}-\mu^2\vect{A}=0
+\]
+where $\mu^2=4\pi Q^2n_Q/m_Qc^2$. It follows from (12.99) that the boundary condition on $\vect{A}$ at an interface between normal and superconducting media across which no current is flowing is that the normal component of $\vect{A}$ vanishes. In the static limit and planar geometry, the solution of the London equation akin to (12.94) is $\vect{A}\propto e^{\pm\mu x}$, showing that the \emph{London penetration depth} is $\lambda_{\text{L}}=\mu^{-1}$:
+\begin{equation}
+\lambda_{\text{L}}=\sqrt{\frac{m_Qc^2}{4\pi Q^2n_Q}}
+\tag{12.100}
+\end{equation}
+
+The effective ``photon'' mass is $(m_\gamma)_{\text{eff}}=\hbar/\lambda_{\text{L}}c$. Since the charge carriers are surely related to electrons in the material, we express the charge $Q$ in units of $e$, the protonic charge, the mass $m_Q$ in units of $m_{\text{e}}$, the electronic mass, and write the density of carriers in units of the inverse Bohr radius cubed. Then the rest energy of the ``photon'' can be written
+\[
+(m_\gamma)_{\text{eff}}c^2=\left[\left|\frac{Q}{e}\right|\sqrt{\frac{4\pi n_Qa_0^3}{m_Q/m_{\text{e}}}}\,\right]\cdot\frac{e^2}{a_0}
+\]
+The dimensionless quantity in square brackets is presumably of order unity. The rest energy of the ``photon'' is thus of the order of the Rydberg energy, that is, a few electron volts.
+
+Experimentally and theoretically, it is known that the charge carriers in low-temperature superconductors are pairs of electrons loosely bound by a second-order interaction through lattice phonons. Thus $Q=-2e$, $m_Q=2m_{\text{e}}$, and $n_Q=n_{\text{eff}}/2$, where $n_{\text{eff}}$ is the effective number of electrons participating in the current flow. A useful formula is $\mu^2=8\pi r_0n_Q$, where $r_0=2.818\times10^{-15}$~m is the classical electron radius. With $n_Q=O(10^{22}\text{ cm}^{-3})$ we find
+\[
+\lambda_{\text{L}}=\mu^{-1}=O(4\times10^{-6}\text{ cm})
+\]
+The BCS quantum-mechanical theory\fn{J. Bardeen, L. N. Cooper, J. R. Schrieffer, \emph{Phys.\ Rev.}\ \textbf{108}, 1175 (1957).} shows that at zero temperature, $n_Q=n_{\text{eff}}/2=2E_{\text{F}}N(0)/3$, where $E_{\text{F}}$ is the Fermi energy of the valence band and $N(0)$ is the density of states (number of states per unit energy of one electronic spin state) at the Fermi surface. For a degenerate free Fermi gas, $n_{\text{eff}}$ is equal to the total density of electrons, but in a superconductor the density of states is modified by the interactions and resulting energy gap. Using half the total number of
+% Source PDF 630
+\origpage{605}%
+valence electrons per unit volume for $n_Q$ in (12.100) yields only order-of-magnitude estimates for $\lambda_{\text{L}}$. In passing we note that in high-temperature (cupric oxide) superconductors penetration depths are found to be an order of magnitude smaller than in conventional superconductors.
+
+Measurements of $\lambda_{\text{L}}$, especially its temperature dependence, can be accomplished by incorporating the superconducting specimen into a resonant circuit and studying the shift in resonant frequency with change in temperature. In circumstances in which $\lambda_{\text{L}}$ is small compared to both the wavelength $\lambda$ associated with the resonant circuit and the sample size, a simple calculation (Problem 12.20) paralleling Section 8.1 leads to a purely reactive surface impedance,
+\[
+Z_s\approx-i\,\frac{8\pi^2}{c}\,\frac{\lambda_{\text{L}}}{\lambda}\text{ (Gaussian units)}\qquad\text{or}\qquad Z_s\approx-i\,\frac{2\pi\lambda_{\text{L}}}{\lambda}\,Z_0\text{ (SI units)}
+\]
+With our convention about time dependence ($e^{-i\omega t}$), the impedance is inductive, corresponding to an inductance per unit area, $L=\mu_0\lambda_{\text{L}}$ (SI units).
+
+Our sketch of the simple London theory addresses only the Meissner effect, and not all of it. The magnetic and thermodynamic properties of superconductors, the physical size of the coherent state (coherence length $\xi$), and many other features are fully addressed only by the microscopic quantum-mechanical theory. The reader wishing to learn more about superconductivity may consult \emph{Ashcroft and Mermin} or \emph{Kittel} and the numerous references cited there. An alternative, perhaps more physical, approach (also by F. London) to the London equations is addressed in Problem 12.21.
+
+\section{Canonical and Symmetric Stress Tensors; Conservation Laws}
+
+\subsection*{A. Generalization of the Hamiltonian: Canonical Stress Tensor}
+
+In particle mechanics the transition to the Hamiltonian formulation and conservation of energy is made by first defining the canonical momentum variables
+\[
+p_i=\pd{L}{\dot q_i}
+\]
+and then introducing the Hamiltonian
+\begin{equation}
+H=\sum_i p_i\dot q_i-L
+\tag{12.101}
+\end{equation}
+It can then be shown that $dH/dt=0$ provided $\partial L/\partial t=0$. For fields we anticipate having a Hamiltonian density whose volume integral over three-dimensional space is the Hamiltonian. The Lorentz transformation properties of $\mathcal{H}$ can be guessed as follows. Since the energy of a particle is the time component of a 4-vector, the Hamiltonian should transform in the same way. Since $H=\int\mathcal{H}\,d^3x$, and the invariant 4-volume element is $d^4x=d^3x\,dx_0$, it is necessary that the Hamiltonian density $\mathcal{H}$ transform as the time-time component of a second-rank tensor. If the Lagrangian density for some fields is a function of the field variables
+% Source PDF 631
+\origpage{606}%
+$\phi_k(x)$, $\partial^\alpha\phi_k(x)$, $k=1,2,\ldots,n$, the Hamiltonian density is defined in analogy with (12.101) as
+\begin{equation}
+\mathcal{H}=\sum_k\frac{\partial\mathcal{L}}{\partial\left(\dfrac{\partial\phi_k}{\partial t}\right)}\,\pd{\phi_k}{t}-\mathcal{L}
+\tag{12.102}
+\end{equation}
+The first factor in the sum is the field momentum canonically conjugate to $\phi_k(x)$ and $\partial\phi_k/\partial t$ is equivalent to the velocity $\dot q_i$. The inferred Lorentz transformation properties of $\mathcal{H}$ suggest that the \emph{covariant generalization of the Hamiltonian} density is the \emph{canonical stress tensor}:
+\begin{equation}
+T^{\alpha\beta}=\sum_k\frac{\partial\mathcal{L}}{\partial(\partial_\alpha\phi_k)}\,\partial^\beta\phi_k-g^{\alpha\beta}\mathcal{L}
+\tag{12.103}
+\end{equation}
+
+For the free electromagnetic field Lagrangian
+\[
+\mathcal{L}_{em}=-\frac{1}{16\pi}F_{\mu\nu}F^{\mu\nu}
+\]
+the canonical stress tensor is
+\[
+T^{\alpha\beta}=\frac{\partial\mathcal{L}_{em}}{\partial(\partial_\alpha A^\lambda)}\,\partial^\beta A^\lambda-g^{\alpha\beta}\mathcal{L}_{em}
+\]
+where a summation over $\lambda$ is implied by the repeated index. With the help of (12.87) (but notice the placing of the indices!) we find
+\begin{equation}
+T^{\alpha\beta}=-\frac{1}{4\pi}g^{\alpha\mu}F_{\mu\lambda}\partial^\beta A^\lambda-g^{\alpha\beta}\mathcal{L}_{em}
+\tag{12.104}
+\end{equation}
+To elucidate the meaning of the tensor we exhibit some components. With $\mathcal{L}=(\vect{E}^2-\vect{B}^2)/8\pi$ and (11.138) we find
+\begin{equation}
+\begin{aligned}
+T^{00}&=\frac{1}{8\pi}(\vect{E}^2+\vect{B}^2)+\frac{1}{4\pi}\del\cdot(\Phi\vect{E})\\[.5ex]
+T^{0i}&=\frac{1}{4\pi}(\vect{E}\times\vect{B})_i+\frac{1}{4\pi}\del\cdot(A_i\vect{E})\\[.5ex]
+T^{i0}&=\frac{1}{4\pi}(\vect{E}\times\vect{B})_i+\frac{1}{4\pi}\left[(\del\times\Phi\vect{B})_i-\frac{\partial}{\partial x_0}(\Phi E_i)\right]
+\end{aligned}
+\tag{12.105}
+\end{equation}
+In writing the second terms here we have made use of the free-field equations $\del\cdot\vect{E}=0$ and $\del\times\vect{B}-\partial\vect{E}/\partial x_0=0$. If we suppose that the fields are localized in some finite region of space (and, because of the finite velocity of propagation, they always are), the integrals over all 3-space at fixed time in some inertial frame of the components $T^{00}$ and $T^{0i}$ can be interpreted, as in Chapter 6, as the total energy and $c$ times the total momentum of the electromagnetic fields in that frame:
+\begin{equation}
+\begin{aligned}
+\int T^{00}\,d^3x&=\frac{1}{8\pi}\int(\vect{E}^2+\vect{B}^2)\,d^3x=E_{\text{field}}\\[.5ex]
+\int T^{0i}\,d^3x&=\frac{1}{4\pi}\int(\vect{E}\times\vect{B})_i\,d^3x=cP^i_{\text{field}}
+\end{aligned}
+\tag{12.106}
+\end{equation}
+% Source PDF 632
+\origpage{607}%
+These are the usual (Gaussian units) expressions for the total energy and momentum of the fields, discussed in Section 6.7. We note that the components $T^{00}$ and $T^{0i}$ themselves differ from the standard definitions of energy density and momentum density by added divergences. Upon integration over all space, however, the added terms give no contribution, being transformed into surface integrals at infinity where all the fields and potentials are identically zero.
+
+The connection of the time-time and time-space components of $T^{\alpha\beta}$ with the field energy and momentum densities suggests that there is a covariant generalization of the differential conservation law (6.108) of Poynting's theorem. This differential conservation statement is
+\begin{equation}
+\partial_\alpha T^{\alpha\beta}=0
+\tag{12.107}
+\end{equation}
+In proving (12.107) we treat the general situation described by the tensor (12.103) and the Euler--Lagrange equations (12.83). Consider
+\begin{align*}
+\partial_\alpha T^{\alpha\beta}&=\sum_k\partial_\alpha\!\left[\frac{\partial\mathcal{L}}{\partial(\partial_\alpha\phi_k)}\,\partial^\beta\phi_k\right]-\partial^\beta\mathcal{L}\\
+&=\sum_k\left[\partial_\alpha\frac{\partial\mathcal{L}}{\partial(\partial_\alpha\phi_k)}\cdot\partial^\beta\phi_k+\frac{\partial\mathcal{L}}{\partial(\partial_\alpha\phi_k)}\,\partial_\alpha\partial^\beta\phi_k\right]-\partial^\beta\mathcal{L}
+\end{align*}
+By means of the equations of motion (12.83) the first term can be transformed so that
+\[
+\partial_\alpha T^{\alpha\beta}=\sum_k\left[\pd{\mathcal{L}}{\phi_k}\,\partial^\beta\phi_k+\frac{\partial\mathcal{L}}{\partial(\partial_\alpha\phi_k)}\,\partial^\beta(\partial_\alpha\phi_k)\right]-\partial^\beta\mathcal{L}
+\]
+Since $\mathcal{L}=\mathcal{L}(\phi_k,\partial^\alpha\phi_k)$, the square bracket, summed, is the expression for an implicit differentiation (chain rule). Hence
+\[
+\partial_\alpha T^{\alpha\beta}=\partial^\beta\mathcal{L}(\phi_k,\partial^\alpha\phi_k)-\partial^\beta\mathcal{L}=0
+\]
+
+The conservation law or continuity equation (12.107) yields the conservation of total energy and momentum upon integration over all of 3-space at fixed time. Explicitly, we have
+\[
+0=\int\partial_\alpha T^{\alpha\beta}\,d^3x=\partial_0\int T^{0\beta}\,d^3x+\int\partial_iT^{i\beta}\,d^3x
+\]
+If the fields are localized the second integral (a divergence) gives no contribution. Then with the identifications (12.106) we find
+\begin{equation}
+\frac{d}{dt}E_{\text{field}}=0,\qquad\frac{d}{dt}\vect{P}_{\text{field}}=0
+\tag{12.108}
+\end{equation}
+
+In this derivation of the conservation of energy (Poynting's theorem) and momentum and in the definitions (12.106) we have not exhibited manifest covariance. The results are valid for an observer at rest in the frame in which the fields are specified. But the question of transforming from one frame to another has not been addressed. With a covariant differential conservation law, $\partial_\alpha T^{\alpha\beta}=0$, one expects that a covariant integral statement is also possible. The integrals in (12.106) do not appear to have the transformation properties of the components of a 4-vector. For source-free fields they do in fact transform properly (see Problem 12.18 and \emph{Rohrlich}, Appendix A1-5), but in general do not. To avoid having electromagnetic energy and momentum defined separately in each inertial frame,
+% Source PDF 633
+\origpage{608}%
+without the customary connection between frames, one may construct explicitly covariant integral expressions for the electromagnetic energy and momentum, of which the forms (12.106) are special cases, valid in only one reference frame. This is discussed further in Chapter 16 in the context of the classical electromagnetic self-energy problem. (See \emph{Rohrlich}, Section 4-9, for an explicitly covariant treatment of the conservation laws in integral form.)
+
+\subsection*{B. Symmetric Stress Tensor}
+
+The canonical stress tensor $T^{\alpha\beta}$, while adequate so far, has a certain number of deficiencies. We have already seen that $T^{00}$ and $T^{0i}$ differ from the usual expressions for energy and momentum densities. Another drawback is its lack of symmetry---see $T^{0i}$ and $T^{i0}$ in (12.105). The question of symmetry arises when we consider the angular momentum of the field,
+\[
+\vect{L}_{\text{field}}=\frac{1}{4\pi c}\int\vect{x}\times(\vect{E}\times\vect{B})\,d^3x
+\]
+The angular momentum density has a covariant generalization in terms of the third-rank tensor,
+\begin{equation}
+M^{\alpha\beta\gamma}=T^{\alpha\beta}x^\gamma-T^{\alpha\gamma}x^\beta
+\tag{12.109}
+\end{equation}
+Then, just as (12.107) implies (12.108), so the vanishing of the 4-divergence
+\begin{equation}
+\partial_\alpha M^{\alpha\beta\gamma}=0
+\tag{12.110}
+\end{equation}
+implies conservation of the total angular momentum of the field. Direct calculation of (12.110) gives
+\[
+0=(\partial_\alpha T^{\alpha\beta})x^\gamma+T^{\gamma\beta}-(\partial_\alpha T^{\alpha\gamma})x^\beta-T^{\beta\gamma}
+\]
+With (12.107) eliminating the first and third terms, we see that conservation of angular momentum requires that $T^{\alpha\beta}$ be symmetric. Two final criticisms of $T^{\alpha\beta}$, (12.104), are that it involves the potentials explicitly, and so is not gauge invariant, and that its trace ($T^\alpha_\alpha$) is not zero, as required for zero-mass photons.
+
+There is a general procedure for constructing a symmetric, traceless, gauge-invariant stress tensor $\Theta^{\alpha\beta}$ from the canonical stress tensor $T^{\alpha\beta}$ (see the references at the end of the chapter). For the electromagnetic $T^{\alpha\beta}$ of (12.104) we proceed directly. We substitute $\partial^\beta A^\lambda=-F^{\lambda\beta}+\partial^\lambda A^\beta$ and obtain
+\begin{equation}
+T^{\alpha\beta}=\frac{1}{4\pi}\left[g^{\alpha\mu}F_{\mu\lambda}F^{\lambda\beta}+\frac{1}{4}g^{\alpha\beta}F_{\mu\nu}F^{\mu\nu}\right]-\frac{1}{4\pi}g^{\alpha\mu}F_{\mu\lambda}\,\partial^\lambda A^\beta
+\tag{12.111}
+\end{equation}
+The first terms in (12.111) are symmetric in $\alpha$ and $\beta$ and gauge invariant. With the help of the source-free Maxwell equations, the last term can be written
+\begin{equation}
+\begin{aligned}
+T_D^{\alpha\beta}&\equiv-\frac{1}{4\pi}g^{\alpha\mu}F_{\mu\lambda}\,\partial^\lambda A^\beta=\frac{1}{4\pi}F^{\lambda\alpha}\,\partial_\lambda A^\beta\\[.5ex]
+&=\frac{1}{4\pi}(F^{\lambda\alpha}\partial_\lambda A^\beta+A^\beta\partial_\lambda F^{\lambda\alpha})\\[.5ex]
+&=\frac{1}{4\pi}\partial_\lambda(F^{\lambda\alpha}A^\beta)
+\end{aligned}
+\tag{12.112}
+\end{equation}
+% Source PDF 634
+\origpage{609}%
+The tensor $T_D^{\alpha\beta}$ has the following easily verified properties:
+\[
+\begin{array}{l@{\qquad}r}
+\text{(i)}&\partial_\alpha T_D^{\alpha\beta}=0\\[1ex]
+\text{(ii)}&\displaystyle\int T_D^{0\beta}\,d^3x=0
+\end{array}
+\]
+Thus the differential conservation law (12.107) will hold for the difference $(T^{\alpha\beta}-T_D^{\alpha\beta})$ if it holds for $T^{\alpha\beta}$. Furthermore, the integral relations (12.106) for the total energy and momentum of the fields will also be valid in terms of the difference tensor. We are therefore free to \emph{define the symmetric stress tensor} $\Theta^{\alpha\beta}$:
+\begin{gather}
+\Theta^{\alpha\beta}=T^{\alpha\beta}-T_D^{\alpha\beta}\notag\\
+\intertext{or}
+\Theta^{\alpha\beta}=\frac{1}{4\pi}\left(g^{\alpha\mu}F_{\mu\lambda}F^{\lambda\beta}+\frac{1}{4}g^{\alpha\beta}F_{\mu\lambda}F^{\mu\lambda}\right)
+\tag{12.113}
+\end{gather}
+Explicit calculation gives the following components,
+\begin{equation}
+\begin{aligned}
+\Theta^{00}&=\frac{1}{8\pi}(E^2+B^2)\\[.5ex]
+\Theta^{0i}&=\frac{1}{4\pi}(\vect{E}\times\vect{B})_i\\[.5ex]
+\Theta^{ij}&=\frac{-1}{4\pi}\left[E_iE_j+B_iB_j-\frac{1}{2}\delta_{ij}(E^2+B^2)\right]
+\end{aligned}
+\tag{12.114}
+\end{equation}
+The indices $i$ and $j$ refer to Cartesian components in 3-space. The tensor $\Theta^{\alpha\beta}$ can be written in schematic matrix form as
+\begin{equation}
+\Theta^{\alpha\beta}=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.7em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base] {$u$} (3.1,0) node[anchor=base] {$c\vect{g}$} (0,1) node[anchor=base] {$c\vect{g}$} (3.1,1) node[anchor=base] {$-T_{ij}^{(M)}$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (1.2,-0.62)--(1.2,1.4) (-0.7,0.26)--(4.9,0.26);
+\end{tikzpicture}}}\,\right)
+\tag{12.115}
+\end{equation}
+In (12.115) the time-time and time-space components are expressed as the energy and momentum densities (6.106) and (6.118), now in Gaussian units, while the space-space components (12.114) are seen to be just the negative of the Maxwell stress tensor (6.120) in Gaussian units, denoted here by $T_{ij}^{(M)}$ to avoid confusion with the canonical tensor $T^{\alpha\beta}$. The various other, covariant and mixed, forms of the stress tensor are
+\begin{gather*}
+\Theta_{\alpha\beta}=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.7em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base] {$u$} (3.4,0) node[anchor=base] {$-c\vect{g}$} (0,1) node[anchor=base] {$-c\vect{g}$} (3.4,1) node[anchor=base] {$-T_{ij}^{(M)}$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (1.5,-0.62)--(1.5,1.4) (-1,0.26)--(5.2,0.26);
+\end{tikzpicture}}}\,\right)\qquad\quad
+\Theta^\alpha{}_\beta=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.7em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base] {$u$} (3.1,0) node[anchor=base] {$-c\vect{g}$} (0,1) node[anchor=base] {$c\vect{g}$} (3.1,1) node[anchor=base] {$\phantom{-}T_{ij}^{(M)}$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (1.2,-0.62)--(1.2,1.4) (-0.7,0.26)--(4.9,0.26);
+\end{tikzpicture}}}\,\right)\\[1ex]
+\Theta_\alpha{}^\beta=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.7em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base] {$u$} (3.4,0) node[anchor=base] {$\phantom{-}c\vect{g}$} (0,1) node[anchor=base] {$-c\vect{g}$} (3.4,1) node[anchor=base] {$\phantom{-}T_{ij}^{(M)}$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (1.5,-0.62)--(1.5,1.4) (-1,0.26)--(5.2,0.26);
+\end{tikzpicture}}}\,\right)
+\end{gather*}
+
+The differential conservation law
+\begin{equation}
+\partial_\alpha\Theta^{\alpha\beta}=0
+\tag{12.116}
+\end{equation}
+% Source PDF 635
+\origpage{610}%
+embodies Poynting's theorem and conservation of momentum for free fields. For example, with $\beta=0$ we have
+\[
+0=\partial_\alpha\Theta^{\alpha0}=\frac{1}{c}\left(\pd{u}{t}+\del\cdot\vect{S}\right)
+\]
+where $\vect{S}=c^2\vect{g}$ is the Poynting vector. This is the source-free form of (6.108). Similarly, for $\beta=i$,
+\[
+0=\partial_\alpha\Theta^{\alpha i}=\pd{g_i}{t}-\sum_{j=1}^3\frac{\partial}{\partial x_j}T_{ij}^{(M)}
+\]
+a result equivalent to (6.121) in the absence of sources. The conservation of field angular momentum, defined through the tensor
+\begin{equation}
+M^{\alpha\beta\gamma}=\Theta^{\alpha\beta}x^\gamma-\Theta^{\alpha\gamma}x^\beta
+\tag{12.117}
+\end{equation}
+is assured by (12.116) and the symmetry of $\Theta^{\alpha\beta}$, as already discussed. There are evidently other conserved quantities in addition to energy, momentum, and angular momentum. The tensor $M^{0\beta\gamma}$ has three time-space components in addition to the space-space components that give the angular momentum density. These three components are a necessary adjunct of the covariant generalization of angular momentum. Their conservation is a statement on the center of mass motion (see Problem 12.19).
+
+\subsection*{C. Conservation Laws for Electromagnetic Fields Interacting\\ with Charged Particles}
+
+In the presence of external sources the Lagrangian for the Maxwell equations is (12.85). The symmetric stress tensor for the electromagnetic field retains its form (12.113), but the coupling to the source current makes its divergence nonvanishing. The calculation of the divergence is straightforward:
+\begin{align*}
+\partial_\alpha\Theta^{\alpha\beta}&=\frac{1}{4\pi}\left[\partial^\mu(F_{\mu\lambda}F^{\lambda\beta})+\frac{1}{4}\partial^\beta(F_{\mu\lambda}F^{\mu\lambda})\right]\\
+&=\frac{1}{4\pi}\left[(\partial^\mu F_{\mu\lambda})F^{\lambda\beta}+F_{\mu\lambda}\,\partial^\mu F^{\lambda\beta}+\frac{1}{2}F_{\mu\lambda}\,\partial^\beta F^{\mu\lambda}\right]
+\end{align*}
+The first term can be transformed by means of the inhomogeneous Maxwell equations (12.89). Transferring this term to the left-hand side, we have
+\[
+\partial_\alpha\Theta^{\alpha\beta}+\frac{1}{c}F^{\beta\lambda}J_\lambda=\frac{1}{8\pi}F_{\mu\lambda}(\partial^\mu F^{\lambda\beta}+\underline{\partial^\mu F^{\lambda\beta}+\partial^\beta F^{\mu\lambda}})
+\]
+The reason for the peculiar grouping of terms is that the underlined sum can be replaced, by virtue of the homogeneous Maxwell equation ($\partial^\mu F^{\lambda\beta}+\partial^\beta F^{\mu\lambda}+\partial^\lambda F^{\beta\mu}=0$), by $-\partial^\lambda F^{\beta\mu}=+\partial^\lambda F^{\mu\beta}$. Thus we obtain
+\[
+\partial_\alpha\Theta^{\alpha\beta}+\frac{1}{c}F^{\beta\lambda}J_\lambda=\frac{1}{8\pi}F_{\mu\lambda}(\partial^\mu F^{\lambda\beta}+\partial^\lambda F^{\mu\beta})
+\]
+% Source PDF 636
+\origpage{611}%
+But the right-hand side is now the contraction (in $\mu$ and $\lambda$) of one symmetric and one antisymmetric factor. The result is therefore zero. The divergence of the stress tensor is thus
+\begin{equation}
+\partial_\alpha\Theta^{\alpha\beta}=\frac{-1}{c}F^{\beta\lambda}J_\lambda
+\tag{12.118}
+\end{equation}
+
+The time and space components of this equation are
+\begin{gather}
+\frac{1}{c}\left(\pd{u}{t}+\del\cdot\vect{S}\right)=-\frac{1}{c}\vect{J}\cdot\vect{E}
+\tag{12.119}\\
+\intertext{and}
+\pd{g_i}{t}-\sum_{j=1}^3\frac{\partial}{\partial x_j}T_{ij}^{(M)}=-\left[\rho E_i+\frac{1}{c}(\vect{J}\times\vect{B})_i\right]
+\tag{12.120}
+\end{gather}
+These are just the conservation of energy and momentum equations of Chapter 6 for electromagnetic fields interacting with sources described by $J^\alpha=(c\rho,\vect{J})$. The negative of the 4-vector on the right-hand side of (12.118) is called the \emph{Lorentz force density},
+\begin{equation}
+f^\beta\equiv\frac{1}{c}F^{\beta\lambda}J_\lambda=\left(\frac{1}{c}\vect{J}\cdot\vect{E},\rho\vect{E}+\frac{1}{c}\vect{J}\times\vect{B}\right)
+\tag{12.121}
+\end{equation}
+If the sources are a number of charged particles, the volume integral of $f^\beta$ leads through the Lorentz force equation (12.1) to the time rate of change of the sum of the energies or the momenta of all particles:
+\[
+\int f^\beta\,d^3x=\frac{dP^\beta_{\text{particles}}}{dt}
+\]
+With the qualification expressed at the end of Section 12.10.A concerning covariance, the integral over 3-space at fixed time of the left-hand side of (12.118) is the time rate of change of the total energy or momentum of the field. We therefore have the conservation of 4-momentum for the combined system of particles and fields:
+\begin{equation}
+\int d^3x(\partial_\alpha\Theta^{\alpha\beta}+f^\beta)=\frac{d}{dt}(P^\beta_{\text{field}}+P^\beta_{\text{particles}})=0
+\tag{12.122}
+\end{equation}
+
+The discussion above focused on the electromagnetic field, with charged particles only mentioned as the sources of the 4-current density. A more equitable treatment of a combined system of particles and fields involves a Lagrangian having three terms, a free-field Lagrangian, a free-particle Lagrangian, and an interaction Lagrangian that involves both field and particle degrees of freedom. Variation of the action integral with respect to the particle coordinates leads to the Lorentz force equation, just as in Section 12.1, while variation of the field ``coordinates'' gives the Maxwell equations, as in Section 12.7. However, when self-energy and radiation reaction effects are included, the treatment is not quite so straightforward. References to these aspects are given at the end of the chapter.
+
+Mention should also be made of the action-at-a-distance approach associated
+% Source PDF 637
+\origpage{612}%
+with the names of Schwarzschild, Tetrode, and Fokker. The emphasis is on the charged particles and an invariant action principle is postulated with the interaction term involving integrals over the world lines of all the particles. The idea of electromagnetic fields and the Maxwell equations is secondary. This approach is the basis of the Wheeler--Feynman absorber theory of radiation.\fn{J. A. Wheeler and R. P. Feynman, \emph{Rev.\ Mod.\ Phys.}\ \textbf{21}, 425 (1949).}
+
+\section{Solution of the Wave Equation in Covariant Form; Invariant Green Functions}
+
+The electromagnetic fields $F^{\alpha\beta}$ arising from an external source $J^\alpha(x)$ satisfy the inhomogeneous Maxwell equations
+\[
+\partial_\alpha F^{\alpha\beta}=\frac{4\pi}{c}J^\beta
+\]
+With the definition of the fields in terms of the potentials this becomes
+\[
+\Box A^\beta-\partial^\beta(\partial_\alpha A^\alpha)=\frac{4\pi}{c}J^\beta
+\]
+If the potentials satisfy the Lorenz condition, $\partial_\alpha A^\alpha=0$, they are then solutions of the four-dimensional wave equation,
+\begin{equation}
+\Box A^\beta=\frac{4\pi}{c}J^\beta(x)
+\tag{12.123}
+\end{equation}
+The solution of (12.123) can be accomplished by finding a Green function $D(x,x')$ for the equation
+\begin{equation}
+\Box_xD(x,x')=\delta^{(4)}(x-x')
+\tag{12.124}
+\end{equation}
+where $\delta^{(4)}(x-x')=\delta(x_0-x_0')\,\delta(\vect{x}-\vect{x}')$ is a four-dimensional delta function. In the absence of boundary surfaces, the Green function can depend only on the 4-vector difference $z^\alpha=x^\alpha-x'^\alpha$. Thus $D(x,x')=D(x-x')=D(z)$ and (12.124) becomes
+\[
+\Box_zD(z)=\delta^{(4)}(z)
+\]
+We use Fourier integrals to transform from coordinate to wave number space. The Fourier transform $\tilde{D}(k)$ of the Green function is defined by
+\begin{equation}
+D(z)=\frac{1}{(2\pi)^4}\int d^4k\;\tilde{D}(k)e^{-ik\cdot z}
+\tag{12.125}
+\end{equation}
+where $k\cdot z=k_0z_0-\vect{k}\cdot\vect{z}$. With the representation of the delta function being
+\begin{equation}
+\delta^{(4)}(z)=\frac{1}{(2\pi)^4}\int d^4ke^{-ik\cdot z}
+\tag{12.126}
+\end{equation}
+one finds that the $k$-space Green function is
+\begin{equation}
+\tilde{D}(k)=-\frac{1}{k\cdot k}
+\tag{12.127}
+\end{equation}
+% Source PDF 638
+\origpage{613}%
+The Green function $D(z)$ is therefore
+\begin{equation}
+D(z)=\frac{-1}{(2\pi)^4}\int d^4k\,\frac{e^{-ik\cdot z}}{k\cdot k}
+\tag{12.128}
+\end{equation}
+
+Because the integrand in (12.128) is singular, the expression as it stands is ambiguous and is given definite meaning only by the handling of the singularities. We proceed by performing the integration over $dk_0$ first. Thus
+\begin{equation}
+D(z)=-\frac{1}{(2\pi)^4}\int d^3k\;e^{i\vect{k}\cdot\vect{z}}\int_{-\infty}^{\infty}dk_0\,\frac{e^{-ik_0z_0}}{k_0^2-\kappa^2}
+\tag{12.129}
+\end{equation}
+where we have introduced the notation, $\kappa=|\vect{k}|$. The $k_0$ integral is given meaning by considering $k_0$ as a complex variable and treating the integral as a contour integral in the $k_0$ plane. The integrand has two simple poles, at $k_0=\pm\kappa$ as shown in Fig.~12.7. Green functions that differ in their behavior are obtained by choosing different contours of integration relative to the poles. Two possible contours are labeled $r$ and $a$ in Fig.~12.7. These open contours may be closed at infinity with a semicircle in the upper or lower half-plane, depending on the sign of $z_0$ in the exponential. For $z_0>0$, the exponential, $e^{-ik_0z_0}$, increases without limit in the upper half-plane. To use the residue theorem, we must therefore close the contour in the lower half-plane. The opposite holds for $z_0<0$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-07}
+  \figcaption{12.7}{}
+\end{figure}
+
+Consider now the contour $r$. For $z_0<0$, the resulting integral vanishes because the contour is closed in the upper half-plane and encircles no singularities. For $z_0>0$, the integral over $k_0$ is
+\begin{align*}
+\oint_r dk_0\,\frac{e^{-ik_0z_0}}{k_0^2-\kappa^2}&=-2\pi i\operatorname{Res}\left(\frac{e^{-ik_0z_0}}{k_0^2-\kappa^2}\right)\\
+&=-\frac{2\pi}{\kappa}\sin(\kappa z_0)
+\end{align*}
+The Green function (12.129) is then
+\[
+D_r(z)=\frac{\theta(z_0)}{(2\pi)^3}\int d^3k\;e^{i\vect{k}\cdot\vect{z}}\,\frac{\sin(\kappa z_0)}{\kappa}
+\]
+The integration over the angles of $\vect{k}$ leads to
+\begin{equation}
+D_r(z)=\frac{\theta(z_0)}{2\pi^2R}\int_0^\infty d\kappa\,\sin(\kappa R)\sin(\kappa z_0)
+\tag{12.130}
+\end{equation}
+% Source PDF 639
+\origpage{614}%
+where $R=|\vect{z}|=|\vect{x}-\vect{x}'|$ is the spatial distance between $x^\alpha$ and $x'^\alpha$ Using some simple trigonometry and a change of variable, we can write (12.130) as
+\[
+D_r(z)=\frac{\theta(z_0)}{8\pi^2R}\int_{-\infty}^\infty d\kappa\bigl[e^{i(z_0-R)\kappa}-e^{i(z_0+R)\kappa}\bigr]
+\]
+The remaining integrals are just Dirac delta functions. Because $z_0>0$ and $R>0$ the second integral is always zero. The Green function for contour $r$ is therefore
+\begin{equation}
+D_r(x-x')=\frac{\theta(x_0-x_0')}{4\pi R}\,\delta(x_0-x_0'-R)
+\tag{12.131}
+\end{equation}
+Here we have reintroduced the original variables $x$ and $x'$. This Green function is called the \emph{retarded or causal Green function} because the source-point time $x_0'$ is always earlier than the observation-point time $x_0$. Equation (12.131), or its Fourier transform with respect to $x_0$, $(4\pi R)^{-1}\,e^{i\omega R/c}$, is the familiar Green function of outgoing waves of Chapter 6.
+
+With the choice of the contour $a$ in Fig.~12.7, an exactly parallel calculation yields the \emph{advanced Green function},
+\begin{equation}
+D_a(x-x')=\frac{\theta[-(x_0-x_0')]}{4\pi R}\,\delta(x_0-x_0'+R)
+\tag{12.132}
+\end{equation}
+
+These Green functions can be put in covariant form by use of the following identity:
+\begin{align*}
+\delta[(x-x')^2]&=\delta[(x_0-x_0')^2-|\vect{x}-\vect{x}'|^2]\\
+&=\delta[(x_0-x_0'-R)(x_0-x_0'+R)]\\
+&=\frac{1}{2R}[\delta(x_0-x_0'-R)+\delta(x_0-x_0'+R)]
+\end{align*}
+Then, since the theta functions select one or the other of the two terms, we have
+\begin{equation}
+\begin{aligned}
+D_r(x-x')&=\frac{1}{2\pi}\theta(x_0-x_0')\,\delta[(x-x')^2]\\[.5ex]
+D_a(x-x')&=\frac{1}{2\pi}\theta(x_0'-x_0)\,\delta[(x-x')^2]
+\end{aligned}
+\tag{12.133}
+\end{equation}
+The theta functions, apparently noninvariant, are actually invariant under proper Lorentz transformations when constrained by the delta functions. Thus (12.133) gives the Green functions an explicitly invariant expression. The theta and delta functions in (12.133) show that the retarded (advanced) Green function is different from zero only on the forward (backward) light cone of the source point.
+
+The solution of the wave equation (12.123) can now be written down in terms of the Green functions:
+\begin{gather}
+A^\alpha(x)=A^\alpha_{\text{in}}(x)+\frac{4\pi}{c}\int d^4x'\,D_r(x-x')J^\alpha(x')
+\tag{12.134}\\
+\intertext{or}
+A^\alpha(x)=A^\alpha_{\text{out}}(x)+\frac{4\pi}{c}\int d^4x'\,D_a(x-x')J^\alpha(x')
+\tag{12.135}
+\end{gather}
+% Source PDF 640
+\origpage{615}%
+where $A^\alpha_{\text{in}}$ and $A^\alpha_{\text{out}}$ are solutions of the homogeneous wave equation. In (12.134) the retarded Green function is used. In the limit $x_0\to-\infty$, the integral over the sources vanishes, assuming the sources are localized in space and time, because of the retarded nature of the Green function. We see that the free-field potential $A^\alpha_{\text{in}}(x)$ has the interpretation of the ``incident'' or ``incoming'' potential, specified at $x_0\to-\infty$. Similarly, in (12.135) with the advanced Green function, the homogeneous solution $A^\alpha_{\text{out}}(x)$ is the asymptotic ``outgoing'' potential, specified at $x_0\to+\infty$. The \emph{radiation fields} are defined as the difference between the ``outgoing'' and the ``incoming'' fields. Their 4-vector potential is
+\begin{gather}
+A^\alpha_{\text{rad}}(x)=A^\alpha_{\text{out}}-A^\alpha_{\text{in}}=\frac{4\pi}{c}\int d^4x'\,D(x-x')J^\alpha(x')
+\tag{12.136}\\
+\intertext{where}
+D(z)=D_r(z)-D_a(z)
+\tag{12.137}
+\end{gather}
+is the difference between the retarded and advanced Green functions.
+
+The fields of a charged particle moving in a prescribed path will be of interest in Chapter 14. If the particle is a point charge $e$ whose position in the inertial frame $K$ is $\vect{r}(t)$, its charge density and current density in that frame are
+\begin{equation}
+\begin{aligned}
+\rho(\vect{x},t)&=e\;\delta[\vect{x}-\vect{r}(t)]\\
+\vect{J}(\vect{x},t)&=e\,\vect{v}(t)\;\delta[\vect{x}-\vect{r}(t)]
+\end{aligned}
+\tag{12.138}
+\end{equation}
+where $\vect{v}(t)=d\vect{r}(t)/dt$ is the charge's velocity in $K$. The charge and current densities can be written as a 4-vector current in manifestly covariant form by introducing the charge's 4-vector coordinate $r^\alpha(\tau)$ as a function of the charge's proper time $\tau$ and integrating over the proper time with an appropriate additional delta function. Thus
+\begin{equation}
+J^\alpha(x)=ec\int d\tau\,U^\alpha(\tau)\,\delta^{(4)}[x-r(\tau)]
+\tag{12.139}
+\end{equation}
+where $U^\alpha$ is the charge's 4-velocity. In the inertial frame $K$, $r^\alpha=[ct,\vect{r}(t)]$ and $U^\alpha=(\gamma c,\gamma\vect{v})$. The use of (12.139) in (12.134) to yield the potentials and fields of a moving charge is presented in Section 14.1.
+
+\readings
+
+The Lagrangian and Hamiltonian formalism for relativistic charged particles is treated in every advanced mechanics textbook, as well as in books on electrodynamics. Some useful references are
+\begin{reflist}
+\item Barut, Chapter II
+\item Corben and Stehle, Chapter 16
+\item Goldstein, Chapter 7
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Chapters 2 and 3
+\end{reflist}
+
+The motion of charged particles in external electromagnetic fields, especially inhomogeneous magnetic fields, is an increasingly important topic in geophysics, solar physics, and thermonuclear research. The classic reference for these problems is
+\begin{reflist}
+\item Alfv\'en and F\"althammar
+\end{reflist}
+% Source PDF 641
+\origpage{616}%
+\noindent
+but the basic results are also presented by
+\begin{reflist}
+\item Chandrasekhar, Chapters 2 and 3
+\item Clemmow and Dougherty, Chapter 4
+\item Linhart, Chapter 1
+\item Spitzer, Chapter 1
+\end{reflist}
+\noindent
+The book by
+\begin{reflist}
+\item Rossi and Olbert
+\end{reflist}
+\noindent
+covers the motion of charged particles in the fields of the earth and sun. The topic of adiabatic invariants is treated thoroughly by
+\begin{reflist}
+\item Northrop
+\end{reflist}
+
+Another important application of relativistic charged-particle dynamics is to high-energy accelerators. An introduction to the physics problems of this field will be found in
+\begin{reflist}
+\item Corben and Stehle, Chapter 17
+\end{reflist}
+\noindent
+Some of the practical aspects as well as the basic physics of accelerators can be found in
+\begin{reflist}
+\item Livingston and Blewett
+\item Persico, Ferrari, and Segre
+\end{reflist}
+
+The Darwin Lagrangian (12.82) has been advocated as a useful tool in the description of low-frequency oscillations in plasmas by
+\begin{reflist}
+\item A. N. Kaufman and P. S. Rostler, \emph{Phys.\ Fluids} \textbf{14}, 446 (1971).
+\end{reflist}
+\noindent
+It has also been used in an interesting paper by
+\begin{reflist}
+\item S. Coleman and J. H. Van Vleck, \emph{Phys.\ Rev.}\ \textbf{171}, 1370 (1968)
+\end{reflist}
+\noindent
+to resolve a paradox in the conservation of momentum and Newton's third law.
+
+The issue of ``hidden momentum'' addressed by Coleman and Van Vleck is treated in a number of pedagogical papers. A valuable early one is
+\begin{reflist}
+\item W. H. Furry, \emph{Am.\ J. Phys.}\ \textbf{37}, 621 (1969)
+\end{reflist}
+\noindent
+More recent works include:
+\begin{reflist}
+\item L. Vaidman, \emph{Am.\ J. Phys.}\ \textbf{58}, 978 (1990).
+\item V. Hnizdo, \emph{Am.\ J. Phys.}\ \textbf{65}, 55 (1997).
+\item V. Hnizdo, \emph{Am.\ J. Phys.}\ \textbf{65}, 92 (1997).
+\end{reflist}
+
+The subject of a Lagrangian description of fields is treated in
+\begin{reflist}
+\item Barut, Chapter III
+\item Corben and Stehle, Chapter 15
+\item Goldstein, Chapter 11
+\item Low
+\item Schwartz, Chapter 6
+\item Soper
+\end{reflist}
+
+The general construction of the symmetric, gauge-invariant stress tensor $\Theta^{\alpha\beta}$ from $T^{\alpha\beta}$ is described in
+\begin{reflist}
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Sections 32 and 94
+\end{reflist}
+
+The particular questions of the interaction of charged particles and electromagnetic fields and the associated conservation laws are covered in
+\begin{reflist}
+\item Barut, Chapters IV and V
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Chapter 4
+\item Schwartz, Chapter 7
+\end{reflist}
+\noindent
+and in an especially thorough fashion by
+\begin{reflist}
+\item Rohrlich
+\end{reflist}
+\noindent
+who treats the self-energy and radiation reaction aspects in detail. For a careful discussion of the energy, momentum and mass of electromagnetic fields, consult \emph{Rohrlich's} book, just cited, and also
+\begin{reflist}
+\item F. Rohrlich, \emph{Am.\ J. Phys.}\ \textbf{38}, 1310 (1970)
+\end{reflist}
+
+% Source PDF 642
+\origpage{617}%
+The invariant Green functions for the wave equation are derived in almost any book on quantum field theory. One such book, with a concise covariant treatment of classical electrodynamics at its beginning, is
+\begin{reflist}
+\item Thirring, Section I.2 and Appendix II
+\end{reflist}
+
+Two reviews on the subject of the photon mass, already cited in the Introduction, are
+\begin{reflist}
+\item A. S. Goldhaber and M. M. Nieto, \emph{Rev.\ Mod.\ Phys.}\ \textbf{43}, 277 (1971).
+\item I. Yu.\ Kobzarev and L. B. Okun', \emph{Uspek.\ Fiz.\ Nauk.}\ \textbf{95}, 131 (1968) [English transl., \emph{Sov.\ Phys.\ Uspek.}\ \textbf{11}, 338 (1968)].
+\end{reflist}
+
+\problems
+
+\begin{problemlist}
+\problem{12.1}
+\begin{parts}
+\item Show that the Lorentz invariant Lagrangian (in the sense of Section 12.1\emph{B})
+\[
+L=-\frac{mU_\alpha U^\alpha}{2}-\frac{q}{c}U_\alpha A^\alpha
+\]
+gives the correct relativistic equations of motion for a particle of mass $m$ and charge $q$ interacting with an external field described by the 4-vector potential $A^\alpha(x)$.
+\item Define the canonical momenta and write out the effective Hamiltonian in both covariant and space-time form. The effective Hamiltonian is a Lorentz invariant. What is its value?
+\end{parts}
+
+\problem{12.2}
+\begin{parts}
+\item Show from Hamilton's principle that Lagrangians that differ only by a total time derivative of some function of the coordinates and time are equivalent in the sense that they yield the same Euler--Lagrange equations of motion.
+\item Show explicitly that the gauge transformation $A^\alpha\to A^\alpha+\partial^\alpha\Lambda$ of the potentials in the charged-particle Lagrangian (12.12) merely generates another equivalent Lagrangian.
+\end{parts}
+
+\problem{12.3}
+A particle with mass $m$ and charge $e$ moves in a uniform, static, electric field $\vect{E}_0$.
+\begin{parts}
+\item Solve for the velocity and position of the particle as explicit functions of time, assuming that the initial velocity $\vect{v}_0$ was perpendicular to the electric field.
+\item Eliminate the time to obtain the trajectory of the particle in space. Discuss the shape of the path for short and long times (define ``short'' and ``long'' times).
+\end{parts}
+
+\problem{12.4}
+It is desired to make an $E\times B$ velocity selector with uniform, static, crossed, electric and magnetic fields over a length $L$. If the entrance and exit slit widths are $\Delta x$, discuss the interval $\Delta u$ of velocities, around the mean value $u=cE/B$, that is transmitted by the device as a function of the mass, the momentum or energy of the incident particles, the field strengths, the length of the selector, and any other relevant variables. Neglect fringing effects at the ends. Base your discussion on the practical facts that $L\sim$ few meters, $E_{\text{max}}\sim3\times10^6$~V/m, $\Delta x\sim10^{-3}$--$10^{-4}$~m, $u\sim0.5$--$0.995c$. (It is instructive to consider the equation of motion in a frame moving at the mean speed $u$ along the beam direction, as well as in the laboratory.)
+
+\smallskip\noindent
+References: C. A. Coombes et al., \emph{Phys.\ Rev.}\ \textbf{112}, 1303 (1958); P. Eberhard, M. L. Good, and H. K. Ticho, \emph{Rev.\ Sci.\ Instrum.}\ \textbf{31}, 1054 (1960).
+
+\problem{12.5}
+A particle of mass $m$ and charge $e$ moves in the laboratory in crossed, static, uniform, electric and magnetic fields. $\vect{E}$ is parallel to the $x$ axis; $\vect{B}$ is parallel to the $y$ axis.
+\begin{parts}
+\item For $|\vect{E}|<|\vect{B}|$ make the necessary Lorentz transformation described in Section 12.3 to obtain explicitly parametric equations for the particle's trajectory.
+\item Repeat the calculation of part a for $|\vect{E}|>|\vect{B}|$.
+\end{parts}
+
+% Source PDF 643
+\origpage{618}%
+\problem{12.6}
+Static, uniform electric and magnetic fields, $\vect{E}$ and $\vect{B}$, make an angle of $\theta$ with respect to each other.
+\begin{parts}
+\item By a suitable choice of axes, solve the force equation for the motion of a particle of charge $e$ and mass $m$ in rectangular coordinates.
+\item For $\vect{E}$ and $\vect{B}$ parallel, show that with appropriate constants of integration, etc., the parametric solution can be written
+\begin{gather*}
+x=AR\sin\phi,\qquad y=AR\cos\phi,\qquad z=\frac{R}{\rho}\sqrt{1+A^2}\cosh(\rho\phi)\\
+ct=\frac{R}{\rho}\sqrt{1+A^2}\sinh(\rho\phi)
+\end{gather*}
+where $R=(mc^2/eB)$, $\rho=(E/B)$, $A$ is an arbitrary constant, and $\phi$ is the parameter [actually $c/R$ times the proper time].
+\end{parts}
+
+\problem{12.7}
+A constant uniform magnetic induction $B$ in the negative $z$ direction exists in a region limited by the planes $x=0$ and $x=a$. For $x<0$ and $x>a$, there is no magnetic induction.
+\begin{parts}
+\item Determine the total electromagnetic momentum $\vect{G}$ in magnitude and direction of the combination of a particle with point charge $q$ at $(x_0,y_0,z_0)$ in the presence of this magnetic induction. Find $\vect{G}$ for the charge located on either side of and within the region occupied by the magnetic field. Assume the particle is at rest or in nonrelativistic motion.
+\item The particle is normally incident on the field region from $x<0$ with nonrelativistic momentum $p$. Assuming that $p>qBa/c$, determine the components of momentum after the particle has emerged into the field-free region, $x>a$. Compare the components of the sum of mechanical (particle) and electromagnetic momenta initially and finally. Why are some components of the sum conserved and some not?
+\item Assume that $p<qBa/2c$ and that the initial conditions are such that the particle's motion is confined within the region of the magnetic induction at fixed $z$. Discuss the conservation, or lack of it, of the components of the sum of mechanical and electromagnetic momentum as the particle moves in its path. Comment.
+\end{parts}
+
+\problem{12.8}
+In Problems 6.5 and 6.6 a nonvanishing momentum of the electromagnetic fields was found for a charge and a current-carrying toroid at rest. This paradox is among situations involving ``hidden momentum.'' Since the field momentum is proportional to $1/c^2$, you may infer that relativistic effects may enter the considerations.
+\begin{parts}
+\item Consider the charge carriers in the toroid (or other current-carrying systems) of mass $m$, charge $e$, and individual mechanical momentum $\vect{p}=\gamma m\vect{v}$, and the current density $\vect{J}=en\vect{v}$, where $n$ is the number density of carriers and $\gamma$ is the relativistic Lorentz factor. Use conservation of energy for each charge carrier to show that, for the ``static'' field situation of Problem 6.5, the total mechanical momentum of the charge carriers,
+\[
+\vect{P}_{\text{mech}}=\int d^3x\;\gamma nm\vect{v}=-\frac{1}{c^2}\int d^3x\;\Phi\vect{J}
+\]
+just opposite to the field momentum of Problem 6.5a.
+\item Consider the toroid of Problem 6.6 to be of rectangular cross section, with width $w$ and height $h$ both small compared to $a$, and hollow tubes of uniform cross section $A_w$. Show that the electrostatic potential energy difference
+% Source PDF 644
+\origpage{619}%
+between the inner and outer vertical segments of each tube yields the change in $\gamma mc^2$ necessary to generate a net vertical mechanical momentum equal and opposite to the result of Problem 6.6a, with due regard to differences in units.
+\end{parts}
+
+\smallskip\noindent
+Reference: Vaidman, \emph{op.\ cit.}
+
+\problem{12.9}
+The magnetic field of the earth can be represented approximately by a magnetic dipole of magnetic moment $M=8.1\times10^{25}$ gauss-cm$^3$. Consider the motion of energetic electrons in the neighborhood of the earth under the action of this dipole field (Van Allen electron belts). [Note that $\vect{M}$ points south.]
+\begin{parts}
+\item Show that the equation for a line of magnetic force is $r=r_0\sin^2\theta$, where $\theta$ is the usual polar angle (colatitude) measured from the axis of the dipole, and find an expression for the magnitude of $B$ along any line of force as a function of $\theta$.
+\item A positively charged particle circles around a line of force in the equatorial plane with a gyration radius $a$ and a mean radius $R$ $(a\ll R)$. Show that the particle's azimuthal position (east longitude) changes approximately linearly in time according to
+\[
+\phi(t)=\phi_0-\frac{3}{2}\left(\frac{a}{R}\right)^2\omega_B(t-t_0)
+\]
+where $\omega_B$ is the frequency of gyration at radius $R$.
+\item If, in addition to its circular motion of part b, the particle has a small component of velocity parallel to the lines of force, show that it undergoes small oscillations in $\theta$ around $\theta=\pi/2$ with a frequency $\Omega=(3/\sqrt2)(a/R)\omega_B$. Find the change in longitude per cycle of oscillation in latitude.
+\item For an electron of 10~MeV kinetic energy at a mean radius $R=3\times10^7$~m, find $\omega_B$ and $a$, and so determine how long it takes to drift once around the earth and how long it takes to execute one cycle of oscillation in latitude. Calculate the same quantities for an electron of 10~keV at the same radius.
+\end{parts}
+
+\problem{12.10}
+A charged particle finds itself instantaneously in the equatorial plane of the earth's magnetic field (assumed to be a dipole field) at a distance $R$ from the center of the earth. Its velocity vector at that instant makes an angle $\alpha$ with the equatorial plane $(v_\parallel/v_\perp=\tan\alpha)$. Assuming that the particle spirals along the lines of force with a gyration radius $a\ll R$, and that the flux linked by the orbit is a constant of the motion, find an equation for the maximum magnetic latitude $\lambda$ reached by the particle as a function of the angle $\alpha$. Plot a graph (\emph{not a sketch}) of $\lambda$ versus $\alpha$. Mark parametrically along the curve the values of $\alpha$ for which a particle at radius $R$ in the equatorial plane will hit the earth (radius $R_0$) for $R/R_0=1.2$, 1.5, 2.0, 2.5, 3, 4, 5.
+
+\problem{12.11}
+Consider the precession of the spin of a muon, initially longitudinally polarized, as the muon moves in a circular orbit in a plane perpendicular to a uniform magnetic field $\vect{B}$.
+\begin{parts}
+\item Show that the difference $\Omega$ of the spin precession frequency and the orbital gyration frequency is
+\[
+\Omega=\frac{eBa}{m_\mu c}
+\]
+independent of the muon's energy, where $a=(g-2)/2$ is the magnetic moment anomaly. (Find equations of motion for the components of spin along the mutually perpendicular directions defined by the particle's velocity,
+% Source PDF 645
+\origpage{620}%
+the radius vector from the center of the circle to the particle, and the magnetic field.)
+\item For the CERN Muon Storage Ring, the orbit radius is $R=2.5$ meters and $B=17\times10^3$ gauss. What is the momentum of the muon? What is the time dilatation factor $\gamma$? How many periods of precession $T=2\pi/\Omega$ occur per observed laboratory mean lifetime of the muons? [$m_\mu=105.66$~MeV, $\tau_0=2.2\times10^{-6}$~s, $a\simeq\alpha/2\pi$].
+\item Express the difference frequency $\Omega$ in units of the orbital rotation frequency and compute how many precessional periods (at the difference frequency) occur per rotation for a 300~MeV muon, a 300~MeV electron, a 5~GeV electron (this last typical of the $e^+e^-$ storage ring at Cornell).
+\end{parts}
+
+\problem{12.12}
+In Section 11.11 the BMT equation of motion for the spin of a particle of charge $e$ and a magnetic moment with an arbitrary $g$ factor was obtained.
+\begin{parts}
+\item Verify that (11.171) is the correct equation for the time derivative of the longitudinal component of the rest-frame spin vector $\vect{s}$.
+\item Let $\uvec{n}$ be a unit 3-vector perpendicular to $\hat{\bvec{\beta}}$ and coplanar with $\hat{\bvec{\beta}}$ and $\vect{s}$ ($\uvec{n}$ is generally time dependent). Let $\theta$ be the angle between $\hat{\bvec{\beta}}$ and $\vect{s}$. Show that the time rate of change of $\theta$ can be written as
+\[
+\od{\theta}{t}=\frac{e}{mc}\left[\left(\frac{g}{2}-1\right)\uvec{n}\cdot(\hat{\bvec{\beta}}\times\vect{B})+\left(\frac{g\beta}{2}-\frac{1}{\beta}\right)\uvec{n}\cdot\vect{E}\right]
+\]
+where $\vect{E}$ and $\vect{B}$ are the fields in the laboratory and $c\bvec{\beta}=c\beta\hat{\bvec{\beta}}$ is the particle's instantaneous velocity in the laboratory.
+\item For a particle moving undeflected through an $E\times B$ velocity selector and with $(\uvec{n}\times\hat{\bvec{\beta}})\cdot\vect{B}=B$, find $d\theta/dt$ in terms of the gyration frequency $eB/\gamma mc$.
+\item By defining the two 4-vectors, $L^\alpha=(\gamma\beta,\gamma\hat{\bvec{\beta}})$ and $N^\alpha=(0,\uvec{n})$, show that $d\theta/d\tau$ can be written in the quasi-covariant form
+\[
+\od{\theta}{\tau}=\frac{e}{mc}\left[\frac{g}{2}L_\alpha-\frac{1}{v}U_\alpha\right]F^{\alpha\beta}N_\beta
+\]
+where $U^\alpha$ is the particle's 4-velocity.
+\end{parts}
+
+\problem{12.13}
+\begin{parts}
+\item Specalize the Darwin Lagrangian (12.82) to the interaction of two charged particles $(m_1,q_1)$ and $(m_2,q_2)$. Introduce reduced particle coordinates, $\vect{r}=\vect{x}_1-\vect{x}_2$, $\vect{v}=\vect{v}_1-\vect{v}_2$ and also center of mass coordinates. Write out the Lagrangian in the reference frame in which the velocity of the center of mass vanishes and evaluate the canonical momentum components, $p_x=\partial L/\partial v_x$, etc.
+\item Calculate the Hamiltonian to first order in $1/c^2$ and show that it is
+\[
+H=\frac{p^2}{2}\left(\frac{1}{m_1}+\frac{1}{m_2}\right)+\frac{q_1q_2}{r}-\frac{p^4}{8c^2}\left(\frac{1}{m_1^3}+\frac{1}{m_2^3}\right)+\frac{q_1q_2}{2m_1m_2c^2}\left(\frac{p^2+(\vect{p}\cdot\uvec{r})^2}{r}\right)
+\]
+Compare with the various terms in (42.1) of Bethe and Salpeter [\emph{op.\ cit.}\ (Section 12.6), p.~193]. Discuss the agreements and disagreements.
+\end{parts}
+
+\problem{12.14}
+An alternative Lagrangian density for the electromagnetic field is
+\[
+\mathcal{L}=-\frac{1}{8\pi}\partial_\alpha A_\beta\partial^\alpha A^\beta-\frac{1}{c}J_\alpha A^\alpha
+\]
+\begin{parts}
+\item Derive the Euler--Lagrange equations of motion. Are they the Maxwell equations? Under what assumptions?
+% Source PDF 646
+\origpage{621}%
+\item Show explicitly, and with what assumptions, that this Lagrangian density differs from (12.85) by a 4-divergence. Does this added 4-divergence affect the action or the equations of motion?
+\end{parts}
+
+\problem{12.15}
+Consider the Proca equations for a localized steady-state distribution of current that has only a static magnetic moment. This model can be used to study the observable effects of a finite photon mass on the earth's magnetic field. Note that if the magnetization is $\bvec{\mathcal{M}}(\vect{x})$ the current density can be written as $\vect{J}=c(\del\times\bvec{\mathcal{M}})$.
+\begin{parts}
+\item Show that if $\bvec{\mathcal{M}}=\vect{m}f(\vect{x})$, where $\vect{m}$ is a fixed vector and $f(\vect{x})$ is a localized scalar function, the vector potential is
+\[
+\vect{A}(\vect{x})=-\vect{m}\times\del\int f(\vect{x}')\,\frac{e^{-\mu|\vect{x}-\vect{x}'|}}{|\vect{x}-\vect{x}'|}\,d^3x'
+\]
+\item If the magnetic dipole is a point dipole at the origin [$f(\vect{x})=\delta(\vect{x})$], show that the magnetic field away from the origin is
+\[
+\vect{B}(\vect{x})=[3\uvec{r}(\uvec{r}\cdot\vect{m})-\vect{m}]\left(1+\mu r+\frac{\mu^2r^2}{3}\right)\frac{e^{-\mu r}}{r^3}-\tfrac{2}{3}\mu^2\vect{m}\,\frac{e^{-\mu r}}{r}
+\]
+\item The result of part b shows that at fixed $r=R$ (on the surface of the earth), the earth's magnetic field will appear as a dipole angular distribution, plus an added constant magnetic field (an apparently external field) antiparallel to $\vect{m}$. Satellite and surface observations lead to the conclusion that this ``external'' field is less than $4\times10^{-3}$ times the dipole field at the magnetic equator. Estimate a lower limit on $\mu^{-1}$ in earth radii and an upper limit on the photon mass in grams from this datum.
+
+\hspace*{1.5em}This method of estimating $\mu$ is due to E. Schr\"odinger, \emph{Proc.\ R. Irish Acad.}\ \textbf{A49}, 135 (1943). See A. S. Goldhaber and M. M. Nieto, \emph{Phys.\ Rev.\ Lett.}\ \textbf{21}, 567 (1968).
+\end{parts}
+
+\problem{12.16}
+\begin{parts}
+\item Starting with the Proca Lagrangian density (12.91) and following the same procedure as for the electromagnetic fields, show that the symmetric stress-energy-momentum tensor for the Proca \emph{fields} is
+\[
+\Theta^{\alpha\beta}=\frac{1}{4\pi}\left[g^{\alpha\gamma}F_{\gamma\lambda}F^{\lambda\beta}+\frac{1}{4}g^{\alpha\beta}F_{\lambda\nu}F^{\lambda\nu}+\mu^2\left(A^\alpha A^\beta-\frac{1}{2}g^{\alpha\beta}A_\lambda A^\lambda\right)\right]
+\]
+\item For these fields in interaction with the external source $J^\beta$, as in (12.91), show that the differential conservation laws take the same form as for the electromagnetic fields, namely,
+\[
+\partial_\alpha\Theta^{\alpha\beta}=\frac{J_\lambda F^{\lambda\beta}}{c}
+\]
+\item Show explicitly that the time-time and space-time components of $\Theta^{\alpha\beta}$ are
+\begin{align*}
+\Theta^{00}&=\frac{1}{8\pi}[E^2+B^2+\mu^2(A^0A^0+\vect{A}\cdot\vect{A})]\\
+\Theta^{i0}&=\frac{1}{4\pi}[(\vect{E}\times\vect{B})_i+\mu^2A^iA^0]
+\end{align*}
+\end{parts}
+
+\problem{12.17}
+Consider the ``Thomson'' scattering of Proca waves (photons with mass) by a free electron.
+\begin{parts}
+\item As a preliminary, show that for an incident plane wave of unit amplitude, $\vect{A}=\bvec{\epsilon}_0\cos(kz-\omega t)$, where $\bvec{\epsilon}_0$ is a polarization vector of unit magnitude describing either longitudinal ($l$) or transverse ($t$) fields, the time-averaged energy fluxes (measured by $\Theta^{30}$) are $F_t=\omega k/8\pi$ and $F_l=(\mu/\omega)^2F_t$. Show
+% Source PDF 647
+\origpage{622}%
+also for arbitrary polarization that the ratio of time-averaged energy flux to energy density is
+\[
+\frac{\avg{\Theta^{30}}}{\avg{\Theta^{00}}}=\beta=\frac{k}{\omega}=\sqrt{1-\frac{\mu^2}{\omega^2}}
+\]
+as expected for particles of mass $\mu$.
+\item For polarization $\bvec{\epsilon}_0$ initially and polarization $\bvec{\epsilon}$ finally, show that the ``Thomson'' cross section for scattering is
+\[
+\frac{d\sigma}{d\Omega}(\epsilon,\epsilon_0)=r_0^2E_0\,|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2\,\frac{F_{\text{out}}}{F_{\text{in}}}
+\]
+where $r_0$ is the classical electron radius, $E_0$ is a factor for the efficiency of the incident Proca field in exciting the electron, and the final factor is a ratio of the outgoing to incident fluxes. What is the value of $E_0$?
+\item For an unpolarized \emph{transverse} wave incident, show that the scattering cross section is
+\[
+\left(\frac{d\sigma}{d\Omega}\right)_{\!t}=\frac{r_0^2}{2}\left[1+\cos^2\theta+\left(\frac{\mu}{\omega}\right)^2\sin^2\theta\right]
+\]
+where the first term is the familiar transverse to transverse scattering and the second is transverse to longitudinal.
+\item For a \emph{longitudinally} polarized wave incident, show that the cross section, summed over outgoing polarizations, is
+\[
+\left(\frac{d\sigma}{d\Omega}\right)_{\!l}=\left(\frac{\mu}{\omega}\right)^2r_0^2\left[\sin^2\theta+\left(\frac{\mu}{\omega}\right)^2\cos^2\theta\right]
+\]
+where the first term is the longitudinal to transverse scattering and the second is longitudinal to longitudinal.
+
+\hspace*{1.5em}Note that in the limit $\mu/\omega\to0$, the longitudinal fields decouple and we recover the standard Thomson cross section.
+\end{parts}
+
+\problem{12.18}
+Prove, by means of the divergence theorem in four dimensions or otherwise, that for source-free electromagnetic fields confined to a finite region of space, the 3-space integrals of $\Theta^{00}$ and $\Theta^{0i}$ transform as the components of a constant 4-vector, as implied by (12.106).
+
+\problem{12.19}
+Source-free electromagnetic fields exist in a localized region of space. Consider the various conservation laws that are contained in the integral of $\partial_\alpha M^{\alpha\beta\gamma}=0$ over all space, where $M^{\alpha\beta\gamma}$ is defined by (12.117).
+\begin{parts}
+\item Show that when $\beta$ and $\gamma$ are both space indices conservation of the total field angular momentum follows.
+\item Show that when $\beta=0$ the conservation law is
+\[
+\od{\vect{X}}{t}=\frac{c^2\vect{P}_{em}}{E_{em}}
+\]
+where $\vect{X}$ is the coordinate of the center of mass of the electromagnetic fields, defined by
+\[
+\vect{X}\int u\,d^3x=\int\vect{x}u\,d^3x
+\]
+where $u$ is the electromagnetic energy density and $E_{em}$ and $\vect{P}_{em}$ are the total energy and momentum of the fields.
+\end{parts}
+
+% Source PDF 648
+\origpage{623}%
+\problem{12.20}
+A uniform superconductor with London penetration depth $\lambda_{\text{L}}$ fills the half-space $x>0$. The vector potential is tangential and for $x<0$ is given by
+\[
+A_y=(ae^{ikx}+be^{-ikx})e^{-i\omega t}
+\]
+Find the vector potential inside the superconductor. Determine expressions for the electric and magnetic fields at the surface. Evaluate the surface impedance $Z_s$ (in Gaussian units, $4\pi/c$ times the ratio of tangential electric field to tangential magnetic field). Show that in the appropriate limit your result for $Z_s$ reduces to that given in Section 12.9.
+
+\problem{12.21}
+A two-fluid model for the electrodynamics of superconductors posits two types of electron, normal and superconducting, with number densities, charges, masses, and collisional damping constants, $n_j$, $e_j$, $m_j$, and $\gamma_j$, respectively ($j=\text{N}$, S). The electrical conductivity consists of the sum of two terms of the Drude form (7.58) with $f_0N\to n_j$, $e\to e_j$, $m\to m_j$, $\gamma_0\to\gamma_j$. The normal (superconducting) electrons are distinguished by $\gamma_{\text{N}}\neq0$ ($\gamma_{\text{S}}=0$).
+\begin{parts}
+\item Show that the conductivity of the superconductor at very low frequencies is largely imaginary (inductive) with a small resistive component from the normal electrons.
+\item Show that use of Ohm's law with the conductivity of part a in the Maxwell equations results in the static London equation for the electric field in the limit $\omega\to0$, with the penetration depth (12.100), provided the carriers are identified with the superconducting component of the electric fluid.
+\end{parts}
+\end{problemlist}

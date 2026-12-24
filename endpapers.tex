@@ -1,0 +1,70 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Pages inside the back cover (source PDF 833--834)
+% Source PDF 833
+\clearpage\thispagestyle{empty}
+\begingroup
+{\raggedright\bfseries\fontsize{24}{29}\selectfont Where to Find Key Material\\ on Special Functions\par}
+\vspace{4ex}
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.15}
+\noindent\textbf{\MakeUppercase{Spherical}}\par\medskip
+\noindent\begin{tabular}{p{.62\textwidth}l}
+  Legendre polynomials $P_l(x)$ & \iref{97}{97--101}\\
+  Associated Legendre functions $P_l^m(x)$ & \iref{108}{108}\\
+  Spherical harmonics $Y_{lm}(\theta,\phi)$ & \iref{108}{108--9}\\
+\end{tabular}\par\bigskip
+\noindent\textbf{\MakeUppercase{Cylindrical}}\par\medskip
+\noindent\begin{tabular}{p{.62\textwidth}l}
+  Bessel functions $J_\nu(x)$, $N_\nu(x)$ & \iref{113}{113--4}\\
+  Modified Bessel functions $I_\nu(x)$, $K_\nu(x)$ & \iref{116}{116}\\
+  Spherical Bessel functions $j_l(x)$, $n_l(x)$, $h_l^{(1,2)}(x)$ & \iref{426}{426--7}\\
+  Roots of $J_m(x)=0$ & \iref{114}{114}\\
+  Roots of $J_m'(x)=0$ & \iref{370}{370}\\
+  Identities involving Bessel functions & \iref{126}{126}, \iref{132}{132}, \iref{140}{140}, \iref{205}{205}\\
+  Airy integrals, connection to Bessel functions & \iref{678}{678}\\
+\end{tabular}\par\bigskip
+\noindent\textbf{\MakeUppercase{Orthogonal Function Expansions}}\par\medskip
+\noindent\begin{tabular}{p{.62\textwidth}l}
+  Bessel function (finite interval in $\rho$) & \iref{114}{114--5}, \iref{138}{138--9}\\
+  Bessel function (infinite interval in $\rho$) & \iref{118}{118}\\
+  Eigenfunction, of Green function & \iref{127}{127--8}\\
+  Fourier series & \iref{68}{68}\\
+  Fourier integral & \iref{69}{69--70}\\
+  Legendre polynomial & \iref{99}{99}\\
+  Spherical harmonic & \iref{109}{109}\\
+  Spherical Bessel function & \iref{119}{119}\\
+\end{tabular}\par\bigskip
+\endgroup
+\clearpage\thispagestyle{empty}
+% Source PDF 834
+\begingroup
+\hypertarget{endpapers.back}{}%
+\newcommand{\coordlabel}[2]{\rotatebox[origin=c]{90}{\begin{tabular}{@{}c@{}}\emph{#1}\\$(#2)$\end{tabular}}}
+\newcommand{\coordrow}[3]{\noindent\makebox[1.6cm][l]{\coordlabel{#1}{#2}}%
+  \begin{minipage}{\dimexpr\textwidth-1.6cm\relax}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\jot}{8pt}#3\end{minipage}\par}
+{\raggedright\bfseries\fontsize{24}{29}\selectfont Explicit Forms of\\ Vector Operations\par}
+\vspace{4ex}
+\noindent Let $\vect{e}_1$, $\vect{e}_2$, $\vect{e}_3$ be orthogonal unit vectors associated with the coordinate directions specified in the headings on the left, and $A_1$, $A_2$, $A_3$ be the corresponding components of $\vect{A}$. Then
+\par\medskip
+\coordrow{Cartesian}{x_1,x_2,x_3=x,y,z}{\begin{align*}
+\del\psi&=\vect{e}_1\,\pd{\psi}{x_1}+\vect{e}_2\,\pd{\psi}{x_2}+\vect{e}_3\,\pd{\psi}{x_3}\\
+\del\cdot\vect{A}&=\pd{A_1}{x_1}+\pd{A_2}{x_2}+\pd{A_3}{x_3}\\
+\del\times\vect{A}&=\vect{e}_1\left(\pd{A_3}{x_2}-\pd{A_2}{x_3}\right)+\vect{e}_2\left(\pd{A_1}{x_3}-\pd{A_3}{x_1}\right)+\vect{e}_3\left(\pd{A_2}{x_1}-\pd{A_1}{x_2}\right)\\
+\nabla^2\psi&=\pdd{\psi}{x_1}+\pdd{\psi}{x_2}+\pdd{\psi}{x_3}
+\end{align*}}
+\medskip\noindent\rule{\textwidth}{.4pt}\par\medskip
+\coordrow{Cylindrical}{\rho,\phi,z}{\begin{align*}
+\del\psi&=\vect{e}_1\,\pd{\psi}{\rho}+\vect{e}_2\,\frac{1}{\rho}\,\pd{\psi}{\phi}+\vect{e}_3\,\pd{\psi}{z}\\
+\del\cdot\vect{A}&=\frac{1}{\rho}\,\pd{}{\rho}\,(\rho A_1)+\frac{1}{\rho}\,\pd{A_2}{\phi}+\pd{A_3}{z}\\
+\del\times\vect{A}&=\vect{e}_1\left(\frac{1}{\rho}\,\pd{A_3}{\phi}-\pd{A_2}{z}\right)+\vect{e}_2\left(\pd{A_1}{z}-\pd{A_3}{\rho}\right)+\vect{e}_3\,\frac{1}{\rho}\left(\pd{}{\rho}\,(\rho A_2)-\pd{A_1}{\phi}\right)\\
+\nabla^2\psi&=\frac{1}{\rho}\,\pd{}{\rho}\left(\rho\,\pd{\psi}{\rho}\right)+\frac{1}{\rho^2}\,\pdd{\psi}{\phi}+\pdd{\psi}{z}
+\end{align*}}
+\medskip\noindent\rule{\textwidth}{.4pt}\par\medskip
+\coordrow{Spherical}{r,\theta,\phi}{\begin{align*}
+\del\psi&=\vect{e}_1\,\pd{\psi}{r}+\vect{e}_2\,\frac{1}{r}\,\pd{\psi}{\theta}+\vect{e}_3\,\frac{1}{r\sin\theta}\,\pd{\psi}{\phi}\\
+\del\cdot\vect{A}&=\frac{1}{r^2}\,\pd{}{r}\,(r^2A_1)+\frac{1}{r\sin\theta}\,\pd{}{\theta}\,(\sin\theta A_2)+\frac{1}{r\sin\theta}\,\pd{A_3}{\phi}\\
+\del\times\vect{A}&=\vect{e}_1\,\frac{1}{r\sin\theta}\left[\pd{}{\theta}\,(\sin\theta A_3)-\pd{A_2}{\phi}\right]\\
+&\quad+\vect{e}_2\left[\frac{1}{r\sin\theta}\,\pd{A_1}{\phi}-\frac{1}{r}\,\pd{}{r}\,(rA_3)\right]+\vect{e}_3\,\frac{1}{r}\left[\pd{}{r}\,(rA_2)-\pd{A_1}{\theta}\right]\\
+\nabla^2\psi&=\frac{1}{r^2}\,\pd{}{r}\left(r^2\pd{\psi}{r}\right)+\frac{1}{r^2\sin\theta}\,\pd{}{\theta}\left(\sin\theta\,\pd{\psi}{\theta}\right)+\frac{1}{r^2\sin^2\theta}\,\pdd{\psi}{\phi}\\
+&\qquad\left[\text{Note that }\frac{1}{r^2}\,\pd{}{r}\left(r^2\pd{\psi}{r}\right)\equiv\frac{1}{r}\,\frac{\partial^2}{\partial r^2}\,(r\psi).\right]
+\end{align*}}
+\endgroup

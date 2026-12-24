@@ -1,0 +1,1067 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 16: Radiation Damping, Classical Models of Charged Particles (book pages 745--773, source PDF 770--798)
+% Source PDF 770
+\chapter{Radiation Damping, Classical Models of Charged Particles}
+\origpage{745}%
+
+\section{Introductory Considerations}
+
+In the preceding chapters the problems of electrodynamics have been divided into two classes: one in which the sources of charge and current are specified and the resulting electromagnetic fields are calculated, and the other in which the external electromagnetic fields are specified and the motions of charged particles or currents are calculated. Waveguides, cavities, and radiation from prescribed multipole sources are examples of the first type of problem, while motion of charges in electric and magnetic fields and energy-loss phenomena are examples of the second type. Occasionally, as in the discussion of bremsstrahlung, the two problems are combined. But the treatment is a stepwise one---first the motion of the charged particle in an external field is determined, neglecting the emission of radiation; then the radiation is calculated from the trajectory as a given source distribution.
+
+It is evident that this manner of handling problems in electrodynamics can be of only approximate validity. The motion of charged particles in external force fields necessarily involves the emission of radiation whenever the charges are accelerated. The emitted radiation carries off energy, momentum, and angular momentum and so must influence the subsequent motion of the charged particles. Consequently the motion of the sources of radiation is determined, in part, by the manner of emission of the radiation. A correct treatment must include the reaction of the radiation on the motion of the sources.
+
+Why is it that we have taken so long in our discussion of electrodynamics to face this fact? Why is it that many answers calculated in an apparently erroneous way agree so well with experiment? A partial answer to the first question lies in the second. There \emph{are} very many problems in electrodynamics that can be put with negligible error into one of the two categories described in the first paragraph. Hence it is worthwhile discussing them without the added and unnecessary complication of including reaction effects. The remaining answer to the first question is that a completely satisfactory classical treatment of the reactive effects of radiation does not exist. The difficulties presented by this problem touch one of the most fundamental aspects of physics, the nature of an elementary particle. Although partial solutions, workable within limited areas, can be given, the basic problem remains unsolved.
+
+In quantum mechanics, the situation at first appeared worse, but development of the renormalization program of quantum field theory in the 1950s led to a consistent theoretical description of electrodynamics (called quantum electro%
+% Source PDF 771
+\origpage{746}%
+dynamics or QED, the interaction of electrons and positrons with electromagnetic fields) in terms of observed quantities such as mass and static charge. A weak-coupling theory ($\alpha\approx 1/137$), QED has proven remarkably successful in explaining to amazing accuracy the tiny radiative corrections observed in precision atomic experiments (Lamb shift, anomalous magnetic moments, etc.)\ by calculating to higher and higher orders in perturbation theory. More recently, the success has been extended to weak and strong interactions as well within the standard model, sketched briefly at the beginning of the Introduction. Unfortunately, the strong interactions are not really amenable to accurate calculations via perturbation theory.
+
+In this chapter we address only some of the classical aspects of radiation reaction.
+
+The question of why many problems can apparently be handled neglecting reactive effects of the radiation has the obvious answer that such effects must be of negligible importance. To see qualitatively when this is so, and to obtain semiquantitative estimates of the ranges of parameters where radiative effects are or are not important, we need a simple criterion. One such criterion can be obtained from energy considerations. If an external force field causes a particle of charge $e$ to have an acceleration of typical magnitude $a$ for a period of time $T$, the energy radiated is of the order of
+\begin{equation}
+E_{\text{rad}}\sim\frac{2e^2a^2T}{3c^3}
+\tag{16.1}
+\end{equation}
+from the Larmor formula (14.22). If this energy lost in radiation is negligible compared to the relevant energy $E_0$ of the problem, we can expect that radiative effects will be unimportant. But If $E_{\text{rad}}\gtrsim E_0$, the effects of radiation reaction will be appreciable. The criterion for the regime where radiative effects are unimportant can thus be expressed by
+\begin{equation}
+E_{\text{rad}}\ll E_0
+\tag{16.2}
+\end{equation}
+
+The specification of the relevant energy $E_0$ demands a little care. We distinguish two apparently different situations, one in which the particle is initially at rest and is acted on by the applied force only for the finite interval $T$, and one where the particle undergoes continual acceleration, e.g., in quasiperiodic motion at some characteristic frequency $\omega_0$. For the particle at rest initially, a typical energy is evidently its kinetic energy after the period of acceleration. Thus
+\[
+E_0\sim m(aT)^2
+\]
+The criterion (16.2) for the unimportance of radiative effects then becomes
+\[
+\frac{2}{3}\,\frac{e^2a^2T}{c^3}\ll ma^2T^2
+\]
+or
+\[
+T\gg\frac{2}{3}\,\frac{e^2}{mc^3}
+\]
+It is useful to define the \emph{characteristic time} in this relation as
+\begin{equation}
+\tau=\frac{2}{3}\,\frac{e^2}{mc^3}
+\tag{16.3}
+\end{equation}
+% Source PDF 772
+\origpage{747}%
+Then the conclusion is that for time $T$ long compared to $\tau$ radiative effects are unimportant. Only when the force is applied so suddenly and for such a short time that $T\sim\tau$ will radiative effects modify the motion appreciably. It is useful to note that the longest characteristic time $\tau$ for charged particles is for electrons and that its value is $\tau=6.26\times10^{-24}$ s. This is of the order of the time taken for light to travel $10^{-15}$ m. Only for phenomena involving such distances or times will we expect radiative effects to play a \emph{crucial} role.
+
+If the motion of the charged particle is quasiperiodic with a typical amplitude $d$ and characteristic frequency $\omega_0$, the mechanical energy of motion can be identified with $E_0$ and is of the order of
+\[
+E_0\sim m\omega_0^2d^2
+\]
+The accelerations are typically $a\sim\omega_0^2d$, and the time interval $T\sim(1/\omega_0)$. Consequently criterion (16.2) is
+\begin{flalign}
+&&\frac{2e^2\omega_0^4d^2}{3c^3\omega_0}&\ll m\omega_0^2d^2&&\notag\\
+&\text{or}&&&&\tag{16.4}\\
+&&\omega_0\tau&\ll 1&&\notag
+\end{flalign}
+where $\tau$ is given by (16.3). Since $\omega_0^{-1}$ is a time appropriate to the mechanical motion, again we see that, if the relevant mechanical time interval is long compared to the characteristic time $\tau$ (16.3), radiative reaction effects on the motion will be unimportant.
+
+The examples of the last two paragraphs show that the reactive effects of radiation on the motion of a charged particle can be expected to be important if the external forces are such that the motion changes appreciably in times of the order of $\tau$ or over distances of the order of $c\tau$. This is a general criterion within the framework of classical electrodynamics. For motions less violent, the reactive effects are small enough to have a negligible effect on the short-term motion. Their long-term, cumulative effects can be taken into account in an approximate way, as we see immediately.
+
+\section{Radiative Reaction Force from Conservation of Energy}
+
+The question now arises as to how to include the reactive effects of radiation in the equations of motion for a charged particle. We begin with a simple plausibility argument based on conservation of energy for a nonrelativistic charged particle. A more fundamental derivation and the incorporation of relativistic effects are deferred to later sections.
+
+If the emission of radiation is neglected, a charged particle of mass $m$ and charge $e$ acted on by an external force $\vect{F}_{\text{ext}}$ moves according to the Newton equation of motion:
+\begin{equation}
+m\dot{\vect{v}}=\vect{F}_{\text{ext}}
+\tag{16.5}
+\end{equation}
+Since the particle is accelerated, it emits radiation at a rate given by the Larmor power formula (14.22),
+\begin{equation}
+P(t)=\frac{2}{3}\,\frac{e^2}{c^3}\,(\dot{\vect{v}})^2
+\tag{16.6}
+\end{equation}
+% Source PDF 773
+\origpage{748}%
+To account for this radiative energy loss and its effect on the motion of the particle we modify the Newton equation (16.5) by adding a \emph{radiative reaction force} $\vect{F}_{\text{rad}}$:
+\begin{equation}
+m\dot{\vect{v}}=\vect{F}_{\text{ext}}+\vect{F}_{\text{rad}}
+\tag{16.7}
+\end{equation}
+While $\vect{F}_{\text{rad}}$ is not determined at this stage, we can see some of the requirements it ``must'' satisfy:
+\begin{enumerate}[label=(\arabic*),leftmargin=9.6em,labelwidth=1.8em,labelsep=.4em,align=left,topsep=.3ex,itemsep=0pt,parsep=0pt]
+  \item \makebox[0pt][r]{$\vect{F}_{\text{rad}}$ ``must''\hspace{2.8em}}vanish if $\dot{\vect{v}}=0$, since then there is no radiation;
+  \item be proportional to $e^2$, since (a) the radiated power is proportional to $e^2$, and (b) the sign of the charge cannot enter in radiative effects;
+  \item in fact involve the characteristic time $\tau$ (16.3), since that is apparently the only parameter of significance available.
+\end{enumerate}
+
+We determine the form of $\vect{F}_{\text{rad}}$ by demanding that the work done by this force on the particle in the time interval $t_1<t<t_2$ be equal to the negative of the energy radiated in that time. Then energy will be conserved, at least over the interval $(t_1,t_2)$. With the Larmor result (16.6), this requirement is
+\[
+\int_{t_1}^{t_2}\vect{F}_{\text{rad}}\cdot\vect{v}\,dt=-\int_{t_1}^{t_2}\frac{2}{3}\,\frac{e^2}{c^3}\,\dot{\vect{v}}\cdot\dot{\vect{v}}\,dt
+\]
+The second integral can be integrated by parts to yield
+\[
+\int_{t_1}^{t_2}\vect{F}_{\text{rad}}\cdot\vect{v}\,dt=\frac{2}{3}\,\frac{e^2}{c^3}\int_{t_1}^{t_2}\ddot{\vect{v}}\cdot\vect{v}\,dt-\left.\frac{2}{3}\,\frac{e^2}{c^3}\,(\dot{\vect{v}}\cdot\vect{v})\right|_{t_1}^{t_2}
+\]
+If the motion is periodic or such that $(\dot{\vect{v}}\cdot\vect{v})=0$ at $t=t_1$ and $t=t_2$, we may write
+\[
+\int_{t_1}^{t_2}\left(\vect{F}_{\text{rad}}-\frac{2}{3}\,\frac{e^2}{c^3}\,\ddot{\vect{v}}\right)\cdot\vect{v}\,dt=0
+\]
+Then it is permissible to identify the radiative reaction force as
+\begin{equation}
+\vect{F}_{\text{rad}}=\frac{2}{3}\,\frac{e^2}{c^3}\,\ddot{\vect{v}}=m\tau\ddot{\vect{v}}
+\tag{16.8}
+\end{equation}
+The modified equation of motion then reads
+\begin{equation}
+m(\dot{\vect{v}}-\tau\ddot{\vect{v}})=\vect{F}_{\text{ext}}
+\tag{16.9}
+\end{equation}
+
+Equation (16.9) is sometimes called the \emph{Abraham--Lorentz equation of motion}. It can be considered as an equation that includes in some approximate and time-averaged way the reactive effects of the emission of radiation. The equation can be criticized on the grounds that it is second order in time, rather than first, and therefore runs counter to the well-known requirements for a dynamical equation of motion. This difficulty manifests itself immediately in ``runaway'' solutions. If the external force is zero, it is obvious that (16.9) has two possible solutions,
+\[
+\dot{\vect{v}}(t)=\begin{cases}0\\ \vect{a}e^{t/\tau}\end{cases}
+\]
+where $\vect{a}$ is the acceleration at $t=0$. Only the first solution is reasonable. The method of derivation shows that the second solution is unacceptable, since
+% Source PDF 774
+\origpage{749}%
+$(\dot{\vect{v}}\cdot\vect{v})\neq0$ at $t_1$ and $t_2$. It is clear that the equation is useful only in the domain where the reactive term is a small correction. Then the radiative reaction can be treated as a perturbation producing slow or small changes in the state of motion of the particle.
+
+An alternative to (16.9) can be obtained by using the zeroth-order equation of motion, $m\dot{\vect{v}}=\vect{F}_{\text{ext}}$, to evaluate the radiation reaction term. The resulting equation,
+\begin{equation}
+m\dot{\vect{v}}=\vect{F}_{\text{ext}}+\tau\,\od{\vect{F}_{\text{ext}}}{t}=\vect{F}_{\text{ext}}+\tau\left[\pd{\vect{F}_{\text{ext}}}{t}+(\vect{v}\cdot\del)\vect{F}_{\text{ext}}\right]
+\tag{16.10}
+\end{equation}
+is a valid equation of motion without runaway solutions or acausal behavior. It is a sensible alternative to the Abraham--Lorentz equation for the classical regime of small radiative effects. It also emerges from a different starting point---see G.~W. Ford and R.~F. O'Connell [\emph{Phys.\ Lett.\ A}, \textbf{157}, 217 (1991)]. Relativistic generalizations of (16.9) and (16.10) can be constructed---see Problems 16.7 and 16.9.
+
+To illustrate the use of (16.10) to account for small radiative effects, we consider a particle moving in an attractive, conservative, central force field. In the absence of radiation reaction, the particle's energy and angular momentum are conserved and determine the motion. The emission of radiation causes changes in these quantities. Provided the accelerations are not too violent, the energy and angular momentum will change appreciably only in a time interval that is long compared to the characteristic period of the motion. Thus the motion will instantaneously be essentially the same as in the absence of radiative reaction. The long-term changes can be described by averages over the particle's unperturbed orbit.
+
+If the conservative central force field is described by a potential $V(r)$, the acceleration, neglecting reactive effects, is
+\begin{equation}
+\dot{\vect{v}}=\frac{-1}{m}\left(\od{V}{r}\right)\frac{\vect{r}}{r}
+\tag{16.11}
+\end{equation}
+By conservation of energy, the rate of change of the particle's total energy is given by the negative of the Larmor power:
+\[
+\od{E}{t}=-\frac{2}{3}\,\frac{e^2}{c^3}\,(\dot{\vect{v}})^2=-\frac{2e^2}{3m^2c^3}\left(\od{V}{r}\right)^2
+\]
+With the definition of $\tau$ (16.3) this can be written
+\begin{equation}
+\od{E}{t}=-\frac{\tau}{m}\left(\od{V}{r}\right)^2
+\tag{16.12}
+\end{equation}
+Since the change in energy is assumed to be small in one cycle of the orbit, the right-hand side may be replaced by its time-averaged value in terms of the Newtonian orbit. Then we obtain
+\begin{equation}
+\left\langle\od{E}{t}\right\rangle\simeq-\frac{\tau}{m}\left\langle\left(\od{V}{r}\right)^2\right\rangle
+\tag{16.13}
+\end{equation}
+
+% Source PDF 775
+\origpage{750}%
+The secular change in angular momentum can be found by considering the vector product of (16.10) with the radius vector $\vect{r}$. Since the angular momentum is $\vect{L}=m\vect{r}\times\vect{v}$, we find
+\begin{equation}
+\od{\vect{L}}{t}=\vect{r}\times\vect{F}_{\text{ext}}+\tau\vect{r}\times\od{\vect{F}_{\text{ext}}}{t}=\tau\vect{r}\times(\vect{v}\cdot\del)\vect{F}_{\text{ext}}
+\tag{16.14}
+\end{equation}
+where the second form results because the force is central and time independent. With (16.11), the right-hand side of (16.14) is found to be
+\begin{equation}
+\tau\vect{r}\times(\vect{v}\cdot\del)\vect{F}_{\text{ext}}=\tau\vect{r}\times\left(-\frac{dV}{r\,dr}\right)\vect{v}_\perp=-\frac{\tau}{m}\,\frac{dV}{r\,dr}\,\vect{L}
+\tag{16.15}
+\end{equation}
+With the average of this torque over the slowly changing orbit, the secular rate of change of angular momentum can be written as
+\begin{equation}
+\left\langle\od{\vect{L}}{t}\right\rangle\simeq-\frac{\tau}{m}\left\langle\frac{1}{r}\,\od{V}{r}\right\rangle\vect{L}
+\tag{16.16}
+\end{equation}
+Note that this result for the decay of the \emph{particle's} angular momentum is exactly the negative of the rate one calculates for the angular momentum \emph{radiated} in electric dipole radiation (Problem 9.9).
+
+Equations (16.13) and (16.16) determine how the particle orbit changes as a function of time because of radiative reaction. Although the detailed behavior depends on the specific law of force, some qualitative statements can be made. If the characteristic frequency of motion is $\omega_0$, the average value in (16.16) can be written
+\[
+\frac{\tau}{m}\left\langle\frac{1}{r}\,\od{V}{r}\right\rangle\sim\frac{\tau}{m}\,m\omega_0^2=\omega_0^2\tau
+\]
+with some dimensionless numerical coefficient of the order of unity. This shows that the characteristic time over which the angular momentum changes is of the order of $1/(\omega_0\tau)\omega_0$. This time is very long compared to the orbital period $2\pi/\omega_0$, provided $\omega_0\tau\ll1$. Similar arguments can be made with the energy equations.
+
+These equations including radiative effects can be used to discuss practical problems such as the moderation time of a mu or pi meson in cascading from an orbit of very large quantum number around a nucleus down to the low-lying orbits. Over most of the time interval the quantum numbers are sufficiently large that the classical description of continuous motion is an adequate approximation. Discussion of examples of this kind is left to the problems.
+
+\section{Abraham--Lorentz Evaluation of the Self-Force}
+
+The derivation of the radiation reaction force in Section 16.2, while plausible, is certainly not rigorous or fundamental. The problem is to give a satisfactory account of the reaction back on the charged particle of its own radiation fields. Thus any systematic discussion must consider the charge structure of the particle and its self-fields. Abraham (1903) and Lorentz (1904) made the first attempt at such a treatment by trying to make a purely electromagnetic model of a charged particle. In the beginning, our discussion is patterned after that given by Lorentz in his book, \emph{Theory of Electrons} (note 18, p.~252).
+
+% Source PDF 776
+\origpage{751}%
+Let us consider a single charged particle of total charge $e$ with a sharply localized charge density $\rho(\vect{x})$ in the particle's rest frame. The particle is in external electromagnetic fields, $\vect{E}_{\text{ext}}(\vect{x},t)$, $\vect{B}_{\text{ext}}(\vect{x},t)$. We have seen in Sections 6.7 and 12.10 that the rate of change of mechanical momentum plus electromagnetic momentum in a given volume vanishes, provided there is no flow of momentum out of or into the volume. Abraham and Lorentz proposed that the apparently mechanical momentum of a charged particle is totally electromagnetic in origin. Here we take the more conservative position that the particle's momentum is partly mechanical, but with an electromagnetic contribution. Then, if $\vect{G}$ is the total electromagnetic momentum, the conservation of momentum reads,
+\[
+\left(\od{\vect{p}}{t}\right)_{\text{mech}}+\od{\vect{G}}{t}=0
+\]
+or equivalently in terms of the Lorentz force density (12.121),
+\begin{equation}
+\left(\od{\vect{p}}{t}\right)_{\text{mech}}=\int\left(\rho\vect{E}+\frac{1}{c}\,\vect{J}\times\vect{B}\right)d^3x
+\tag{16.17}
+\end{equation}
+In this equation the fields are the \emph{total} fields, and the integration is over the volume of the particle.
+
+In order that (16.17) take on the form of the Newton equation of motion
+\begin{equation}
+\od{\vect{p}}{t}\equiv\left(\od{\vect{p}}{t}\right)_{\text{mech}}+\left(\od{\vect{p}}{t}\right)_{\text{em}}=\vect{F}_{\text{ext}}
+\tag{16.18}
+\end{equation}
+we decompose the total fields into the external fields and the self-fields $\vect{E}_s$, $\vect{B}_s$ due to the particle's own charge and current densities, $\rho$ and $\vect{J}$:
+\[
+\left.\begin{aligned}
+\vect{E}&=\vect{E}_{\text{ext}}+\vect{E}_s\\
+\vect{B}&=\vect{B}_{\text{ext}}+\vect{B}_s
+\end{aligned}\right\}
+\]
+Then (16.17) can be written as the Newton equations of motion, with the external force as
+\begin{equation}
+\vect{F}_{\text{ext}}=\int\left(\rho\vect{E}_{\text{ext}}+\frac{1}{c}\,\vect{J}\times\vect{B}_{\text{ext}}\right)d^3x
+\tag{16.19}
+\end{equation}
+and the electromagnetic contribution to the rate of change of momentum of the particle as
+\begin{equation}
+\left(\od{\vect{p}}{t}\right)_{\text{em}}=-\int\left(\rho\vect{E}_s+\frac{1}{c}\,\vect{J}\times\vect{B}_s\right)d^3x
+\tag{16.20}
+\end{equation}
+Provided the external fields vary only slightly over the extent of the particle, the external force (16.19) becomes just the ordinary Lorentz force on a particle of charge $e$ and velocity $\vect{v}$.
+
+To calculate the self-force [the integral on the right-hand side of (16.20)] it is necessary to have a model of the charged particle. We will assume for simplicity that:
+
+\medskip
+\noindent the particle is instantaneously at rest;
+
+\noindent the charge distribution is rigid and spherically symmetric.
+
+\medskip
+\noindent Our results will then necessarily be restricted to nonrelativistic motions and will lack some Lorentz transformation properties.
+
+% Source PDF 777
+\origpage{752}%
+For a particle instantaneously at rest (16.20) becomes
+\begin{equation}
+\left(\od{\vect{p}}{t}\right)_{\text{em}}=-\int\rho(\vect{x},t)\vect{E}_s(x,t)\,d^3x
+\tag{16.21}
+\end{equation}
+The self-field can be expressed in terms of the self-potentials, $\vect{A}$ and $\Phi$, so that
+\begin{equation}
+\left(\od{\vect{p}}{t}\right)_{\text{em}}=\int\rho(\vect{x},t)\left[\del\Phi(\vect{x},t)+\frac{1}{c}\,\pd{\vect{A}}{t}\,(\vect{x},t)\right]d^3x
+\tag{16.22}
+\end{equation}
+The potentials are given by $A^\alpha=(\Phi,\vect{A})$:
+\begin{equation}
+A^\alpha(\vect{x},t)=\frac{1}{c}\int\frac{[J^\alpha(\vect{x}',t')]_{\text{ret}}}{R}\,d^3x'
+\tag{16.23}
+\end{equation}
+with $J^\alpha=(c\rho,\vect{J})$ and $\vect{R}=\vect{x}-\vect{x}'$.
+
+In (16.23) the 4-current must be evaluated at the retarded time $t'$. This differs from the time $t$ by a time of the order of $\Delta t\sim(a/c)$, where $a$ is the dimension of the particle. For a highly localized charge distribution this time interval is extremely short. During such a short time the motion of the particle can be assumed to change only slightly. Consequently it is natural to make a Taylor series expansion in (16.23) around the time $t'=t$. Since $[\cdots]_{\text{ret}}$ means evaluated at $t'=t-(R/c)$, any retarded quantity has the expansion
+\begin{equation}
+[\cdots]_{\text{ret}}=\sum_{n=0}^\infty\frac{(-1)^n}{n!}\left(\frac{R}{c}\right)^n\frac{\partial^n}{\partial t^n}\,[\cdots]_{t'=t}
+\tag{16.24}
+\end{equation}
+With this expansion for the retarded 4-current in (16.23), expression (16.22) becomes
+\[
+\left(\od{\vect{p}}{t}\right)_{\text{em}}=\sum_{n=0}^\infty\frac{(-1)^n}{n!\,c^n}\int d^3x\int d^3x'\,\rho(\vect{x},t)\,\frac{\partial^n}{\partial t^n}\left[\rho(\vect{x}',t)\,\del R^{n-1}+\frac{R^{n-1}}{c^2}\,\pd{\vect{J}(\vect{x}',t)}{t}\right]
+\]
+Consider the $n=0$ and $n=1$ terms in the scalar potential part (the first term in the square bracket) of the right-hand side. For $n=0$ the term is proportional to
+\[
+\int d^3x\int d^3x'\,\rho(\vect{x},t)\rho(\vect{x}',t)\,\del\!\left(\frac{1}{R}\right)
+\]
+This is just the electrostatic self-force. For spherically symmetric charge distributions it vanishes. The $n=1$ term is identically zero, since it involves $\del R^{n-1}$. Thus the first nonvanishing contribution from the scalar potential part comes from $n=2$. This means that we can change the summation indices so that the sum now reads
+\begin{flalign}
+&&\left(\od{\vect{p}}{t}\right)_{\text{em}}&=\sum_{n=0}^\infty\frac{(-1)^n}{n!\,c^{n+2}}\int d^3x\int d^3x'\,\rho(\vect{x},t)R^{n-1}\,\frac{\partial^{n+1}}{\partial t^{n+1}}\,\{\cdots\}&&\notag\\
+&\text{where}&&&&\tag{16.25}\\
+&&\{\cdots\}&=\vect{J}(\vect{x}',t)+\pd{\rho}{t}\,(\vect{x}',t)\,\frac{\del R^{n+1}}{(n+1)(n+2)R^{n-1}}&&\notag
+\end{flalign}
+
+With the continuity equation for charge and current densities, the curly bracket in (16.25) can be written
+\[
+\{\cdots\}=\vect{J}(\vect{x}',t)-\frac{\vect{R}}{n+2}\,\del'\cdot\vect{J}(\vect{x}',t)
+\]
+% Source PDF 778
+\origpage{753}%
+In the integral over $d^3x'$ we can integrate the second term by parts. We then have
+\begin{align*}
+-\int d^3x'\,R^{n-1}\,\frac{\vect{R}}{n+2}\,\del'\cdot\vect{J}&=+\frac{1}{n+2}\int d^3x'(\vect{J}\cdot\del')R^{n-1}\vect{R}\\
+&=\frac{-1}{n+2}\int d^3x'\,R^{n-1}\left(\vect{J}+(n-1)\,\frac{\vect{J}\cdot\vect{R}}{R^2}\,\vect{R}\right)
+\end{align*}
+This means that the curly bracket in (16.25) is effectively equal to
+\begin{equation}
+\{\cdots\}=\left(\frac{n+1}{n+2}\right)\vect{J}(\vect{x}',t)-\left(\frac{n-1}{n+2}\right)\frac{(\vect{J}\cdot\vect{R})\vect{R}}{R^2}
+\tag{16.26}
+\end{equation}
+For a rigid charge distribution the current is
+\[
+\vect{J}(\vect{x}',t)=\rho(\vect{x}',t)\vect{v}(t)
+\]
+If the charge distribution is spherically symmetric, the only relevant direction in the problem is that of $\vect{v}(t)$. Consequently in the integration over $d^3x$ and $d^3x'$ only the component of (16.26) along the direction of $\vect{v}(t)$ survives. Hence (16.26) is equivalent to
+\[
+\{\cdots\}=\rho(\vect{x}',t)\vect{v}(t)\left[\frac{n+1}{n+2}-\frac{n-1}{n+2}\left(\frac{\vect{R}\cdot\vect{v}}{Rv}\right)^2\right]
+\]
+Furthermore all directions of $\vect{R}$ are equally probable. This means that the second term above can be replaced by its average value of $\frac{1}{3}$. This leads to the final simple form of our curly bracket in (16.25):
+\begin{equation}
+\{\cdots\}=\tfrac{2}{3}\rho(\vect{x}',t)\vect{v}(t)
+\tag{16.27}
+\end{equation}
+With (16.27) in (16.25) the self-force becomes, apart from neglected nonlinear terms in time derivatives of $\vect{v}$ (which appear for $n\geq4$),
+\begin{equation}
+\left(\od{\vect{p}}{t}\right)_{\text{em}}=\sum_{n=0}^\infty\frac{(-1)^n}{c^{n+2}}\,\frac{2}{3n!}\,\frac{\partial^{n+1}\vect{v}}{\partial t^{n+1}}\int d^3x'\int d^3x\,\rho(\vect{x}')R^{n-1}\rho(\vect{x})
+\tag{16.28}
+\end{equation}
+
+To proceed further it is convenient to introduce Fourier transforms in time for the external force, the velocity, and the self-force.\fn{Here we parallel quantum-mechanical discussions of radiation reaction in the correspondence limit: Nonrelativistic theory, E.~J. Moniz and D.~E. Sharp, \emph{Phys.\ Rev.\ D} \textbf{10}, 1133--1136 (1974); fully relativistic quantum theory (QED) of electrons and positrons, F.~E. Low, \emph{Ann Phy.}\ (N.Y.). \textbf{265}, No.~2 (1998).} The Fourier transform of the velocity $\vect{v}(\omega)$ is defined by
+\[
+\vect{v}(t)=\frac{1}{\sqrt{2\pi}}\int\vect{v}(\omega)e^{-i\omega t}\,d\omega
+\]
+and its inverse, and similarly for the others. If $(d\vect{p}/dt)_{\text{mech}}=m_0(d\vect{v}/dt)$, the Fourier transform of the force equation (16.18) is
+\begin{equation}
+-i\omega M(\omega)\vect{v}(\omega)=\vect{F}_{\text{ext}}(\omega)
+\tag{16.29}
+\end{equation}
+where the ``effective mass'' $M(\omega)$ is
+\[
+M(\omega)=m_0+\frac{2}{3c^2}\sum_{n=0}^\infty\frac{(i\omega)^n}{n!\,c^n}\int d^3x\int d^3x'\,\rho(\vect{x})R^{n-1}\rho(\vect{x}')
+\]
+% Source PDF 779
+\origpage{754}%
+The sum over $n$ can be recognized as $e^{i\omega R/c}/R$, the outgoing wave Green function. Hence $M(\omega)$ can be written
+\begin{equation}
+M(\omega)=m_0+\frac{2}{3c^2}\int d^3x\int d^3x'\,\rho(\vect{x})\,\frac{e^{i\omega R/c}}{R}\,\rho(\vect{x}')
+\tag{16.30}
+\end{equation}
+The spherically symmetric average of $e^{i\omega R/c}/R$ is
+\[
+\left\langle\frac{e^{i\omega R/c}}{R}\right\rangle=i\,\frac{\omega}{c}\,j_0\!\left(\frac{\omega r_<}{c}\right)h_0^{(1)}\!\left(\frac{\omega r_>}{c}\right)
+\]
+For some specific spherically symmetric charge distributions, the spatial integrals in (16.30) may be performed to give an explicit closed form for $M(\omega)$. [See Problem 16.4.]
+
+Alternatively, we can introduce the spatial Fourier transform (form factor) of the charge density to obtain a different expression for $M(\omega)$, a ``spectral representation'' familiar in quantum mechanics. We define the form factor $f(\vect{k})$ through the three-dimensional transform
+\begin{equation}
+\rho(\vect{x})=\frac{e}{(2\pi)^3}\int d^3k\,f(\vect{k})e^{i\vect{k}\cdot\vect{x}}
+\tag{16.31}
+\end{equation}
+where $e$ is the total charge. For a point charge, $f(\vect{k})=1$. By straightforward substitution and integration, (16.30) is transformed to
+\begin{equation}
+M(\omega)=m_0+\frac{e^2}{3\pi^2c^2}\int d^3k\,\frac{|f(\vect{k})|^2}{k^2-(\omega/c)^2}
+\tag{16.32}
+\end{equation}
+where $\omega$ has a small positive imaginary part.
+
+Equations (16.29) and (16.32) are an almost complete solution for the classical nonrelativistic motion of an extended charged particle, including radiation reaction. [``Almost,'' because we neglected small nonlinear terms in higher powers of the velocity and we assumed spherical symmetry.] In the limit $\omega\to0$, (16.32) is $M(0)=m$, the physical mass of the particle, including the contribution of the self-fields:
+\begin{equation}
+m=m_0+\frac{e^2}{3\pi^2c^2}\int d^3k\,\frac{|f(\vect{k})|^2}{k^2}
+\tag{16.33}
+\end{equation}
+In terms of $m$, the effective mass $M(\omega)$ can be written
+\begin{equation}
+M(\omega)=m+\frac{e^2\omega^2}{3\pi^2c^4}\int d^3k\,\frac{|f(\vect{k})|^2}{k^2[k^2-(\omega/c)^2]}
+\tag{16.34}
+\end{equation}
+
+We now comment on the solution we have obtained for the motion of an extended charged particle, including radiation reaction:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item The self-field contribution to the mass in (16.33) diverges linearly at large $k$ without the form factor, reflecting the fact that the self-fields have an electrostatic energy of the order of $e^2/a$, where $a$ is a scale parameter determining the size of the charge distribution.
+  \item The frequency-dependent integral in (16.34) is more convergent by a factor of $k^2$ than the integral in (16.33) and converges at large $k$, even if $f(\vect{k})=1$ (point charge).
+% Source PDF 780
+\origpage{755}%
+  \item For a point charge, the integral in (16.34) can be performed easily by contour integration to yield
+\begin{equation}
+[M(\omega)]_{\text{point}}=m(1+i\omega\tau)
+\tag{16.35}
+\end{equation}
+  Insertion of this expression into (16.29), followed by an inverse Fourier transform, leads back to the Abraham--Lorentz equation, (16.9). The zero in the upper half-complex-$\omega$ plane at $\omega\tau=i$ in (16.35) signals the runaway solutions of that equation.
+  \item For a sufficiently convergent form factor, the integrals in (16.33) and (16.34) are well behaved, with zeros of $M(\omega)$, if any, only in the lower half-$\omega$-plane. [See Problem 16.4.] The particle's response to external forces is causal and without peculiar behavior such as runaway solutions. The particle's extent must be of the order of $c\tau$ or greater, corresponding roughly to the classical charged particle (electron) radius, $r_0=e^2/mc^2$.
+  \item While the nonrelativistic approximation causes conceptual difficulties---the self-force contribution in (16.33) is actually $4/3c^2$ times the electrostatic self-energy, rather than $1/c^2$ times it---these are removable by more careful arguments. [An early relativistic treatment was given by Fermi\fn{E. Fermi, \emph{Z. Phy.}\ \textbf{24}, 340 (1922), or \emph{Atti.\ Accad.\ Nazl.\ Lincei Rend.}\ \textbf{31}, 184, 306 (1922).}; a covariant description of the electromagnetic parts of the self-energy and momentum is presented in Section 16.5.]
+  \item A quantum-mechanical treatment of a nonrelativistic extended charged particle in interaction with electromagnetic fields gives essentially the same results, (16.29) and (16.32), for the expectation value of the appropriate operator (Moniz and Sharp, \emph{op.\ cit.}). The particle's Compton wavelength, $\hbar/mc\approx137r_0$ plays the formal role of the scale parameter $a$. The self-field contribution to the mass is then small (or zero, depending on how limits are taken); the particle's motion is causal; no preacceleration or runaway solutions occur. Moniz and Sharp endorse (16.10) as the most sensible form of a classical equation of motion with radiation reaction, to be considered approximately valid when the reactive effects are small.
+\end{enumerate}
+
+\section{Relativistic Covariance; Stability and Poincar\'e Stresses}
+
+So far our discussion of the Abraham--Lorentz model of a classical charged particle has been nonrelativistic, with apologies for the paradox of different electromagnetic ``masses'' from electrostatic and Lorentz force (dynamic) considerations---the infamous 4/3 problem, first noted by J.~J. Thomson (1881). The root of the difficulty lies in the nonvanishing of the 4-divergence of the electromagnetic stress tensor (12.113). In contrast to source-free fields, the stress tensor $\Theta^{\alpha\beta}$ of any charged particle model has the divergence (12.118),
+\begin{equation}
+\partial_\alpha\Theta^{\alpha\beta}=-F^{\beta\lambda}J_\lambda/c=-f^\beta
+\tag{16.36}
+\end{equation}
+where $f^\alpha$ is the Lorentz force density (12.121). As stated in Problem 12.18, only if the 4-divergence of a stress tensor vanishes everywhere do the spatial integrals
+% Source PDF 781
+\origpage{756}%
+of $\Theta^{\alpha0}$ transform as a 4-vector. Thus the usual spatial integrals at a fixed time of the energy and momentum densities,
+\begin{equation}
+u=\frac{1}{8\pi}\,(\vect{E}^2+\vect{B}^2),\qquad \vect{g}=\frac{1}{4\pi c}\,(\vect{E}\times\vect{B})
+\tag{16.37}
+\end{equation}
+may be used to discuss conservation of electromagnetic energy or momentum in a given inertial frame, but they do not transform as components of a 4-vector unless the fields are source-free.
+
+As Poincar\'e observed in 1905--1906,\fn{H. Poincar\'e, \emph{Comptes Rendue} \textbf{140}, 1504 (1905); \emph{Rendiconti del Circolo Matematico di Palermo} \textbf{21}, 129 (1906). The second reference is translated, with modern notation, in H.~M. Schwartz, \emph{Am.\ J. Phys.}\ \textbf{39}, 1287 (1971), \textbf{40}, 862, 1282 (1972).} a deficiency of the purely electromagnetic classical models is their lack of stability. Nonelectromagnetic forces are necessary to hold the electric charge in place. Poincar\'e therefore proposed such forces, described by a stress tensor $P^{\alpha\beta}$ to be added to the electromagnetic $\Theta^{\alpha\beta}$ to give a total stress tensor $S^{\alpha\beta}$,
+\[
+S^{\alpha\beta}=\Theta^{\alpha\beta}+P^{\alpha\beta}
+\]
+The particle's total 4-momentum is then defined to be
+\begin{equation}
+cP^\alpha=\int S^{\alpha0}\,d^3x
+\tag{16.38}
+\end{equation}
+where the integral is over all 3-space at a fixed time. The right-hand side of (16.38) transforms as a 4-vector provided
+\begin{equation}
+\partial_\alpha S^{\alpha\beta}=0
+\tag{16.39}
+\end{equation}
+or equivalently, provided
+\begin{equation}
+\int S^{(0)ij}\,d^3x^{(0)}=0
+\tag{16.40}
+\end{equation}
+with $i,j=1,2,3$, and the superscript (0) denoting the rest frame ($\vect{P}=0$). Condition (16.40) is just the statement that the total self-stress (in the three-dimensional sense) must vanish---the condition for mechanical stability.
+
+Poincar\'e's solution provides stability and also, because of the generality of the postulates of special relativity, guarantees the proper Lorentz transformation properties for the now stable charged particle. A criticism might be that Poincar\'e stresses are not known a priori in the way that $\Theta^{\alpha\beta}$ is known for the fields. If we think, however, of macroscopic charged objects, for example a dielectric sphere with charge on its surface, we know that there are ``nonelectromagnetic'' forces---polarization and quantum-mechanical exchange forces (actually electromagnetic at the fundamental level)---that bind the charge and give the whole system stability. It is not unreasonable then to include Poincar\'e stresses in our classical models of charged particles, or at least to remember that care must be taken in discussion of the purely electromagnetic aspects of such models.
+
+It is of interest to note that for strongly interacting elementary particles one has a concrete realization of the Poincar\'e stresses through the gluon field. Con%
+% Source PDF 782
+\origpage{757}%
+sider the proton, for example. Its three charged quarks are bound together by the gluon field in a stable entity with an extended charge distribution. Setting aside the internal structure and stability of the quarks themselves, the electromagnetic stress tensor $\Theta^{\alpha\beta}$ must be combined with the ``Poincar\'e stress'' tensor $\Theta_g^{\alpha\beta}$ of the gluon field to give a divergence-free total stress tensor. The main part of the mass of the proton comes from the strong interactions, not from the electromagnetic contribution to the self-energy---the neutron and proton have the same internal strong interactions, but different electromagnetic; their masses differ by only 0.14\% (and in the opposite from expected sense).
+
+In the next section we examine covariant definitions of the total energy and momentum of electromagnetic fields, even in the presence of sources. These definitions have some advantages when purely electromagnetic issues are considered, but in general the nonelectromagnetic forces or stresses must not be forgotten.
+
+\section{Covariant Definitions of Electromagnetic Energy and Momentum}
+
+As emphasized by \emph{Rohrlich}, even if the electromagnetic stress tensor $\Theta^{\alpha\beta}$ is not divergenceless, it is possible to give covariant definitions of the total electromagnetic energy and momentum of a system of fields. The expressions
+\begin{equation}
+\begin{aligned}
+E_e'&=\frac{1}{8\pi}\int(\vect{E}'^2+\vect{B}'^2)\,d^3x'\\[1ex]
+\vect{P}_e'&=\frac{1}{4\pi c}\int\vect{E}'\times\vect{B}'\,d^3x'
+\end{aligned}
+\tag{16.41}
+\end{equation}
+can be considered to define the energy and momentum at a fixed time $t'$ in some particular inertial frame $K'$, to be specified shortly. The integrands in (16.41) are elements of the second-rank tensor $\Theta^{\alpha\beta}$. Evidently we must contract one of the tensor indices with a 4-vector, and the 4-vector must be such as to reduce to $d^3x'$ in the inertial frame $K'$. We define the timelike 4-vector,
+\[
+d\sigma^\beta=n^\beta\,d^3\sigma
+\]
+where $d^3\sigma$ is an invariant element of three-dimensional ``area'' on a spacelike hyperplane in four dimensions. The normal to the hyperplane $n^\beta$ has components $(1,0,0,0)$ in $K'$. The invariant $d^3\sigma$ is evidently $d^3\sigma=n_\beta\,d\sigma^\beta=d^3x'$. If the inertial frame $K'$ moves with velocity $c\bvec{\beta}$ with respect to an inertial frame $K$, then in $K$ the 4-vector $n^\beta$ is
+\begin{equation}
+n^\beta=(\gamma,\gamma\bvec{\beta})
+\tag{16.42}
+\end{equation}
+A general definition of the electromagnetic 4-momentum in any frame is therefore
+\begin{equation}
+cP_e^\alpha=\int\Theta^{\alpha\beta}\,d\sigma_\beta=\int\Theta^{\alpha\beta}n_\beta\,d^3\sigma
+\tag{16.43}
+\end{equation}
+% Source PDF 783
+\origpage{758}%
+In $K'$, $n_\beta$ has only a time component. With $d^3\sigma=d^3x'$, this covariant expression reduces to (16.41). But in the frame $K$, $n_\beta=(\gamma,-\gamma\bvec{\beta})$ and the covariant definition has time and space components,
+\begin{equation}
+\begin{aligned}
+cP_e^0&=\gamma\int(u-\vect{v}\cdot\vect{g})\,d^3\sigma\\[1ex]
+cP_e^i&=\gamma\int(cg^i+T_{ij}^{(M)}\beta^j)\,d^3\sigma
+\end{aligned}
+\tag{16.44}
+\end{equation}
+where $T_{ij}^{(M)}$ is the $3\times3$ Maxwell stress tensor (6.120). If desired, the invariant volume element $d^3\sigma=d^3x'$ can be suppressed in favor of the volume element $d^3x$ in the frame $K$ by means of $d^3x'=\gamma\,d^3x$ (integration at fixed time $t$).
+
+The definitions (16.43) or (16.44) of the electromagnetic 4-momentum afford a covariant definition starting from the naive expressions (16.41) in any frame $K'$. Different choices of the frame $K'$ lead to different 4-vectors, of course, but that is no cause for alarm.\fn{One possible choice for $K'$ is the ``laboratory'' where the observer is at rest. The discussion of the conservation laws in Chapter 6 may be interpreted in this way.} There is a natural choice of the frame $K'$ if the electromagnetic mass of the fields is nonvanishing, namely, the rest frame in which
+\[
+\frac{1}{4\pi c}\int\vect{E}^{(0)}\times\vect{B}^{(0)}\,d^3x^{(0)}=0
+\]
+We denote this frame where the total electromagnetic momentum $\vect{P}_e'$ is zero as $K^{(0)}$ and attach superscripts zero on quantities in that frame to make it clear that it is a special choice of the frame $K'$. According to (16.41) the electromagnetic rest energy is then
+\begin{equation}
+E_e^{(0)}=m_ec^2=\frac{1}{8\pi}\int[\vect{E}^{(0)2}+\vect{B}^{(0)2}]\,d^3x^{(0)}
+\tag{16.45}
+\end{equation}
+In the frame $K$ the electromagnetic energy and momentum are given by (16.44) where now $\vect{v}$ is the velocity of the rest frame $K^{(0)}$ in $K$.
+
+For electromagnetic configurations in which all the charges are at rest in some frame (the Abraham--Lorentz model of a charged particle is one example), the general formulas can be reduced to more attractive and transparent forms. Clearly the frame where all the charges are at rest is $K^{(0)}$, since there all is electrostatic and the magnetic field vanishes everywhere in 3-space. For such electrostatic configurations, the magnetic field is given without approximation in the frame $K$ by (11.150):
+\[
+\vect{B}=\bvec{\beta}\times\vect{E}
+\]
+The integrand in the first equation of (16.44) is thus
+\begin{align*}
+(u-\vect{v}\cdot\vect{g})&=\frac{1}{8\pi}\,(\vect{E}^2+\vect{B}^2)-\frac{1}{4\pi}\,\bvec{\beta}\cdot(\vect{E}\times\vect{B})\\
+&=\frac{1}{8\pi}\,(\vect{E}^2+\vect{B}^2)-\frac{1}{4\pi}\,(\bvec{\beta}\times\vect{E})\cdot\vect{B}\\
+&=\frac{1}{8\pi}\,(\vect{E}^2-\vect{B}^2)
+\end{align*}
+% Source PDF 784
+\origpage{759}%
+a Lorentz invariant. Thus the energy in $K$ is given by
+\begin{equation}
+cP_e^0=\gamma\int\frac{(\vect{E}^2-\vect{B}^2)}{8\pi}\,d^3\sigma=\gamma^2\int\frac{(\vect{E}^2-\vect{B}^2)}{8\pi}\,d^3x
+\tag{16.46}
+\end{equation}
+Similarly, the second equation in (16.44) becomes
+\begin{equation}
+c\vect{P}_e=\gamma\bvec{\beta}\int\frac{(\vect{E}^2-\vect{B}^2)}{8\pi}\,d^3\sigma=\gamma^2\bvec{\beta}\int\frac{(\vect{E}^2-\vect{B}^2)}{8\pi}\,d^3x
+\tag{16.47}
+\end{equation}
+With the invariant integrand $(\vect{E}^2-\vect{B}^2)$ it is clear that we have a 4-vector $P_e^\alpha=(\gamma m_ec,\gamma m_e\vect{v})$, where the electromagnetic mass is
+\begin{equation}
+m_e=\frac{1}{8\pi c^2}\int(\vect{E}^2-\vect{B}^2)\,d^3\sigma=\frac{1}{8\pi c^2}\int\vect{E}^{(0)2}\,d^3x^{(0)}
+\tag{16.48}
+\end{equation}
+in agreement with (16.45).
+
+The equation (16.46) for the energy has been used by Butler\fn{J.~W. Butler, \emph{Am.\ J. Phys.}\ \textbf{36}, 936 (1968).} to discuss the Trouton--Noble experiment, a test of special relativity involving the question of a torque on a charged suspended capacitor moving with respect to the ether. \emph{Pauli} (Section 44) gives a clear discussion of the Trouton--Noble paradox with emphasis on the early analyses of Lorentz (1904) and von Laue (1911). In a paper that includes as a preamble the proof of the assertion of Problem 12.18, Teukolsky\fn{S.~A. Teukolsky, \emph{Am.\ J. Phys.}\ \textbf{64}, 1104 (1996).} has revisited the explanation of the Trouton--Noble experiment. He stresses that the removal of the paradox requires consideration of the nonelectromagnetic forces for stability, but that it is a matter of choice whether the balancing of electromagnetic and nonelectromagnetic forces is done in a manifestly covariant way or not. All that matters is that the total stress tensor $S^{\alpha\beta}$ be divergenceless.
+
+\section{Covariant Stable Charged Particle}
+
+\subsection*{A. The Model}
+
+An illuminating example of the considerations of Sections 16.4 and 16.5 is provided by a model of Schwinger\fn{J. Schwinger, \emph{Found.\ Phys.}\ \textbf{13}, 373 (1983).} for a classical stable spinless charged particle. With its consideration of the Poincar\'e stresses needed for stability, it may also be viewed as a prototype for the discussion of macroscopic charged mechanical systems. The model is, in fact, a modern generalization of Poincar\'e's work 77 years earlier [see the middle paper of Schwartz's translation (\emph{op.\ cit.})]. In the rest frame $K'$ of the particle, the 4-vector potential is defined as
+\[
+\Phi'=ef(r^2),\qquad \vect{A}'=0
+\]
+with $f(r^2)$ an arbitrary well-behaved function but with the limiting form $f(r^2)\to 1/r$ to define the total charge of the particle as $e$. We now consider a laboratory frame $K$ in which the particle moves with velocity $\vect{v}$ and define the 4-velocity
+% Source PDF 785
+\origpage{760}%
+(divided by $c$), $v^\alpha=(\gamma,\gamma\bvec{\beta})=U^\alpha/c$ (11.36), with $v^\alpha v_\alpha=1$. We introduce a 4-vector coordinate $\xi^\alpha$ perpendicular to $v^\alpha$,
+\begin{equation}
+\xi^\alpha=x^\alpha-(v^\beta x_\beta)v^\alpha,\qquad v\cdot\xi\equiv v^\beta\xi_\beta=0
+\tag{16.49}
+\end{equation}
+Then we define the invariant coordinate variable $z$ by
+\begin{equation}
+z\equiv-\xi^2=-\xi\cdot\xi=-x\cdot x+(v\cdot x)^2
+\tag{16.50}
+\end{equation}
+In the rest frame $K'$, $\xi^0=0$, $\bvec{\xi}=\vect{x}$, and $z$ becomes $z=r^2$.
+
+The covariant generalization of the rest-frame potentials is
+\begin{equation}
+A^\alpha=ev^\alpha f(z)
+\tag{16.51}
+\end{equation}
+To evaluate the fields we need
+\[
+\partial^\mu(z)=\partial^\mu(-\xi\cdot\xi)=-2\xi^\mu
+\]
+Then we have $\partial^\alpha A^\beta=-2e\xi^\alpha v^\beta f'$, where $f'=df(z)/dz$. [Parenthetically, we note that with $\alpha=\beta$ (and summed) we obtain the Lorenz condition on the potentials because $\xi\cdot v=0$.] The field-strength tensor is
+\begin{equation}
+F^{\alpha\beta}=-2e(\xi^\alpha v^\beta-\xi^\beta v^\alpha)f'
+\tag{16.52}
+\end{equation}
+The current density is obtained from the Maxwell equations,
+\begin{equation}
+J^\beta=\frac{c}{4\pi}\,\partial_\alpha F^{\alpha\beta}=-\frac{ec}{2\pi}\,[3f'+2zf'']v^\beta
+\tag{16.53}
+\end{equation}
+
+\subsection*{B. The Electromagnetic and Poincar\'e Stress Tensors; Arbitrariness}
+
+The symmetric stress-energy-momentum tensor (12.113) is easily found to be
+\begin{equation}
+\Theta^{\alpha\beta}=\frac{e^2}{\pi}\,(f')^2\Bigl[-\xi^\alpha\xi^\beta+zv^\alpha v^\beta-\frac{z}{2}\,g^{\alpha\beta}\Bigr]
+\tag{16.54}
+\end{equation}
+and its divergence (16.36) is
+\begin{equation}
+\partial_\alpha\Theta^{\alpha\beta}=-\frac{1}{c}\,F^{\beta\lambda}J_\lambda=-\frac{e^2}{\pi}\,\xi^\beta[f'(3f'+2zf'')]
+\tag{16.55}
+\end{equation}
+
+The Lorentz force density [negative of the right-hand side of (16.55)] must be balanced by Poincar\'e stresses for stability. Schwinger, noting the derivative relation $\partial^\alpha G(z)=-2\xi^\alpha G'$, defines a function $t(z)$ whose derivative is
+\begin{equation}
+t'(z)\equiv\frac{dt(z)}{dz}=-\frac{e^2}{2\pi}\,[3(f')^2+2zf'f'']
+\tag{16.56}
+\end{equation}
+He then defines the Poincar\'e stress tensor to be
+\begin{equation}
+P^{\alpha\beta}=g^{\alpha\beta}\,t(z)
+\tag{16.57}
+\end{equation}
+with its divergence, $\partial_\alpha P^{\alpha\beta}=\partial_\alpha g^{\alpha\beta}t(z)=-2\xi^\beta t'$. But this is just the negative of the right-hand side of (16.55)! We thus have
+\[
+\partial_\alpha(\Theta^{\alpha\beta}+P^{\alpha\beta})=0
+\]
+The total stress tensor $S^{\alpha\beta}=\Theta^{\alpha\beta}+P^{\alpha\beta}$ is divergenceless; the spatial integrals of $S^{\alpha 0}$ transform as a 4-vector. The model is covariant and stable.
+
+% Source PDF 786
+\origpage{761}%
+Before proceeding, we note an arbitrariness in the Poincar\'e stresses. Any nonelectromagnetic stress tensor with a vanishing divergence may be added to $P^{\alpha\beta}$. Because $v\cdot\xi=0$, it follows that $\partial_\alpha[v^\alpha v^\beta\,s(z)]=0$. This means that we may add $\Delta P^{\alpha\beta}=v^\alpha v^\beta\,s(z)$, with $s(z)$ arbitrary, without changing the stability or covariance of the model. We will, of course, change the energy and momentum of the particle, as is illustrated below for our special choice of the additional term,
+\begin{equation}
+P^{\alpha\beta}\to\Pi^{\alpha\beta}=(g^{\alpha\beta}+hv^\alpha v^\beta)\,t(z)
+\tag{16.58}
+\end{equation}
+with $h$ constant. Schwinger discusses the two cases, $h=0$ and $h=-1$. The components of the total stress tensor $S^{\alpha 0}$ are explicitly
+\[
+\begin{aligned}
+S^{00}&=\Theta^{00}+(1+h\gamma^2)t\\
+S^{i0}&=\Theta^{i0}+h\gamma^2\beta^i t
+\end{aligned}
+\]
+showing that when $h=0$, $S^{00}=(\Theta^{00}+t)$ and $S^{i0}=\Theta^{i0}$ in all frames. When $h=-1$, $S^{00}=\Theta^{00}$ in the particle's rest frame. Schwinger's original choice of Poincar\'e stresses (16.57) is in some sense the minimal and natural choice, tied directly to the electromagnegic field configuration. Note that the terms proportional to $v^\alpha v^\beta$ contribute to the energy in the rest frame, but not to the stabilizing forces (from the space parts of $\Pi^{\alpha\beta}$). Poincar\'e had a spherical shell of charge with an arbitrary ``pressure'' inside, equivalent to our arbitrary $s(z)$ above.
+
+\subsection*{C. The Poincar\'e Function t(z) and Contributions to the Mass}
+
+From the first-order differential equation (16.56) and the physical requirement that $t(z)$ vanish at infinity, an integration by parts leads to
+\begin{equation}
+t(z)=\frac{e^2}{\pi}\int_z^\infty(f')^2\,dz'-\frac{e^2}{2\pi}\,z(f')^2
+\tag{16.59}
+\end{equation}
+For specific forms of the potential function $f(z)$ it is a straightforward matter of integration to find $t(z)$. It is left as an exercise to show for a spherical shell of charge of radius $a$ and a uniform volume distribution of charge of the same radius that
+\[
+t(z)=\frac{e^2}{8\pi a^4}\begin{Bmatrix}\Theta(a^2-z)\\[.5ex] 3\Theta(a^2-z)(1-z/a^2)\end{Bmatrix}\qquad\text{for}\quad\begin{Bmatrix}\text{shell of charge}\\[.5ex] \text{uniform density}\end{Bmatrix}
+\]
+The shell of charge provides the most dramatic illustration of the stabilizing effect of the Poincar\'e stresses. They exist only inside the sphere. Because there are no fields inside the sphere, the electromagnetic stress exists only outside the sphere and gives a destabilizing outward force per unit area at $r=a^+$ equal to $e^2/8\pi a^4$ in the rest frame. At $r=a^-$, the Pioncar\'e stress provides the stabilizing inward force---the surface layer of charge feels no net force. Continuity across an interface of the total stress tensor contracted with the unit normal is the more general criterion for no net force at the interface.
+
+The electromagnetic contribution to the mass of the particle can be found from (16.48) directly or from either the rest-frame integral of $\Theta^{00}$ or $J^0A^0/2c$. In the first way, we need $E^{(0)2}=4e^2\cdot z(f')^2$. Then we find
+\begin{equation}
+m_{\text{e}}c^2=e^2\int_0^\infty z^{3/2}(f')^2\,dz
+\tag{16.60}
+\end{equation}
+% Source PDF 787
+\origpage{762}%
+The contribution to the rest mass from the Poincar\'e stresses is
+\[
+m_{\text{p}}c^2=(1+h)\int t(z)\,d^3x'
+\]
+Integration over angles, then substitution of (16.59) for $t(z)$ and an integration by parts leads to the result,
+\begin{equation}
+m_{\text{p}}c^2=\tfrac13(1+h)m_{\text{e}}c^2
+\tag{16.61}
+\end{equation}
+The total mass is therefore
+\begin{equation}
+M=m_{\text{e}}+m_{\text{p}}=\tfrac13(4+h)m_{\text{e}}
+\tag{16.62}
+\end{equation}
+Note that when $h=0$ the mass is $4m_{\text{e}}/3$, the ``dynamic'' result, while if $h=-1$, $M=m_{\text{e}}$, the electrostatic result. On the other hand, if $h\gg 1$, most of the mass is of nonelectromagnetic origin. Neither the 4/3 nor the unity proves anything about the covariance of the energy and momentum of the particle. This property is guaranteed by the divergence-free $S^{\alpha\beta}$, as we now demonstrate.
+
+\subsection*{D. Demonstration of the Covariance of the Particle's Energy and Momentum}
+
+The evaluation of the spatial integrals of $\Theta^{00}$, $\Theta^{i0}$ and $\Pi^{00}$, $\Pi^{i0}$ and their sums at fixed time $x^0$ in the laboratory frame illustrates the conspiracy between the electromagnetic and Poincar\'e stresses to assure the proper Lorentz transformation properties. We begin with $\Theta^{00}$:
+\[
+\Theta^{00}=-\frac{e^2}{\pi}\left[-(\xi^0)^2+\gamma^2z-\frac12\,z\right](f')^2
+\]
+Since\ednote{The leading minus sign in the expression for $\Theta^{00}$ is a misprint: (16.54) gives $+e^2/\pi$, and the energy density must be positive.} we are to integrate $\Theta^{00}$ over 3-space at fixed time in $K$, we need $(\xi^0)^2$ and $z$ evaluated explicitly in $K$. If we take the 3-axis parallel to $\bvec{\beta}$, from the definition (16.49) and $v\cdot\xi=0$, we find $\xi^0=\beta\xi^3$ and $\xi^3=\gamma^2(x^3-\beta x^0)$. With $(\xi^1)^2+(\xi^2)^2=(x^1)^2+(x^2)^2\equiv\rho^2$, we have
+\[
+z=\rho^2+\gamma^2(x^3-\beta x^0)^2
+\]
+If we define $x_3'=\gamma(x^3-\beta x^0)$, which is just the 3-coordinate in $K'$, the volume element $d^3x$ can be written $d^3x=d^3x'/\gamma$. Putting the pieces together, we have the electromagnetic part of the energy as
+\[
+E_{\text{e}}=\frac{e^2}{\gamma\pi}\int d^3x'\,[f'(r'^2)]^2[(\gamma\beta\rho)^2+\tfrac12r'^2]
+\]
+Averaging over angles introduces a factor of $[(\tfrac23)\gamma^2\beta^2+\tfrac12]r'^2$ instead of the square bracket. With the definition of $m_{\text{e}}$ through (16.60), we obtain
+\begin{equation}
+E_{\text{e}}=\left(\frac43\,\gamma-\frac{1}{3\gamma}\right)m_{\text{e}}c^2
+\tag{16.63}
+\end{equation}
+A corresponding computation of the integral of $\Theta^{30}$ gives the electromagnetic momentum
+\begin{equation}
+cP_{\text{e}}=\int\Theta^{30}\,d^3x=\frac43\,\gamma\beta m_{\text{e}}c^2
+\tag{16.64}
+\end{equation}
+Clearly the electromagnetic contributions alone do not transform properly.
+
+% Source PDF 788
+\origpage{763}%
+The nonelectromagnetic contributions to the energy and momentum are
+\begin{equation}
+\begin{aligned}
+E_{\text{p}}&=\int\Pi^{00}\,d^3x=(1+h\gamma^2)\int t(z)\,\frac{d^3x'}{\gamma}=\frac13\left(\frac1\gamma+\gamma h\right)m_{\text{e}}c^2\\[1ex]
+cP_{\text{p}}&=\int\Pi^{30}\,d^3x=h\gamma^2\beta\int t(z)\,\frac{d^3x'}{\gamma}=\frac13\,h\gamma\beta m_{\text{e}}c^2
+\end{aligned}
+\tag{16.65}
+\end{equation}
+Neither do the Poincar\'e contributions transform properly. The total stress tensor contributions, the sums of the separate contributions, do, however, yield a proper relativistic energy and momentum:
+\begin{equation}
+E=\gamma Mc^2,\qquad cP=\gamma\beta Mc^2\qquad\text{with }M=\tfrac13(4+h)m_{\text{e}}
+\tag{16.66}
+\end{equation}
+the same rest mass as found above. Schwinger's choices of $h=0$ and $h=-1$ were made to illustrate that either the electrostatic mass or the ``dynamic'' mass can serve as ``the mass'' when the charge is stabilized by the Poincar\'e stresses. Other choices of $h$ are possible and, as noted, above, other totally arbitrary contributions to the mass can be introduced without affecting the question of the covariance of the model.
+
+Although we established the 4-vector nature of energy and momentum using the conventional definitions of the total energy and momentum by taking 3-space integrals at fixed time $x^0$ in the laboratory frame $K$, it is of interest to see how the derivation changes if we use the definitions of Section 16.5, which yield covariant expressions for the separate contributions. The appropriate quantities, according to (16.43), 16.54) and (16.58), are
+\begin{align}
+cP_{\text{e}}^\alpha&=\int\Theta^{\alpha\beta}v_\beta\,d^3\sigma=\frac{e^2}{2\pi}\,v^\alpha\int z(f')^2\,d^3\sigma
+\tag{16.67}\\[1ex]
+cP_{\text{p}}^\alpha&=\int\Pi^{\alpha\beta}v_\beta\,d^3\sigma=(1+h)v^\alpha\int t(z)\,d^3\sigma
+\tag{16.68}
+\end{align}
+Since the integrands and integration are Lorentz invariants, we may evaluate the integrals in the rest frame. From (16.60) and below, we see that
+\[
+cP_{\text{e}}^\alpha=(m_{\text{e}}c^2)v^\alpha\qquad\text{and}\qquad cP_{\text{p}}^\alpha=\tfrac13(1+h)(m_{\text{e}}c^2)v^\alpha
+\]
+are separately 4-vectors by construction, with a sum equal to (16.66). The simplicity and elegance of the use of the manifestly covariant (16.43) is apparent. The results are, of course, the same either way.
+
+The Poincar\'e--Schwinger model of a stable charged particle addresses the issue of the Lorentz transformation properties of the particle's energy and momentum, but does not attack the question of radiation reaction. For the spherical shell model, this problem has been treated in detail by Yaghjian\fn{A. D. Yaghjian, \emph{Relativistic Dynamics of a Charged Sphere}, Lecture Notes in Physics m11, Springer-Verlag, Berlin, New York (1992).} who also treats the Poincar\'e stresses and stability. See also Rohrlich.\fn{F. Rohrlich, \emph{Am.\ J. Phys.}\ \textbf{65}, 1051--1057 (1997).}
+
+\section{Line Breadth and Level Shift of a Radiating Oscillator}
+
+The effects of radiative reaction are of great importance in the detailed behavior of atomic systems. Although a complete discussion involves the rather elaborate
+% Source PDF 789
+\origpage{764}%
+formalism of quantum electrodynamics, the qualitative features are apparent from a classical treatment. As a typical example we consider a charged particle bound by a one-dimensional linear restoring force with force constant $k=m\omega_0^2$. In the absence of radiation damping, the particle oscillates with constant amplitude at the characteristic frequency $\omega_0$. When the reactive effects are included, the amplitude of oscillation gradually decreases, since energy of motion is being converted into radiant energy. This is the classical analog of spontaneous emission in which an atom makes a transition from an excited state to a state of lower energy by emission of a photon.
+
+If the displacement of the charged particle from equilibrium is $x(t)$ and $\vect{F}_{\text{ext}}=-m\omega_0^2x$, (16.10) becomes
+\begin{equation}
+m\ddot{x}=-m\omega_0^2x-m\omega_0^2\tau\dot{x}
+\tag{16.69}
+\end{equation}
+Because of the expected decay of the amplitude, we assume a solution of the form
+\begin{equation}
+x(t)=x_0e^{-\alpha t}
+\tag{16.70}
+\end{equation}
+where $\alpha$ should have a positive real part and an imaginary part close to $\omega_0$ if the radiative damping effects are small. The ansatz leads to a quadratic equation for $\alpha$,
+\[
+\alpha^2-\tau\omega_0^2\alpha+\omega_0^2=0
+\]
+with roots
+\[
+\alpha=\tfrac12\omega_0^2\tau\pm i\omega_0\sqrt{1-(\omega_0\tau/2)^2}\approx\tfrac12\omega_0^2\tau\pm i(\omega_0-\tfrac18\omega_0^3\tau^2)
+\]
+In the last form we have expanded to order $\tau^2$ in the real part.\ednote{``Real part'' appears to be a slip for ``imaginary part'': the real part is exact as it stands, and the expansion affects only the imaginary part.} The real part of $\alpha$ is $\Gamma/2$, where $\Gamma$ is known as the \emph{decay constant} and the change $\Delta\omega$ in the imaginary part from $\omega_0$ is known as the \emph{level shift}\fn{The reader is invited to pause at this point and consider the decay constant $\Gamma$ from various points of view. One is to use the Larmor power formula (16.6) and conservation of energy directly to relate the time-averaged radiated power $\bar{P}(t)$ to the total energy of the oscillator $E(t)$. Another is to ask for the initial energy and amplitude $x_0$ of the oscillator such that $\Gamma=\bar{P}/\hbar\omega_0$, corresponding to the emission of a single photon of energy $\hbar\omega_0$. These can then be compared to the values for a quantum-mechanical oscillator in its $n$th quantum state.}:
+\begin{equation}
+\Gamma=\omega_0^2\tau,\qquad \Delta\omega\approx-\tfrac18\omega_0^3\tau^2
+\tag{16.71a}
+\end{equation}
+The alert reader will rightly question the legitimacy of keeping terms of order $\tau^2$ in the solution of an equation that is an approximation valid only for small $\tau$ (see Problem 16.10b). In fact, if the Abraham--Lorentz equation (16.9) is used instead of (16.10), the resulting cubic equation in $\alpha$ yields, to order $\tau^2$, the same $\Gamma$, but
+\begin{equation}
+[\Delta\omega]_{\text{A-L}}\approx-\tfrac58\omega_0^3\tau^2
+\tag{16.71b}
+\end{equation}
+The important message here is that the classical level shift $\Delta\omega$ is one power higher order in $\omega_0\tau$ than the decay constant $\Gamma$.
+
+The energy of the oscillator decays exponentially as $e^{-\Gamma t}$ because of radiation damping. This means that the emitted radiation appears as a wave train with effective length of the order of $c/\Gamma$. Such a finite pulse of radiation is not exactly monochromatic but has a frequency spectrum covering an interval of order $\Gamma$. The exact shape of the frequency spectrum is given by the square of the Fourier
+% Source PDF 790
+\origpage{765}%
+transform of the electric field or the acceleration. Neglecting an initial transient (of duration $\tau$), the amplitude of the spectrum is thus proportional to
+\[
+E(\omega)\propto\int_0^\infty e^{-\alpha t}e^{i\omega t}\,dt=\frac{1}{\alpha-i\omega}
+\]
+The energy radiated per unit frequency interval is therefore
+\begin{equation}
+\frac{dI(\omega)}{d\omega}=I_0\,\frac{\Gamma}{2\pi}\,\frac{1}{(\omega-\omega_0-\Delta\omega)^2+(\Gamma/2)^2}
+\tag{16.72}
+\end{equation}
+where $I_0$ is the total energy radiated. This spectral distribution is called a \emph{resonant line shape}. The width of the distribution at half-maximum intensity is called the \emph{half-width} or \emph{line breadth} and is equal to $\Gamma$. Shown in Fig.~16.1 is such a spectral line. Because of the reactive effects of radiation the line is \emph{broadened and shifted} in frequency.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig16-01}
+  \figcaption{16.1}{Broadening and shifting of spectral line because of radiative reaction. The resonant line shape has width $\Gamma$. The level shift is $\Delta\omega$.}
+\end{figure}
+
+The classical line breadth for electronic oscillators is a universal constant when expressed in terms of wavelength:
+\[
+\Delta\lambda=2\pi\,\frac{c}{\omega_0^2}\,\Gamma=2\pi c\tau=1.2\times 10^{-4}\text{ \AA}
+\]
+Quantum mechanically the natural widths of spectral lines vary. To establish a connection with the classical treatment, the quantum-mechanical line width is sometimes written as
+\[
+\Gamma_q=f_{ij}\Gamma
+\]
+where $f_{ij}$ is the ``oscillator strength'' of the transition ($i\to j$). Oscillator strengths vary considerably, sometimes being nearly unity for strong single-electron transitions and sometimes much smaller. For optical transitions, $\lambda\sim 4$--$8\times 10^3$~\AA. Thus $\Delta\lambda/\lambda\lesssim 3.5$--$1.5\times 10^{-8}$ and $\omega_0\tau=O(10^{-8})$.
+
+The classical level shift $\Delta\omega$ is smaller than the line width $\Gamma$ by a factor $\omega_0\tau\ll 1$. Quantum mechanically (and experimentally) this is not so. The reason is that in the quantum theory there is a different mechanism for the level shift, although still involving the electromagnetic field. Even in the absence of photons, the quantized radiation field has nonvanishing expectation values of the \emph{squares} of the electromagnetic field strengths (vacuum fluctuations). These fluctuating
+% Source PDF 791
+\origpage{766}%
+fields (along with vacuum fluctuations in the electron-positron field) act on the charged particle to cause a shift in its energy. The quantum-mechanical level shift for an oscillator is of the order of
+\[
+\frac{\Delta\omega_q}{\omega_0}\sim\omega_0\tau\log\left(\frac{mc^2}{\hbar\omega_0}\right)
+\]
+as compared to the classical shift due to emission of radiation,
+\[
+\frac{|\Delta\omega_c|}{\omega_0}\sim(\omega_0\tau)^2
+\]
+The quantum-mechanical level shift is seen to be comparable to, or greater than, the line width. The small radiative shift of energy levels of atoms was first observed by Lamb in 1947\fn{W. E. Lamb and R. C. Retherford, \emph{Phys.\ Rev.}\ \textbf{72}, 241 (1947).} and is called the \emph{Lamb shift} in his honor.
+
+\section{Scattering and Absorption of Radiation by an Oscillator}
+
+The scattering of radiation by free charged particles is discussed in Section 14.8. We now consider the scattering and absorption of radiation by bound charges, in particular the scattering of radiation of frequency $\omega$ by a single nonrelativistic particle of mass $m$ and charge $e$ bound by a spherically symmetric linear restoring force $m\omega_0^2\vect{x}$. The total force acting on the particle is (neglecting the magnetic field term because of the assumption of nonrelativistic motion)
+\[
+\vect{F}=-m\omega_0^2\vect{x}+e\bvec{\epsilon}E_0e^{i\vect{k}\cdot\vect{x}-i\omega t}
+\]
+where $E_0$ is the magnitude and $\bvec{\epsilon}$ the polarization vector of the incident electric field. We introduce a resistive term $m\Gamma'\vect{v}$ in the equation of motion to allow for other dissipative processes, corresponding quantum mechanically to other modes of decay besides photon re-emission. With this addition, substitution into (16.10) leads in the electric dipole approximation to the equation of motion,
+\begin{equation}
+\ddot{\vect{x}}+(\Gamma+\Gamma')\dot{\vect{x}}+\omega_0^2\vect{x}=\frac{eE_0}{m}\,\bvec{\epsilon}(1-i\omega\tau)e^{-i\omega t}
+\tag{16.73}
+\end{equation}
+Here we have neglected the $(\vect{v}\cdot\del)$ term for the incident field because it leads to a $v/c$ correction. The steady-state solution is
+\begin{equation}
+\vect{x}=\frac{eE_0}{m}\,\bvec{\epsilon}\,\frac{(1-i\omega\tau)e^{-i\omega t}}{\omega_0^2-\omega^2-i\omega\Gamma_t}
+\tag{16.74}
+\end{equation}
+where $\Gamma_t=\Gamma+\Gamma'$ is the \emph{total decay constant} or \emph{total width} at resonance.
+
+The accelerated motion gives rise to radiation fields given by (14.18),
+\[
+\vect{E}_{\text{rad}}=\frac{e}{c^2}\,\frac1r\,[\vect{n}\times(\vect{n}\times\ddot{\vect{x}}]_{\text{ret}}
+\]
+% Source PDF 792
+\origpage{767}%
+The scattering amplitude for scattered radiation of polarization $\bvec{\epsilon}'$ is
+\[
+f=\frac{r}{E_0}\,(e^{ikr-i\omega t}\bvec{\epsilon}')^*\cdot\vect{E}_{\text{rad}}
+\]
+or
+\begin{equation}
+f=\frac{e^2}{mc^2}\,\frac{\omega^2(1-i\omega\tau)}{\omega_0^2-\omega^2-i\omega\Gamma_t}\,\bvec{\epsilon}'^*\cdot\bvec{\epsilon}
+\tag{16.75}
+\end{equation}
+The differential scattering cross section is the absolute square of $f$:
+\begin{equation}
+\frac{d\sigma}{d\Omega}=\left(\frac{e^2}{mc^2}\right)^2\left[\frac{\omega^4}{(\omega_0^2-\omega^2)^2+\omega^2\Gamma_t^2}\right]|\bvec{\epsilon}'^*\cdot\bvec{\epsilon}|^2
+\tag{16.76}
+\end{equation}
+We have omitted the factor of $(1+\omega^2\tau^2)\approx 1$ in the numerator because the cross section is already proportional to $(c\tau)^2$. The total scattering cross section can be written
+\begin{equation}
+\sigma_{\text{scatt}}=6\pi\lambdabar_0^2\left[\frac{\omega^4\Gamma^2/\omega_0^2}{(\omega_0^2-\omega^2)^2+\omega^2\Gamma_t^2}\right]
+\tag{16.77}
+\end{equation}
+Here $\lambdabar=c/\omega_0$ is the wavelength divided by $2\pi$ at resonance and $\Gamma=\omega_0^2\tau$ is the resonant scattering width or radiative decay constant.
+
+The scattering cross section exhibits a resonance at $\omega=\omega_0$ with a peak value of $\sigma_{\text{scatt}}^{\text{max}}=6\pi\lambdabar_0^2(\Gamma/\Gamma_t)^2$. It is proportional to $\omega^4$ at very low frequencies---Rayleigh's law of scattering, discussed in Chapter 10. At very high frequencies ($\omega\gg\omega_0,\Gamma_t$), it approaches the Thomson scattering cross section for a free particle. Figure~16.2 shows the scattering cross section over the whole classical range of frequencies.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig16-02}
+  \figcaption{16.2}{Total cross section for the scattering of radiation by an oscillator as a function of frequency. $\sigma_{\text{T}}$ is the Thomson free-particle scattering cross section.}
+\end{figure}
+
+The sharply resonant scattering at $\omega=\omega_0$ is called \emph{resonance fluorescence}. Quantum mechanically it corresponds to the absorption of radiation by an atom, molecule, or nucleus in a transition from its ground state to an excited state with the subsequent re-emission of the radiation in other directions in the process of de-excitation. The factor $6\pi\lambdabar_0^2$ in the peak cross section is replaced quantum mechanically by the statistical factor,
+\[
+6\pi\lambdabar_0^2\to 4\pi\lambdabar_0^2\,\frac{2J_{ex}+1}{2(2J_g+1)}
+\]
+% Source PDF 793
+\origpage{768}%
+where $J_g$ and $J_{ex}$ are the angular momenta of the ground and excited states, and $4\pi\lambdabar_0^2$ is the maximum allowable scattering for any single quantum state. The remaining factors represent a sum over all final magnetic substates and an average over initial ones, the factor 2 being the statistical weight associated with the incident radiation's polarizations. The classical result corresponds to $J_g=0$ and $J_{ex}=1$.
+
+The total cross section, scattering plus absorption, is obtained from the scattering amplitude (16.75), including the numerator factor $(1-i\omega\tau)$ neglected in (16.76), by means of the optical theorem (10.139):
+\begin{equation}
+\sigma_t=\frac{4\pi}{k}\Imag[f(\bvec{\epsilon}'=\bvec{\epsilon},\vect{k}'=\vect{k})]=6\pi\lambdabar_0^2\left[\frac{\omega^2\Gamma(\Gamma'+\omega^2\Gamma/\omega_0^2)}{(\omega_0^2-\omega^2)^2+\omega^2\Gamma_t^2}\right]
+\tag{16.78}
+\end{equation}
+The structure of the numerators in the scattering and total cross sections has a simple interpretation. In (16.78) there is one factor of $\Gamma$ corresponding to the incident radiation being absorbed. This is multiplied by the sum of widths for all possibilities in the final state---the elastic scattering and the absorptive processes---because it is the total cross section. For the elastic scattering cross section (16.77) there are two factors of $\Gamma$, one for the initial and one for the final state. Note that, while the elastic scattering and total cross sections approach the Thomson limiting form at high energies, the inelastic or absorptive cross section has only the resonant shape, vanishing as $1/\omega^2$ at high energies provided $\Gamma'$ is energy independent.
+
+Just as was done in Section 7.5 in the discussion of the atomic contributions to the polarization and dielectric constant, we can generalize the one-oscillator model to something closer to reality by assuming that there are a number of oscillators with resonant frequencies $\omega_j$, radiative decay constants $\Gamma_j=f_j\omega_j^2\tau$ and absorptive widths $\Gamma_j'$. Then the total cross section, for example, becomes
+\[
+\sigma_{\text{total}}=6\pi\sum_j\lambdabar_j^2\left[\frac{\omega^2\Gamma_j(\Gamma_j'+\omega^2\Gamma_j^2/\omega_0^2)}{(\omega_j^2-\omega^2)^2+\omega^2\Gamma_{j,t}^2}\right]
+\]
+With\ednote{The last term in the numerator is a misprint: by dimensions and by comparison with (16.78) it should be $\omega^2\Gamma_j/\omega_j^2$, not $\omega^2\Gamma_j^2/\omega_0^2$.} the appropriate definitions of $f_j$, $\Gamma_j$, and $\omega_j$, this result is almost the correct quantum-mechanical expression. Lacking are the interference terms from overlapping resonances. The quantum-mechanical scattering amplitude is a coherent superposition of the contributions of all the intermediate states allowed by the selection rules. Usually the states are narrow and separated by energy differences large compared to their widths. Then the interference terms can be ignored. In special situations they must be included, however.
+
+\readings
+
+The history of the attempts at classical models of charged particles and associated questions is treated in interesting detail by
+\begin{reflist}
+\item Whittaker
+\end{reflist}
+\noindent
+The ideas of Abraham, Lorentz, Poincar\'e, and others are presented by
+\begin{reflist}
+\item Lorentz, Sections 26--37, 179--184, Note 18
+\end{reflist}
+\noindent
+Clear, if brief, treatments of self-energy effects and radiative reaction are given by
+\begin{reflist}
+\item Abraham and Becker, Band II, Sections 13, 14, 66
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Section 9.9
+% Source PDF 794
+\origpage{769}%
+\item Panofsky and Phillips, Chapters 20 and 21
+\item Sommerfeld, \emph{Electrodynamics}, Section 36
+\end{reflist}
+
+A relativistic classical point electron theory was first developed by
+\begin{reflist}
+\item P. A. M. Dirac, \emph{Proc.\ R. Soc.\ London}, \textbf{A167}, 148 (1938).
+\end{reflist}
+\noindent
+The Lorentz--Dirac theory is discussed in
+\begin{reflist}
+\item Barut
+\item Rohrlich
+\end{reflist}
+\noindent
+where other aspects of relativistic classical field theory are treated in detail.
+
+A succinct discussion of ``classical electron theory from a modern standpoint'' is given by
+\begin{reflist}
+\item S. Coleman, in \emph{Electromagnetism: Paths to Research}, ed.\ D. M. Teplitz, Plenum Press, New York (1982), pp.~183--210.
+\end{reflist}
+\noindent
+A useful review of all aspects of classical electron models is
+\begin{reflist}
+\item P. Pearle, in \emph{Electromagnetism: Paths to Research}, ed.\ D. M. Teplitz, Plenum Press, New York (1982), pp.~211--295.
+\end{reflist}
+
+The most detailed and explicit discussion of radiation reaction for a charged spherical shell is that of
+\begin{reflist}
+\item Yaghjian (\emph{op.\ cit.})
+\end{reflist}
+
+\problems
+
+\begin{problemlist}
+\problem{16.1} A nonrelativistic particle of charge $e$ and mass $m$ is bound by a linear, isotropic, restoring force with force constant $m\omega_0^2$.
+
+Using (16.13) and (16.16) of Section 16.2, show that the energy and angular momentum of the particle both decrease exponentially from their initial values as $e^{-\Gamma t}$, where $\Gamma=\omega_0^2\tau$. Quantum mechanically, the mean excitation energy of an oscillator decays in exactly the same way because the total radiative transition probability for a state with quantum numbers $n_0$, $l_0$ is $\Gamma(n_0,l_0)=n_0\Gamma$. The decay of the angular momentum approaches the classical law only for $l_0\gg 1$.
+
+\problem{16.2} A nonrelativistic electron of charge $-e$ and mass $m$ bound in an attractive Coulomb potential ($-Ze^2/r$) moves in a circular orbit in the absence of radiation reaction.
+\begin{parts}
+\item Show that both the energy and angular-momentum equations (16.13) and (16.16) lead to the solution for the slowly changing orbit radius,
+\[
+r^3(t)=r_0^3-9Z(c\tau)^3\,\frac{t}{\tau}
+\]
+where $r_0$ is the value of $r(t)$ at $t=0$.
+\item For circular orbits in a Bohr atom the orbit radius and the principal quantum number $n$ are related by $r=n^2a_0/Z$. If the transition probability for transitions from $n\to(n-1)$ is defined as $-dn/dt$, show that the result of part a agrees with that found in Problem 14.21.
+\item From part a calculate the numerical value of the times taken for a mu meson of mass $m=207m_e$ to fall from a circular orbit with principal quantum number $n_1=10$ to one with $n_2=4$, and $n_2=1$. These are reasonable estimates of the time taken for a mu meson to cascade down to its lowest orbit after capture by an isolated atom.
+\end{parts}
+% Source PDF 795
+\origpage{770}%
+
+\problem{16.3} An electron moving in an attractive Coulomb field ($-Ze^2/r$) with binding energy $\epsilon$ and angular momentum $L$ has an elliptic orbit,
+\[
+\frac1r=\frac{Ze^2m}{L^2}\left[1+\sqrt{1-\frac{2\epsilon L^2}{Z^2e^4m}}\cos(\theta-\theta_0)\right]
+\]
+The eccentricity of the ellipse is given by the square root multiplying the cosine.
+\begin{parts}
+\item By performing the appropriate time averages over the orbit, show that the secular changes in energy and angular momentum are
+\[
+\begin{aligned}
+\frac{d\epsilon}{dt}&=\frac{2^{3/2}}{3}\,\frac{Z^3e^8m^{1/2}}{c^3}\,\frac{\epsilon^{3/2}}{L^5}\left(3-\frac{2\epsilon L^2}{Z^2e^4m}\right)\\[.5ex]
+\frac{dL}{dt}&=-\frac{2^{5/2}}{3}\,\frac{Ze^4}{m^{1/2}c^3}\,\frac{\epsilon^{3/2}}{L^2}
+\end{aligned}
+\]
+\item If the initial values of $\epsilon$ and $L$ are $\epsilon_0$ and $L_0$, show that
+\[
+\epsilon(L)=\frac{Z^2e^4m}{2L^2}\left[1-\left(\frac{L}{L_0}\right)^3\right]+\frac{\epsilon_0}{L_0}\,L
+\]
+Calculate the eccentricity of the ellipse, and show that it decreases from its initial value as $(L/L_0)^{3/2}$, showing that the orbit tends to become circular as time goes on.
+\item Compare your results here to the special case of a circular orbit of Problem 16.2.
+\end{parts}
+
+\emph{Hint:} In performing the time averages make use of Kepler's law of equal areas ($dt=mr^2\,d\theta/L$) to convert time integrals to angular integrals.
+
+\problem{16.4} A classical model of an electron is a spherical shell of charge of radius $a$ and total charge $e$.
+\begin{parts}
+\item Using (16.30) for the ``mass'' $M(\omega)$ and the angular average of $e^{i\omega R/c}/R$, show that
+\[
+M(\omega)=m+\frac23\,\frac{e^2}{ac^2}\cdot\left(\frac{e^{i\xi}-1-i\xi}{i\xi}\right)
+\]
+where $\xi=2\omega a/c$, and $m=m_0+2e^2/3ac^2$ is the physical mass of the electron.
+\item Expand in powers of the frequency ($\xi$) and show that, to lowest nontrivial order, $M(\omega)$ has a zero in the upper half-plane at $\omega\tau=i$, where $\tau=2e^2/3mc^3$. What is the physical significance of such a zero?
+\item For the exact result of part a, show that the zeros of $\omega M(\omega)$, if any, are defined by the two simultaneous equations, proportional to the real and imaginary parts of $i\omega M(\omega)$,
+\[
+\begin{aligned}
+e^{-y}\cos x-1+y(1-a/c\tau)&=0\\
+e^{-y}\sin x-x(1-a/c\tau)&=0
+\end{aligned}
+\]
+where $x=\Real\xi$ and $y=\Imag\xi$. Find the condition on the radius $a$ such that $\omega M(\omega)$ has no zeros in the upper half-$\omega$-plane. Express the condition also in terms of the mechanical mass $m_0$ for fixed physical mass. What about zeros and/or singularities in the lower half-plane?
+\end{parts}
+
+\problem{16.5} The particle of Problem 16.4 is initially at rest in a spatially uniform, but time-varying electric field $E(t)=E_0\Theta(t)$.
+% Source PDF 796
+\origpage{771}%
+\begin{parts}
+\item Show that its speed in the direction of the field is given by the integral
+\[
+v(t)=-\frac{eE_0a}{\pi c}\int_{-\infty}^\infty d\xi\,\frac{e^{-iT\xi}}{\xi^2M(\xi)}
+\]
+where $T=ct/2a$.
+\item From the analytic properties of $M(\xi)$ established in part c of Problem 16.4, show that $v(t)=0$ for $t\leq 0$ (no preacceleration).
+\end{parts}
+
+\problem{16.6} A particle of bare mass $m_0$ and charge $e$ has a charge density, $\rho(\vect{x})=e\,e^{-r/a}/4\pi a^2r$.
+\begin{parts}
+\item Show that the charge form factor is $f(\vect{k})=(1+k^2a^2)^{-1}$.
+\item Show that the mass, (16.33), is
+\[
+m=m_0+\frac{mc\tau}{2a}
+\]
+\item Show that the zeros of $M(\omega)$, (16.34), in the complex $\omega$ plane, are given by
+\[
+\omega\tau=-i(c\tau/a)[1\pm(1-2a/c\tau)^{-1/2}]
+\]
+\item Find the trajectories of the roots in the complex $\omega$ plane for $m_0>0$ and $m_0<0$. Find the limiting form for the roots when $a/c\tau\ll 1$ and $a/c\tau\gg 1$. Discuss.
+\end{parts}
+
+\problem{16.7} The Dirac (1938) relativistic theory of classical point electrons has as its equation of motion,
+\[
+\frac{dp_\mu}{d\tau}=F_\mu^{\text{ext}}+F_\mu^{\text{rad}}
+\]
+where $p_\mu$ is the particle's 4-momentum, $\tau$ is the particle's proper time, and $F_\mu^{\text{rad}}$ is the covariant generalization of the radiative reaction force (16.8).
+
+Using the requirement that any force must satisfy $F_\mu p^\mu=0$, show that
+\[
+F_\mu^{\text{rad}}=\frac{2e^2}{3mc^3}\left[\frac{d^2p_\mu}{d\tau^2}+\frac{p_\mu}{m^2c^2}\left(\frac{dp_\nu}{d\tau}\,\frac{dp^\nu}{d\tau}\right)\right]
+\]
+
+\problem{16.8}
+\begin{parts}
+\item Show that for relativistic motion in one dimension the equation of motion of Problem 16.7 can be written in the form,
+\[
+\dot{p}-\frac{2e^2}{3mc^3}\left(\ddot{p}-\frac{p\dot{p}^2}{p^2+m^2c^2}\right)=\sqrt{1+\frac{p^2}{m^2c^2}}\,f(\tau)
+\]
+where $p$ is the momentum in the direction of motion, a dot means differentiation with respect to proper time, and $f(\tau)$ is the ordinary Newtonian force as a function of proper time.
+\item Show that the substitution of $p=mc\sinh y$ reduces the relativistic equation to the Abraham--Lorentz form (16.9) in $y$ and $\tau$. Write down the general solution for $p(\tau)$, with the initial condition that
+\[
+p(\tau)=p_0\qquad\text{at}\qquad\tau=0
+\]
+\end{parts}
+
+\problem{16.9}
+\begin{parts}
+\item Show that the radiation reaction force in the Lorentz--Dirac equation of Problem 16.7 can be expressed alternatively as
+\[
+F_\mu^{\text{rad}}=\frac{2e^2}{3mc^3}\left[\left(g_{\mu\nu}-\frac{p_\mu p_\nu}{m^2c^2}\right)\frac{d^2p^\nu}{d\tau^2}\right]
+\]
+% Source PDF 797
+\origpage{772}%
+\item The relativistic generalization of (16.10) can be obtained by replacing $d^2p^\nu/d\tau^2$ by $g^{\nu\lambda}dF_\lambda^{\text{ext}}/d\tau$ in the expression for $F_\mu^{\text{rad}}$. Show that the spatial part of the generalization of (16.10) becomes
+\[
+\frac{d\vect{p}}{dt}=\vect{F}+\tau\left[\gamma\,\frac{d\vect{F}}{dt}-\frac{\gamma^3}{c^2}\,\frac{d\vect{v}}{dt}\times(\vect{v}\times\vect{F})\right]
+\]
+where $\vect{F}$ is the spatial part of $\vect{F}_{\text{ext}}^\mu/\gamma$. For a charged particle in external electric and magnetic fields $\vect{F}$ is the Lorentz force.
+\end{parts}
+\noindent
+Reference: G. W. Ford and R. F. O'Connell, \emph{Phys.\ Lett.\ A} \textbf{174}, 182 (1993).
+
+\problem{16.10} The Abraham--Lorentz equation of motion (16.9) can be replaced by an integro-differential equation if the external force is considered a function of time.
+\begin{parts}
+\item Show that a first integral of (16.9) that eliminates the possibility of ``runaway'' solutions is
+\[
+m\dot{\vect{v}}(t)=\int_0^\infty e^{-s}\vect{F}(t+\tau s)\,ds
+\]
+\item Show that a Taylor series expansion of the force for small $\tau$ leads to
+\[
+m\dot{\vect{v}}(t)=\sum_{n=0}^\infty\tau^n\,\frac{d^n\vect{F}(t)}{dt^n}
+\]
+The approximate equation (16.10) contains the first two terms of the infinite series.
+\item For a step-function force in one dimension, $F(t)=F_0\Theta(t)$, solve the integro-differential equation of part a for the acceleration and velocity for $t<0$ and $t>0$ for a particle at rest at $t=-\infty$. Plot $ma/F_0$ and $mv/F_0\tau$ in units of $t/\tau$. Compare with the solution from (16.10). Comment.
+\end{parts}
+
+\problem{16.11} A nonrelativistic particle of charge $e$ and mass $m$ is accelerated in one-dimensional motion across a gap of width $d$ by a constant electric field. The mathematical idealization is that the particle has applied to it an external force $m\alpha$ while its coordinate lies in the interval $(0,d)$. Without radiation damping the particle, having initial velocity $v_0$, is accelerated uniformly for a time $T=(-v_0/\alpha)+\sqrt{(v_0^2/\alpha^2)+(2d/\alpha)}$, emerging at $x=d$ with a final velocity $v_1=\sqrt{v_0^2+2\alpha d}$.
+
+With radiation damping the motion is altered so that the particle takes a time $T'$ to cross the gap and emerges with a velocity $v_1'$.
+\begin{parts}
+\item Solve the integro-differential equation of motion, including damping, assuming $T$ and $T'$ large compared to $\tau$. Sketch a velocity-versus-time diagram for the motion with and without damping.
+\item Show that to lowest order in $\tau$,
+\begin{align*}
+T'&=T-\tau\left(1-\frac{v_0}{v_1}\right)\\
+v_1'&=v_1-\frac{\alpha^2\tau}{v_1}\,T
+\end{align*}
+\item Verify that the sum of the energy radiated and the change in the particle's kinetic energy is equal to the work done by the applied field.
+\end{parts}
+
+\problem{16.12} A classical model for the description of collision broadening of spectral lines is that the oscillator is interrupted by a collision after oscillating for a time $T$ so that the coherence of the wave train is lost.
+\begin{parts}
+\item Taking the oscillator used in Section 16.7 and assuming that the probability that a collision will occur between time $T$ and $(T+dT)$ is $(\nu e^{-\nu T}\,dT)$, where
+% Source PDF 798
+\origpage{773}%
+$\nu$ is the mean collision frequency, show that the averaged spectral distribution is
+\[
+\frac{dI(\omega)}{d\omega}=\frac{I_0}{2\pi}\,\frac{\Gamma+2\nu}{(\omega-\omega_0)^2+\left(\dfrac{\Gamma}{2}+\nu\right)^2}
+\]
+so that the breadth of the line is $(2\nu+\Gamma)$.
+\item For the sodium doublet at 5893~\AA\ the oscillator strength is $f=0.975$, so that the natural width is essentially the classical value, $\Delta\lambda=1.2\times 10^{-4}$~\AA. Estimate the Doppler width of the line, assuming the sodium atoms are in thermal equilibrium at a temperature of 500K, and compare it with the natural width. Assuming a collision cross section of $10^{-16}$~cm$^2$, determine the collision breadth of the sodium doublet as a function of the pressure of the sodium vapor. For what pressure is the collision breadth equal to the natural breadth? The Doppler breadth?
+\end{parts}
+
+\problem{16.13} A single particle oscillator under the action of an applied electric field $\vect{E}_0e^{-i\omega t}$ has a dipole moment given by
+\[
+\vect{p}=\alpha(\omega)\vect{E}_0e^{-i\omega t}
+\]
+\begin{parts}
+\item Show that the total dipole cross section can be written as
+\[
+\sigma_t(\omega)=\frac{2\pi}{c}\,[-i\omega\alpha(\omega)+\text{c.c.}]
+\]
+\item Using only the facts that all the normal modes of oscillation must have some damping and that the polarizability $\alpha(\omega)$ must approach the free-particle value $(-e^2/m\omega^2)$ at high frequencies, show that the cross section satisfies the dipole sum rule,
+\[
+\int_0^\infty\sigma_t(\omega)\,d\omega=\frac{2\pi^2e^2}{mc}
+\]
+(The discussion of Kramers--Kronig dispersion relations in Chapter 7 is clearly relevant.)
+\end{parts}
+\end{problemlist}

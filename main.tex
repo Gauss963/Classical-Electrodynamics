@@ -35,6 +35,7 @@
 \pgfplotsset{compat=1.18}
 \usepackage{caption}
 \usepackage{array,booktabs}
+\usepackage{rotating} % the sideways Table 2 of the Appendix
 \usepackage{enumitem}
 \usepackage{needspace,multicol}
 \usepackage{titlesec}
@@ -88,6 +89,16 @@
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}
 \renewcommand{\@pnumwidth}{2.1em}
+\renewcommand*\l@chapter[2]{% as in book.cls, with room for two-digit chapter numbers
+  \addpenalty{-\@highpenalty}\vskip 1.0em plus\p@
+  \setlength\@tempdima{1.9em}%
+  \begingroup
+    \parindent\z@ \rightskip\@pnumwidth \parfillskip-\@pnumwidth
+    \leavevmode\bfseries
+    \advance\leftskip\@tempdima \hskip-\leftskip
+    #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \penalty\@highpenalty
+  \endgroup}
 \renewcommand{\@tocrmarg}{3.6em plus 1fil}% long titles break before the page number
 \makeatother
 
@@ -168,6 +179,7 @@
   \endgroup}
 % Anchors at the folios of the printed edition.
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+\newcommand{\iref}[2]{\hyperlink{original.#1}{#2}} % \iref{page}{text}: link to a printed page
 \DeclareMathOperator{\Real}{Re}
 \DeclareMathOperator{\Imag}{Im}
 \DeclareMathOperator{\Tr}{Tr}
@@ -244,5 +256,6 @@
 \input{appendix}
 \input{bibliography}
 \input{index}
+\input{endpapers}% inside back cover
 
 \end{document}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small,line cap=round,line join=round,
+  open tip/.style={-{Straight Barb[length=1.7mm,width=1.4mm]}}]
+  \coordinate (O) at (0,0);
+  \coordinate (V) at (65,-17.6);
+  \draw[thin] (0,-94)--(O)--(138.5,0);
+  \draw[thin] (O)--(-57,28.7);
+  \begin{scope}[thin,dash pattern=on 5pt off 3pt]
+    \draw (0,-54.3)--(108.7,-54.3)--(108.7,0)--(65,36.7);
+    \draw (O)--(108.7,-54.3)--(V)--(0,-54.3);
+    \draw (V)--(65,36.7)--(O);
+  \end{scope}
+  \pgfmathsetmacro{\ta}{atan2(17.6,65)}
+  \pgfmathsetmacro{\tb}{atan2(54.3,108.7)}
+  \draw[line width=1.4pt,-{Straight Barb[length=2.2mm,width=1.9mm]}] (O)--(V);
+  \draw[thin,open tip] (0,-23.7) arc[start angle=-90,end angle=-\ta,radius=23.7];
+  \draw[thin,open tip] (0,-36.1) arc[start angle=-90,end angle=-\tb,radius=36.1];
+  \draw[thin,open tip] (-12.2,6.14) .. controls (-8,11.8) and (5,12) .. (11.7,6.6);
+  \node at (9.6,-15.8) {$\theta$};
+  \node at (17.4,-24.6) {$\theta'$};
+  \node at (-2.4,17.6) {$\phi$};
+  \node[left=1pt] at (0,-91) {$z$};
+  \node[right=1pt] at (138.5,0) {$y$};
+  \node[below left=-2pt] at (-57,28.7) {$x$};
+  \draw[thin,-{Straight Barb[length=2mm,width=1.5mm]}] (0,89.3)--(0,30);
+  \node[right=1pt,align=left] at (0,53) {Incident\\direction};
+\end{tikzpicture}%

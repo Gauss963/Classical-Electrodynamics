@@ -1,6 +1,6 @@
 % Figure 12.7: poles and contours r, a in the k_0 plane (coordinates measured on the scan, in pt)
 \begin{tikzpicture}[x=1.35pt,y=-1.35pt,line cap=butt,
-  contour/.style={line width=.7pt,dash pattern=on 9pt off 4pt},
+  contour/.style={line width=.7pt},
   flow/.style={line width=.7pt,-{Straight Barb[length=1.6mm,width=1.9mm]}}]
   \draw[line width=.8pt] (59,62.5)--(240,62.5);
   \draw[line width=.8pt] (149,8)--(149,117);
@@ -8,12 +8,16 @@
   \node[anchor=south,inner sep=0pt] at (113,59.3) {\small$-\kappa$};
   \node[anchor=south,inner sep=0pt] at (183,59.3) {\small$\kappa$};
   % contours r (above both poles) and a (below both poles)
-  \draw[contour] (82,50)--(217,50);
-  \draw[contour] (82,74)--(217,74);
-  \draw[flow] (128,50)--(137,50);
-  \draw[flow] (163,50)--(171,50);
-  \draw[flow] (121,74)--(130,74);
-  \draw[flow] (172,74)--(181,74);
+  \draw[contour,dash pattern=on 9.055pt off 3.984pt] (82,50)--(130.29,50);
+  \draw[flow] (130.29,50)--(137,50);
+  \draw[contour,dash pattern=on 7.867pt off 3.461pt] (140,50)--(165.17,50);
+  \draw[flow] (165.17,50)--(171,50);
+  \draw[contour,dash pattern=on 8.587pt off 3.778pt] (174,50)--(217,50);
+  \draw[contour,dash pattern=on 9.586pt off 4.218pt] (82,74)--(122.90,74);
+  \draw[flow] (122.90,74)--(130,74);
+  \draw[contour,dash pattern=on 9.386pt off 4.130pt] (133,74)--(173.05,74);
+  \draw[flow] (173.05,74)--(180,74);
+  \draw[contour,dash pattern=on 8.628pt off 3.796pt] (183,74)--(217,74);
   \node[anchor=base west,inner sep=0pt] at (218.5,51.5) {\small$r$};
   \node[anchor=base west,inner sep=0pt] at (218.5,75.5) {\small$a$};
   % label of the plane

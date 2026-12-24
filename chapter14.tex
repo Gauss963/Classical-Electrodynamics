@@ -1,0 +1,1576 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 14: Radiation by Moving Charges (book pages 661--707, source PDF 686--732)
+% Source PDF 686
+\chapter{Radiation by Moving Charges}
+\origpage{661}%
+It is well known that accelerated charges emit electromagnetic radiation. In Chapter 9 we discussed examples of radiation by macroscopic time-varying charge and current densities, which are fundamentally charges in motion. But in one class of radiation phenomena the source is a moving point charge or a small number of such charges. In such problems it is useful to develop the formalism in a way that relates the radiation intensity and polarization directly to properties of the charge's trajectory and motion. Of particular interest are the total radiation emitted, the angular distribution of radiation, and its frequency spectrum. For nonrelativistic motion the radiation is described by the well-known Larmor result (see Section 14.2). But for relativistic particles a number of unusual and interesting effects appear. It is these relativistic aspects that we wish to emphasize. In the present chapter a number of general results are derived and applied to examples of charges undergoing prescribed motions, especially in external force fields.
+
+Deflection of ultrarelativistic electrons in magnetic fields found in accelerators, but also in plasmas and astrophysical contexts, leads to copious emission of radiation called ``synchrotron radiation.'' The basic properties of synchrotron radiation are derived in Sections 14.5 and 14.6. The broad frequency spectrum, often corresponding to millions of harmonics of the basic frequency of particle motion, finds uses in solid-state physics and biology wherever intense beams of x-rays are desirable. These applications have led to the creation of dedicated ``light sources'' with special ``insertion devices'' called wigglers and undulators. The physics of these magnetic structures, designed to produce spectral ``lines'' (actually narrow peaks) of very high brightness and adjustable photon energy, is discussed in Section 14.7.
+
+\section{Li\'enard--Wiechert Potentials and Fields for a Point Charge}
+
+In Section 12.11 it was shown that if there are no incoming fields the 4-vector potential caused by a charged particle in motion is
+\begin{equation}
+A^\alpha(x)=\frac{4\pi}{c}\int d^4x'\;D_r(x-x')J^\alpha(x')
+\tag{14.1}
+\end{equation}
+where $D_r(x-x')$ is the retarded Green function (12.133) and
+\begin{equation}
+J^\alpha(x')=ec\int d\tau V^\alpha(\tau)\;\delta^{(4)}[x'-r(\tau)]
+\tag{14.2}
+\end{equation}
+% Source PDF 687
+\origpage{662}%
+is the charge's 4-vector current, $V^\alpha(\tau)$ its 4-velocity and $r^\alpha(\tau)$ its position. Insertion of the Green function and the current into (14.1) gives, upon integration over $d^4x'$,
+\begin{equation}
+A^\alpha(x)=2e\int d\tau V^\alpha(\tau)\;\theta[x_0-r_0(\tau)]\;\delta\{[x-r(\tau)]^2\}
+\tag{14.3}
+\end{equation}
+The remaining integral over the charge's proper time gives a contribution only at $\tau=\tau_0$, where $\tau_0$ is defined by the light-cone condition,
+\begin{equation}
+[x-r(\tau_0)]^2=0
+\tag{14.4}
+\end{equation}
+and the retardation requirement $x_0>r_0(\tau_0)$. The significance of these conditions is shown diagrammatically in Fig.~14.1. The Green function is different from zero only on the backward light cone of the observation point. The world line of the particle $r(\tau)$ intersects the light cone at only two points, one earlier and one later than $x_0$. The earlier point, $r^\alpha(\tau_0)$, is the only part of the path that contributes to the fields at $x^\alpha$. To evaluate (14.3) we use the rule,
+\[
+\delta[f(x)]=\sum_i\frac{\delta(x-x_i)}{\left|\left(\dfrac{df}{dx}\right)_{x=x_i}\right|}
+\]
+where the points $x=x_i$ are the zeros of $f(x)$, assumed to be linear. We need
+\begin{equation}
+\frac{d}{d\tau}\,[x-r(\tau)]^2=-2[x-r(\tau)]_\beta V^\beta(\tau)
+\tag{14.5}
+\end{equation}
+evaluated at the one point, $\tau=\tau_0$. The 4-vector potential is therefore
+\begin{equation}
+A^\alpha(x)=\left.\frac{eV^\alpha(\tau)}{V\cdot[x-r(\tau)]}\right|_{\tau=\tau_0}
+\tag{14.6}
+\end{equation}
+where $\tau_0$ is defined by (14.4) and the retardation requirement.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-01}
+  \figcaption{14.1}{}
+\end{figure}
+
+The potentials (14.6) are known as the \emph{Li\'enard--Wiechert potentials}. They are often written in noncovariant, but perhaps more familiar, form as follows. The light-cone constraint (14.4) implies $x_0-r_0(\tau_0)=|\vect{x}-\vect{r}(\tau_0)|\equiv R$. Then
+\begin{equation}
+\begin{aligned}
+V\cdot(x-r)&=V_0[x_0-r_0(\tau_0)]-\vect{V}\cdot[\vect{x}-\vect{r}(\tau_0)]\\
+&=\gamma cR-\gamma\vect{v}\cdot\vect{n}R\\
+&=\gamma cR(1-\bvec{\beta}\cdot\vect{n})
+\end{aligned}
+\tag{14.7}
+\end{equation}
+% Source PDF 688
+\origpage{663}%
+where $\vect{n}$ is a unit vector in the direction of $\vect{x}-\vect{r}(\tau)$ and $\bvec{\beta}=\vect{v}(\tau)/c$. The potentials (14.6) can thus be written
+\begin{equation}
+\Phi(\vect{x},t)=\left[\frac{e}{(1-\bvec{\beta}\cdot\vect{n})R}\right]_{\text{ret}},\qquad
+\vect{A}(\vect{x},t)=\left[\frac{e\bvec{\beta}}{(1-\bvec{\beta}\cdot\vect{n})R}\right]_{\text{ret}}
+\tag{14.8}
+\end{equation}
+The subscript ``ret'' means that the quantity in the square brackets is to be evaluated at the retarded time $\tau_0$, given by, $r_0(\tau_0)=x_0-R$. It is evident that for nonrelativistic motion the potentials reduce to the well-known results.
+
+The electromagnetic fields $F^{\alpha\beta}(x)$ can be calculated directly from (14.6) or (14.8), but it is simpler to return to the integral over $d\tau$, (14.3). In computing $F^{\alpha\beta}$ the differentiation with respect to the observation point $x$ will act on the theta and delta functions. Differentiation of the theta function will give $\delta[x_0-r_0(\tau)]$ and so constrain the delta function to be $\delta(-R^2)$. There will be no contribution from this differentiation except at $R=0$. Excluding $R=0$ from consideration, the derivative $\partial^\alpha A^\beta$ is
+\begin{equation}
+\partial^\alpha A^\beta=2e\int d\tau\;V^\beta(\tau)\;\theta[x_0-r_0(\tau)]\;\partial^\alpha\delta\{[x-r(\tau)]^2\}
+\tag{14.9}
+\end{equation}
+The partial derivative can be written
+\[
+\partial^\alpha\delta[f]=\partial^\alpha f\cdot\frac{d}{df}\,\delta[f]=\partial^\alpha f\cdot\frac{d\tau}{df}\cdot\frac{d}{d\tau}\,\delta[f]
+\]
+where $f=[x-r(\tau)]^2$. The indicated differentiation gives
+\[
+\partial^\alpha\delta[f]=-\frac{(x-r)^\alpha}{V\cdot(x-r)}\,\frac{d}{d\tau}\,\delta[f]
+\]
+When this is inserted into (14.9) and an integration by parts performed, the result is
+\begin{equation}
+\partial^\alpha A^\beta=2e\int d\tau\,\frac{d}{d\tau}\left[\frac{(x-r)^\alpha V^\beta}{V\cdot(x-r)}\right]\theta[x_0-r_0(\tau)]\;\delta\{[x-r(\tau)]^2\}
+\tag{14.10}
+\end{equation}
+In the integration by parts the differentiation of the theta function gives no contribution, as already indicated. The form of (14.10) is the same as (14.3), with $V^\alpha(\tau)$ replaced by the derivative term. The result can thus be read off by substitution from (14.6). The field strength tensor is
+\begin{equation}
+F^{\alpha\beta}=\frac{e}{V\cdot(x-r)}\,\frac{d}{d\tau}\left[\frac{(x-r)^\alpha V^\beta-(x-r)^\beta V^\alpha}{V\cdot(x-r)}\right]
+\tag{14.11}
+\end{equation}
+Here $r^\alpha$ and $V^\alpha$ are functions of $\tau$. After differentiation the whole expression is to be evaluated at the retarded proper time $\tau_0$.
+
+The field-strength tensor $F^{\alpha\beta}$ (14.11) is manifestly covariant, but not overly explicit. It is sometimes useful to have the fields $\vect{E}$ and $\vect{B}$ exhibited as explicit functions of the charge's velocity and acceleration. Some of the ingredients needed to carry out the differentiation in (14.11) are
+\begin{equation}
+\begin{gathered}
+(x-r)^\alpha=(R,R\vect{n}),\qquad V^\alpha=(\gamma c,\gamma c\bvec{\beta})\\[.5ex]
+\frac{dV^\alpha}{d\tau}=[c\gamma^4\bvec{\beta}\cdot\dot{\bvec{\beta}},c\gamma^2\dot{\bvec{\beta}}+c\gamma^4\bvec{\beta}(\bvec{\beta}\cdot\dot{\bvec{\beta}})]\\[.5ex]
+\frac{d}{d\tau}\,[V\cdot(x-r)]=-c^2+(x-r)_\alpha\frac{dV^\alpha}{d\tau}
+\end{gathered}
+\tag{14.12}
+\end{equation}
+% Source PDF 689
+\origpage{664}%
+where $\dot{\bvec{\beta}}=d\bvec{\beta}/dt$ is the ordinary acceleration, divided by $c$. When these and (14.7) are employed the fields (14.11) can be written in the inelegant, but perhaps more intuitive, forms,
+\begin{gather}
+\vect{B}=[\vect{n}\times\vect{E}]_{\text{ret}}\tag{14.13}\\[.5ex]
+\vect{E}(\vect{x},t)=e\left[\frac{\vect{n}-\bvec{\beta}}{\gamma^2(1-\bvec{\beta}\cdot\vect{n})^3R^2}\right]_{\text{ret}}+\frac{e}{c}\left[\frac{\vect{n}\times\{(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}\}}{(1-\bvec{\beta}\cdot\vect{n})^3R}\right]_{\text{ret}}\tag{14.14}
+\end{gather}
+Fields (14.13) and (14.14) divide themselves naturally into ``velocity fields,'' which are independent of acceleration, and ``acceleration fields,'' which depend linearly on $\dot{\bvec{\beta}}$. The velocity fields are essentially static fields falling off as $R^{-2}$, whereas the acceleration fields are typical radiation fields, both $\vect{E}$ and $\vect{B}$ being transverse to the radius vector and varying as $R^{-1}$.
+
+For the special circumstance of a particle in uniform motion the second term in (14.14) is absent. The first term, the velocity field, must be the same as that obtained in Section 11.10 by means of a Lorentz transformation of the static Coulomb field. One way to establish this is to note from (14.11) for $F^{\alpha\beta}$ that if $V^\alpha$ is constant, the field is
+\begin{equation}
+F^{\alpha\beta}=\frac{ec^2}{[V\cdot(x-r)]^3}\cdot[(x-r)^\alpha V^\beta-(x-r)^\beta V^\alpha]
+\tag{14.15}
+\end{equation}
+in agreement with the third covariant form in Problem 11.17. It may be worthwhile, nevertheless, to make a transformation of the charge's coordinates from its present position (used in Section 11.10) to the retarded position used here in order to demonstrate explicitly how the different appearing expressions, (11.152) and (14.14), are actually the same. The two positions of the charge are shown in Fig.~14.2 as the points $P$ and $P'$, while $O$ is the observation point. The distance $P'Q$ is $\beta R\cos\theta=\bvec{\beta}\cdot\vect{n}R$. Therefore the distance $OQ$ is $(1-\bvec{\beta}\cdot\vect{n})R$. But from the triangles $OPQ$ and $PP'Q$ we have $[(1-\bvec{\beta}\cdot\vect{n})R]^2=r^2-(PQ)^2=r^2-\beta^2R^2\sin^2\!\theta$. Then from the triangle $OMP'$ we have $R\sin\theta=b$, so that
+\begin{equation}
+[(1-\bvec{\beta}\cdot\vect{n})R]^2=b^2+v^2t^2-\beta^2b^2=\frac{1}{\gamma^2}\,(b^2+\gamma^2v^2t^2)
+\tag{14.16}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-02}
+  \figcaption{14.2}{Present and retarded positions of a charge in uniform motion.}
+\end{figure}
+
+\noindent
+% Source PDF 690
+\origpage{665}%
+The transverse component $E_2$ from (11.152),
+\begin{equation}
+E_2=\frac{e\gamma b}{(b^2+\gamma^2v^2t^2)^{3/2}}
+\tag{14.17a}
+\end{equation}
+can thus be written in terms of the retarded position as
+\begin{equation}
+E_2=e\left[\frac{b}{\gamma^2(1-\bvec{\beta}\cdot\vect{n})^3R^3}\right]_{\text{ret}}
+\tag{14.17b}
+\end{equation}
+This is just the transverse component of the velocity field in (14.14). The other components of $\vect{E}$ and $\vect{B}$ come out similarly.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Larmor's Formula and Its Relativistic Generalization}}
+\section{Total Power Radiated by an Accelerated Charge: Larmor's Formula and Its Relativistic Generalization}
+\let\sectionmark\fullsectionmark
+
+If a charge is accelerated but is observed in a reference frame where its velocity is small compared to that of light, then in that coordinate frame the acceleration field in (14.14) reduces to
+\begin{equation}
+\vect{E}_a=\frac{e}{c}\left[\frac{\vect{n}\times(\vect{n}\times\dot{\bvec{\beta}})}{R}\right]_{\text{ret}}
+\tag{14.18}
+\end{equation}
+The instantaneous energy flux is given by the Poynting vector,
+\begin{equation}
+\vect{S}=\frac{c}{4\pi}\,\vect{E}\times\vect{B}=\frac{c}{4\pi}\,|\vect{E}_a|^2\,\vect{n}
+\tag{14.19}
+\end{equation}
+This means that the power radiated per unit solid angle is\fn{As noted in Chapter 9, in writing angular distributions of radiation we always exhibit the polarization explicitly by writing the absolute square of a vector that is proportional to the electric field. If the angular distribution for some particular polarization is desired, it can be obtained by taking the scalar product of the vector with the appropriate polarization vector before squaring.}
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{c}{4\pi}\,|R\vect{E}_a|^2=\frac{e^2}{4\pi c}\,|\vect{n}\times(\vect{n}\times\dot{\bvec{\beta}})|^2
+\tag{14.20}
+\end{equation}
+If $\Theta$ is the angle between the acceleration $\dot{\vect{v}}$ and $\vect{n}$, as shown in Fig.~14.3, then the power radiated can be written
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{e^2}{4\pi c^3}\,|\dot{\vect{v}}|^2\sin^2\!\Theta
+\tag{14.21}
+\end{equation}
+This exhibits the characteristic $\sin^2\!\Theta$ angular dependence, which is a well-known result. We note from (14.18) that the radiation is polarized in the plane containing $\dot{\vect{v}}$ and $\vect{n}$. The total instantaneous power radiated is obtained by integrating (14.21) over all solid angle. Thus
+\begin{equation}
+P=\frac{2}{3}\,\frac{e^2}{c^3}\,|\dot{\vect{v}}|^2
+\tag{14.22}
+\end{equation}
+This is the familiar Larmor result for a nonrelativistic, accelerated charge.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-03}
+  \figcaption{14.3}{}
+\end{figure}
+
+% Source PDF 691
+\origpage{666}%
+Larmor's formula (14.22) can be generalized by arguments about covariance under Lorentz transformations to yield a result that is valid for arbitrary velocities of the charge. Radiated electromagnetic energy behaves under Lorentz transformation like the zeroth component of a 4-vector (see Problem 12.18). This can be used (see \emph{Rohrlich}, p.~109ff.)\ to show that the power $P$ is a Lorentz invariant. If we can find a Lorentz invariant that reduces to the Larmor formula (14.22) for $\beta\ll1$, then we have the desired generalization. There are, of course, many Lorentz invariants that reduce to the desired form when $\beta\to0$. But from (14.14) it is evident that the general result must involve only $\bvec{\beta}$ and $\dot{\bvec{\beta}}$. With this restriction on the order of derivatives that can appear, the result is unique. To find the appropriate generalization we write Larmor's formula in the suggestive form:
+\begin{equation}
+P=\frac{2}{3}\,\frac{e^2}{m^2c^3}\left(\frac{d\vect{p}}{dt}\cdot\frac{d\vect{p}}{dt}\right)
+\tag{14.23}
+\end{equation}
+where $m$ is the mass of the charged particle, and $\vect{p}$ its momentum. The Lorentz invariant generalization is
+\begin{equation}
+P=-\frac{2}{3}\,\frac{e^2}{m^2c^3}\left(\frac{dp_\mu}{d\tau}\,\frac{dp^\mu}{d\tau}\right)
+\tag{14.24}
+\end{equation}
+where $d\tau=dt/\gamma$ is the proper time element, and $p^\mu$ is the charged particle's momentum-energy 4-vector.\fn{That (14.24) is unique can be seen by noting that a Lorentz invariant is formed by taking scalar products of 4-vectors or tensors of higher rank. The available 4-vectors are $p^\mu$ and $dp^\mu/d\tau$. Only form (14.24) reduces to the Larmor formula for $\beta\to0$. Contraction of higher rank tensors such as $p^\mu(dp^\nu/d\tau)$ can be shown to vanish, or to give results proportional to (14.24) or $m^2$.} To check that (14.24) reduces properly to (14.23) as $\beta\to0$ we evaluate the 4-vector scalar product,
+\begin{equation}
+-\frac{dp_\mu}{d\tau}\,\frac{dp^\mu}{d\tau}=\left(\frac{d\vect{p}}{d\tau}\right)^2-\frac{1}{c^2}\left(\frac{dE}{d\tau}\right)^2=\left(\frac{d\vect{p}}{d\tau}\right)^2-\beta^2\left(\frac{dp}{d\tau}\right)^2
+\tag{14.25}
+\end{equation}
+If (14.24) is expressed in terms of the velocity and acceleration by means of $E=\gamma mc^2$ and $\vect{p}=\gamma m\vect{v}$, we obtain the Li\'enard result (1898):
+\begin{equation}
+P=\frac{2}{3}\,\frac{e^2}{c}\,\gamma^6[(\dot{\bvec{\beta}})^2-(\bvec{\beta}\times\dot{\bvec{\beta}})^2]
+\tag{14.26}
+\end{equation}
+
+One area of application of the relativistic expression for radiated power is that of charged-particle accelerators. Radiation losses are sometimes the limiting factor in the maximum practical energy attainable. For a given applied force (i.e.,
+% Source PDF 692
+\origpage{667}%
+a given rate of change of momentum), the radiated power (14.24) depends inversely on the square of the mass of the particle involved. Consequently these radiative effects are largest for electrons.
+
+In a linear accelerator the motion is one-dimensional. From (14.25) it is evident that in that case the radiated power is
+\begin{equation}
+P=\frac{2}{3}\,\frac{e^2}{m^2c^3}\left(\frac{dp}{dt}\right)^2
+\tag{14.27}
+\end{equation}
+The rate of change of momentum is equal to the change in energy of the particle per unit distance. Consequently
+\begin{equation}
+P=\frac{2}{3}\,\frac{e^2}{m^2c^3}\left(\frac{dE}{dx}\right)^2
+\tag{14.28}
+\end{equation}
+showing that for linear motion the power radiated depends only on the external forces that determine the rate of change of particle energy with distance, not on the actual energy or momentum of the particle. The ratio of power radiated to power supplied by the external sources is
+\begin{equation}
+\frac{P}{(dE/dt)}=\frac{2}{3}\,\frac{e^2}{m^2c^3}\,\frac{1}{v}\,\frac{dE}{dx}\to\frac{2}{3}\,\frac{(e^2/mc^2)}{mc^2}\,\frac{dE}{dx}
+\tag{14.29}
+\end{equation}
+where the last form holds for relativistic particles ($\beta\to1$). Equation (14.29) shows that the radiation loss in an electron linear accelerator will be unimportant unless the gain in energy is of the order of $mc^2=0.511$~MeV in a distance of $e^2/mc^2=2.82\times10^{-13}$~cm, or of the order of $2\times10^{14}$~MeV/m! Typical energy gains are less than 50~MeV/m. Radiation losses are completely negligible in linear accelerators, whether for electrons or heavier particles.
+
+Circumstances change drastically in circular accelerators like the synchrotron or betatron. In such machines the momentum $\vect{p}$ changes rapidly in direction as the particle rotates, but the change in energy per revolution is small. This means that
+\begin{equation}
+\left|\frac{d\vect{p}}{d\tau}\right|=\gamma\omega\,|\vect{p}|\gg\frac{1}{c}\,\frac{dE}{d\tau}
+\tag{14.30}
+\end{equation}
+Then the radiated power (14.24) can be written approximately
+\begin{equation}
+P=\frac{2}{3}\,\frac{e^2}{m^2c^3}\,\gamma^2\omega^2\,|\vect{p}|^2=\frac{2}{3}\,\frac{e^2c}{\rho^2}\,\beta^4\gamma^4
+\tag{14.31}
+\end{equation}
+where we have used $\omega=(c\beta/\rho)$, $\rho$ being the orbit radius. This result was first obtained by Li\'enard in 1898. The radiative-energy loss per revolution is
+\begin{equation}
+\delta E=\frac{2\pi\rho}{c\beta}\,P=\frac{4\pi}{3}\,\frac{e^2}{\rho}\,\beta^3\gamma^4
+\tag{14.32}
+\end{equation}
+where $1/\rho$ is actually $1/2\pi$ times the path integral around the ring of $[1/\rho(s)]^2$. For high-energy electrons ($\beta\simeq1$) this has the numerical value,
+\begin{equation}
+\delta E(\text{MeV})=8.85\times10^{-2}\,\frac{[E(\text{GeV})]^4}{\rho(\text{meters})}
+\tag{14.33}
+\end{equation}
+In the first electron synchrotrons, $\rho\simeq1$ meter, $E_{\text{max}}\simeq0.3$~GeV. Hence $\delta E_{\text{max}}\simeq1$~keV per revolution. This was less than, but not negligible compared to, the
+% Source PDF 693
+\origpage{668}%
+energy gain of a few kilovolts per turn. At higher energies the limitation on available radiofrequency power to overcome the radiation loss becomes a dominant consideration. In the 10~GeV Cornell electron synchrotron, for example, the orbit radius is $\rho\sim100$ meters, the maximum magnetic field is $\sim$3.3~kG, and the rf voltage per turn is 10.5~MV at 10~GeV. According to (14.33) the loss per turn is 8.85~MeV. These same general considerations apply to electron-positron storage rings, where rf power must be supplied just to maintain the beams at a constant energy as they circulate. At the LEP ring in Geneva, Switzerland, for beams at 60~GeV the loss per turn is about 300~MeV per electron.
+
+The power radiated in circular electron accelerators can be expressed numerically as
+\begin{equation}
+P\;(\text{watts})=10^6\;\delta E\;(\text{MeV})\;J\;(\text{amp})
+\tag{14.34}
+\end{equation}
+where $J$ is the circulating beam current. This equation is valid if the emission of radiation from the different electrons in the circulating beam is incoherent. In the largest electron storage rings the radiated power amounts to tens of watts per microampere of beam. While this power dissipation is a waste to high-energy physicists, the radiation has unique properties that make it a valuable research tool. These properties are discussed in Section 14.6, and in greater detail for dedicated ``light sources'' in Section 14.7.
+
+\section{Angular Distribution of Radiation Emitted by an Accelerated Charge}
+
+For an accelerated charge in nonrelativistic motion the angular distribution shows a simple $\sin^2\!\Theta$ behavior, as given by (14.21), where $\Theta$ is measured relative to the direction of acceleration. For relativistic motion the acceleration fields depend on the velocity as well as the acceleration. Consequently the angular distribution is more complicated. From (14.14) the radial component of Poynting's vector can be calculated to be
+\begin{equation}
+[\vect{S}\cdot\vect{n}]_{\text{ret}}=\frac{e^2}{4\pi c}\left\{\frac{1}{R^2}\left|\frac{\vect{n}\times[(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}]}{(1-\bvec{\beta}\cdot\vect{n})^3}\right|^2\right\}_{\text{ret}}
+\tag{14.35}
+\end{equation}
+It is evident that there are two types of relativistic effect present. One is the effect of the specific spatial relationship between $\bvec{\beta}$ and $\dot{\bvec{\beta}}$, which will determine the detailed angular distribution. The other is a general, relativistic effect arising from the transformation from the rest frame of the particle to the observer's frame and manifesting itself by the presence of the factors $(1-\bvec{\beta}\cdot\vect{n})$ in the denominator of (14.35). For ultrarelativistic particles the latter effect dominates the whole angular distribution.
+
+In (14.35) $\vect{S}\cdot\vect{n}$ is the energy per unit area per unit time detected at an observation point at time $t$ of radiation emitted by the charge at time $t'=t-R(t')/c$. If we wanted to calculate the energy radiated during a finite period of acceleration, say from $t'=T_1$ to $t'=T_2$, we would write
+\begin{equation}
+E=\int_{t=T_1+[R(T_1)/c]}^{t=T_2+[R(T_2)/c]}[\vect{S}\cdot\vect{n}]_{\text{ret}}\,dt=\int_{t'=T_1}^{t'=T_2}(\vect{S}\cdot\vect{n})\,\frac{dt}{dt'}\,dt'
+\tag{14.36}
+\end{equation}
+% Source PDF 694
+\origpage{669}%
+Thus we see that the useful and meaningful quantity is $(\vect{S}\cdot\vect{n})\,(dt/dt')$, the power radiated per unit area in terms of the charge's own time. We therefore define the power radiated per unit solid angle to be
+\begin{equation}
+\frac{dP(t')}{d\Omega}=R^2(\vect{S}\cdot\vect{n})\,\frac{dt}{dt'}=R^2\vect{S}\cdot\vect{n}(1-\bvec{\beta}\cdot\vect{n})
+\tag{14.37}
+\end{equation}
+If we imagine the charge to be accelerated only for a short time during which $\bvec{\beta}$ and $\dot{\bvec{\beta}}$ are essentially constant in direction and magnitude, and we observe the radiation far enough away from the charge that $\vect{n}$ and $R$ change negligibly during the acceleration interval, then (14.37) is proportional to the angular distribution of the energy radiated. With (14.35) for the Poynting vector, the angular distribution is
+\begin{equation}
+\frac{dP(t')}{d\Omega}=\frac{e^2}{4\pi c}\,\frac{|\vect{n}\times\{(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}\}|^2}{(1-\vect{n}\cdot\bvec{\beta})^5}
+\tag{14.38}
+\end{equation}
+
+The simplest example of (14.38) is linear motion in which $\bvec{\beta}$ and $\dot{\bvec{\beta}}$ are parallel. If $\theta$ is the angle of observation measured from the common direction of $\bvec{\beta}$ and $\dot{\bvec{\beta}}$, then (14.38) reduces to
+\begin{equation}
+\frac{dP(t')}{d\Omega}=\frac{e^2\dot{v}^2}{4\pi c^3}\,\frac{\sin^2\!\theta}{(1-\beta\cos\theta)^5}
+\tag{14.39}
+\end{equation}
+For $\beta\ll1$, this is the Larmor result (14.21). But as $\beta\to1$, the angular distribution is tipped forward more and more and increases in magnitude, as indicated schematically in Fig.~14.4. The angle $\theta_{\text{max}}$ for which the intensity is a maximum is
+\begin{equation}
+\theta_{\text{max}}=\cos^{-1}\left[\frac{1}{3\beta}\,(\sqrt{1+15\beta^2}-1)\right]\to\frac{1}{2\gamma}
+\tag{14.40}
+\end{equation}
+where the last form is the limiting value for $\beta\to1$. In this same limit the peak intensity is proportional to $\gamma^8$. Even for $\beta=0.5$, corresponding to electrons of $\sim$80~keV kinetic energy, $\theta_{\text{max}}=38.2^\circ$. For relativistic particles, $\theta_{\text{max}}$ is very small, being of the order of the ratio of the rest energy of the particle to its total energy. Thus the angular distribution is confined to a very narrow cone in the direction of motion. For such small angles the angular distribution (14.39) can be written approximately
+\begin{equation}
+\frac{dP(t')}{d\Omega}\simeq\frac{8}{\pi}\,\frac{e^2\dot{v}^2}{c^3}\,\gamma^8\,\frac{(\gamma\theta)^2}{(1+\gamma^2\theta^2)^5}
+\tag{14.41}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-04}
+  \figcaption{14.4}{Radiation pattern for charge accelerated in its direction of motion. The two patterns are not to scale, the relativistic one (appropriate for $\gamma\sim2$) having been reduced by a factor $\sim$$10^2$ for the same acceleration.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-05}
+  \figcaption{14.5}{Angular distribution of radiation for relativistic particle.}
+\end{figure}
+
+\noindent
+% Source PDF 695
+\origpage{670}%
+The natural angular unit is evidently $\gamma^{-1}$. The angular distribution is shown in Fig.~14.5 with angles measured in these units. The peak occurs at $\gamma\theta=\frac{1}{2}$, and the half-power points at $\gamma\theta=0.23$ and $\gamma\theta=0.91$. The root mean square angle of emission of radiation in the relativistic limit is
+\begin{equation}
+\avg{\theta^2}^{1/2}=\frac{1}{\gamma}=\frac{mc^2}{E}
+\tag{14.42}
+\end{equation}
+This is typical of the relativistic radiation patterns, regardless of the vectorial relation between $\bvec{\beta}$ and $\dot{\bvec{\beta}}$. The total power radiated can be obtained by integrating (14.39) over all angles. Thus
+\begin{equation}
+P(t')=\frac{2}{3}\,\frac{e^2}{c^3}\,\dot{v}^2\gamma^6
+\tag{14.43}
+\end{equation}
+in agreement with (14.26) and (14.27).
+
+Another example of angular distribution of radiation is that for a charge in instantaneously circular motion with its acceleration $\dot{\bvec{\beta}}$ perpendicular to its velocity $\bvec{\beta}$. We choose a coordinate system such that instantaneously $\bvec{\beta}$ is in the $z$ direction and $\dot{\bvec{\beta}}$ is in the $x$ direction. With the customary polar angles $\theta$, $\phi$ defining the direction of observation, as shown in Fig.~14.6, the general formula (14.38) reduces to
+\begin{equation}
+\frac{dP(t')}{d\Omega}=\frac{e^2}{4\pi c^3}\,\frac{|\dot{\vect{v}}|^2}{(1-\beta\cos\theta)^3}\left[1-\frac{\sin^2\!\theta\cos^2\!\phi}{\gamma^2(1-\beta\cos\theta)^2}\right]
+\tag{14.44}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-06}
+  \figcaption{14.6}{}
+\end{figure}
+
+\noindent
+We note that, although the detailed angular distribution is different from the linear acceleration case, the same characteristic relativistic peaking at forward
+% Source PDF 696
+\origpage{671}%
+angles is present. In the relativistic limit ($\gamma\gg1$), the angular distribution can be written approximately
+\begin{equation}
+\frac{dP(t')}{d\Omega}\simeq\frac{2}{\pi}\,\frac{e^2}{c^3}\,\gamma^6\,\frac{|\dot{\vect{v}}|^2}{(1+\gamma^2\theta^2)^3}\left[1-\frac{4\gamma^2\theta^2\cos^2\!\phi}{(1+\gamma^2\theta^2)^2}\right]
+\tag{14.45}
+\end{equation}
+The root mean square angle of emission in this approximation is given by (14.42), just as for one-dimensional motion. The total power radiated can be found by integrating (14.44) over all angles or from (14.26):
+\begin{equation}
+P(t')=\frac{2}{3}\,\frac{e^2\,|\dot{\vect{v}}|^2}{c^3}\,\gamma^4
+\tag{14.46}
+\end{equation}
+
+It is instructive to compare the power radiated for acceleration parallel to the velocity (14.43) or (14.27) with the power radiated for acceleration perpendicular to the velocity (14.46) for the same magnitude of applied force. For circular motion, the magnitude of the rate of change of momentum (which is equal to the applied force) is $\gamma m\dot{\vect{v}}$. Consequently, (14.46) can be written
+\begin{equation}
+P_{\text{circular}}(t')=\frac{2}{3}\,\frac{e^2}{m^2c^3}\,\gamma^2\left(\frac{d\vect{p}}{dt}\right)^2
+\tag{14.47}
+\end{equation}
+When this is compared to the corresponding result (14.27) for rectilinear motion, we find that for a given magnitude of applied force the radiation emitted with a transverse acceleration is a factor of $\gamma^2$ larger than with a parallel acceleration.
+
+\section{Radiation Emitted by a Charge in Arbitrary, Extremely Relativistic Motion}
+
+For a charged particle undergoing arbitrary, extremely relativistic motion the radiation emitted at any instant can be thought of as a coherent superposition of contributions coming from the components of acceleration parallel to and perpendicular to the velocity. But we have just seen that for comparable parallel and perpendicular forces the radiation from the parallel component is negligible (of order $1/\gamma^2$) compared to that from the perpendicular component. Consequently we may neglect the parallel component of acceleration and approximate the radiation intensity by that from the perpendicular component alone. In other words, the radiation emitted by a charged particle in arbitrary, extreme relativistic motion is approximately the same as that emitted by a particle moving instantaneously along the arc of a circular path whose radius of curvature $\rho$ is given by
+\begin{equation}
+\rho=\frac{v^2}{\dot{v}_\perp}\simeq\frac{c^2}{\dot{v}_\perp}
+\tag{14.48}
+\end{equation}
+where $\dot{v}_\perp$ is the perpendicular component of acceleration. The form of the angular distribution of radiation is (14.44) or (14.45). It corresponds to a narrow cone or searchlight beam of radiation directed along the instantaneous velocity vector of the charge.
+
+For an observer with a frequency-sensitive detector the confinement of the radiation to a narrow pencil parallel to the velocity has important consequences.
+% Source PDF 697
+\origpage{672}%
+The radiation will be visible only when the particle's velocity is directed toward the observer. For a particle in arbitrary motion the observer will detect a pulse or burst of radiation of very short time duration (or a succession of such bursts if the particle is in periodic motion), as sketched in Fig.~14.7. Since the angular width of the beam is of the order of $\gamma^{-1}$, the particle will travel only a distance of the order of
+\[
+d=\frac{\rho}{\gamma}
+\]
+corresponding to a time,
+\[
+\Delta t=\frac{\rho}{\gamma v}
+\]
+while illuminating the observer. To make the argument conceptually simple, neglect the curvature of the path during this time and suppose that a sharp rectangular pulse of radiation is emitted. In the time $\Delta t$ the front edge of the pulse travels a distance,
+\[
+D=c\;\Delta t=\frac{\rho}{\gamma\beta}
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-07}
+  \figcaption{14.7}{A relativistic particle in periodic motion emits a spiral radiation pattern that an observer at the point $A$ detects as short bursts of radiation of time duration $T=L/c$, occurring at regular intervals $T_0=L_0/c$. The pulse length is given by (14.49), while the interval $T_0=2\pi\rho/v\simeq2\pi\rho/c$. For beautiful diagrams of field lines of radiating particles, see R.~Y. Tsien, \emph{Am.\ J.\ Phys.}\ \textbf{40}, 46 (1972).}
+\end{figure}
+
+\noindent
+% Source PDF 698
+\origpage{673}%
+Since the particle is moving in the same direction with speed $v$ and moves a distance $d$ in the time $\Delta t$, the rear edge of the pulse will be only a distance
+\begin{equation}
+L=D-d=\left(\frac{1}{\beta}-1\right)\frac{\rho}{\gamma}\simeq\frac{\rho}{2\gamma^3}
+\tag{14.49}
+\end{equation}
+behind the front edge as the pulse moves off. The pulse length is thus $L$ in space, or $L/c$ in time. From general arguments about the Fourier decomposition of finite wave trains this implies that the spectrum of the radiation will contain appreciable frequency components up to a critical frequency,
+\begin{equation}
+\omega_c\sim\frac{c}{L}\sim\left(\frac{c}{\rho}\right)\gamma^3
+\tag{14.50}
+\end{equation}
+For circular motion $c/\rho$ is the angular frequency of rotation $\omega_0$ and even for arbitrary motion it plays the role of a fundamental frequency. Equation (14.50) shows that a relativistic particle emits a broad spectrum of frequencies, up to $\gamma^3$ times the fundamental frequency. In a 200~MeV synchrotron, $\gamma_{\text{max}}\simeq400$, while $\omega_0\simeq3\times10^8$~s$^{-1}$. The frequency spectrum of emitted radiation extends up to $\sim$$2\times10^{16}$~s$^{-1}$, or down to a wavelength of 1000~\AA, even though the fundamental frequency is in the 100~MHz range. For the 10~GeV machine at Cornell, $\gamma_{\text{max}}\simeq2\times10^4$ and $\omega_0\simeq3\times10^6$~s$^{-1}$. This means that $\omega_c\simeq2.4\times10^{19}$~s$^{-1}$, corresponding to 16~keV x-rays. In Section 14.6 we discuss in detail the angular distribution of the different frequency components, as well as the total energy radiated as a function of frequency. In Section 14.7 we show how to modify the spectrum with magnetic insertion devices.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Distribution in Frequency and Angle of Energy: Basic Results}}
+\section{Distribution in Frequency and Angle of Energy Radiated by Accelerated Charges: Basic Results}
+\let\sectionmark\fullsectionmark
+
+The qualitative arguments of Section 14.4 show that for relativistic motion the radiated energy is spread over a wide range of frequencies. The range of the frequency spectrum was estimated by appealing to properties of Fourier integrals. The argument can be made precise and quantitative by the use of Parseval's theorem of Fourier analysis.
+
+The general form of the power radiated per unit solid angle is
+\begin{equation}
+\frac{dP(t)}{d\Omega}=|\vect{A}(t)|^2
+\tag{14.51}
+\end{equation}
+where
+\begin{equation}
+\vect{A}(t)=\left(\frac{c}{4\pi}\right)^{1/2}[R\vect{E}]_{\text{ret}}
+\tag{14.52}
+\end{equation}
+$\vect{E}$ being the electric field (14.14). In (14.51) the instantaneous power is expressed in the observer's time (contrary to the definition in Section 14.3), since we wish to consider a frequency spectrum in terms of the observer's frequencies. For definiteness we think of the acceleration occurring for some finite interval of time, or at least falling off for remote past and future times, so that the total energy radiated is finite. Furthermore, the observation point is considered far enough
+% Source PDF 699
+\origpage{674}%
+away from the charge that the spatial region spanned by the charge while accelerated subtends a small solid-angle element at the observation point.
+
+The total energy radiated per unit solid angle is the time integral of (14.51):
+\begin{equation}
+\frac{dW}{d\Omega}=\int_{-\infty}^{\infty}|\vect{A}(t)|^2\,dt
+\tag{14.53}
+\end{equation}
+This can be expressed alternatively as an integral over a frequency spectrum by use of Fourier transforms. We introduce the Fourier transform $\vect{A}(\omega)$ of $\vect{A}(t)$,
+\begin{equation}
+\vect{A}(\omega)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\vect{A}(t)e^{i\omega t}\,dt
+\tag{14.54}
+\end{equation}
+and its inverse,
+\begin{equation}
+\vect{A}(t)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\vect{A}(\omega)e^{-i\omega t}\,d\omega
+\tag{14.55}
+\end{equation}
+Then (14.53) can be written
+\begin{equation}
+\frac{dW}{d\Omega}=\frac{1}{2\pi}\int_{-\infty}^{\infty}dt\int_{-\infty}^{\infty}d\omega\int_{-\infty}^{\infty}d\omega'\;\vect{A}^*(\omega')\cdot\vect{A}(\omega)e^{i(\omega'-\omega)t}
+\tag{14.56}
+\end{equation}
+Interchanging the orders of time and frequency integration, we see that the time integral is just a Fourier representation of the delta function $\delta(\omega'-\omega)$. Consequently the energy radiated per unit solid angle becomes
+\begin{equation}
+\frac{dW}{d\Omega}=\int_{-\infty}^{\infty}|\vect{A}(\omega)|^2\,d\omega
+\tag{14.57}
+\end{equation}
+The equality of (14.57) and (14.53), with suitable mathematical restrictions on the function $\vect{A}(t)$, is a special case of Parseval's theorem. It is customary to integrate only over positive frequencies, since the sign of the frequency has no physical meaning. Then the relation,
+\begin{equation}
+\frac{dW}{d\Omega}=\int_0^{\infty}\frac{d^2I(\omega,\vect{n})}{d\omega\,d\Omega}\,d\omega
+\tag{14.58}
+\end{equation}
+defines a quantity that is the energy radiated per unit solid angle per unit frequency interval:
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=|\vect{A}(\omega)|^2+|\vect{A}(-\omega)|^2
+\tag{14.59}
+\end{equation}
+If $\vect{A}(t)$ is real, from (14.55) it is evident that $\vect{A}(-\omega)=\vect{A}^*(\omega)$. Then
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=2\,|\vect{A}(\omega)|^2
+\tag{14.60}
+\end{equation}
+This result relates in a quantitative way the behavior of the power radiated as a function of time to the frequency spectrum of the energy radiated.
+
+By using (14.14) for the electric field of an accelerated charge we can obtain a general expression for the energy radiated per unit solid angle per unit frequency interval in terms of an integral over the trajectory of the particle. We
+% Source PDF 700
+\origpage{675}%
+must calculate the Fourier transform (14.54) of $\vect{A}(t)$ given by (14.52). Using (14.14), we find
+\begin{equation}
+\vect{A}(\omega)=\left(\frac{e^2}{8\pi^2c}\right)^{1/2}\int_{-\infty}^{\infty}e^{i\omega t}\left[\frac{\vect{n}\times[(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}]}{(1-\bvec{\beta}\cdot\vect{n})^3}\right]_{\text{ret}}dt
+\tag{14.61}
+\end{equation}
+where ret means evaluated at $t'+[R(t')/c]=t$. We change the variable of integration from $t$ to $t'$, thereby obtaining the result:
+\begin{equation}
+\vect{A}(\omega)=\left(\frac{e^2}{8\pi^2c}\right)^{1/2}\int_{-\infty}^{\infty}e^{i\omega(t'+[R(t')/c])}\,\frac{\vect{n}\times[(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}]}{(1-\bvec{\beta}\cdot\vect{n})^2}\,dt'
+\tag{14.62}
+\end{equation}
+Since the observation point is assumed to be far away from the region of space where the acceleration occurs, the unit vector $\vect{n}$ is sensibly constant in time. Furthermore the distance $R(t')$ can be approximated as
+\begin{equation}
+R(t')\simeq x-\vect{n}\cdot\vect{r}(t')
+\tag{14.63}
+\end{equation}
+where $x$ is the distance from an origin $O$ to the observation point $P$, and $\vect{r}(t')$ is the position of the particle relative to $O$, as shown in Fig.~14.8. Then, apart from an overall phase factor, (14.62) becomes
+\begin{equation}
+\vect{A}(\omega)=\left(\frac{e^2}{8\pi^2c}\right)^{1/2}\int_{-\infty}^{\infty}e^{i\omega(t-\vect{n}\cdot\vect{r}(t)/c)}\,\frac{\vect{n}\times[(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}]}{(1-\bvec{\beta}\cdot\vect{n})^2}\,dt
+\tag{14.64}
+\end{equation}
+The primes on the time variable have been omitted for brevity. The energy radiated per unit solid angle per unit frequency interval (14.60) is accordingly
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2}{4\pi^2c}\left|\int_{-\infty}^{\infty}\frac{\vect{n}\times[(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}]}{(1-\bvec{\beta}\cdot\vect{n})^2}\,e^{i\omega(t-\vect{n}\cdot\vect{r}(t)/c)}\,dt\right|^2
+\tag{14.65}
+\end{equation}
+For a specified motion $\vect{r}(t)$ is known, $\bvec{\beta}(t)$ and $\dot{\bvec{\beta}}(t)$ can be computed, and the integral can be evaluated as a function of $\omega$ and the direction of $\vect{n}$. If accelerated motion of more than one charge is involved, a coherent sum of amplitudes $\vect{A}_j(\omega)$, one for each charge, must replace the single amplitude in (14.65) (see Problems 14.23, 15.1, 15.4--15.8).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-08}
+  \figcaption{14.8}{}
+\end{figure}
+
+Even though (14.65) has the virtue of explicitly showing the time interval of integration to be confined to times for which the acceleration is different from zero, a simpler expression for some purposes can be obtained by an integration by parts in (14.64). It is easy to demonstrate that the integrand in (14.64), excluding the exponential, is a perfect differential:
+\begin{equation}
+\frac{\vect{n}\times[(\vect{n}-\bvec{\beta})\times\dot{\bvec{\beta}}]}{(1-\bvec{\beta}\cdot\vect{n})^2}=\frac{d}{dt}\left[\frac{\vect{n}\times(\vect{n}\times\bvec{\beta})}{1-\bvec{\beta}\cdot\vect{n}}\right]
+\tag{14.66}
+\end{equation}
+% Source PDF 701
+\origpage{676}%
+Then an integration by parts leads to the intensity distribution:
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2\omega^2}{4\pi^2c}\left|\int_{-\infty}^{\infty}\vect{n}\times(\vect{n}\times\bvec{\beta})e^{i\omega(t-\vect{n}\cdot\vect{r}(t)/c)}\,dt\right|^2
+\tag{14.67}
+\end{equation}
+The reader may rightly ask whether (14.67) is correct in all circumstances as it stands. Suppose that the acceleration is different from zero only for $T_1\le t\le T_2$. Why then is the integration in (14.67) over all time? The precise answer is that (14.67) can be shown, by adding and subtracting the integrals over the times when the velocity is constant, to follow from (14.65) provided ambiguities at $t=\pm\infty$ are resolved by inserting a convergence factor $e^{-\epsilon|t|}$ in the integrand and taking the limit $\epsilon\to0$ after evaluating the integral. In processes like beta decay, where the classical description involves the almost instantaneous halting or setting in motion of charges, extra care must be taken to specify each particle's velocity as a physically sensible function of time.
+
+We remind the reader that in (14.67) and (14.65) the polarization of the emitted radiation is specified by the direction of the vector integral in each. The intensity of radiation of a certain fixed polarization can be obtained by taking the scalar product of the appropriate unit polarization vector with the vector integral before forming the absolute square.
+
+For a number of charges $e_j$ in accelerated motion the integrand in (14.67) involves the replacement,
+\begin{equation}
+e\bvec{\beta}e^{-i(\omega/c)\vect{n}\cdot\vect{r}(t)}\to\sum_{j=1}^{N}e_j\bvec{\beta}_je^{-i(\omega/c)\vect{n}\cdot\vect{r}_j(t)}
+\tag{14.68}
+\end{equation}
+In the limit of a continuous distribution of charge in motion the sum over $j$ becomes an integral over the current density $\vect{J}(\vect{x},t)$:
+\begin{equation}
+e\bvec{\beta}e^{-i(\omega/c)\vect{n}\cdot\vect{r}(t)}\to\frac{1}{c}\int d^3x\;\vect{J}(\vect{x},t)e^{-i(\omega/c)\vect{n}\cdot\vect{x}}
+\tag{14.69}
+\end{equation}
+Then the intensity distribution becomes
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{\omega^2}{4\pi^2c^3}\left|\int dt\int d^3x\;\vect{n}\times[\vect{n}\times\vect{J}(\vect{x},t)]e^{i\omega[t-(\vect{n}\cdot\vect{x})/c]}\right|^2
+\tag{14.70}
+\end{equation}
+a result that can be obtained from the direct solution of the inhomogeneous wave equation for the vector potential.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Frequency Spectrum Emitted in Instantaneously Circular Motion}}
+\section{Frequency Spectrum of Radiation Emitted by a Relativistic Charged Particle in Instantaneously Circular Motion}
+\let\sectionmark\fullsectionmark
+
+In Section 14.4 we saw that the radiation emitted by an extremely relativistic particle subject to arbitrary accelerations is equivalent to that emitted by a particle moving instantaneously at constant speed on an appropriate circular path. The radiation is beamed in a narrow cone in the direction of the velocity vector and is seen by the observer as a short pulse of radiation as the searchlight beam sweeps across the observation point.
+
+% Source PDF 702
+\origpage{677}%
+To find the distribution of energy in frequency and angle it is necessary to calculate the integral in (14.67). Because the duration of the pulse is very short, it is necessary to know the velocity $\bvec{\beta}$ and position $\vect{r}(t)$ over only a small arc of the trajectory whose tangent points in the general direction of the observation point. Figure 14.9 shows an appropriate coordinate system. The segment of trajectory lies in the $x$-$y$ plane with instantaneous radius of curvature $\rho$. Since an integral will be taken over the path, the unit vector $\vect{n}$ can be chosen without loss of generality to lie in the $x$-$z$ plane, making an angle $\theta$ (the latitude) with the $x$ axis. Only for very small $\theta$ will there be appreciable radiation intensity. The origin of time is chosen so that at $t=0$ the particle is at the origin of coordinates.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-09}
+  \figcaption{14.9}{}
+\end{figure}
+
+The vector part of the integrand in (14.67) can be written
+\begin{equation}
+\vect{n}\times(\vect{n}\times\bvec{\beta})=\beta\left[-\bvec{\epsilon}_{\parallel}\sin\left(\frac{vt}{\rho}\right)+\bvec{\epsilon}_{\perp}\cos\left(\frac{vt}{\rho}\right)\sin\theta\right]
+\tag{14.71}
+\end{equation}
+where $\bvec{\epsilon}_{\parallel}=\bvec{\epsilon}_2$ is a unit vector in the $y$ direction, corresponding to polarization in the plane of the orbit; $\bvec{\epsilon}_{\perp}=\vect{n}\times\bvec{\epsilon}_2$ is the orthogonal polarization vector corresponding approximately to polarization perpendicular to the orbit plane (for $\theta$ small). The argument of the exponential is
+\begin{equation}
+\omega\left(t-\frac{\vect{n}\cdot\vect{r}(t)}{c}\right)=\omega\left[t-\frac{\rho}{c}\sin\left(\frac{vt}{\rho}\right)\cos\theta\right]
+\tag{14.72}
+\end{equation}
+Since we are concerned with small angles $\theta$ and comparatively short times around $t=0$, we can expand both trigonometric functions in (14.72) to obtain
+\begin{equation}
+\omega\left(t-\frac{\vect{n}\cdot\vect{r}(t)}{c}\right)\simeq\frac{\omega}{2}\left[\left(\frac{1}{\gamma^2}+\theta^2\right)t+\frac{c^2}{3\rho^2}\,t^3\right]
+\tag{14.73}
+\end{equation}
+where $\beta$ has been put equal to unity wherever possible. Using the time estimate $\rho/c\gamma$ for $t$ and the estimate $\avg{\theta^2}^{1/2}$ (14.42) for $\theta$, it is easy to see that neglected terms in (14.73) are of the order of $\gamma^{-2}$ times those kept.
+
+With the same type of approximations in (14.71) as led to (14.73), the radiated energy distribution (14.67) can be written
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2\omega^2}{4\pi^2c}\,\Bigl|-\bvec{\epsilon}_{\parallel}A_{\parallel}(\omega)+\bvec{\epsilon}_{\perp}A_{\perp}(\omega)\Bigr|^2
+\tag{14.74}
+\end{equation}
+% Source PDF 703
+\origpage{678}%
+where the amplitudes are\fn{The fact that the limits of integration in (14.75) are $t=\pm\infty$ may seem to contradict the approximations made in going from (14.72) to (14.73). The point is that for most frequencies the phase of the integrands in (14.75) oscillates very rapidly and makes the integrands effectively zero for times much smaller than those necessary to maintain the validity of (14.73). Hence the upper and lower limits on the integrals can be taken as infinite without error. Only for frequencies of the order of $\omega\sim(c/\rho)\sim\omega_0$ does the approximation fail. But we have seen in Section 14.4 that for relativistic particles essentially all the frequency spectrum is at much higher frequencies.}
+\begin{equation}
+\begin{aligned}
+A_{\parallel}(\omega)&\simeq\frac{c}{\rho}\int_{-\infty}^{\infty}t\exp\left\{i\,\frac{\omega}{2}\left[\left(\frac{1}{\gamma^2}+\theta^2\right)t+\frac{c^2t^3}{3\rho^2}\right]\right\}dt\\
+A_{\perp}(\omega)&\simeq\theta\int_{-\infty}^{\infty}\exp\left\{i\,\frac{\omega}{2}\left[\left(\frac{1}{\gamma^2}+\theta^2\right)t+\frac{c^2t^3}{3\rho^2}\right]\right\}dt
+\end{aligned}
+\tag{14.75}
+\end{equation}
+A change of variable to $x=\left[ct\Big/\rho\left(\dfrac{1}{\gamma^2}+\theta^2\right)^{1/2}\right]$ and introduction of the parameter $\xi$,
+\begin{equation}
+\xi=\frac{\omega\rho}{3c}\left(\frac{1}{\gamma^2}+\theta^2\right)^{3/2}
+\tag{14.76}
+\end{equation}
+allows us to transform the integrals in $A_{\parallel}(\omega)$ and $A_{\perp}(\omega)$ into the form:
+\begin{equation}
+\begin{aligned}
+A_{\parallel}(\omega)&=\frac{\rho}{c}\left(\frac{1}{\gamma^2}+\theta^2\right)\int_{-\infty}^{\infty}x\exp[i\tfrac{3}{2}\xi(x+\tfrac{1}{3}x^3)]\,dx\\
+A_{\perp}(\omega)&=\frac{\rho}{c}\,\theta\left(\frac{1}{\gamma^2}+\theta^2\right)^{1/2}\int_{-\infty}^{\infty}\exp[i\tfrac{3}{2}\xi(x+\tfrac{1}{3}x^3)]\,dx
+\end{aligned}
+\tag{14.77}
+\end{equation}
+The integrals in (14.77) are identifiable as Airy integrals, or alternatively as modified Bessel functions:
+\begin{equation}
+\begin{aligned}
+\int_0^{\infty}x\sin[\tfrac{3}{2}\xi(x+\tfrac{1}{3}x^3)]\,dx&=\frac{1}{\sqrt{3}}\,K_{2/3}(\xi)\\
+\int_0^{\infty}\cos[\tfrac{3}{2}\xi(x+\tfrac{1}{3}x^3)]\,dx&=\frac{1}{\sqrt{3}}\,K_{1/3}(\xi)
+\end{aligned}
+\tag{14.78}
+\end{equation}
+Consequently the energy radiated per unit frequency interval per unit solid angle is
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}=\frac{e^2}{3\pi^2c}\left(\frac{\omega\rho}{c}\right)^2\left(\frac{1}{\gamma^2}+\theta^2\right)^2\left[K_{2/3}^2(\xi)+\frac{\theta^2}{(1/\gamma^2)+\theta^2}\,K_{1/3}^2(\xi)\right]
+\tag{14.79}
+\end{equation}
+The first term in the square bracket corresponds to radiation polarized in the plane of the orbit, and the second to radiation polarized perpendicular to that plane.
+
+We now proceed to examine this somewhat complex result. First we integrate over all frequencies and find that the distribution of energy in angle is
+\begin{equation}
+\frac{dI}{d\Omega}=\int_0^{\infty}\frac{d^2I}{d\omega\,d\Omega}\,d\omega=\frac{7}{16}\,\frac{e^2}{\rho}\,\frac{1}{(1/\gamma^2+\theta^2)^{5/2}}\left[1+\frac{5}{7}\,\frac{\theta^2}{(1/\gamma^2)+\theta^2}\right]
+\tag{14.80}
+\end{equation}
+% Source PDF 704
+\origpage{679}%
+This shows the characteristic behavior seen in Section 14.3. Equation (14.80) can be obtained directly, of course, by integrating a slight generalization of the circular-motion power formula (14.44) over all times. As in (14.79), the first term in (14.80) corresponds to polarization parallel to the orbital plane, and the second to perpendicular polarization. Integrating over all angles, we find that seven times as much energy is radiated with parallel polarization as with perpendicular polarization. The radiation from a relativistically moving charge is very strongly, but not completely, polarized in the plane of motion.
+
+The properties of the modified Bessel functions summarized in (3.103) and (3.104) show that the intensity of radiation is negligible for $\xi\gg1$. From (14.76) we see that this will occur at large angles; the greater the frequency, the smaller the critical angle beyond which there will be negligible radiation. This shows that the radiation is largely confined to the plane containing the motion, as shown by (14.80), being more confined the higher the frequency relative to $c/\rho$. If $\omega$ gets too large, however, we see that $\xi$ will be large at \emph{all} angles. Then there will be negligible total energy emitted at that frequency. The critical frequency $\omega_c$ beyond which there is negligible radiation at any angle can be defined by $\xi=1/2$ for $\theta=0$. Then we find\fn{Our present definition of $\omega_c$ differs from earlier editions. The present one, defined originally by Schwinger (1949), is in general use.}
+\begin{equation}
+\omega_c=\frac{3}{2}\,\gamma^3\left(\frac{c}{\rho}\right)=\frac{3}{2}\left(\frac{E}{mc^2}\right)^3\frac{c}{\rho}
+\tag{14.81}
+\end{equation}
+This critical frequency is seen to agree with our qualitative estimate (14.50) of Section 14.4. If the motion of the charge is truly circular, then $c/\rho$ is the fundamental frequency of rotation, $\omega_0$. Then we can define a critical harmonic frequency $\omega_c=n_c\omega_0$, with harmonic number,
+\begin{equation}
+n_c=\frac{3}{2}\left(\frac{E}{mc^2}\right)^3
+\tag{14.82}
+\end{equation}
+
+Since the radiation is predominantly in the orbital plane for $\gamma\gg1$, it is instructive to evaluate the angular distribution (14.79) at $\theta=0$. For frequencies well below the critical frequency ($\omega\ll\omega_c$), we find
+\begin{equation}
+\left.\frac{d^2I}{d\omega\,d\Omega}\right|_{\theta=0}\simeq\frac{e^2}{c}\left[\frac{\Gamma(\frac{2}{3})}{\pi}\right]^2\left(\frac{3}{4}\right)^{1/3}\left(\frac{\omega\rho}{c}\right)^{2/3}
+\tag{14.83}
+\end{equation}
+For the opposite limit of $\omega\gg\omega_c$, the result is
+\begin{equation}
+\left.\frac{d^2I}{d\omega\,d\Omega}\right|_{\theta=0}\simeq\frac{3}{4\pi}\,\frac{e^2}{c}\,\gamma^2\,\frac{\omega}{\omega_c}\,e^{-\omega/\omega_c}
+\tag{14.84}
+\end{equation}
+These limiting forms show that the spectrum at $\theta=0$ increases with frequency roughly as $\omega^{2/3}$ well below the critical frequency, reaches a maximum in the neighborhood of $\omega_c$, and then drops exponentially to zero above that frequency.
+
+The spread in angle at a fixed frequency can be estimated by determining
+% Source PDF 705
+\origpage{680}%
+the angle $\theta_c$ at which $\xi(\theta_c)\simeq\xi(0)+1$. In the low-frequency range ($\omega\ll\omega_c$), $\xi(0)$ is very small, so that $\xi(\theta_c)\simeq1$. This gives
+\begin{equation}
+\theta_c\simeq\left(\frac{3c}{\omega\rho}\right)^{1/3}=\frac{1}{\gamma}\left(\frac{2\omega_c}{\omega}\right)^{1/3}
+\tag{14.85}
+\end{equation}
+We note that the low-frequency components are emitted at much wider angles than the average, $\avg{\theta^2}^{1/2}\sim\gamma^{-1}$. In the high-frequency limit ($\omega>\omega_c$), $\xi(0)$ is large compared to unity. Then the intensity falls off in angle approximately as
+\begin{equation}
+\frac{d^2I}{d\omega\,d\Omega}\simeq\left.\frac{d^2I}{d\omega\,d\Omega}\right|_{\theta=0}\cdot e^{-3\omega\gamma^2\theta^2/2\omega_c}
+\tag{14.86}
+\end{equation}
+Thus the critical angle, defined by the $1/e$ point, is
+\begin{equation}
+\theta_c\simeq\frac{1}{\gamma}\left(\frac{2\omega_c}{3\omega}\right)^{1/2}
+\tag{14.87}
+\end{equation}
+This shows that the high-frequency components are confined to an angular range much smaller than average. Figure 14.10 shows qualitatively the angular distribution for frequencies small compared with, of the order of, and much larger than $\omega_c$. The natural unit of angle $\gamma\theta$ is used.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-10}
+  \figcaption{14.10}{Differential frequency spectrum as a function of angle. For frequencies comparable to the critical frequency $\omega_c$, the radiation is confined to angles of the order of $\gamma^{-1}$. For much smaller (larger) frequencies, the angular spread is larger (smaller).}
+\end{figure}
+
+The frequency distribution of the total energy emitted as the particle passes by can be found by integrating (14.79) over angles:
+\begin{equation}
+\frac{dI}{d\omega}=2\pi\int_{-\pi/2}^{\pi/2}\frac{d^2I}{d\omega\,d\Omega}\cos\theta\,d\theta\simeq2\pi\int_{-\infty}^{\infty}\frac{d^2I}{d\omega\,d\Omega}\,d\theta
+\tag{14.88}
+\end{equation}
+(remember that $\theta$ is the latitude). We can estimate the integral for the low-frequency range by using the value of the angular distribution (14.83) at $\theta=0$ and the critical angle $\theta_c$ (14.85). Then we obtain
+\begin{equation}
+\frac{dI}{d\omega}\sim2\pi\theta_c\left.\frac{d^2I}{d\omega\,d\Omega}\right|_{\theta=0}\sim\frac{e^2}{c}\left(\frac{\omega\rho}{c}\right)^{1/3}
+\tag{14.89}
+\end{equation}
+showing that the spectrum increases as $\omega^{1/3}$ for $\omega\ll\omega_c$. This gives a very broad, flat spectrum at frequencies below $\omega_c$. For the high-frequency limit where $\omega\gg\omega_c$ we can integrate (14.86) over angles to obtain the reasonably accurate result,
+\begin{equation}
+\frac{dI}{d\omega}\simeq\sqrt{3\pi/2}\,\frac{e^2}{c}\,\gamma\left(\frac{\omega}{\omega_c}\right)^{1/2}e^{-\omega/\omega_c}
+\tag{14.90}
+\end{equation}
+% Source PDF 706
+\origpage{681}%
+A proper integration of (14.79) over angles yields the expression,\fn{This result and the differential distribution (14.79) are derived in a somewhat different way by J. Schwinger, \emph{Phys.\ Rev.}\ \textbf{75}, 1912 (1949). Schwinger later showed that the first-order quantum-mechanical corrections to the classical results involve the replacement of $\omega\to\omega(1+\hbar\omega/E)$ in $\omega^{-1}\,d^2I/d\omega\,d\Omega$ or $\omega^{-1}\,dI/d\omega$ [\emph{Proc.\ Natl.\ Acad.\ Sci.}\ \textbf{40}, 132 (1954)] and are thus negligible provided $\hbar\omega_c\ll E$, or equivalently, $\gamma\ll(\rho mc/\hbar)^{1/2}$.}
+\begin{equation}
+\frac{dI}{d\omega}=\sqrt{3}\,\frac{e^2}{c}\,\gamma\,\frac{\omega}{\omega_c}\int_{\omega/\omega_c}^{\infty}K_{5/3}(x)\,dx
+\tag{14.91}
+\end{equation}
+In the limit $\omega\ll\omega_c$ this reduces to the form (14.89) with a numerical coefficient 3.25, while for $\omega\gg\omega_c$ it is equal to (14.90). The behavior of $dI/d\omega$ as a function of frequency is shown in Fig.~14.11. The peak intensity is of the order of $e^2\gamma/c$, and the total energy is of the order of $e^2\gamma\omega_c/c=3e^2\gamma^4/\rho$.\ednote{With the present definition (14.81) of $\omega_c$ the product $e^2\gamma\omega_c/c$ equals $3e^2\gamma^4/2\rho$; the printed value belongs to the $\omega_c$ of the earlier editions (see the footnote to (14.81)).} This is in agreement with the value of $4\pi e^2\gamma^4/3\rho$ for the radiative loss per revolution (14.32) in circular accelerators.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-11}
+  \figcaption{14.11}{Normalized synchrotron radiation spectrum $(1/I)(dI/dy)=(9\sqrt{3}/8\pi)y\displaystyle\int_y^{\infty}K_{5/3}(x)\,dx$, where $y=\omega/\omega_c$ and $I=4\pi e^2\gamma^4/3\rho$: (\emph{a}) linear abscissa scale and (\emph{b}) logarithmic abscissa scale.}
+\end{figure}
+
+The radiation represented by (14.79) and (14.91) is called \emph{synchrotron radiation} because it was first observed in electron synchrotrons (1948). The theoretical results are much older, however, having been obtained for circular motion by \emph{Schott} (1912) although their expression in the present amenable form is due to Schwinger. For periodic circular motion the spectrum is actually discrete, being composed of frequencies that are integral multiples of the fundamental frequency $\omega_0=c/\rho$. Since the charged particle repeats its motion at a rate of $c/2\pi\rho$ revolutions per second, it is convenient to talk about the angular distribution of power radiated into the $n$th multiple of $\omega_0$ instead of the energy radiated per unit frequency interval per passage of the particle. To obtain the harmonic power expressions, we merely multiply $dI/d\omega$ (14.91) or $d^2I/d\omega\,d\Omega$ (14.79) by the repetition rate $c/2\pi\rho$ to convert energy to power, and by $\omega_0=c/\rho$ to convert per unit frequency interval to per harmonic. Thus
+\begin{equation}
+\left.\begin{aligned}
+\frac{dP_n}{d\Omega}&=\frac{1}{2\pi}\left(\frac{c}{\rho}\right)^2\left.\frac{d^2I}{d\omega\,d\Omega}\right|_{\omega=n\omega_0}\\
+P_n&=\frac{1}{2\pi}\left(\frac{c}{\rho}\right)^2\left.\frac{dI}{d\omega}\right|_{\omega=n\omega_0}
+\end{aligned}\right\}
+\tag{14.92}
+\end{equation}
+These results have been compared with experiment at various energy synchrotrons.\fn{F. R. Elder, R. V. Langmuir, and H. C. Pollock, \emph{Phys.\ Rev.}, \textbf{74}, 52 (1948); D. H. Tomboulain and P. L. Hartman, \emph{Phys.\ Rev.}, \textbf{102}, 1423 (1956); G. Bathow, E. Freytag, and R. Haensel, \emph{J. Appl.\ Phys.}, \textbf{37}, 3449 (1966).} The angular, polarization, and frequency distributions are all in good agreement with theory. Because of the broad frequency distribution shown in Fig.~14.11, covering the visible, ultraviolet, and x-ray regions, synchrotron radiation is a useful tool for studies in condensed matter and biology. We examine synchrotron light sources and some of the insertion devices used to tailor the spectrum for special purposes in the next section.
+
+Synchrotron radiation has been observed in the astronomical realm associated with sunspots, the Crab nebula, and from the particle radiation belts of Jupiter. For the Crab nebula the radiation spectrum extends over a frequency range from radiofrequencies into the extreme ultraviolet, and shows very strong polarization. From detailed observations it can be concluded that electrons with
+% Source PDF 707
+\origpage{682}%
+energies ranging up to $10^{13}$ eV are emitting synchrotron radiation while moving in circular or helical orbits in a magnetic induction of the order of $10^{-4}$ gauss (see Problem 14.26). The radio emission at $\sim\!10^3$ MHz from Jupiter comes from energetic electrons trapped in Van Allen belts at distances from a few to 30--100 radii ($R_J$) from Jupiter's surface. Data from a space vehicle (Pioneer 10, December 4, 1973, encounter with Jupiter) passing within $2.8R_J$ showed a roughly dipole
+% Source PDF 708
+\origpage{683}%
+magnetic field with a dipole moment of $4R_J^3$ gauss. Appreciable fluxes of trapped electrons with energies greater than 3 MeV and a few percent with energies greater than 50 MeV were observed. Taking 1 gauss as a typical field and 5 MeV as a typical energy, Eqs.~(12.42) and (14.81) show that the spiraling radius is of the order of 100--200 meters, $\omega_0\sim2\times10^6$~s$^{-1}$, and that about $10^3$ significant harmonics are radiated.
+
+The treatment of synchrotron radiation presented here is completely classical, but the language of photons can be used, if desired. The number of photons per unit frequency interval is obtained by dividing the intensity distribution (14.91) [or (14.79)] by $\hbar\omega$. Then the photon frequency distribution is
+\begin{equation}
+\frac{dN}{dy}=\frac{I}{\hbar\omega_c}\cdot\frac{9\sqrt{3}}{8\pi}\int_y^{\infty}K_{5/3}(x)\,dx
+\tag{14.93}
+\end{equation}
+where $y=\omega/\omega_c$ and $I=4\pi e^2\gamma^4/3\rho$ is the total energy radiated per revolution. Integration over frequency gives the mean number of photons emitted per revolution per particle,
+\begin{equation}
+N=\frac{5\pi}{\sqrt{3}}\,\gamma\alpha
+\tag{14.94}
+\end{equation}
+where $\alpha$ is the fine structure constant. The mean energy per photon is $I/N$:
+\begin{equation}
+\avg{\hbar\omega}=\frac{8}{15\sqrt{3}}\,\hbar\omega_c
+\tag{14.95}
+\end{equation}
+As already remarked, because $\omega_c$ is proportional to $\gamma^3$ and $\gamma=O(10^4)$ for GeV energies, fundamental wavelengths ($2\pi\rho$) of the order of hundreds of meters give rise to synchrotron photons of wavelengths down to $10^{-10}$ meter (1 angstrom) or less, corresponding to keV x-rays.
+
+\section{Undulators and Wigglers for Synchrotron Light Sources}
+
+The broad spectrum of radiation emitted by relativistic electrons bent by the magnetic fields of synchrotron storage rings provides a useful source of energetic photons for research and was utilized initially in a ``parasitic'' mode by biologists and condensed matter physicists. Curved crystals or other devices were used to select specific frequencies from the continuum. As applications grew, the need for brighter sources with the radiation more concentrated in frequency led to the development of magnetic ``insertion devices'' called wigglers and undulators to be placed in the synchrotron ring. The magnetic properties of these devices cause the electrons to undergo special motion that results in the concentration of the radiation into a much more monochromatic spectrum or series of separated peaks. The basic formula for the radiation is still (14.67), although here we use invariance arguments and Lorentz transformations to make the results more physically understandable.
+
+The essential idea of undulators and wigglers is that a charged particle, usually an electron and usually moving relativistically, ($\gamma\gg1$), is caused to move transversely to its general forward motion by magnetic fields that alternate periodically. The external magnetic fields induce small transverse oscillations in the motion; the associated accelerations cause radiation to be emitted. A typical configuration of magnets, with an alternating vertical magnetic field at the path
+% Source PDF 709
+\origpage{684}%
+of the particle, is sketched in Fig.~14.12\emph{a}. The path of the particle is in the horizontal ($x$-$z$) plane.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-12}
+  \figcaption{14.12}{(\emph{a}) Schematic diagram of alternating-polarity bending magnets for a wiggler or undulator. (\emph{b}) Sketch of approximately sinusoidal path of electron in the $x$-$z$ plane. The magnet period is $\lambda_0$, the maximum transverse amplitude is $a$, and the maximum angle is $\psi_0$.}
+\end{figure}
+
+\subsection*{A. Qualitative Features}
+
+If the periodicity of the magnetic field structure is $\lambda_0$, the particle's path will be approximately sinusoidal in the transverse direction with the same period, as sketched in Fig.~14.12\emph{b}. We have $x\approx a\sin(2\pi z/\lambda_0)$, with the maximum amplitude $a$ dependent on the strength of the wiggler's magnetic field and the particle's energy. The maximum angular deviation $\psi_0$ away from the forward direction is proportional to $a$; it is an important parameter, which distinguishes undulators from wigglers. We have
+\begin{equation}
+\psi_0=\left(\frac{dx}{dz}\right)_{z=0}=\frac{2\pi a}{\lambda_0}=k_0a,\qquad\text{where }k_0=2\pi/\lambda_0
+\tag{14.96}
+\end{equation}
+is the fundamental wave number of the system. [Actually, the time taken for the particle to traverse one period of the magnet structure is $T=\lambda_0/\beta c$ and so the real fundamental wave number of the radiation is $\beta k_0$. For $\gamma\gg1$ the difference is insignificant.]
+
+For $\gamma\gg1$, the radiation emitted by the charged particle is confined to a narrow angular region of angular width $\Delta\theta=O(1/\gamma)$ about the actual path. As the particle moves in its oscillatory path sketched in Fig.~14.12\emph{b}, the ``searchlight'' beam of radiation will flick back and forth about the forward direction. Quali%
+% Source PDF 710
+\origpage{685}%
+tatively different radiation spectra will result, depending on whether $\psi_0$ is larger or smaller than $\Delta\theta$.
+
+\subsection*{(a) Wiggler (\texorpdfstring{$\bm{\psi_0\gg\Delta\theta}$}{psi0 >> Delta theta})}
+
+For $\psi_0\gg\Delta\theta$, an observer detects a series of flicks of the searchlight beam, with a repetition rate given by the relation, $\nu_0=\omega_0/2\pi=ck_0/2\pi$. With $\lambda_0$ of the order of a few centimeters, $\nu_0=O(10\text{ GHz})$. The phenomenon is very much as in an ordinary synchrotron with bunches spaced a few centimeters apart. The spectrum of radiation extends to frequencies that are $\gamma^3$ times the basic frequency $\Omega=c/R$, where $R$ is the effective radius of curvature of the path. The minimum value of $R$ is generally the one of interest. It occurs at the maximum amplitude of the transverse motion and is
+\begin{equation}
+R=\frac{1}{k_0^2a}=\frac{\lambda_0}{2\pi\psi_0}
+\tag{14.97}
+\end{equation}
+The wiggler radiation spectrum is a smooth, featureless spectrum very much like the synchrotron radiation spectrum of Fig.~14.11, with a fundamental frequency, $\Omega=2\pi c\psi_0/\lambda_0$, and a critical frequency $\gamma^3$ times this value. If the wiggler magnet structure has $N$ periods, the intensity of radiation will be $N$ times that for a single pass of a particle in the equivalent circular machine.
+
+It is useful to introduce the parameter $K$, a scaled angle, by
+\[
+K=\gamma\psi_0
+\]
+A wiggler is characterized by $K\gg1$. In terms of $K$, its critical frequency is
+\begin{equation}
+\omega_c=O\left(\gamma^2K\,\frac{2\pi c}{\lambda_0}\right)
+\tag{14.98}
+\end{equation}
+Users of synchrotron light sources tend to speak of wavelength rather than frequency. The critical wavelength is
+\begin{equation}
+\lambda_c=O\left(\frac{\lambda_0}{\gamma^2K}\right)
+\tag{14.99}
+\end{equation}
+
+\subsection*{(b) Undulators (\texorpdfstring{$\bm{\psi_0\ll\Delta\theta}$}{psi0 << Delta theta} \textup{or} \texorpdfstring{$\bm{K\ll1}$}{K << 1})}
+
+If $\psi_0\ll\Delta\theta$, the searchlight beam of radiation moves negligibly compared to its own angular width. This means that the radiation detected by an observer is an almost \emph{coherent superposition} of the contributions from all the oscillations of the trajectory. For perfect coherence and an infinite number of magnet periods (and infinitesimal angular resolution of the detector), the radiation would be monochromatic. For finite $N$ the spread in frequency is $\Delta\omega/\omega=O(1/N)$; finite angular acceptance also causes a spread because of the Doppler shift. Nevertheless, the frequency spectrum from an undulator is sharply peaked (actually a series of peaks in practice, but with a most intense ``fundamental'').
+
+The frequency of the ``line'' from an undulator can be estimated by considering the particle in its rest frame. The FitzGerald--Lorentz contraction means that in that frame the magnet structure is rushing by the particle with a spatial period $\lambda_0/\gamma$. The frequency of simple dipole radiation in that frame is thus $\omega'\approx\gamma(2\pi c/\lambda_0)$. In the laboratory frame the relativistic Doppler shift, $\omega'=
+% Source PDF 711
+\origpage{686}%
+\gamma\omega(1-\beta\cos\theta)\approx\omega(1+\gamma^2\theta^2)/2\gamma$, leads to a spectral line at an angle $\theta$ with frequency
+\begin{equation}
+\omega\approx\frac{2\gamma^2}{1+\gamma^2\theta^2}\left(\frac{2\pi c}{\lambda_0}\right)
+\tag{14.100}
+\end{equation}
+Note that at small angles ($\gamma\theta\ll1$) this frequency has the same $\gamma$-dependence as the wiggler's critical frequency, (14.98), for a fixed $K$.
+
+\subsection*{B. Some Details of the Kinematics and Particle Dynamics}
+
+We wish to consider the particle in its average rest frame, in which it executes oscillations both transversely and longitudinally. If its initial Lorentz parameters are $\gamma$ and $\beta$, they remain unchanged because the magnetic field does no work on the particle. But because of the transverse motion, the particle's average speed in the $z$ direction, $\bar{\beta}c$, and its associated $\bar{\gamma}$, are less than the instantaneous parameters. The average rest frame moves with speed $\bar{\beta}c$ with respect to the laboratory.
+
+One way to find $\bar{\beta}$ and $\bar{\gamma}$ is to consider the path shown in Fig.~14.12\emph{b} and compute its length for one cycle:
+\begin{equation}
+s=\int_0^{\lambda_0}\sqrt{1+(dx/dz)^2}\,dz\approx\int_0^{\lambda_0}[1+\tfrac{1}{2}(dx/dz)^2+\cdots]\,dz
+\tag{14.101}
+\end{equation}
+or
+\begin{equation}
+s\approx\lambda_0(1+\tfrac{1}{4}\psi_0^2)
+\tag{14.102}
+\end{equation}
+Here we have assumed that $\psi_0\ll1$, and we assume below that $\gamma\gg1$. Since the particle travels this path as speed $\beta c$, we infer that
+\begin{equation}
+\bar{\beta}=\frac{\beta}{1+\psi_0^2/4}\approx\beta(1-\tfrac{1}{4}\psi_0^2)
+\tag{14.103}
+\end{equation}
+Even though $\beta\approx1$ and $\psi_0\ll1$, so that $\bar{\beta}\approx1$, the difference between $\bar{\beta}$ and $\beta$ produces a finite (not infinitesimal) difference between $\bar{\gamma}$ and $\gamma$:
+\begin{align*}
+\frac{1}{\bar{\gamma}^2}=1-\bar{\beta}^2&\approx1-\beta^2(1-\tfrac{1}{2}\psi_0^2)\\
+&\approx\gamma^{-2}+\tfrac{1}{2}\psi_0^2=\gamma^{-2}(1+\tfrac{1}{2}K^2)
+\end{align*}
+We therefore find
+\begin{equation}
+\bar{\gamma}=\frac{\gamma}{\sqrt{1+\frac{1}{2}K^2}}
+\tag{14.104}
+\end{equation}
+Since $K\gg1$, is possible even if $\psi_0\ll1$, $\bar{\gamma}$ can differ significantly from $\gamma$, at least for wigglers.
+
+The transverse motion has been assumed to be sinusoidal. How is that connected to the structure of the magnet that causes the motion? With $\beta$ and $\gamma$ constant, the $x$ component of the Lorentz force equation can be written $\ddot{x}=-e\beta_zB_y/\gamma m$, where $\beta_yB_z$ is assumed to be negligible or zero. Approximating $z=ct$ and $\beta_z=1$, we have
+\begin{equation}
+B_y(z)=-\frac{\gamma mc^2}{e}\,\frac{d^2x}{dz^2}=\frac{\gamma mc^2}{e}\,k_0^2a\sin k_0z
+\tag{14.105}
+\end{equation}
+% Source PDF 712
+\origpage{687}%
+The requisite magnetic structure is $B_y=B_0\sin k_0z$, where $B_0=\gamma mc^2k_0^2a/e$. Since $K=\gamma k_0a$, the important parameter $K$ can be expressed in terms of the known field of the magnet and its period,
+\begin{equation}
+K=\frac{eB_0}{k_0mc^2}=\frac{eB_0\lambda_0}{2\pi mc^2}
+\tag{14.106}
+\end{equation}
+
+An actual magnet structure will be periodic, but not sinusoidal. We can, however, make a Fourier decomposition of the actual $B_y$ in multiples of $k_0$. Each component will contribute to the motion. The fundamental will dominate. For simplicity, we keep only that contribution.
+
+The longitudinal oscillations can be found, at least approximately, from the constancy of $\beta$. We have $\beta_z^2=\beta^2-\beta_x^2$. Since $|\beta_x|\ll\beta$, we can write
+\[
+\beta_z\approx\beta-\frac{\beta_x^2}{2\beta}\approx\beta-\frac{\beta_x^2}{2}
+\]
+But $x=a\sin k_0z\approx a\sin(k_0ct)$. Thus $\beta_x\approx k_0a\cos(k_0ct)$. We then have the component of $\bvec{\beta}$ in the $z$ direction as
+\begin{align*}
+\beta_z(t)&\approx\beta-\tfrac{1}{2}k_0^2a^2\cos^2(k_0ct)\\
+&=\beta-\tfrac{1}{4}k_0^2a^2[1+\cos(2k_0ct)]\\
+&=\bar{\beta}-\frac{K^2}{4\gamma^2}\cos(2k_0ct)
+\end{align*}
+Integrating $c\beta_z(t)$ once with respect to $t$, we find the longitudinal and transverse motions to be
+\begin{equation}
+z(t)=\bar{\beta}ct-\frac{\lambda_0K^2}{16\pi\gamma^2}\sin(2k_0ct)\qquad\text{and}\qquad x(t)=\frac{\lambda_0K}{2\pi\gamma}\sin(k_0ct)
+\tag{14.107}
+\end{equation}
+
+\subsection*{C. Particle Motion in the Average Rest Frame}
+
+It is informative to examine the particle's motion in the frame $K'$, moving with speed $\bar{\beta}$ in the positive $z$ direction. The Lorentz transformations equations are
+\[
+x'=x,\qquad z'=\bar{\gamma}(z-\bar{\beta}ct),\qquad ct'=\bar{\gamma}(ct-\bar{\beta}z)
+\]
+Substituting $z(t)$ from (14.107) into the last equation, we have
+\[
+ct'=\bar{\gamma}\left[ct(1-\bar{\beta}^2)+\frac{\bar{\beta}K^2}{8k_0\gamma^2}\sin2\theta\right]
+\]
+where $\theta=k_0ct$. Neglect of the last term gives the first approximation, $t=\bar{\gamma}t'$. Then with this result inserted into $\theta$, we find a better approximation,
+\begin{gather}
+t=\bar{\gamma}t'-\frac{1}{4k_0c}\left(\frac{K^2}{2+K^2}\right)\sin(2\bar{\gamma}k_0ct')\notag\\
+\makebox[0pt][l]{\hspace*{-.5\linewidth}or}\tag{14.108}\\
+\theta=\bar{\gamma}k_0ct'-\frac{1}{4}\left(\frac{K^2}{2+K^2}\right)\sin(2\bar{\gamma}k_0ct')\notag
+\end{gather}
+% Source PDF 713
+\origpage{688}%
+Usually the first term is adequate, but in computing time derivatives in the moving frame, the second term is necessary when differentiating $\theta(t')$.
+
+The particle's coordinates in the moving frame are
+\begin{align*}
+x'(t')&=\frac{K}{\gamma k_0}\sin\theta(t')=a\sin\theta(t')\\
+z'(t')&=-\frac{\bar{\gamma}K^2}{8\gamma^2k_0}\sin2\theta(t')=-\frac{Ka}{8\sqrt{1+K^2/2}}\sin2\theta(t')
+\end{align*}
+The motion is a figure-eight pattern of the form
+\[
+z'=\mp2(z')_{\text{max}}\cdot\frac{x'}{a}\,\sqrt{1-\frac{x'^2}{a^2}}\qquad\text{where}\qquad(z')_{\text{max}}=\frac{Ka}{8\sqrt{1+K^2/2}}
+\]
+Figure 14.13 shows the shape of the particle's orbit in the moving frame for the regime $K\gg1$. For $K=1$, the $z'$ amplitude is 0.576 times as large as is shown. For $K\ll1$, the $z'$ oscillations are negligible; the motion is simple harmonic in the transverse direction.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-13}
+  \figcaption{14.13}{Orbit of the particle in the moving (average rest) frame for $K\gg1$. The arrow indicates the direction of motion in the laboratory frame.}
+\end{figure}
+
+An important feature of the motion in the moving frame is the maximum speed of the particle. A straightforward calculation yields the square of the particle's speed in the moving frame to be
+\begin{equation}
+\beta'^2=\left[\frac{2K^2}{2+K^2}\cos^2\theta+\frac{K^4}{4(2+K^2)^2}\cos^22\theta\right]\left[1-\frac{K^2}{2(2+K^2)}\cos2\theta\right]^2
+\tag{14.109}
+\end{equation}
+where it is now safe to put $\theta(t')=\bar{\gamma}k_0ct'$. The last factor comes from the form of $d\theta(t')/dt'$. The two limits of $K$ are instructive. For $K\ll1$, the leading term gives
+\begin{equation}
+\beta'\approx K\cos\theta,\qquad K\ll1
+\tag{14.110a}
+\end{equation}
+corresponding to \emph{nonrelativistic} simple harmonic motion. This limit is for an undulator. In the opposite limit, $K\to\infty$, the leading behavior is
+\begin{equation}
+\beta'\approx1-(\cos^2\theta-\tfrac{1}{2})^2,\qquad K\to\infty
+\tag{14.110b}
+\end{equation}
+In this (strong wiggler) limit, the particle's speed varies between $3c/4$ and $c$ in the course of the motion, quite relativistic. From Problems 14.12, 14.14, and 14.15, one can infer that the radiation in the \emph{moving} frame consists of many harmonics of the basic frequency, with an angular distribution that is far from a simple dipole pattern. The laboratory radiation pattern from a strong wiggler is better described by the contributions from the successive segments of the path whose tangents point in the direction of observation.
+
+% Source PDF 714
+\origpage{689}%
+\subsection*{D. Radiation Spectrum from an Undulator}
+
+When $K\ll1$, the motion in the average rest frame is very simple. The particle moves in nonrelativistic simple harmonic motion along the $x$ axis. It emits monochromatic dipole radiation whose power differential distribution is
+\[
+\frac{dP'}{d\Omega'}=\frac{e^2c}{8\pi}\,k'^4a^2\sin^2\Theta
+\]
+where $k'=\bar{\gamma}k_0$ is the wave number in the moving frame. The coordinates are shown in Fig.~14.14. Now $k'^2\sin^2\Theta$ can be written as $k'^2\sin^2\Theta=k'^2-k'^2\cos^2\Theta=k_z'^2+k_y'^2$. With $K=\gamma k_0a\approx\bar{\gamma}k_0a$ for $K\ll1$, the power angular distribution becomes
+\begin{equation}
+\frac{dP'}{d\Omega'}=\frac{e^2c}{8\pi}\,K^2(k_z'^2+k_y'^2)
+\tag{14.111}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-14}
+  \figcaption{14.14}{Radiation direction and angles in average rest frame. Particle motion is in the $x$-$z$ plane.}
+\end{figure}
+
+To find the laboratory spectrum in angle and frequency (actually, either angle \emph{or} frequency), we exploit certain invariances. Since the phase-space density $d^3k/\omega$ is a Lorentz invariant, it is useful to consider $\omega'\,d^3P'/d^3k'$, rather than $dP'/d\Omega'$. Inserting a delta function $\delta(k'-\bar{\gamma}k_0)$ to assure the monochromatic nature of the radiation in the moving frame, we have
+\begin{equation}
+d^3P'=\left[\frac{e^2c^2K^2}{8\pi}\,(k_z'^2+k_y'^2)\,\frac{\delta(k'-\bar{\gamma}k_0)}{\bar{\gamma}k_0}\right]\frac{d^3k'}{\omega'}
+\tag{14.112}
+\end{equation}
+where $d^3k'=k'^2\,dk'\,d\Omega'$. Consider now $d^3P'$. If we multiply by the time $\Delta t'$ it takes for one period of the magnet structure to pass by the particle in the moving frame ($\Delta t'=\lambda_0/\bar{\gamma}\bar{\beta}c\approx\lambda_0/\bar{\gamma}c$), we obtain the energy radiated per period into the invariant element of phase space. If we divide by $\hbar\omega'=\hbar ck'$, we obtain the differential \emph{number} $d^3N'$ of photons emitted into $d^3k'/\omega'$ per passage of a magnet period. But the \emph{number} of photons is an invariant quantity. We can therefore write the connection between the laboratory differential radiation spectrum and the spectrum in the moving frame as
+\[
+\frac{d^3P}{(d^3k/\omega)}=\frac{\Delta t'}{\Delta t}\cdot\frac{\omega}{\omega'}\cdot\frac{d^3P'}{(d^3k'/\omega')}
+\]
+% Source PDF 715
+\origpage{690}%
+With $\Delta t'/\Delta t=1/\bar{\gamma}$ and $d^3k/\omega=k\,dk\,d\Omega/c$, we have
+\begin{equation}
+\frac{d^3P}{dk\,d\Omega}=\frac{e^2cK^2}{8\pi\bar{\gamma}^3}\cdot\frac{k^2}{k_0^2}\cdot(k_z'^2+k_y'^2)\cdot\delta(k'-\bar{\gamma}k_0)
+\tag{14.113}
+\end{equation}
+All that remains is to express the primed quantities in terms of the laboratory variables. The Lorentz transformations are
+\begin{align*}
+k_y'&=k_y=k\sin\theta\sin\phi,\qquad\phi'=\phi\\
+k_z'&=\bar{\gamma}k(\cos\theta-\bar{\beta})\\
+k'&=\bar{\gamma}k(1-\bar{\beta}\cos\theta)
+\end{align*}
+Using the constraint of the delta function, we have
+\[
+k=\frac{k_0}{1-\bar{\beta}\cos\theta}
+\]
+If we make the appropriate approximations for $\bar{\gamma}\gg1$ (i.e., $\theta\ll1$, $\bar{\beta}\approx1-1/2\bar{\gamma}^2$, etc.), (14.113) can be written
+\begin{equation}
+\frac{d^3P}{d\eta\,dk\,d\phi}=\frac{e^2c\bar{\gamma}^2K^2k_0^2}{2\pi}\left[\frac{(1-\eta)^2+4\eta\sin^2\phi}{(1+\eta)^4}\right]\delta[k(1+\eta)-2\bar{\gamma}^2k_0]
+\tag{14.114}
+\end{equation}
+where $\eta=(\bar{\gamma}\theta)^2$ is the natural angle variable to replace $\cos\theta$. Note that, because of the delta function, the frequency and angular distributions are not independent.
+
+\subsection*{(a) Angular Distribution}
+
+If we choose to integrate over the frequency spectrum $dk$, we find the angular distribution of power to be
+\begin{equation}
+\frac{d^2P}{d\eta\,d\phi}=\frac{e^2c\bar{\gamma}^2K^2k_0^2}{2\pi}\left[\frac{(1-\eta)^2+4\eta\sin^2\phi}{(1+\eta)^5}\right]
+\tag{14.115}
+\end{equation}
+After integration over azimuth, the polar angle spectrum is
+\begin{equation}
+\frac{dP}{d\eta}=3P\left[\frac{1+\eta^2}{(1+\eta)^5}\right]
+\tag{14.116}
+\end{equation}
+where
+\begin{equation}
+P=\frac{e^2c\bar{\gamma}^2K^2k_0^2}{3}
+\tag{14.117}
+\end{equation}
+is the total power radiated. It is easy to verify that the average value of $\eta$ is $\avg{\eta}=1$.
+
+\subsection*{(b) Frequency Distribution}
+
+To obtain the frequency distribution emitted into an angular range, $\eta_1<\eta<\eta_2$, we integrate (14.114) over $d\phi\,d\eta$. The result is
+\begin{equation}
+\frac{dP}{d\nu}=3P[\nu(1-2\nu+2\nu^2)]\qquad\text{for }\nu_{\text{min}}<\nu<\nu_{\text{max}}
+\tag{14.118}
+\end{equation}
+where $\nu=k/2\bar{\gamma}^2k_0$ and $\nu_{\text{min}}=1/(1+\eta_2)$, $\nu_{\text{max}}=1/(1+\eta_1)$. The complete normalized frequency spectrum is plotted in Fig.~14.15\emph{a}: the sharply peaked spec%
+% Source PDF 716
+\origpage{691}%
+% Source PDF 717
+\origpage{692}%
+trum between the dashed lines corresponds to an angular acceptance $0<\eta<1/9$ ($\theta<1/3\bar{\gamma}$). Note that this spectrum is for perfectly sinusoidal motion of the particle at all times. If the number $N$ of magnet periods is finite, the duration of the oscillatory motion is finite; the radiated wave train will have a fractional spread in frequency of the order of $1/N$. For large $N$ this spread is generally small compared to the spread from finite acceptance.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-15}
+  \figcaption{14.15}{(\emph{a}) Normalized frequency spectrum for $K\ll1$ and sinusoidal motion. The dashed lines indicate the frequency interval visible if the angular acceptance is $0<\gamma\theta<\frac{1}{3}$. (\emph{b}) Log-log plot of intensity of fundamental and second harmonic for $K=0.5$ with a sinusoidal magnetic field. In real undulators, the spectrum shape depends on details of the undulator structure.}
+\end{figure}
+
+For small, but not negligible, $K$, there are higher harmonics. These can be thought of as coming from higher multipoles caused by the figure-eight motion shown in Fig.~14.13. The second harmonic comes from a coherent superposition of the fields of a dipole in the $z$ direction [$z'\propto\sin2\theta(t')$] and a quadrupole caused by the $x'$ motion. See Problem 14.27. The resulting frequency spectrum is shown in Fig.~14.15\emph{b} for $K=0.5$, with higher harmonics decreasing in intensity, at least for $K<1$.
+
+\subsection*{(c) Energy of Photons and Number Emitted per Magnet Period}
+
+The radiated power is given by (14.117) and the maximum energy of photons in the fundamental is $\hbar\omega_{\text{max}}=2\bar{\gamma}^2k_0\hbar c$ (at $\eta=0$). The amount of energy radiated per passage of one magnet period is $\Delta E=P\Delta t$, where $\Delta t=\lambda_0/c$. The number of photons $N_\gamma$ emitted per magnet period can thus be estimated to be $N_\gamma\gtrsim P\Delta t/\hbar\omega_{\text{max}}=O(\alpha K^2)$, where $\alpha$ is the fine structure constant. A calculation based on (14.118) divided by $\hbar\omega$ gives
+\begin{equation}
+N_\gamma=\frac{2\pi}{3}\,\alpha K^2
+\tag{14.119}
+\end{equation}
+
+\subsection*{E. Numerical Values and Representative Spectra and Facilities}
+
+The parameters $K$ and $\hbar\omega_{\text{max}}$ are given for electrons in practical (accelerator) units by
+\[
+K=\frac{eB_0}{k_0mc^2}=\frac{eB_0\lambda_0}{2\pi mc^2}=93.4\,B_0(T)\lambda_0(\text{m})
+\]
+and
+\[
+\hbar\omega_{\text{max}}(\text{eV})=\frac{9.496[E\ (\text{GeV})]^2}{(1+K^2/2)\lambda_0(\text{m})}
+\]
+Typical undulators have $B_0=O(0.5\text{ T})$, $\lambda_0=O(4\text{ cm})$, $E=O(1$--$7\text{ GeV})$. Hence $K=O(2)$ and $\hbar\omega_{\text{max}}=O(80\text{ eV--}4\text{ keV})$. Wigglers have $B_0=O(1\text{ T})$ and $\lambda_0=O(20\text{ cm})$. Then $K=O(20)$.
+
+There are dozens of synchrotron light facilities around the world. Typical of the modern dedicated facilities (as of 1998) are
+
+\medskip
+\noindent Advanced Light Source (ALS), Lawrence Berkeley National Laboratory, $E=1.5$ GeV\par\smallskip
+\noindent National Synchrotron Light Source (NSLS), Brookhaven National Laboratory, $E=0.75$, 2.5~GeV\par\smallskip
+\noindent European Synchrotron Radiation Facility (ESRF), Grenoble, France, $E=6$ GeV\par\smallskip
+% Source PDF 718
+\origpage{693}%
+\noindent Tristan Light Source, KEK National Laboratory, Tsukuba, Japan, $E=6.5$ GeV\par\smallskip
+\noindent Advanced Photon Source (APS), Argonne National Laboratory, $E=7$ GeV\par\medskip
+
+\noindent The lower energy facilities provide photons in the tens of eV to several keV range; the high-energy facilities extend to 10--75 keV, and even higher at reduced flux. Figure 14.16 shows some representative spectra of actual light sources. The spectral brightnesses indicate the typical capabilities available at relatively low-energy rings such as the ALS and the higher energy rings such as the APS. For undulators the smooth curves represent the envelope of the narrow ``lines.'' Brightness or brilliance is defined as the number of photons per second per milliradian in the vertical and horizontal directions per 0.1\% fractional bandwidth in photon energy, divided by $2\pi$ times the effective source area in square millimeters. High brilliance rather than high flux is generally desired.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-16}
+  \figcaption{14.16}{Representative photon spectra for actual light sources. The bending magnet and wiggler spectra are continuous and are closely proportional to (14.79), evaluated at $\theta=0$. The undulator curves are the envelopes of a series of sharp peaks at multiples of the fundamental. See text for definition of brightness.}
+\end{figure}
+
+\subsection*{F. Additional Comments}
+
+There is a vast amount of detail about synchrotron light sources, the design of beams, the transport of photons to experiments, and so on. We make only a few comments here.
+\begin{enumerate}
+\item An undulator's fundamental frequency $\omega_{\text{max}}$ can be tuned by varying the undulator parameter $K$ by changing the gap in the magnet structure and so changing $B_0$ [see (14.106)].
+\item The simple undulator with beam oscillations in the horizontal plane provides linearly polarized light. Circular polarization can be provided by use of a
+% Source PDF 719
+\origpage{694}%
+helical undulator designed to make the transverse trajectory an ellipse. Alternately, two undulators at right angles with an adjustable longitudinal spacing between them can be used to produce circular polarization or any other state because of the coherent superposition of the radiation from all the magnet periods.
+\item Free electron lasers are closely related to wigglers and undulators. An undulator can be thought of as radiating in the forward direction at frequency $\omega_{\text{max}}$ by spontaneous emission. Addition of a co-traveling electromagnetic wave of almost the same frequency provides the possibility of interaction and stimulated emission and growth of the wave.
+\end{enumerate}
+
+Further details about the sources and about their uses in research can be found in the references cited at the end of the chapter.
+
+\section{Thomson Scattering of Radiation}
+If a plane wave of monochromatic electromagnetic radiation is incident on a free particle of charge $e$ and mass $m$, the particle will be accelerated and so emit radiation. This radiation will be emitted in directions other than that of the incident plane wave, but for nonrelativistic motion of the particle it will have the same frequency as the incident radiation. The whole process may be described as scattering of the incident radiation.
+
+According to (14.20) the instantaneous power radiated into polarization state $\bvec{\epsilon}$ by a particle of charge $e$ in nonrelativistic motion is
+\begin{equation}
+\od{P}{\Omega}=\frac{e^2}{4\pi c^3}\,|\bvec{\epsilon}^*\cdot\dot{\vect{v}}|^2\tag{14.120}
+\end{equation}
+The acceleration is provided by the incident plane wave. If its propagation vector is $\vect{k}_0$, and its polarization vector $\bvec{\epsilon}_0$, the electric field can be written
+\[
+\vect{E}(\vect{x},t)=\bvec{\epsilon}_0E_0e^{i\vect{k}_0\cdot\vect{x}-i\omega t}
+\]
+Then, from the force equation for nonrelativistic motion, we have the acceleration,
+\begin{equation}
+\dot{\vect{v}}(t)=\bvec{\epsilon}_0\,\frac{e}{m}\,E_0e^{i\vect{k}_0\cdot\vect{x}-i\omega t}\tag{14.121}
+\end{equation}
+If we assume that the charge moves a negligible part of a wavelength during one cycle of oscillation, the time average of $|\dot{\vect{v}}|^2$ is $\tfrac12\Real(\dot{\vect{v}}\cdot\dot{\vect{v}}^*)$. Then the average power per unit solid angle can be expressed as
+\begin{equation}
+\left\langle\od{P}{\Omega}\right\rangle=\frac{c}{8\pi}\,|E_0|^2\left(\frac{e^2}{mc^2}\right)^2|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2\tag{14.122}
+\end{equation}
+Since the process is most simply viewed as a scattering, it is convenient to introduce a scattering cross section, as in Chapter 10 defined by
+\begin{equation}
+\od{\sigma}{\Omega}=\frac{\text{Energy radiated/unit time/unit solid angle}}{\text{Incident energy flux in energy/unit area/unit time}}\tag{14.123}
+\end{equation}
+% Source PDF 720
+\origpage{695}%
+The incident energy flux is just the time-averaged Poynting vector for the plane wave, namely, $c\,|E_0|^2/8\pi$. Thus from (14.122) we obtain the differential scattering cross section,
+\begin{equation}
+\od{\sigma}{\Omega}=\left(\frac{e^2}{mc^2}\right)^2|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2\tag{14.124}
+\end{equation}
+The scattering geometry with a choice of polarization vectors for the outgoing wave is shown in Fig.~14.17. The polarization vector $\bvec{\epsilon}_1$ is in the plane containing $\vect{n}$ and $\vect{k}_0$; $\bvec{\epsilon}_2$ is perpendicular to it. In terms of unit vectors parallel to the coordinate axes, $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$ are
+\begin{align*}
+\bvec{\epsilon}_1&=\cos\theta(\vect{e}_x\cos\phi+\vect{e}_y\sin\phi)-\vect{e}_z\sin\theta\\
+\bvec{\epsilon}_2&=-\vect{e}_x\sin\phi+\vect{e}_y\cos\phi
+\end{align*}
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-17}
+  \figcaption{14.17}{}
+\end{figure}%
+For an incident linearly polarized wave with polarization parallel to the $x$ axis, the angular distribution summed over final polarizations is $(\cos^2\theta\cos^2\phi+\sin^2\phi)$, while for polarization parallel to the $y$ axis it is $(\cos^2\theta\sin^2\phi+\cos^2\phi)$. For unpolarized incident radiation the scattering cross section is therefore
+\begin{equation}
+\od{\sigma}{\Omega}=\left(\frac{e^2}{mc^2}\right)^2\cdot\tfrac12(1+\cos^2\theta)\tag{14.125}
+\end{equation}
+This is called the \emph{Thomson formula} for scattering of radiation by a free charge, and is appropriate for the scattering of x-rays by electrons or gamma rays by protons. The angular distribution is as shown in Fig.~14.18 by the solid curve. The total scattering cross section, called the \emph{Thomson cross section}, is
+\begin{equation}
+\sigma_T=\frac{8\pi}{3}\left(\frac{e^2}{mc^2}\right)^2\tag{14.126}
+\end{equation}
+The Thomson cross section is equal to $0.665\times10^{-24}$ cm$^2$ for electrons. The unit of length $e^2/mc^2=2.82\times10^{-13}$ cm, is called the \emph{classical electron radius}, since a classical distribution of charge totaling the electronic charge must have a radius of this order if its electrostatic self-energy is to equal the electron mass.
+
+The classical Thomson formula is valid only at low frequencies where the momentum of the incident photon can be ignored. When the photon's momentum $\hbar\omega/c$ becomes comparable to or larger than $mc$, modifications occur. These
+% Source PDF 721
+\origpage{696}%
+can be called quantum-mechanical effects, since the concept of photons as massless particles with momentum and energy is certainly quantum mechanical (\emph{pace}, Newton!), but granting that, most of the modifications are purely kinematical. The most important change is the one observed experimentally by Compton. The energy or momentum of the scattered photon is less than the incident energy because the charged particle recoils during the collision. Applying two-body relativistic kinematics to the process, we find that the ratio of the outgoing to the incident wave number is given by the Compton formula,
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-18}
+  \figcaption{14.18}{Differential scattering cross section of unpolarized radiation by a point charged particle initially at rest in the laboratory. The solid curve is the classical Thomson result. The dashed curves are the quantum-mechanical results for a spinless particle, with the numbers giving the values of $\hbar\omega/mc^2$. For $\hbar\omega/mc^2=0.25$, 1.0 the dotted curves show the results for spin $\tfrac12$ point particles (electrons).}
+\end{figure}
+\[
+\frac{k'}{k}=\frac{1}{1+\dfrac{\hbar\omega}{mc^2}\,(1-\cos\theta)}
+\]
+where $\theta$ is the scattering angle in the laboratory (the rest frame of the target). A quantum-mechanical calculation of the scattering of photons by \emph{spinless} point particles of charge $e$ and mass $m$ yields the cross section,
+\begin{equation}
+\od{\sigma}{\Omega}=\left(\frac{e^2}{mc^2}\right)^2\left(\frac{k'}{k}\right)^2|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2\tag{14.127}
+\end{equation}
+to be compared with the classical expression (14.124). In the radiation gauge the quantum-mechanical matrix element is the same as the classical amplitude. The factor $(k'/k)^2$ comes entirely from the phase space. Its presence causes the differential cross section to decrease relative to the Thomson result at large angles, as shown by the dashed curves in Fig.~14.18. Also shown in the figure by the
+% Source PDF 722
+\origpage{697}%
+dotted curves are the quantum-mechanical results for photon-electron scattering, that is, the scattering by a point spin $\tfrac12$ particle described by the Dirac equation. The curves are generally similar to those for spinless particles, but are somewhat larger at large angles because of scattering by the electron's magnetic moment.\fn{For electrons the cross section equivalent to (14.127) has $|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2$ replaced by
+\[
+|\bvec{\epsilon}^*\cdot\bvec{\epsilon}_0|^2+\frac{(k-k')^2}{4kk'}\,[1+(\bvec{\epsilon}^*\times\bvec{\epsilon})\cdot(\bvec{\epsilon}_0\times\bvec{\epsilon}_0^*)]
+\]
+It is known as the \emph{Klein--Nishina formula} for Compton scattering.} The integral over angles of (14.127) is elementary but slightly involved. We quote only the limiting forms for $\hbar\omega\ll mc^2$ and $\hbar\omega\gg mc^2$:
+\begin{equation}
+\frac{\sigma}{\sigma_T}=\begin{cases}
+1-2\,\dfrac{\hbar\omega}{mc^2}+\cdots,&\qquad\hbar\omega\ll mc^2\\[2.5ex]
+\dfrac34\,\dfrac{mc^2}{\hbar\omega},&\qquad\hbar\omega\gg mc^2
+\end{cases}\tag{14.128}
+\end{equation}
+For scattering by electrons the low-frequency limit is the same, but at high frequencies there is an additional multiplicative factor, $[\tfrac14+\tfrac12\ln(2\hbar\omega/mc^2)]$.
+
+For protons the departures from the Thomson formula occur at photon energies above about 100~MeV. This is far below the critical energy $\hbar\omega\sim Mc^2\sim1$~GeV, which would be expected in analogy with the electron Compton effect. The reason is that a proton is not a point particle like the electron with nothing but electromagnetic interactions, but is a complex entity having a spread-out charge distribution with a radius of the order of $0.8\times10^{-13}$ cm caused by the strong interactions. The departure (a rapid increase in cross section) from Thomson scattering occurs at photon energies of the order of the rest energy of the pi meson (140~MeV).
+
+\readings
+The radiation by accelerated charges is at least touched on in all electrodynamics textbooks, although the emphasis varies considerably. The relativistic aspects are treated in more or less detail in
+\begin{reflist}
+\item Iwanenko and Sokolow, Sections 39--43
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Chapters 8 and 9
+\item Panofsky and Phillips, Chapters 18 and 19
+\item Sommerfeld, \emph{Electrodynamics}, Sections 29 and 30
+\end{reflist}
+
+Extensive calculations of the radiation emitted by relativistic particles, anticipating many results rederived in the period 1940--1950, are presented in the interesting monograph by
+\begin{reflist}
+\item Schott
+\end{reflist}
+
+Synchrotron radiation has applications in astrophysics, plasma physics, condensed matter physics, material science, and biology. Synchrotrons and electron storage rings as such are discussed in detail in a classic reference,
+\begin{reflist}
+\item M. Sands, ``The physics of electron storage rings,'' in \emph{Proceedings of the International School of Physics Enrico Fermi, Course No.~46}, ed., B. Touschek, Academic Press, New York (1971), pp.~257--411.
+\end{reflist}
+% Source PDF 723
+\origpage{698}%
+\noindent
+Astrophysical applications are treated in detail in
+\begin{reflist}
+\item A. G. Pacholczyk, \emph{Radio Astrophysics}, Freeman, San Francisco (1970); \emph{Radio Galaxies}, Pergamon Press, Oxford (1977).
+\end{reflist}
+\noindent
+Plasma physics applications are discussed by
+\begin{reflist}
+\item Bekefi
+\end{reflist}
+
+The classic reference on the subject of wigglers and undulators is
+\begin{reflist}
+\item H. Motz, \emph{J. Appl.\ Phys.}\ \textbf{22}, 527 (1951).
+\end{reflist}
+\noindent
+The production and characteristics of synchrotron radiation from bending magnets, undulators, and wigglers and the many uses are covered exhaustively in the five-volume work,
+\begin{reflist}
+\item \emph{Handbook on Synchrotron Radiation}, eds., E. E. Koch and others, Vols.~1A, 1B, 2, 3, 4, North-Holland, Amsterdam (1983--1991).
+\end{reflist}
+\noindent
+In Volume 1A, Chapter 2, S. Krinsky, M. L. Perlman, and R. E. Watson cover all of the theory and comparison with experiment.\par
+\noindent
+An unpublished 1972 treatment of undulators and wigglers by E. M. Purcell, very like that of Section 14.7, appears in
+\begin{reflist}
+\item \emph{Proceedings, Wiggler Workshop}, SSRP Report 70/05, eds., H. Winick and T. Knight, Stanford Linear Accelerator Center (1977), p.~IV-18.
+\end{reflist}
+
+The scattering of radiation by charged particles is presented clearly by
+\begin{reflist}
+\item Landau and Lifshitz, \emph{Classical Theory of Fields}, Sections 9.11--9.13, and \emph{Electrodynamics of Continuous Media}, Chapters XIV and XV
+\end{reflist}
+
+\problems
+\begin{problemlist}
+\problem{14.1} Verify by explicit calculation that the Li\'enard--Wiechert expressions for \emph{all} components of $\vect{E}$ and $\vect{B}$ for a particle moving with constant velocity agree with the ones obtained in the text by means of a Lorentz transformation. Follow the general method at the end of Section 14.1.
+
+\problem{14.2} A particle of charge $e$ is moving in nearly uniform nonrelativistic motion. For times near $t=t_0$, its vectorial position can be expanded in a Taylor series with fixed vector coefficients multiplying powers of $(t-t_0)$.
+\begin{parts}
+\item Show that, in an inertial frame where the particle is instantaneously at rest at the origin but has a small acceleration $\vect{a}$, the Li\'enard--Wiechert electric field, correct to order $1/c^2$ inclusive, at that instant is $\vect{E}=\vect{E}_v+\vect{E}_a$, where the velocity and acceleration fields are
+\[
+\vect{E}_v=e\frac{\uvec{r}}{r^2}+\frac{e}{2c^2r}\,[\vect{a}-3\uvec{r}(\uvec{r}\cdot\vect{a})];\qquad
+\vect{E}_a=-\frac{e}{c^2r}\,[\vect{a}-\uvec{r}(\uvec{r}\cdot\vect{a})]
+\]
+and that the total electric field to this order is
+\[
+\vect{E}=e\frac{\uvec{r}}{r^2}-\frac{e}{2c^2r}\,[\vect{a}+\uvec{r}(\uvec{r}\cdot\vect{a})]
+\]
+The unit vector $\uvec{r}$ points from the origin to the observation point and $r$ is the magnitude of the distance. Comment on the $r$ dependences of the velocity and acceleration fields. Where is the expansion likely to be valid?
+\item What is the result for the instantaneous magnetic induction $\vect{B}$ to the same order? Comment.
+\item Show that the $1/c^2$ term in the electric field has zero divergence and that the curl of the electric field is $\del\times\vect{E}=e(\uvec{r}\times\vect{a})/c^2r^2$. From Faraday's law, find the magnetic induction $\vect{B}$ at times near $t=0$. Compare with the familiar elementary expression.
+\end{parts}
+
+\problem{14.3}%
+% Source PDF 724
+\origpage{699}%
+The Heaviside--Feynman expression for the electric field of a particle of charge $e$ in arbitrary motion, an alternative to the Li\'enard--Wiechert expression (14.14), is
+\[
+\vect{E}=e\left[\frac{\vect{n}}{R^2}\right]_{\text{ret}}+e\left[\frac{R}{c}\right]_{\text{ret}}\frac{d}{dt}\left[\frac{\vect{n}}{R^2}\right]_{\text{ret}}+e\,\frac{d^2}{c^2\,dt^2}\,[\vect{n}]_{\text{ret}}
+\]
+where the time derivatives are with respect to the time at the observation point. The magnetic field is given by (14.13).
+
+Using the fact that the retarded time is $t'=t-R(t')/c$ and that, as a result,
+\[
+\frac{dt}{dt'}=1-\bvec{\beta}(t')\cdot\vect{n}(t')
+\]
+show that the form above yields (14.14) when the time differentiations are performed.
+
+\problem{14.4} Using the Li\'enard-Wiechert fields, discuss the time-averaged power radiated per unit solid angle in nonrelativistic motion of a particle with charge $e$, moving
+\begin{parts}
+\item along the $z$ axis with instantaneous position $z(t)=a\cos\omega_0t$,
+\item in a circle of radius $R$ in the $x$-$y$ plane with constant angular frequency $\omega_0$.
+\end{parts}
+
+Sketch the angular distribution of the radiation and determine the total power radiated in each case.
+
+\problem{14.5} A \emph{nonrelativistic} particle of charge $ze$, mass $m$, and kinetic energy $E$ makes a \emph{head-on} collision with a fixed central force field of finite range. The interaction is repulsive and described by a potential $V(r)$, which becomes greater than $E$ at close distances.
+\begin{parts}
+\item Show that the total energy radiated is given by
+\[
+\Delta W=\frac43\,\frac{z^2e^2}{m^2c^3}\sqrt{\frac{m}{2}}\int_{r_{\text{min}}}^{\infty}\left|\od{V}{r}\right|^2\frac{dr}{\sqrt{V(r_{\text{min}})-V(r)}}
+\]
+where $r_{\text{min}}$ is the closest distance of approach in the collision.
+\item If the interaction is a Coulomb potential $V(r)=zZe^2/r$, show that the total energy radiated is
+\[
+\Delta W=\frac{8}{45}\,\frac{zmv_0^5}{Zc^3}
+\]
+where $v_0$ is the velocity of the charge at infinity.
+\end{parts}
+
+\problem{14.6}
+\begin{parts}
+\item Generalize the circumstances of the collision of Problem 14.5 to nonzero angular momentum (impact parameter) and show that the total energy radiated is given by
+\[
+\Delta W=\frac{4z^2e^2}{3m^2c^3}\left(\frac{m}{2}\right)^{1/2}\int_{r_{\text{min}}}^{\infty}\left(\od{V}{r}\right)^2\left(E-V(r)-\frac{L^2}{2mr^2}\right)^{-1/2}dr
+\]
+where $r_{\text{min}}$ is the closest distance of approach (root of $E-V-L^2/2mr^2$), $L=mbv_0$, where $b$ is the impact parameter, and $v_0$ is the incident speed ($E=mv_0^2/2$).
+\item Specialize to a repulsive Coulomb potential $V(r)=zZe^2/r$. Show that $\Delta W$ can be written in terms of impact parameter as
+\[
+\Delta W=\frac{2zmv_0^5}{Zc^3}\left[-t^{-4}+t^{-5}\left(1+\frac{t^2}{3}\right)\tan^{-1}t\right]
+\]
+where $t=bmv_0^2/zZe^2$ is the ratio of twice the impact parameter to the distance of closest approach in a head-on collision.
+\par
+% Source PDF 725
+\origpage{700}%
+\hspace*{1.5em}Show that in the limit of $t$ going to zero the result of Problem 14.5b is recovered, while for $t\gg1$ one obtains the approximate result of Problem 14.7a.
+\item Using the relation between the scattering angle $\theta$ and $t\;(=\cot\theta/2)$, show that $\Delta W$ can be expressed as
+\[
+\Delta W=\frac{2zmv_0^5}{Zc^3}\tan^3\frac{\theta}{2}\left[\frac16\,(\pi-\theta)\left(1+3\tan^2\frac{\theta}{2}\right)-\tan\frac{\theta}{2}\right]
+\]
+\item What changes occur for an \emph{attractive} Coulomb potential?
+\end{parts}
+
+\problem{14.7} A nonrelativistic particle of charge $ze$, mass $m$, and initial speed $v_0$ is incident on a fixed charge $Ze$ at an impact parameter $b$ that is large enough to ensure that the particle's deflection in the course of the collision is very small.
+\begin{parts}
+\item Using the Larmor power formula and Newton's second law, calculate the total energy radiated, assuming (after you have computed the acceleration) that the particle's trajectory is a straight line at constant speed:
+\[
+\Delta W=\frac{\pi z^4Z^2e^6}{3m^2c^3v_0}\,\frac{1}{b^3}
+\]
+\item The expression found in part a is an approximation that fails at small enough impact parameter. For a repulsive potential the closest distance of approach at zero impact parameter, $r_c=2zZe^2/mv_0^2$, serves as a length against which to measure $b$. The approximation will be valid for $b\gg r_c$. Compare the result of replacing $b$ by $r_c$ in part a with the answer of Problem 14.5 for a \emph{head-on} collision.
+\item A radiation cross section $\chi$ (with dimensions of energy times area) can be defined classically by multiplying $\Delta W(b)$ by $2\pi b\,db$ and integrating over all impact parameters. Because of the divergence of the expression at small $b$, one must cut off the integration at some $b=b_{\text{min}}$. If, as in Chapter 13, the uncertainty principle is used to specify the minimum impact parameter, one may expect to obtain an approximation to the quantum-mechanical result. Compute such a cross section with the expression from part a. Compare your result with the Bethe--Heitler formula [$N^{-1}$ times (15.30)].
+\end{parts}
+
+\problem{14.8} A swiftly moving particle of charge $ze$ and mass $m$ passes a fixed point charge $Ze$ in an approximately straight-line path at impact parameter $b$ and nearly constant speed $v$. Show that the total energy radiated in the encounter is
+\[
+\Delta W=\frac{\pi z^4Z^2e^6}{4m^2c^4\beta}\left(\gamma^2+\frac13\right)\frac{1}{b^3}
+\]
+This is the relativistic generalization of the result of Problem 14.7.
+
+\problem{14.9} A particle of mass $m$, charge $q$, moves in a plane perpendicular to a uniform, static, magnetic induction $B$.
+\begin{parts}
+\item Calculate the total energy radiated per unit time, expressing it in terms of the constants already defined and the ratio $\gamma$ of the particles's total energy to its rest energy.
+\item If at time $t=0$ the particle has a total energy $E_0=\gamma_0mc^2$, show that it will have energy $E=\gamma mc^2<E_0$ at a time $t$, where
+\[
+t\simeq\frac{3m^3c^5}{2q^4B^2}\left(\frac{1}{\gamma}-\frac{1}{\gamma_0}\right)
+\]
+provided $\gamma\gg1$.
+\item
+% Source PDF 726
+\origpage{701}%
+If the particle is initially nonrelativistic and has a \emph{kinetic} energy $T_0$ at $t=0$, what is its kinetic energy at time $t$?
+\item If the particle is actually trapped in the magnetic dipole field of the earth and is spiraling back and forth along a line of force, does it radiate more energy while near the equator, or while near its turning points? Why? Make quantitative statements if you can.
+\end{parts}
+
+\problem{14.10} A particle of charge $e$ moves at constant velocity $\bvec{\beta}c$ for $t<0$. During the short time interval, $0<t<\Delta t$, its velocity remains in the same direction, but its speed decreases linearly in time to zero. For $t>\Delta t$, the particle remains at rest.
+\begin{parts}
+\item Show that the radiant energy emitted per unit solid angle is
+\[
+\od{E}{\Omega}=\frac{e^2\beta^2}{16\pi c\,\Delta t}\,\frac{(2-\beta\cos\theta)\,[1+(1-\beta\cos\theta)^2]\sin^2\theta}{(1-\beta\cos\theta)^4}
+\]
+where $\theta$ is the polar angle relative to the direction of the initial velocity.
+\item In the limit of $\gamma\gg1$, show that the angular distribution can be expressed as
+\[
+\od{E}{\xi}\approx\frac{e^2\beta^2\gamma^4}{c\,\Delta t}\,\frac{\xi}{(1+\xi)^4}
+\]
+where $\xi=(\gamma\theta)^2$. Show that $\avg{\theta^2}^{1/2}\approx\sqrt2/\gamma$ and that the expression for the total energy radiated is in agreement with the result from (14.43) in the same limit.
+\end{parts}
+
+\problem{14.11} A particle of charge $ze$ and mass $m$ moves in external electric and magnetic fields $\vect{E}$ and $\vect{B}$.
+\begin{parts}
+\item Show that the classical relativistic result for the instantaneous energy radiated per unit time can be written
+\[
+P=\frac23\,\frac{z^4e^4}{m^2c^3}\,\gamma^2[(\vect{E}+\bvec{\beta}\times\vect{B})^2-(\bvec{\beta}\cdot\vect{E})^2]
+\]
+where $\vect{E}$ and $\vect{B}$ are evaluated at the position of the particle and $\gamma$ is the particle's instantaneous Lorentz factor.
+\item Show that the expression in part a can be put into the manifestly Lorentz-invariant form,
+\[
+P=\frac{2z^4r_0^2}{3m^2c}\cdot F^{\mu\nu}p_\nu p^\lambda F_{\lambda\mu}
+\]
+where $r_0=e^2/mc^2$ is the classical charged particle radius.
+\end{parts}
+
+\problem{14.12} As in Problem 14.4a a charge $e$ moves in simple harmonic motion along the $z$ axis, $z(t')=a\cos(\omega_0t')$.
+\begin{parts}
+\item Show that the instantaneous power radiated per unit solid angle is
+\[
+\frac{dP(t')}{d\Omega}=\frac{e^2c\beta^4}{4\pi a^2}\,\frac{\sin^2\theta\cos^2(\omega_0t')}{(1+\beta\cos\theta\sin\omega_0t')^5}
+\]
+where $\beta=a\omega_0/c$.
+\item By performing a time averaging, show that the average power per unit solid angle is
+\[
+\od{P}{\Omega}=\frac{e^2c\beta^4}{32\pi a^2}\left[\frac{4+\beta^2\cos^2\theta}{(1-\beta^2\cos^2\theta)^{7/2}}\right]\sin^2\theta
+\]
+\item
+% Source PDF 727
+\origpage{702}%
+Make rough sketches of the angular distribution for nonrelativistic and relativistic motion.
+\end{parts}
+
+\problem{14.13} Show explicitly by use of the Poisson sum formula or other means that, if the motion of a radiating particle repeats itself with periodicity $T$, the continuous frequency spectrum becomes a discrete spectrum containing frequencies that are integral multiples of the fundamental. Show that a general expression for the time-averaged power radiated per unit solid angle in each multiple $m$ of the fundamental frequency $\omega_0=2\pi/T$ is:
+\[
+\od{P_m}{\Omega}=\frac{e^2\omega_0^4m^2}{(2\pi c)^3}\left|\int_0^{2\pi/\omega_0}\vect{v}(t)\times\vect{n}\exp\left[im\omega_0\left(t-\frac{\vect{n}\cdot\vect{x}(t)}{c}\right)\right]dt\right|^2
+\]
+
+\problem{14.14}
+\begin{parts}
+\item Show that for the simple harmonic motion of a charge discussed in Problem 14.12 the average power radiated per unit solid angle in the $m$th harmonic is
+\[
+\od{P_m}{\Omega}=\frac{e^2c\beta^2}{2\pi a^2}\,m^2\tan^2\theta\,J_m^2(m\beta\cos\theta)
+\]
+\item Show that in the nonrelativistic limit the total power radiated is all in the fundamental and has the value
+\[
+P\simeq\frac23\,\frac{e^2}{c^3}\,\omega_0^4\,\overline{a^2}
+\]
+where $\overline{a^2}$ is the mean square amplitude of oscillation.
+\end{parts}
+
+\problem{14.15} A particle of charge $e$ moves in a circular path of radius $R$ in the $x$-$y$ plane with a constant angular velocity $\omega_0$.
+\begin{parts}
+\item Show that the exact expression for the angular distribution of power radiated into the $m$th multiple of $\omega_0$ is
+\[
+\od{P_m}{\Omega}=\frac{e^2\omega_0^4R^2}{2\pi c^3}\,m^2\left\{\left[\frac{dJ_m(m\beta\sin\theta)}{d(m\beta\sin\theta)}\right]^2+\frac{\cot^2\theta}{\beta^2}\,J_m^2(m\beta\sin\theta)\right\}
+\]
+where $\beta=\omega_0R/c$, and $J_m(x)$ is the Bessel function of order $m$.
+\item Assume nonrelativistic motion and obtain an approximate result for $dP_m/d\Omega$. Show that the results of Problem 14.4b are obtained in this limit.
+\item Assume extreme relativistic motion and obtain the results found in the text for a relativistic particle in instantaneously circular motion. [\emph{Watson} (pp.~79, 249) may be of assistance to you.]
+\end{parts}
+
+\problem{14.16} Exploiting the fact that $k_0d^3N/d^3k$, the number of quanta per invariant phase-space element $d^3k/k_0$, is a Lorentz-invariant quantity, show that the energy radiated per unit frequency interval per unit solid angle, (14.79), can be written in the invariant and coordinate-free form
+\[
+\hbar\omega\,\frac{d^3N}{d^3k}=\frac{4e^2}{3\pi^2m^2}\left[\frac{(p\cdot k)^2}{[d^2(p\cdot k)/d\tau^2]^2}\left(\frac{d(\epsilon_1\cdot p)}{d\tau}\right)^2K_{2/3}^2(\xi)+\frac{(p\cdot k)(\epsilon_2\cdot p)^2}{2[d^2(p\cdot k)/d\tau^2]}\,K_{1/3}^2(\xi)\right]
+\]
+where $d\tau$ is the proper time interval of the particle of mass $m$, $p^\mu$ is the 4-momentum of the particle, $k^\mu$ is the 4-wave vector of the radiation, and $\epsilon_1$, $\epsilon_2$ are polarization vectors parallel to the acceleration and in the direction $\epsilon_1\times\vect{k}$, respectively. The parameter is
+\[
+\xi=\frac{2\sqrt2}{3m}\cdot\frac{(p\cdot k)^{3/2}}{(|d^2(p\cdot k)/d\tau^2|)^{1/2}}
+\]
+% Source PDF 728
+\origpage{703}%
+This expression can be used to obtain the results of Problem 14.17 in an alternative manner. \emph{Hint:} In proceeding with a solution, it is useful to expand $\vect{k}\cdot\vect{r}(t)$ around $t=0$ in terms of the velocity, acceleration, etc.\ and compare with (14.72). One finds, for example, that $\omega c^2/\rho^2=-\vect{k}\cdot d^2\vect{v}(0)/dt^2$, and, because the energy is constant,
+\[
+\rho^2=\frac{\omega E^3}{m^2c^4\,|d^2(p\cdot k)/d\tau^2|}
+\]
+
+\problem{14.17} A particle of charge $e$ and mass $m$ moves relativistically in a helical path in a uniform magnetic field $\vect{B}$. The pitch angle of the helix is $\alpha$ ($\alpha=0$ corresponds to circular motion).
+\begin{parts}
+\item By arguments similar to those of Section 14.4, show that an observer far from the helix would detect radiation with a fundamental frequency
+\[
+\omega_0=\frac{\omega_B}{\cos^2\alpha}
+\]
+and that the spectrum would extend up to frequencies in the order of
+\[
+\omega_c=\frac32\,\gamma^3\omega_B\cos\alpha
+\]
+where $\omega_B=eB/\gamma mc$. (Take care in determining the radius of curvature $\rho$ of the helical path.)
+\item From part a and the results of Section 14.6, show that the \emph{power} received by the observer per unit solid angle and per unit circular frequency interval is
+\[
+\frac{d^2P}{d\omega\,d\Omega}\simeq\frac{3e^2\gamma^2}{8\pi^3c}\,\frac{\omega_B}{\cos^2\alpha}\left(\frac{\omega}{\omega_c}\right)^2(1+\gamma^2\psi^2)^2\left[K_{2/3}^2(\xi)+\frac{\gamma^2\psi^2}{1+\gamma^2\psi^2}\,K_{1/3}^2(\xi)\right]
+\]
+where $\omega_B$ and $\omega_c$ are defined above, $\xi=(\omega/2\omega_c)(1+\gamma^2\psi^2)^{3/2}$, and $\psi$ is the angle of observation measured relative to the particle's velocity vector, as in Fig.~14.9.
+\end{parts}
+
+\problem{14.18}
+\begin{parts}
+\item By comparison of (14.91) with (14.79), show that the frequency spectrum of the received power for the situation in Problem 14.17 is
+\[
+\od{P}{\omega}=\left(\frac{\sqrt3e^2\gamma\omega_B}{2\pi c\cos\alpha}\right)G\left(\frac{\omega}{\omega_c}\right)
+\]
+where $\displaystyle G(x)=x\int_x^\infty K_{5/3}(t)\,dt$ and the other symbols are as in Problem 14.17.\par\smallskip
+This expression shows that the \emph{shape} of the power spectrum in units of $\omega/\omega_c$ is unchanged by the spiraling.
+\item Show that the integral over frequencies yields
+\[
+P=\frac{2e^2\omega_B^2\gamma^4}{3c}
+\]
+Comparison with (14.31) shows that the total received power is independent of the pitch angle of motion.
+\end{parts}
+\noindent
+[In doing the integration over solid angles in part a, note that $\psi=0$ corresponds to $\theta=\pi/2-\alpha$.]
+
+\problem{14.19} Consider the angular and frequency spectrum of radiation produced by a magnetic moment in nonrelativistic motion, using (14.70) and the fact that a magnetization density $\bvec{\mathcal{M}}$ produces an effective current density $\vect{J}_{\text{eff}}=c\del\times\bvec{\mathcal{M}}$.
+\begin{parts}
+\item
+% Source PDF 729
+\origpage{704}%
+Show that a magnetic moment $\bvec{\mu}$ with magnetization, $\bvec{\mathcal{M}}=\bvec{\mu}(t)\,\delta[\vect{x}-\vect{r}(t)]$, in nonrelativistic motion gives a radiation intensity (energy radiated per unit solid angle per unit frequency interval),
+\[
+\frac{d^2I_{\text{mag}}}{d\omega\,d\Omega}=\frac{\omega^4}{4\pi^2c^3}\left|\int dt\,\vect{n}\times\bvec{\mu}(t)e^{i\omega(t-\vect{n}\cdot\vect{r}(t)/c)}\right|^2
+\]
+\item The magnetic moment is located at the origin and is caused to precess by an external torque such that $\mu_x=\mu_0\sin\omega_0t$ and $\mu_z=\mu_0\cos\omega_0t$ for the time interval $t=-T/2$ to $t=T/2$, where $\omega_0T/2\pi\gg1$. Show that the frequency distribution of the radiation is very strongly peaked at $\omega=\omega_0$, that the angular distribution of radiation is proportional to $(1+\sin^2\theta\sin^2\phi)$, and that for $T\to\infty$, the total time-averaged power radiated is
+\[
+\avg{P}=\frac{2\omega_0^4}{3c^3}\,\mu_0^2
+\]
+Compare the result with the power calculated by the method of Section 9.3.
+\end{parts}
+
+\problem{14.20} Apply part a of Problem 14.19 to the radiation emitted by a magnetic moment at the origin flipping from pointing down to pointing up, with components,
+\[
+\mu_z=\mu_0\tanh(\nu t),\qquad\mu_x=\mu_0\operatorname{sech}(\nu t),\qquad\mu_y=0
+\]
+where $\nu^{-1}$ is characteristic of the time taken to flip.
+\begin{parts}
+\item Find the angular distribution of radiation and show that the intensity per unit frequency interval is
+\[
+\frac{dI_{\text{mag}}}{dx}=\frac43\left(\frac{\nu}{c}\right)^3\mu_0^2\,\{16(x/\pi)^4[\operatorname{cosech}^2x+\operatorname{sech}^2x]\}
+\]
+where $x=\pi\omega/2\nu$ is a dimensionless frequency variable and the quantity in curly brackets is the normalized frequency distribution in $x$. Make a plot of this distribution and find the mean value of $\omega$ in units of $\nu$.
+\item Apply the method of Problem 9.7 to calculate the instantaneous power and total energy radiated by the flipping dipole. Compare with the answer in part a.
+\end{parts}
+
+\problem{14.21} Bohr's correspondence principle states that in the limit of large quantum numbers the classical power radiated in the fundamental is equal to the product of the quantum energy ($\hbar\omega_0$) and the reciprocal mean lifetime of the transition from principal quantum number $n$ to $(n-1)$.
+\begin{parts}
+\item Using nonrelativistic approximations, show that in a hydrogen-like atom the transition probability (reciprocal mean lifetime) for a transition from a circular orbit of principal quantum number $n$ to $(n-1)$ is given classically by
+\[
+\frac1\tau=\frac23\,\frac{e^2}{\hbar c}\left(\frac{Ze^2}{\hbar c}\right)^4\frac{mc^2}{\hbar}\,\frac{1}{n^5}
+\]
+\item For hydrogen compare the classical value from part a with the correct quantum-mechanical results for the mean lives of the transitions $2p\to1s$ ($1.6\times10^{-9}$~s), $4f\to3d$ ($7.3\times10^{-8}$~s), $6h\to5g$ ($6.1\times10^{-7}$~s).
+\end{parts}
+
+\problem{14.22} Periodic motion of charges gives rise to a discrete frequency spectrum in multiples of the basic frequency of the motion. Appreciable radiation in multiples of the fundamental can occur because of relativistic effects (Problems 14.14 and 14.15) even though the components of velocity are truly \emph{sinusoidal}, or it can occur if the components of velocity are not sinusoidal, even though periodic. An example of
+% Source PDF 730
+\origpage{705}%
+this latter motion is an electron undergoing nonrelativistic elliptic motion in a hydrogen atom.
+
+The orbit can be specified by the parametric equations
+\begin{align*}
+x&=a(\cos u-\epsilon)\\
+y&=a\sqrt{1-\epsilon^2}\,\sin u
+\end{align*}
+where
+\[
+\omega_0t=u-\epsilon\sin u
+\]
+$a$ is the semimajor axis, $\epsilon$ is the eccentricity, $\omega_0$ is the orbital frequency, and $u$ is an angle related to the polar angle $\theta$ of the particle by $\tan(u/2)=\sqrt{(1-\epsilon)/(1+\epsilon)}\,\tan(\theta/2)$. In terms of the binding energy $B$ and the angular momentum $L$, the various constants are
+\[
+a=\frac{e^2}{2B},\qquad\epsilon=\sqrt{1-\frac{2BL^2}{me^4}},\qquad\omega_0^2=\frac{8B^3}{me^4}
+\]
+\begin{parts}
+\item Show that the power radiated in the $k$th multiple of $\omega_0$ is
+\[
+P_k=\frac{4e^2}{3c^3}\,(k\omega_0)^4a^2\left\{\frac{1}{k^2}\left[(J_k'(k\epsilon))^2+\left(\frac{1-\epsilon^2}{\epsilon^2}\right)J_k^2(k\epsilon)\right]\right\}
+\]
+where $J_k(x)$ is a Bessel function of order $k$.
+\item Verify that for circular orbits the general result above agrees with part a of Problem 14.21.
+\end{parts}
+
+\problem{14.23} Instead of a single charge $e$ moving with constant velocity $\omega_0R$ in a circular path of radius $R$, as in Problem 14.15, $N$ charges $q_j$ move with fixed relative positions $\theta_j$ around the same circle.
+\begin{parts}
+\item Show that the power radiated into the $m$th multiple of $\omega_0$ is
+\[
+\frac{dP_m(N)}{d\Omega}=\frac{dP_m(1)}{d\Omega}\,F_m(N)
+\]
+where $dP_m(1)/d\Omega$ is the result of part a in Problem 14.15 with $e\to1$, and
+\[
+F_m(N)=\left|\sum_{j=1}^{N}q_je^{im\theta_j}\right|^2
+\]
+\item Show that, if the charges are all equal in magnitude and uniformly spaced around the circle, energy is radiated only into multiples of $N\omega_0$, but with an intensity $N^2$ times that for a single charge. Give a qualitative explanation of these facts.
+\item For the situation of part b, without detailed calculations show that for nonrelativistic motion the dependence on $N$ of the total power radiated is dominantly as $\beta^{2N}$, so that in the limit $N\to\infty$ no radiation is emitted.
+\item By arguments like those of part c show that for $N$ relativistic particles of equal charge and symmetrically arrayed, the radiated power varies with $N$ mainly as $e^{-2N/3\gamma^3}$ for $N\gg\gamma^3$, so that again in the limit $N\to\infty$ no radiation is emitted.
+\item What relevance have the results of parts c and d to the radiation properties of a steady current in a loop?
+\end{parts}
+
+\problem{14.24} As an idealization of steady-state currents flowing in a circuit, consider a system of $N$ identical charges $q$ moving with constant \emph{speed} $v$ (but subject to accelerations) in an arbitrary closed path. Successive charges are separated by a constant small interval $\Delta$.
+
+% Source PDF 731
+\origpage{706}%
+Starting with the Li\'enard--Wiechert potentials for each particle, and making no assumptions concerning the speed $v$ relative to the velocity of light show that, in the limit $N\to\infty$, $q\to0$, and $\Delta\to0$, but $Nq=$ constant and $q/\Delta=$ constant, no radiation is emitted by the system and the electric and magnetic fields of the system are the usual static values.
+
+(Note that for a real circuit the stationary positive ions in the conductors neutralize the bulk charge density of the moving charges.)
+
+\problem{14.25}
+\begin{parts}
+\item Within the framework of approximations of Section 14.6, show that, for a relativistic particle moving in a path with instantaneous radius of curvature $\rho$, the frequency-angle spectra of radiations with positive and negative helicity are
+\[
+\frac{d^2I_\pm}{d\omega\,d\Omega}=\frac{e^2}{6\pi^2c}\left(\frac{\omega\rho}{c}\right)^2\left(\frac{1}{\gamma^2}+\theta^2\right)^2\left|K_{2/3}(\xi)\pm\frac{\theta}{\left(\dfrac{1}{\gamma^2}+\theta^2\right)^{1/2}}\,K_{1/3}(\xi)\right|^2
+\]
+\item From the formulas of Section 14.6 and part a above, discuss the polarization of the total radiation emitted as a function of frequency and angle. In particular, determine the state of polarization at (1) high frequencies ($\omega>\omega_c$) for all angles, (2) intermediate and low frequencies ($\omega<\omega_c$) for large angles, (3) intermediate and low frequencies at very small angles.
+\item See the paper by P. Joos, \emph{Phys.\ Rev.\ Letters}, \textbf{4}, 558 (1960), for experimental comparison. See also \emph{Handbook on Synchrotron Radiation}, (\emph{op.\ cit.}), Vol.~1A, p.~139.
+\end{parts}
+
+\problem{14.26} Consider the synchrotron radiation from the Crab nebula. Electrons with energies up to $10^{13}$~eV move in a magnetic field of the order of $10^{-4}$ gauss.
+\begin{parts}
+\item For $E=10^{13}$~eV, $B=3\times10^{-4}$ gauss, calculate the orbit radius $\rho$, the fundamental frequency $\omega_0=c/\rho$, and the critical frequency $\omega_c$. What is the energy $\hbar\omega_c$ in keV?
+\item Show that for a relativistic electron of energy $E$ in a constant magnetic field the power spectrum of synchrotron radiation can be written
+\[
+P(E,\omega)=\text{const}\left(\frac{\omega}{E^2}\right)^{1/3}f\left(\frac{\omega}{\omega_c}\right)
+\]
+where $f(x)$ is a cutoff function having the value unity at $x=0$ and vanishing rapidly for $x\gg1$ [e.g., $f\simeq\exp(-\omega/\omega_c)$], and $\omega_c=(3/2)(eB/mc)(E/mc^2)^2\cos\theta$, where $\theta$ is the pitch angle of the helical path. Cf.\ Problem 14.17a.
+\item If electrons are distributed in energy according to the spectrum $N(E)\,dE\propto E^{-n}\,dE$, show that the synchrotron radiation has the power spectrum
+\[
+\avg{P(\omega)}\,d\omega\propto\omega^{-\alpha}\,d\omega
+\]
+where $\alpha=(n-1)/2$.
+\item Observations on the radiofrequency and optical continuous spectrum from the Crab nebula show that on the frequency interval from $\omega\sim10^8$~s$^{-1}$ to $\omega\sim6\times10^{15}$~s$^{-1}$ the constant $\alpha\simeq0.35$. At frequencies above $10^{18}$~s$^{-1}$ the spectrum of radiation falls steeply with $\alpha\gtrsim1.5$. Determine the index $n$ for the electron-energy spectrum, as well as an upper cutoff for that spectrum. Is this cutoff consistent with the numbers of part a?
+\item The half-life of a particle emitting synchrotron radiation is defined as the time taken for it to lose one half of its initial energy. From the result of
+% Source PDF 732
+\origpage{707}%
+Problem 14.9b, find a formula for the half-life of an electron in years when $B$ is given in milligauss and $E$ in GeV. What is the half-life using the numbers from part a? How does this compare with the known lifetime of the Crab nebula? Must the energetic electrons be continually replenished? From what source?
+\end{parts}
+
+\problem{14.27} Consider the radiation emitted at twice the fundamental frequency in the average rest frame of an electron in the sinusoidal undulator of Sections 14.7.C and 14.7.D. The radiation is a coherent sum of $E1$ radiation from the $z'(t')$ motion and $E2$ radiation from the $x'(t')$ motion.
+\begin{parts}
+\item Using the techniques and notation of Chapter 9, show that the radiation-zone magnetic induction is given to sufficient accuracy by
+\[
+\vect{B}=\frac{-iek'^2a}{8}\,\frac{K}{\sqrt{1+K^2/2}}\,\vect{n}\times[\uvec{z}-4\uvec{x}(\vect{n}\cdot\uvec{x})]
+\]
+where $k'=2\overline{\gamma}k_0$, $\vect{n}$ is a unit vector in the direction of $\vect{k}'$, and a factor of $\exp[ik'(r'-ct')]/r'$ is understood.
+\item Show that the time-averaged radiated power in the average rest frame, summed over outgoing polarizations, can be written
+\[
+\frac{dP'}{d\Omega'}=\frac{e^2c}{8\pi}\,\frac{K^2}{(1+K^2/2)}\,\frac{a^2}{64}\cdot S'
+\]
+where
+\[
+S'=k_x'^4+k_y'^4+18k_x'^2k_y'^2+17k_x'^2k_z'^2+k_y'^2k_z'^2+8k'k_x'^2k_z'
+\]
+\item Using the invariance arguments in the text in going from (14.111) to (14.118), show that the laboratory frequency spectrum of the second harmonic is
+\[
+\od{P_2}{\nu}=\frac{3}{16}\,P_1\,\frac{K^2}{(1+K^2/2)^2}\cdot\nu^2(10-21\nu+20\nu^2-6\nu^3)
+\]
+where $\nu=k/2\overline{\gamma}^2k_0$ and $P_1$ is the power in the fundamental, (14.117). For the angular range $\eta_1<\eta<\eta_2$, the minimum and maximum $\nu$ values are $\nu_{\text{min}}=2/(1+\eta_2)$ and $\nu_{\text{max}}=2/(1+\eta_1)$. What is the total power radiated in the second harmonic?
+\end{parts}
+
+\end{problemlist}
