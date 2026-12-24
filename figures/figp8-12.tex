@@ -1,0 +1,18 @@
+% Problem 8.12: rectangle a x b whose upper corners are displaced inwards by delta.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,
+  tip/.style={-{Straight Barb[length=1.7mm,width=1.6mm]}}]
+  \def\a{116}\def\b{69.4}\def\d{10}
+  \draw[line width=.6pt] (0,88.5)--(0,0) (\a,0)--(130.5,0);
+  \draw[line width=.6pt] (\a,0)--(\a,77.5) (\d,\b)--(\d,77.5) (\a-\d,\b)--(\a-\d,77.5);
+  \draw[line width=.6pt] (0,\b)--(\d,\b) (\a-\d,\b)--(\a,\b);
+  \draw[line width=1.5pt,line join=miter] (0,0)--(\d,\b)--(\a-\d,\b)--(\a,0)--cycle;
+  \node[above=1pt] at (0,88.5) {$y$};
+  \node[right=1pt] at (130.5,0) {$x$};
+  \node[left=2pt] at (0,\b) {$b$};
+  \node[below=2.5pt] at (\a,0) {$a$};
+  \node at (\d/2,\b+5) {$\delta$};
+  \node at (\a-\d/2,\b+5) {$\delta$};
+  \node[align=center,inner sep=2pt] (N) at (\a/2,32.8) {New\\[-2pt] boundary};
+  \draw[line width=.6pt,tip] (44,35.7)--({\d*41/\b},41);
+  \draw[line width=.6pt,tip] (\a-44,35.7)--({\a-\d*41/\b},41);
+\end{tikzpicture}%

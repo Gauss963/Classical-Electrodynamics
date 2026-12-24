@@ -1,0 +1,1833 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 9: Radiating Systems, Multipole Fields and Radiation (book pages 407--455, source PDF 432--480)
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 9: Radiating Systems, Multipole Fields and Radiation
+% Source PDF 432
+\chapter{Radiating Systems, Multipole Fields and Radiation}
+\origpage{407}%
+In Chapters 7 and 8 we discussed the properties of electromagnetic waves and their propagation in both bounded and unbounded geometries, but very little was said about the generation of such waves. In the present chapter we turn to this question and discuss the emission of radiation by localized systems of oscillating charge and current densities. The initial treatment is straightforward, without elaborate formalism. It addresses simple systems in which electric dipole, magnetic dipole, or electric quadrupole radiation dominates, or the sources are sufficiently simple that direct evaluation of the radiation fields is easy. The simple multipole expansion of a source in a waveguide is also treated, and the effective multipole moments of apertures. These ``elementary'' discussions are followed by the systematic development of multipole fields of arbitrary order ($l,m$) and the derivation of exact formulas for multipole radiation of any order by localized harmonic systems. Some comparisons of the simple and systematic approaches are made. Applications to scattering are presented in Chapter 10, along with diffraction and the optical theorem. Considerations of the relativistic Li\'enard--Wiechert fields and radiation by rapidly moving charged particles are deferred to Chapters 14 and 15.
+
+\section{Fields and Radiation of a Localized Oscillating Source}
+
+For a system of charges and currents varying in time we can make a Fourier analysis of the time dependence and handle each Fourier component separately. We therefore lose no generality by considering the potentials, fields, and radiation from a localized system of charges and currents that vary sinusoidally in time:
+\begin{equation}
+\begin{aligned}
+\rho(\vect{x},t)&=\rho(\vect{x})e^{-i\omega t}\\
+\vect{J}(\vect{x},t)&=\vect{J}(\vect{x})e^{-i\omega t}
+\end{aligned}
+\tag{9.1}
+\end{equation}
+As usual, the real part of such expressions is to be taken to obtain physical quantities.\fn{See Problem 9.1 for some of the subtleties that can arise over factors of 2. There are also factors of 2 in the correspondence between classical and quantum-mechanical quantities. For example, in a one-electron atom our classical dipole moment $\vect{p}$ is replaced by $2e\langle f|\vect{r}|i\rangle$ for a transition from state $i$ to state $f$.} The electromagnetic potentials and fields are assumed to have the same time dependence. The sources are located in otherwise empty space.
+
+% Source PDF 433
+\origpage{408}%
+It was shown in Chapter 6 that the solution for the vector potential $\vect{A}(\vect{x},t)$ in the Lorenz gauge is
+\begin{equation}
+\vect{A}(\vect{x},t)=\frac{\mu_0}{4\pi}\int d^3x'\int dt'\,\frac{\vect{J}(\vect{x}',t')}{|\vect{x}-\vect{x}'|}\,\delta\!\left(t'+\frac{|\vect{x}-\vect{x}'|}{c}-t\right)
+\tag{9.2}
+\end{equation}
+provided no boundary surfaces are present. The Dirac delta function assures the causal behavior of the fields. With the sinusoidal time dependence (9.1), the solution for $\vect{A}$ becomes
+\begin{equation}
+\vect{A}(\vect{x})=\frac{\mu_0}{4\pi}\int\vect{J}(\vect{x}')\,\frac{e^{ik|\vect{x}-\vect{x}'|}}{|\vect{x}-\vect{x}'|}\,d^3x'
+\tag{9.3}
+\end{equation}
+where $k=\omega/c$ is the wave number, and a sinusoidal time dependence is understood. The magnetic field is given by
+\begin{equation}
+\vect{H}=\frac{1}{\mu_0}\,\del\times\vect{A}
+\tag{9.4}
+\end{equation}
+while, outside the source, the electric field is
+\begin{equation}
+\vect{E}=\frac{iZ_0}{k}\,\del\times\vect{H}
+\tag{9.5}
+\end{equation}
+where $Z_0=\sqrt{\mu_0/\epsilon_0}$ is the impedance of free space.
+
+Given a current distribution $\vect{J}(\vect{x}')$, the fields can, in principle at least, be determined by calculating the integral in (9.3). We will consider one or two examples of direct integration of the source integral in Section 9.4. But at present we wish to establish certain simple, but general, properties of the fields in the limit that the source of current is confined to a small region, very small in fact compared to a wavelength. If the source dimensions are of order $d$ and the wavelength is $\lambda=2\pi c/\omega$, and if $d\ll\lambda$, then there are three spatial regions of interest:
+\[
+\begin{array}{@{}l@{\qquad}l@{}}
+\text{The near (static) zone:} & d\ll r\ll\lambda\\[.5ex]
+\text{The intermediate (induction) zone:} & d\ll r\sim\lambda\\[.5ex]
+\text{The far (radiation) zone:} & d\ll\lambda\ll r
+\end{array}
+\]
+We will see that the fields have very different properties in the different zones. In the near zone the fields have the character of static fields, with radial components and variation with distance that depend in detail on the properties of the source. In the far zone, on the other hand, the fields are transverse to the radius vector and fall off as $r^{-1}$, typical of radiation fields.
+
+For the near zone where $r\ll\lambda$ (or $kr\ll1$) the exponential in (9.3) can be replaced by unity. Then the vector potential is of the form already considered in Chapter 5. The inverse distance can be expanded using (3.70), with the result,
+\begin{equation}
+\lim_{kr\to0}\vect{A}(\vect{x})=\frac{\mu_0}{4\pi}\sum_{l,m}\frac{4\pi}{2l+1}\,\frac{Y_{lm}(\theta,\phi)}{r^{l+1}}\int\vect{J}(\vect{x}')r'^{\,l}\,Y^*_{lm}(\theta',\phi')\,d^3x'
+\tag{9.6}
+\end{equation}
+This shows that the near fields are quasi-stationary, oscillating harmonically as $e^{-i\omega t}$, but otherwise static in character.
+
+In the far zone ($kr\gg1$) the exponential in (9.3) oscillates rapidly and de%
+% Source PDF 434
+\origpage{409}%
+termines the behavior of the vector potential. In this region it is sufficient to approximate\fn{Actually (9.7) is valid for $r\gg d$, independent of the value of $kr$. It is therefore an adequate approximation even in the near zone.}
+\begin{equation}
+|\vect{x}-\vect{x}'|\simeq r-\vect{n}\cdot\vect{x}'
+\tag{9.7}
+\end{equation}
+where $\vect{n}$ is a unit vector in the direction of $\vect{x}$. Furthermore, if only the leading term in $kr$ is desired, the inverse distance in (9.3) can be replaced by $r$. Then the vector potential is
+\begin{equation}
+\lim_{kr\to\infty}\vect{A}(\vect{x})=\frac{\mu_0}{4\pi}\,\frac{e^{ikr}}{r}\int\vect{J}(\vect{x}')e^{-ik\vect{n}\cdot\vect{x}'}\,d^3x'
+\tag{9.8}
+\end{equation}
+This demonstrates that in the far zone the vector potential behaves as an outgoing spherical wave with an angular dependent coefficient. It is easy to show that the fields calculated from (9.4) and (9.5) are transverse to the radius vector and fall off as $r^{-1}$. They thus correspond to radiation fields. If the source dimensions are small compared to a wavelength it is appropriate to expand the integral in (9.8) in powers of $k$:
+\begin{equation}
+\lim_{kr\to\infty}\vect{A}(\vect{x})=\frac{\mu_0}{4\pi}\,\frac{e^{ikr}}{r}\sum_n\frac{(-ik)^n}{n!}\int\vect{J}(\vect{x}')(\vect{n}\cdot\vect{x}')^n\,d^3x'
+\tag{9.9}
+\end{equation}
+The magnitude of the $n$th term is given by
+\begin{equation}
+\frac{1}{n!}\int\vect{J}(\vect{x}')(k\vect{n}\cdot\vect{x}')^n\,d^3x'
+\tag{9.10}
+\end{equation}
+Since the order of magnitude of $\vect{x}'$ is $d$ and $kd$ is small compared to unity by assumption, the successive terms in the expansion of $\vect{A}$ evidently fall off rapidly with $n$. Consequently the radiation emitted from the source will come mainly from the first nonvanishing term in the expansion (9.9). We will examine the first few of these in the following sections.
+
+In the intermediate or induction zone the two alternative approximations leading to (9.6) and (9.8) cannot be made; all powers of $kr$ must be retained. Without marshalling the full apparatus of vector multipole fields, described in Sections 9.6 and beyond, we can abstract enough for our immediate purpose. The key result is the exact expansion (9.98) for the Green function appearing in (9.3). For points outside the source (9.3) then becomes
+\begin{equation}
+\vect{A}(\vect{x})=\mu_0ik\sum_{l,m}h_l^{(1)}(kr)Y_{lm}(\theta,\phi)\int\vect{J}(\vect{x}')j_l(kr')Y^*_{lm}(\theta',\phi')\,d^3x'
+\tag{9.11}
+\end{equation}
+If the source dimensions are small compared to a wavelength, $j_l(kr')$ can be approximated by (9.88). Then the result for the vector potential is of the form of (9.6), but with the replacement,
+\begin{equation}
+\frac{1}{r^{l+1}}\to\frac{e^{ikr}}{r^{l+1}}\,\bigl[1+a_1(ikr)+a_2(ikr)^2+\cdots+a_l(ikr)^l\bigr]
+\tag{9.12}
+\end{equation}
+% Source PDF 435
+\origpage{410}%
+The numerical coefficients $a_i$ come from the explicit expressions for the spherical Hankel functions. The right-hand side of (9.12) shows the transition from the static-zone result (9.6) for $kr\ll1$ to the radiation-zone form (9.9) for $kr\gg1$.
+
+Before discussing electric dipole and other types of radiation, we examine the question of electric monopole fields when the sources vary in time. The analog of (9.2) for the scalar potential is
+\[
+\Phi(\vect{x},t)=\frac{1}{4\pi\epsilon_0}\int d^3x'\int dt'\,\frac{\rho(\vect{x}',t')}{|\vect{x}-\vect{x}'|}\,\delta\!\left(t'+\frac{|\vect{x}-\vect{x}'|}{c}-t\right)
+\]
+The electric monopole contribution is obtained by replacing $|\vect{x}-\vect{x}'|\to|\vect{x}|\equiv r$ under the integral. The result is
+\[
+\Phi_{\text{monopole}}(\vect{x},t)=\frac{q(t'=t-r/c)}{4\pi\epsilon_0}
+\]
+where $q(t)$ is the total charge of the source. Since charge is conserved and a localized source is by definition one that does not have charge flowing into or away from it, the total charge $q$ is independent of time. Thus the \emph{electric monopole part} of the potential (and fields) of a localized source \emph{is} of necessity \emph{static}. The fields with harmonic time dependence $e^{-i\omega t}$, $\omega\ne0$, have no monopole terms.
+
+We now turn to the lowest order multipole fields for $\omega\ne0$. Because these fields can be calculated from the vector potential alone via (9.4) and (9.5), we omit explicit reference to the scalar potential in what follows.
+
+\section{Electric Dipole Fields and Radiation}
+
+If only the first term in (9.9) is kept, the vector potential is
+\begin{equation}
+\vect{A}(\vect{x})=\frac{\mu_0}{4\pi}\,\frac{e^{ikr}}{r}\int\vect{J}(\vect{x}')d^3x'
+\tag{9.13}
+\end{equation}
+Examination of (9.11) and (9.12) shows that (9.13) is the $l=0$ part of the series and that it is valid everywhere outside the source, not just in the far zone. The integral can be put in more familiar terms by an integration by parts:
+\begin{equation}
+\int\vect{J}\,d^3x'=-\int\vect{x}'(\del'\cdot\vect{J})d^3x'=-i\omega\int\vect{x}'\rho(\vect{x}')d^3x'
+\tag{9.14}
+\end{equation}
+since from the continuity equation,
+\begin{equation}
+i\omega\rho=\del\cdot\vect{J}
+\tag{9.15}
+\end{equation}
+Thus the vector potential is
+\begin{equation}
+\vect{A}(\vect{x})=-\frac{i\mu_0\omega}{4\pi}\,\vect{p}\,\frac{e^{ikr}}{r}
+\tag{9.16}
+\end{equation}
+where
+\begin{equation}
+\vect{p}=\int\vect{x}'\rho(\vect{x}')d^3x'
+\tag{9.17}
+\end{equation}
+is the \emph{electric dipole moment}, as defined in electrostatics by (4.8).
+
+% Source PDF 436
+\origpage{411}%
+The electric dipole fields from (9.4) and (9.5) are
+\begin{equation}
+\begin{aligned}
+\vect{H}&=\frac{ck^2}{4\pi}\,(\vect{n}\times\vect{p})\,\frac{e^{ikr}}{r}\left(1-\frac{1}{ikr}\right)\\[.5ex]
+\vect{E}&=\frac{1}{4\pi\epsilon_0}\left\{k^2(\vect{n}\times\vect{p})\times\vect{n}\,\frac{e^{ikr}}{r}+[3\vect{n}(\vect{n}\cdot\vect{p})-\vect{p}]\left(\frac{1}{r^3}-\frac{ik}{r^2}\right)e^{ikr}\right\}
+\end{aligned}
+\tag{9.18}
+\end{equation}
+We note that the magnetic field is transverse to the radius vector at all distances, but that the electric field has components parallel and perpendicular to $\vect{n}$.
+
+In the radiation zone the fields take on the limiting forms,
+\begin{equation}
+\begin{aligned}
+\vect{H}&=\frac{ck^2}{4\pi}\,(\vect{n}\times\vect{p})\,\frac{e^{ikr}}{r}\\[.5ex]
+\vect{E}&=Z_0\vect{H}\times\vect{n}
+\end{aligned}
+\tag{9.19}
+\end{equation}
+showing the typical behavior of radiation fields.
+
+In the near zone, on the other hand, the fields approach
+\begin{equation}
+\begin{aligned}
+\vect{H}&=\frac{i\omega}{4\pi}\,(\vect{n}\times\vect{p})\,\frac{1}{r^2}\\[.5ex]
+\vect{E}&=\frac{1}{4\pi\epsilon_0}\,[3\vect{n}(\vect{n}\cdot\vect{p})-\vect{p}]\,\frac{1}{r^3}
+\end{aligned}
+\tag{9.20}
+\end{equation}
+The electric field, apart from its oscillations in time, is just the static electric dipole field (4.13). The magnetic field times $Z_0$ is a factor ($kr$) smaller than the electric field in the region where $kr\ll1$. Thus the fields in the near zone are dominantly electric in nature. The magnetic field vanishes, of course, in the static limit $k\to0$. Then the near zone extends to infinity.
+
+The time-averaged power radiated per unit solid angle by the oscillating dipole moment $\vect{p}$ is
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{1}{2}\Real[r^2\vect{n}\cdot\vect{E}\times\vect{H}^*]
+\tag{9.21}
+\end{equation}
+where $\vect{E}$ and $\vect{H}$ are given by (9.19). Thus we find
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{c^2Z_0}{32\pi^2}\,k^4\,|(\vect{n}\times\vect{p})\times\vect{n}|^2
+\tag{9.22}
+\end{equation}
+The state of polarization of the radiation is given by the vector inside the absolute value signs.\fn{In writing angular distributions of radiation we will always exhibit the polarization explicitly by writing the absolute square of a vector that is proportional to the electric field. If the angular distribution for some particular polarization is desired, it can then be obtained by taking the scalar product of the vector with the appropriate polarization vector before squaring.} If the components of $\vect{p}$ all have the same phase, the angular distribution is a typical dipole pattern,
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{c^2Z_0}{32\pi^2}\,k^4\,|\vect{p}|^2\sin^2\theta
+\tag{9.23}
+\end{equation}
+% Source PDF 437
+\origpage{412}%
+where the angle $\theta$ is measured from the direction of $\vect{p}$. The total power radiated, independent of the relative phases of the components of $\vect{p}$, is
+\begin{equation}
+P=\frac{c^2Z_0k^4}{12\pi}\,|\vect{p}|^2
+\tag{9.24}
+\end{equation}
+
+A simple example of an electric dipole radiator is a center-fed, linear antenna whose length $d$ is small compared to a wavelength. The antenna is assumed to be oriented along the $z$ axis, extending from $z=(d/2)$ to $z=-(d/2)$ with a narrow gap at the center for purposes of excitation, as shown in Fig.~9.1. The current is in the same direction in each half of the antenna, having a value $I_0$ at the gap and falling approximately linearly to zero at the ends:
+\begin{equation}
+I(z)e^{-i\omega t}=I_0\left(1-\frac{2\,|z|}{d}\right)e^{-i\omega t}
+\tag{9.25}
+\end{equation}
+From the continuity equation (9.15) the linear-charge density $\rho'$ (charge per unit length) is constant along each arm of the antenna, with the value,
+\begin{equation}
+\rho'(z)=\pm\frac{2iI_0}{\omega d}
+\tag{9.26}
+\end{equation}
+the upper (lower) sign being appropriate for positive (negative) values of $z$. The dipole moment (9.17) is parallel to the $z$ axis and has the magnitude
+\begin{equation}
+p=\int_{-(d/2)}^{(d/2)}z\rho'(z)\,dz=\frac{iI_0d}{2\omega}
+\tag{9.27}
+\end{equation}
+The angular distribution of radiated power is
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{Z_0I_0^2}{128\pi^2}\,(kd)^2\sin^2\theta
+\tag{9.28}
+\end{equation}
+while the total power radiated is
+\begin{equation}
+P=\frac{Z_0I_0^2(kd)^2}{48\pi}
+\tag{9.29}
+\end{equation}
+We see that for a fixed input current the power radiated increases as the square of the frequency, at least in the long-wavelength domain where $kd\ll1$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-01}
+  \figcaption{9.1}{Short, center-fed, linear antenna.}
+\end{figure}
+
+The coefficient of $I_0^2/2$ in (9.29) has the dimensions of a resistance and is called the \emph{radiation resistance} $R_{\text{rad}}$ of the antenna. It corresponds to the second term in (6.137) and is the total resistance of the antenna if the conductivity is
+% Source PDF 438
+\origpage{413}%
+perfect. For this short center-fed antenna $R_{\text{rad}}\simeq5(kd)^2$ ohms. In principle the input reactance for the antenna can be calculated by applying (6.138) or (6.140) of Section 6.9. Unfortunately the calculation depends crucially on the strong fields near the gap and thus is sensitive to the exact shape and method of excitation. Since the system is an \emph{electric} dipole and the electrostatic dipole field dominates near the antenna, we can nevertheless say with certainty that the reactance is negative (capacitive) for small $kd$.
+
+\section{Magnetic Dipole and Electric Quadrupole Fields}
+
+The next term in expansion (9.9) leads to a vector potential,
+\begin{equation}
+\vect{A}(\vect{x})=\frac{\mu_0}{4\pi}\,\frac{e^{ikr}}{r}\left(\frac{1}{r}-ik\right)\int\vect{J}(\vect{x}')(\vect{n}\cdot\vect{x}')\,d^3x'
+\tag{9.30}
+\end{equation}
+where we have included the correct terms from (9.12) to make (9.30) valid everywhere outside the source. This vector potential can be written as the sum of two terms: One gives a transverse magnetic induction and the other gives a transverse electric field. These physically distinct contributions can be separated by writing the integrand in (9.30) as the sum of a part symmetric in $\vect{J}$ and $\vect{x}'$ and a part that is antisymmetric. Thus
+\begin{equation}
+(\vect{n}\cdot\vect{x}')\vect{J}=\tfrac12[(\vect{n}\cdot\vect{x}')\vect{J}+(\vect{n}\cdot\vect{J})\vect{x}']+\tfrac12(\vect{x}'\times\vect{J})\times\vect{n}
+\tag{9.31}
+\end{equation}
+The second, antisymmetric part is recognizable as the magnetization due to the current $\vect{J}$:
+\begin{equation}
+\bvec{\mathcal{M}}=\tfrac12(\vect{x}\times\vect{J})
+\tag{9.32}
+\end{equation}
+The first, symmetric term will be shown to be related to the electric quadrupole moment density.
+
+Considering only the magnetization term, we have the vector potential,
+\begin{equation}
+\vect{A}(\vect{x})=\frac{ik\mu_0}{4\pi}\,(\vect{n}\times\vect{m})\,\frac{e^{ikr}}{r}\left(1-\frac{1}{ikr}\right)
+\tag{9.33}
+\end{equation}
+where $\vect{m}$ is the \emph{magnetic dipole moment},
+\begin{equation}
+\vect{m}=\int\bvec{\mathcal{M}}d^3x=\tfrac12\int(\vect{x}\times\vect{J})\,d^3x
+\tag{9.34}
+\end{equation}
+The fields can be determined by noting that the vector potential (9.33) is proportional to the magnetic field (9.18) for an electric dipole. This means that the magnetic field for the present magnetic dipole source will be equal to $1/Z_0$ times the electric field for the electric dipole, with the substitution $\vect{p}\to\vect{m}/c$. Thus we find
+\begin{equation}
+\vect{H}=\frac{1}{4\pi}\left\{k^2(\vect{n}\times\vect{m})\times\vect{n}\,\frac{e^{ikr}}{r}+[3\vect{n}(\vect{n}\cdot\vect{m})-\vect{m}]\left(\frac{1}{r^3}-\frac{ik}{r^2}\right)e^{ikr}\right\}
+\tag{9.35}
+\end{equation}
+Similarly, the electric field for a magnetic dipole source is the negative of $Z_0$ times the magnetic field for an electric dipole (with $\vect{p}\to\vect{m}/c$):
+\begin{equation}
+\vect{E}=-\frac{Z_0}{4\pi}\,k^2(\vect{n}\times\vect{m})\,\frac{e^{ikr}}{r}\left(1-\frac{1}{ikr}\right)
+\tag{9.36}
+\end{equation}
+
+% Source PDF 439
+\origpage{414}%
+All the arguments concerning the behavior of the fields in the near and far zones are the same as for the electric dipole source, with the interchange $\vect{E}\to Z_0\vect{H}$, $Z_0\vect{H}\to-\vect{E}$, $\vect{p}\to\vect{m}/c$. Similarly the radiation pattern and total power radiated are the same for the two kinds of dipole. The only difference in the radiation fields is in the polarization. For an electric dipole the electric vector lies in the plane defined by $\vect{n}$ and $\vect{p}$, while for a magnetic dipole it is perpendicular to the plane defined by $\vect{n}$ and $\vect{m}$.
+
+The integral of the symmetric term in (9.31) can be transformed by an integration by parts and some rearrangement:
+\begin{equation}
+\frac{1}{2}\int[(\vect{n}\cdot\vect{x}')\vect{J}+(\vect{n}\cdot\vect{J})\vect{x}']\,d^3x'=-\frac{i\omega}{2}\int\vect{x}'(\vect{n}\cdot\vect{x}')\rho(\vect{x}')\,d^3x'
+\tag{9.37}
+\end{equation}
+The continuity equation (9.15) has been used to replace $\del\cdot\vect{J}$ by $i\omega\rho$. Since the integral involves second moments of the charge density, this symmetric part corresponds to an electric quadrupole source. The vector potential is
+\begin{equation}
+\vect{A}(\vect{x})=-\frac{\mu_0ck^2}{8\pi}\,\frac{e^{ikr}}{r}\left(1-\frac{1}{ikr}\right)\int\vect{x}'(\vect{n}\cdot\vect{x}')\rho(\vect{x}')\,d^3x'
+\tag{9.38}
+\end{equation}
+The complete fields are somewhat complicated to write down. We content ourselves with the fields in the radiation zone. Then it is easy to see that
+\begin{equation}
+\left.\begin{aligned}
+\vect{H}&=ik\vect{n}\times\vect{A}/\mu_0\\
+\vect{E}&=ikZ_0(\vect{n}\times\vect{A})\times\vect{n}/\mu_0
+\end{aligned}\right\}
+\tag{9.39}
+\end{equation}
+Consequently the magnetic field is
+\begin{equation}
+\vect{H}=-\frac{ick^3}{8\pi}\,\frac{e^{ikr}}{r}\int(\vect{n}\times\vect{x}')(\vect{n}\cdot\vect{x}')\rho(\vect{x}')\,d^3x'
+\tag{9.40}
+\end{equation}
+With definition (4.9) for the \emph{quadrupole moment tensor},
+\begin{equation}
+Q_{\alpha\beta}=\int(3x_\alpha x_\beta-r^2\delta_{\alpha\beta})\rho(\vect{x})\,d^3x
+\tag{9.41}
+\end{equation}
+the integral in (9.40) can be written
+\begin{equation}
+\vect{n}\times\int\vect{x}'(\vect{n}\cdot\vect{x}')\rho(\vect{x}')\,d^3x'=\tfrac13\vect{n}\times\vect{Q}(\vect{n})
+\tag{9.42}
+\end{equation}
+The vector $\vect{Q}(\vect{n})$ is defined as having components,
+\begin{equation}
+Q_\alpha=\sum_\beta Q_{\alpha\beta}n_\beta
+\tag{9.43}
+\end{equation}
+We note that it depends in magnitude and direction on the direction of observation as well as on the properties of the source. With these definitions we have the magnetic induction,
+\begin{equation}
+\vect{H}=-\frac{ick^3}{24\pi}\,\frac{e^{ikr}}{r}\,\vect{n}\times\vect{Q}(\vect{n})
+\tag{9.44}
+\end{equation}
+and the time-averaged power radiated per unit solid angle,
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{c^2Z_0}{1152\pi^2}\,k^6\,|[\vect{n}\times\vect{Q}(\vect{n})]\times\vect{n}|^2
+\tag{9.45}
+\end{equation}
+% Source PDF 440
+\origpage{415}%
+where again the direction of the radiated electric field is given by the vector inside the absolute value signs.
+
+The general angular distribution is complicated. But the total power radiated can be calculated in a straightforward way. With the definition of $\vect{Q}(\vect{n})$ we can write the angular dependence as
+\begin{equation}
+\begin{aligned}
+|[\vect{n}\times\vect{Q}(\vect{n})]\times\vect{n}|^2&=\vect{Q}^*\cdot\vect{Q}-|\vect{n}\cdot\vect{Q}|^2\\
+&=\sum_{\alpha,\beta,\gamma}Q^*_{\alpha\beta}Q_{\alpha\gamma}n_\beta n_\gamma-\sum_{\alpha,\beta,\gamma,\delta}Q^*_{\alpha\beta}Q_{\gamma\delta}n_\alpha n_\beta n_\gamma n_\delta
+\end{aligned}
+\tag{9.46}
+\end{equation}
+The necessary angular integrals over products of the rectangular components of $\vect{n}$ are readily found to be
+\begin{equation}
+\left.\begin{aligned}
+\int n_\beta n_\gamma\,d\Omega&=\frac{4\pi}{3}\,\delta_{\beta\gamma}\\[.5ex]
+\int n_\alpha n_\beta n_\gamma n_\delta\,d\Omega&=\frac{4\pi}{15}\,(\delta_{\alpha\beta}\delta_{\gamma\delta}+\delta_{\alpha\gamma}\delta_{\beta\delta}+\delta_{\alpha\delta}\delta_{\beta\gamma})
+\end{aligned}\right\}
+\tag{9.47}
+\end{equation}
+Then we find
+\begin{equation}
+\begin{aligned}
+\int|[\vect{n}\times\vect{Q}(\vect{n})]\times\vect{n}|^2\,d\Omega=4\pi\Biggl\{&\frac{1}{3}\sum_{\alpha,\beta}|Q_{\alpha\beta}|^2\\
+&-\frac{1}{15}\Biggl[\sum_\alpha Q^*_{\alpha\alpha}\sum_\gamma Q_{\gamma\gamma}+2\sum_{\alpha,\beta}|Q_{\alpha\beta}|^2\Biggr]\Biggr\}
+\end{aligned}
+\tag{9.48}
+\end{equation}
+Since $Q_{\alpha\beta}$ is a tensor whose main diagonal sum is zero, the first term in the square brackets vanishes identically. Thus we obtain the final result for the total power radiated by a quadrupole source:
+\begin{equation}
+P=\frac{c^2Z_0k^6}{1440\pi}\sum_{\alpha,\beta}|Q_{\alpha\beta}|^2
+\tag{9.49}
+\end{equation}
+The radiated power varies as the sixth power of the frequency for fixed quadrupole moments, compared to the fourth power for dipole radiation.
+
+A simple example of a radiating quadrupole source is an oscillating spheroidal distribution of charge. The off-diagonal elements of $Q_{\alpha\beta}$ vanish. The diagonal elements may be written
+\begin{equation}
+Q_{33}=Q_0,\qquad Q_{11}=Q_{22}=-\tfrac12Q_0
+\tag{9.50}
+\end{equation}
+Then the angular distribution of radiated power is
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{c^2Z_0k^6}{512\pi^2}\,Q_0^2\sin^2\theta\cos^2\theta
+\tag{9.51}
+\end{equation}
+This is a four-lobed pattern, as shown in Fig.~9.2, with maxima at $\theta=\pi/4$ and $3\pi/4$. The total power radiated by this quadrupole is
+\begin{equation}
+P=\frac{c^2Z_0k^6Q_0^2}{960\pi}
+\tag{9.52}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-02}
+  \figcaption{9.2}{A quadrupole radiation pattern.}
+\end{figure}
+
+The labor involved in manipulating higher terms in expansion (9.9) of the vector potential (9.8) becomes increasingly prohibitive as the expansion is extended beyond the electric quadrupole terms. Another disadvantage of the present approach is that physically distinct fields such as those of the magnetic dipole
+% Source PDF 441
+\origpage{416}%
+and the electric quadrupole must be disentangled from the separate terms in (9.9). Finally, the present technique is useful only in the long-wavelength limit. A systematic development of multipole radiation begins in Section 9.6. It involves a fairly elaborate mathematical apparatus, but the price paid is worthwhile. The treatment allows all multipole orders to be handled in the same way; the results are valid for all wavelengths; the physically different electric and magnetic multipoles are clearly separated from the beginning.
+
+\section{Center-Fed Linear Antenna}
+
+\subsection*{A. Approximation of Sinusoidal Current}
+
+For certain radiating systems the geometry of current flow is sufficiently simple that integral (9.3) for the vector potential can be found in relatively simple, closed form if the form of the current is assumed known. As an example of such a system we consider a thin, linear antenna of length $d$ which is excited across a small gap at its midpoint. The antenna is assumed to be oriented along the $z$ axis with its gap at the origin, as indicated in Fig.~9.3. If damping due to the emission of radiation is neglected and the antenna is thin enough, the current along the antenna can be taken as sinusoidal in time and space with wave number $k=\omega/c$, and is symmetric on the two arms of the antenna. The current vanishes at the ends of the antenna. Hence the current density can be written
+\begin{equation}
+\vect{J}(\vect{x})=I\sin\!\left(\frac{kd}{2}-k|z|\right)\delta(x)\,\delta(y)\bvec{\epsilon}_3
+\tag{9.53}
+\end{equation}
+for $|z|<(d/2)$. The delta functions assure that the current flows only along the $z$ axis. $I$ is the peak value of the current if $kd\geq\pi$. The current at the gap is $I_0=I\sin(kd/2)$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-03}
+  \figcaption{9.3}{Center-fed, linear antenna.}
+\end{figure}
+
+With the current density (9.53) the vector potential is in the $z$ direction and in the radiation zone has the form [from (9.8)]:
+\begin{equation}
+\vect{A}(\vect{x})=\uvec{z}\,\frac{\mu_0}{4\pi}\,\frac{Ie^{ikr}}{r}\int_{-(d/2)}^{(d/2)}\sin\!\left(\frac{kd}{2}-k|z|\right)e^{-ikz\cos\theta}\,dz
+\tag{9.54}
+\end{equation}
+% Source PDF 442
+\origpage{417}%
+The result of straightforward integration is
+\begin{equation}
+\vect{A}(\vect{x})=\uvec{z}\,\frac{\mu_0}{4\pi}\,\frac{2Ie^{ikr}}{kr}\left[\frac{\cos\!\left(\dfrac{kd}{2}\cos\theta\right)-\cos\!\left(\dfrac{kd}{2}\right)}{\sin^2\theta}\right]
+\tag{9.55}
+\end{equation}
+Since the magnetic field in the radiation zone is given by $\vect{H}=ik\vect{n}\times\vect{A}/\mu_0$, its magnitude is $|\vect{H}|=k\sin\theta\,|A_3|/\mu_0$. Thus the time-averaged power radiated per unit solid angle is
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{Z_0I^2}{8\pi^2}\left|\frac{\cos\!\left(\dfrac{kd}{2}\cos\theta\right)-\cos\!\left(\dfrac{kd}{2}\right)}{\sin\theta}\right|^2
+\tag{9.56}
+\end{equation}
+The electric vector is in the direction of the component of $\vect{A}$ perpendicular to $\vect{n}$. Consequently the polarization of the radiation lies in the plane containing the antenna and the radius vector to the observation point.
+
+The angular distribution (9.56) depends on the value of $kd$. In the long-wavelength limit ($kd\ll1$) it is easy to show that it reduces to the dipole result (9.28). For the special values $kd=\pi(2\pi)$, corresponding to a half (two halves) of a wavelength of current oscillation along the antenna, the angular distributions are
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{Z_0I^2}{8\pi^2}
+\left\{\begin{array}{@{}l@{\qquad}l@{}}
+\dfrac{\cos^2\!\left(\dfrac{\pi}{2}\cos\theta\right)}{\sin^2\theta}, & kd=\pi\\[4.5ex]
+\dfrac{4\cos^4\!\left(\dfrac{\pi}{2}\cos\theta\right)}{\sin^2\theta}, & kd=2\pi
+\end{array}\right.
+\tag{9.57}
+\end{equation}
+These angular distributions are shown in Fig.~9.7, where they are compared to multipole expansions. The half-wave antenna distribution is seen to be quite similar to a simple dipole pattern, but the full-wave antenna has a considerably sharper distribution.
+
+The full-wave antenna distribution can be thought of as due to the coherent superposition of the fields of two half-wave antennas, one above the other, excited in phase. The intensity at $\theta=\pi/2$, where the waves add algebraically, is
+% Source PDF 443
+\origpage{418}%
+four times that of a half-wave antenna. At angles away from $\theta=\pi/2$ the amplitudes tend to interfere, giving the narrower pattern. By suitable arrangement of a set of basic antennas, such as the half-wave antenna, with the phasing of the currents appropriately chosen, arbitrary radiation patterns can be formed by coherent superposition. The interested reader should refer to the electrical engineering literature for detailed treatments of antenna arrays.
+
+\subsection*{B. The Antenna as a Boundary-Value Problem}
+
+Only for infinitely thin conductors are we justified in assuming that the current along the antenna is sinusoidal, or indeed has any other \emph{known} form. A finite-sized antenna with a given type of excitation is actually a complicated boundary-value problem. Without attempting solution of such problems, we give some preliminary considerations on setting up the boundary-value problem for a straight antenna with circular cross section of radius $a$ and length $d$, of which the center-fed antenna of Fig.~9.3 is one example. We assume that the conductor is perfectly conducting and has a small enough radius compared to both a wavelength $\lambda$ and the length $d$ that current flow on the surface has only a longitudinal ($z$) component, and that the fields have azimuthal symmetry. Then the vector potential $\vect{A}$ will have only a $z$ component. With harmonic time dependence of frequency $\omega$ and in the Lorentz gauge, the scalar potential and the electric field are given in terms of $\vect{A}$ by
+\begin{equation}
+\begin{aligned}
+\Phi(\vect{x})&=\frac{-ic}{k}\,\del\cdot\vect{A}\\[.5ex]
+\vect{E}(\vect{x})&=\frac{ic}{k}\,[\del(\del\cdot\vect{A})+k^2\vect{A}]
+\end{aligned}
+\tag{9.58}
+\end{equation}
+Since $\vect{A}=\uvec{z}A_z(\vect{x})$, the $z$ component of the electric field is
+\[
+E_z(\vect{x})=\frac{ic}{k}\left(\frac{\partial^2}{\partial z^2}+k^2\right)A_z(\vect{x})
+\]
+But on the surface of the perfectly conducting antenna the tangential component of $\vect{E}$ vanishes. We thus establish the important fact that \emph{the vector potential $A_z$ (and} also the \emph{scalar potential) on the surface of the antenna are strictly sinusoidal}:
+\begin{equation}
+\left(\frac{\partial^2}{\partial z^2}+k^2\right)A_z(\rho=a,z)=0
+\tag{9.59}
+\end{equation}
+This is an exact statement, in contrast to the much rougher assumption that the current is sinusoidal.
+
+An integral equation for the current can be found from (9.3). If the total current flow in the $z$ direction is $I(z)$, then (9.3) gives for $A_z$ on the surface of the antenna,
+\[
+A_z(\rho=a,z)=\frac{\mu_0}{4\pi}\int_{z_0}^{z_0+d}I(z')K(z-z')\,dz'
+\]
+where
+\begin{equation}
+K(z-z')=\frac{1}{\pi}\int_0^\pi\frac{\exp[ik\sqrt{(z-z')^2+4a^2\sin^2\beta}]}{\sqrt{(z-z')^2+4a^2\sin^2\beta}}\,d\beta
+\tag{9.60}
+\end{equation}
+% Source PDF 444
+\origpage{419}%
+is the azimuthal average of the Green function $e^{ikR}/R$. The condition (9.59) leads to the integro-differential equation
+\begin{equation}
+0=\left(\frac{d^2}{dz^2}+k^2\right)\int_{z_0}^{z_0+d}I(z')K(z-z')\,dz'
+\tag{9.61}
+\end{equation}
+This can be regarded as a differential equation for the integral, or equivalently one can integrate (9.59) and equate it to $A_z(\rho=a,z)$. The result is the integral equation
+\[
+a_1\cos kz+a_2\sin kz=\int_{z_0}^{z_0+d}I(z')K(z-z')\,dz'
+\]
+The constants $a_1$ and $a_2$ are determined by the method of excitation and by the boundary conditions that the current vanishes at the ends of the antenna.
+
+The solution of the integral equation is not easy. From the form of (9.60) it is clear that when $z'\simeq z$ care must be taken and the finite radius is important. For $a\to0$, the current can be shown to be sinusoidal, but the expansion parameter for corrections turns out to be the reciprocal of $\ln(d/a)$. This means that even for $d/a=10^3$ there can be corrections of the order of 10--15\%. When there is a current node near the place of excitation, such corrections can change the antenna's input impedance drastically. Various approximate methods of solution of (9.61) are described by \emph{Jones}. A detailed discussion of his version of the theory and the results of numerical calculations for the current, resistance, and reactance of a linear center-fed antenna are given by \emph{Hall\'en}. Other references are cited in the suggested reading at the end of the chapter.
+
+\section{Multipole Expansion for Localized Source or Aperture in Waveguide}
+
+If a source in the form of a probe or loop or aperture in a waveguide is sufficiently small in dimensions compared to the distances over which the fields vary appreciably, it can be usefully approximated by its lowest order multipole moments, usually electric and magnetic dipoles. Different sources possessing the same lowest order multipole moments will produce sensibly the same excitations in the waveguide. Often the electric dipole or magnetic dipole moments can be calculated from static fields, or even estimated geometrically. Even if the source is not truly small, the multipole expansion gives a qualitative, and often semiquantitative, understanding of its properties.
+
+\subsection*{A. Current Source Inside Guide}
+
+In Section 8.12 it was shown that the amplitudes $A_\lambda^{(\pm)}$ for excitation of the $\lambda$th mode are proportional to the integral
+\[
+\int\vect{J}\cdot\vect{E}_\lambda^{(\mp)}\,d^3x
+\]
+where the integral is extended over the region where $\vect{J}$ is different from zero. If the mode fields $\vect{E}_\lambda^{(\mp)}$ do not vary appreciably over the source, they can be ex%
+% Source PDF 445
+\origpage{420}%
+panded in Taylor series around some suitably chosen origin. The integral is thus written, dropping the sub- and superscripts on $\vect{E}_\lambda^{(\mp)}$:
+\begin{equation}
+\int\vect{J}\cdot\vect{E}\,d^3x=\sum_{\alpha=1}^3\int J_\alpha(\vect{x})\left[E_\alpha(0)+\sum_{\beta=1}^3x_\beta\,\pd{E_\alpha}{x_\beta}(0)+\cdots\right]d^3x
+\tag{9.62}
+\end{equation}
+From (9.14) and (9.17) we see that the first term is
+\begin{equation}
+\vect{E}(0)\cdot\int\vect{J}(\vect{x})\,d^3x=-i\omega\vect{p}\cdot\vect{E}(0)
+\tag{9.63}
+\end{equation}
+where $\vect{p}$ is the electric dipole moment of the source:
+\[
+\vect{p}=\frac{i}{\omega}\int\vect{J}(\vect{x})\,d^3x
+\]
+This can be transformed into the more familiar form (9.17) by the means of the steps in (9.14), provided the surface integral at the walls of the waveguide can be dropped. This necessitates choosing the origin for the multipole expansion such that $J_\alpha x_\beta$ vanishes at the walls. This remark applies to all the multipole moments. The use of the forms involving the electric and magnetic charge densities $\rho$ and $\rho_{\text{M}}$ requires that $(x_\alpha J_\beta\pm x_\beta J_\alpha)x_\gamma\cdots x_\nu$ vanish at the walls of the guide. The above-mentioned form for the electric dipole and the usual expression (9.34) for the magnetic dipole are correct as they stand, without concern about choice of origin.
+
+The second term in (9.62) is of the same general form as (9.30) and is handled the same way. The product $J_\alpha x_\beta$ is written as the sum of symmetric and antisymmetric terms, just as in (9.31):
+\begin{equation}
+\begin{aligned}
+\sum_{\alpha,\beta}J_\alpha x_\beta\,\pd{E_\alpha}{x_\beta}(0)={}&\frac{1}{4}\sum_{\alpha,\beta}(J_\alpha x_\beta-J_\beta x_\alpha)\left[\pd{E_\alpha}{x_\beta}(0)-\pd{E_\beta}{x_\alpha}(0)\right]\\
+&+\frac{1}{2}\sum_{\alpha,\beta}(J_\alpha x_\beta+J_\beta x_\alpha)\,\pd{E_\alpha}{x_\beta}(0)
+\end{aligned}
+\tag{9.64}
+\end{equation}
+The first (antisymmetric) part has been written so that the magnetic moment density and the curl of the electric field are clearly visible. With the help of Faraday's law $\del\times\vect{E}=i\omega\vect{B}$, the antisymmetric contribution to the right side of (9.62) can be written
+\begin{equation}
+\int\left[\sum_{\alpha,\beta}J_\alpha x_\beta\,\pd{E_\alpha}{x_\beta}(0)\right]_{\text{antisym}}d^3x=i\omega\vect{m}\cdot\vect{B}(0)
+\tag{9.65}
+\end{equation}
+where $\vect{m}$ is the magnetic dipole moment (9.34) of the source. Equations (9.63) and (9.65) give the leading order multipole moment contributions to the source integral (9.62).
+
+Other terms in the expansion in (9.62) give rise to higher order multipoles. The symmetric part of (9.64) can be shown, just as in Section 9.3, to involve the \emph{traceless electric quadrupole moment} (9.41). The first step is to note that if the surface integrals vanish (see above),
+\[
+\int(J_\alpha x_\beta+J_\beta x_\alpha)\,d^3x=-i\omega\int x_\alpha x_\beta\rho(\vect{x})\,d^3x
+\]
+% Source PDF 446
+\origpage{421}%
+Then the second double sum in (9.64), integrated over the volume of the current distribution, takes the form
+\[
+-\frac{i\omega}{2}\sum_{\alpha,\beta}\pd{E_\alpha}{x_\beta}(0)\int\rho(\vect{x})\,x_\alpha x_\beta\,d^3x
+\]
+The value of the double sum is unchanged by the replacement $x_\alpha x_\beta\to(x_\alpha x_\beta-\tfrac13r^2\delta_{\alpha\beta})$ because $\del\cdot\vect{E}=0$. Thus the symmetric part of the second term in (9.62) is
+\begin{equation}
+\int\left[\sum_{\alpha,\beta}J_\alpha x_\beta\,\pd{E_\alpha}{x_\beta}(0)\right]_{\text{sym}}d^3x=-\frac{i\omega}{6}\sum_{\alpha,\beta}Q_{\alpha\beta}\,\pd{E_\alpha}{x_\beta}(0)
+\tag{9.66}
+\end{equation}
+Similarly an antisymmetric part of the next terms in (9.62), involving $x_\beta x_\gamma$, gives a contribution
+\begin{equation}
+\int\left[\frac{1}{2}\sum_{\alpha,\beta,\gamma}J_\alpha x_\beta x_\gamma\,\frac{\partial^2E_\alpha}{\partial x_\beta\,\partial x_\gamma}(0)\right]_{\substack{\text{antisym}\hfill\\ \text{in}\,(\alpha,\beta)\hfill}}d^3x=\frac{i\omega}{6}\sum_{\alpha,\beta}Q^M_{\alpha\beta}\,\pd{B_\alpha}{x_\beta}(0)
+\tag{9.67}
+\end{equation}
+where $Q^M_{\alpha\beta}$ is the \emph{magnetic quadrupole moment} of the source, given by (9.41) with the electric charge density $\rho(\vect{x})$ replaced by the magnetic charge density,
+\begin{equation}
+\rho^M(\vect{x})=-\del\cdot\bvec{\mathcal{M}}=-\frac{1}{2}\,\del\cdot(\vect{x}\times\vect{J})
+\tag{9.68}
+\end{equation}
+
+If the various contributions are combined, the expression (8.146) for the amplitude $A_\lambda^{(\pm)}$ has as its multipole expansion,
+\begin{equation}
+\begin{aligned}
+A_\lambda^{(\pm)}=i\,\frac{\omega Z_\lambda}{2}\Biggl\{&\vect{p}\cdot\vect{E}_\lambda^{(\mp)}(0)-\vect{m}\cdot\vect{B}_\lambda^{(\mp)}(0)\\
+&+\frac{1}{6}\sum_{\alpha,\beta}\Biggl[Q_{\alpha\beta}\,\pd{E_{\lambda\alpha}^{(\mp)}}{x_\beta}(0)-Q^M_{\alpha\beta}\,\pd{B_{\lambda\alpha}^{(\mp)}}{x_\beta}(0)\Biggr]+\cdots\Biggr\}
+\end{aligned}
+\tag{9.69}
+\end{equation}
+It should be remembered that here the mode fields $E_\lambda^{(\pm)}$ are normalized according to (8.131). The expansion is most useful if the source is such that the series converges rapidly and is adequately approximated by its first terms. The positioning and orientation of probes or antennas to excite preferentially certain modes can be accomplished simply by considering the directions of the electric and magnetic dipole (or higher) moments of the source and the normal mode fields. For example, the excitation of TE modes, with their axial magnetic fields, can be produced by a magnetic dipole antenna whose dipole moment is parallel to the axis of the guide. TM modes cannot be excited by such an antenna, except via higher multipole moments.
+
+\subsection*{B. Aperture in Side Walls of Guide}
+
+Apertures in the walls of a waveguide can be considered as sources (or sinks) of energy. In Section 8.12 it was noted that if the guide walls have openings in the volume considered to contain the sources, the amplitudes $A_\lambda^{(\pm)}$ are given by
+% Source PDF 447
+\origpage{422}%
+(8.147) instead of (8.146). With the assumption that there is only one aperture, and no actual current density, the amplitude for excitation of the $\lambda$th mode is
+\begin{equation}
+A_\lambda^{(\pm)}=-\frac{Z_\lambda}{2}\int_{\text{aperture}}\vect{n}\cdot(\vect{E}\times\vect{H}_\lambda^{(\mp)})\,da
+\tag{9.70}
+\end{equation}
+where $\vect{n}$ is an \emph{inwardly} directed normal and the integral is over the aperture in the walls of the guide. If the aperture is small compared to a wavelength or other scale of variation of the fields, the mode field $\vect{H}_\lambda^{(\mp)}$ can be expanded just as before. The lowest order term, with $\vect{H}_\lambda^{(\mp)}$ treated as constant over the aperture, evidently leads to a coupling of the magnetic dipole type. The next terms, with linear variation of the mode field, give rise to electric dipole and magnetic quadrupole couplings, exactly as for (9.64)--(9.66), but with the roles of electric and magnetic interactions interchanged. The result is an expansion of (9.70) like (9.69):
+\begin{equation}
+A_\lambda^{(\pm)}=i\,\frac{\omega Z_\lambda}{4}\,[\vect{p}_{\text{eff}}\cdot\vect{E}_\lambda^{(\mp)}(0)-\vect{m}_{\text{eff}}\cdot\vect{B}_\lambda^{(\mp)}(0)+\cdots]
+\tag{9.71}
+\end{equation}
+where the effective electric and magnetic dipole moments are
+\begin{equation}
+\begin{aligned}
+\vect{p}_{\text{eff}}&=\epsilon\vect{n}\int(\vect{x}\cdot\vect{E}_{\text{tan}})\,da\\[.5ex]
+\vect{m}_{\text{eff}}&=\frac{2}{i\mu\omega}\int(\vect{n}\times\vect{E}_{\text{tan}})\,da
+\end{aligned}
+\tag{9.72}
+\end{equation}
+In these expressions the integration is over the aperture, the electric field $\vect{E}_{\text{tan}}$ is the exact tangential field in the opening, and in (9.71) the mode fields are evaluated at (the center of) the aperture. The effective moments (9.72) are the equivalent dipoles whose fields (9.18) and (9.35)--(9.36) represent the radiation fields of a small aperture in a flat, perfectly conducting screen (see Problem 10.10). Comparison of (9.71) and (9.69) shows that the dipole moments (9.72) are only half as effective in producing a given amplitude as are the real dipole moments of a source located inside the guide. The effective dipoles of an aperture are in some sense half in and half out of the guide.
+
+\subsection*{C. Effective Dipole Moments of Apertures}
+
+On first encounter the effective dipole moments (9.72) are somewhat mysterious. As already mentioned, they have a precise meaning in terms of the electric and magnetic dipole parts of the multipole expansion of the fields radiated through an aperture in a flat perfectly conducting screen (considered later: Problem 10.10). For small apertures they can also be related to the solutions of appropriate static or quasi-static boundary-value problems. Such problems have already been discussed (Sections 3.13 and 5.13), and the results are appropriated below.
+
+If an aperture is very small compared to the distance over which the fields change appreciably, the boundary-value problem can be approximated by one in which the fields ``far from the aperture'' (measured in units of the aperture dimension) are those that would exist if the aperture were absent. Except for very elongated apertures, it will be sufficiently accurate to take the surface to be flat and the ``asymptotic'' fields to be the same in all directions away from the ap%
+% Source PDF 448
+\origpage{423}%
+erture. For an opening in a perfectly conducting surface, then, the boundary-value problem is specified by the \emph{normal} electric field $\vect{E}_0$ and the \emph{tangential} magnetic field $\vect{H}_0$ that would exist in the absence of the opening. The fields $\vect{E}_0$ and $\vect{H}_0$ are themselves the result of some boundary-value problem, of propagation in a waveguide or reflection of a plane wave from a screen, for example. But for the purpose at hand, they are treated as given. To lowest order their time dependence can be ignored, provided the effective electric dipole moment is related to $\vect{E}_0$ and the magnetic moment to $\vect{H}_0$. (See, however, Problem 9.20.)
+
+The exact form of the fields around the opening depends on its shape, but some qualitative observations can be made by merely examining the general behavior of the lines of force. Outside a sphere enclosing the aperture the fields may be represented by a multipole expansion. The leading terms will be dipole fields. Figure 9.4 shows the qualitative behavior. The loop of magnetic field protruding above the plane on the left has the appearance of a line of force from a magnetic dipole whose moment is directed oppositely to $\vect{H}_0$, as indicated by the direction of the moment $\vect{m}^{(+)}$ shown below. The magnetic field below the plane can be viewed as the unperturbed $\vect{H}_0$, plus an opposing dipole field (dashed lines in Fig.~9.4) whose moment is oriented parallel to $\vect{H}_0$ (denoted by $\vect{m}^{(-)}$ below). Similarly, the electric field lines above the plane appear to originate from a vertical dipole moment $\vect{p}^{(+)}$ directed along $\vect{E}_0$, while below the plane the field has the appearance of the unperturbed normal field $\vect{E}_0$, plus the field from a dipole $\vect{p}^{(-)}$, directed oppositely to $\vect{E}_0$. The use of effective dipole fields is of course restricted to regions some distance from the aperture. Right in the aperture the fields bear no resemblance to dipole fields. Nevertheless, the dipole approximation is useful qualitatively everywhere, and the effective moments are all that are needed to evaluate the couplings of small apertures.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-04}
+  \figcaption{9.4}{Distortion of (\textit{a}) the tangential magnetic field and (\textit{b}) the normal electric field by a small aperture in a perfectly conducting surface. The effective dipole moments, as viewed from above and below the surface, are indicated beneath.}
+\end{figure}
+
+The preceding qualitative discussion has one serious deficiency. While it is correct to state that the \emph{electric} dipole moment is always directed parallel or antiparallel to $\vect{E}_0$ and so is normal to the aperture, the \emph{magnetic} dipole moment is not necessarily parallel or antiparallel to $\vect{H}_0$. There are two directions in the tangent plane, and the relative orientation of the aperture and the direction of $\vect{H}_0$ are relevant in determining the direction of $\vect{m}_{\text{eff}}$. Since the effective moments are obviously proportional to the field strength, it is appropriate to speak of the \emph{electric and magnetic polarizabilities} of the aperture. The dipole moments can be written
+\begin{equation}
+\begin{aligned}
+\vect{p}_{\text{eff}}&=\epsilon_0\gamma^E\vect{E}_0\\
+(\vect{m}_{\text{eff}})_\alpha&=\sum_\beta\gamma^M_{\alpha\beta}(\vect{H}_0)_\beta
+\end{aligned}
+\tag{9.73}
+\end{equation}
+where $\gamma^E$ is the scalar electric polarizability and $\gamma^M_{\alpha\beta}$ is the $2\times2$ magnetic polarizability tensor. The magnetic tensor can be diagonalized by choosing principal axes for the aperture. There are thus three polarizabilities (one electric and two magnetic) to characterize an arbitrary small aperture. It should be remembered that the signs of the $\gamma$'s in (9.73) depend on the side of the surface from which the dipole is viewed, as shown in Fig.~9.4. If there are fields on both sides of the surface, the expressions in (9.73) must be modified. For example, if there is a vertically directed electric field $\vect{E}_1$ above the surface in Fig.~9.4\textit{b}, as well as $\vect{E}_0$ below, then $\vect{E}_0$ in (9.73) is replaced by $(\vect{E}_0-\vect{E}_1)$. Other possibilities can be worked out from (9.73) by linear superposition.
+
+% Source PDF 449
+\origpage{424}%
+The polarizabilities $\gamma^E$ and $\gamma^M_{\alpha\beta}$ have the dimensions of length cubed. If a typical dimension of the aperture is $d$, then it can be expected that the polarizabilities will be $d^3$ times numerical coefficients of the order of unity, or smaller. The expression (9.72) for $\vect{p}_{\text{eff}}$ can be seen to be of the form to yield such a result, since $\vect{E}_{\text{tan}}$ is proportional to $E_0$, and the two-dimensional integral will give $E_0$ times the cube of a length that is characteristic of the aperture. Furthermore, the vectorial properties of $\vect{p}_{\text{eff}}$ in (9.72) correspond to (9.73). On the other hand, the expression in (9.72) for $\vect{m}_{\text{eff}}$ is less transparently of the proper form, even though dimensionally correct. Some integrations by parts and use of the Maxwell equations puts it into the equivalent and more satisfying form:
+\begin{equation}
+\vect{m}_{\text{eff}}=2\int\vect{x}(\vect{n}\cdot\vect{H})\,da
+\tag{9.74}
+\end{equation}
+where $\vect{n}\cdot\vect{H}$ is the exact normal component of $\vect{H}$ in the aperture and the integration is over the plane of the aperture. It is now evident that the connection between $\vect{H}_0$ and $\vect{m}_{\text{eff}}$ is of the general form shown in (9.73). For a circular opening of radius $R$ the effective dipole moments can be taken from the static solutions of Sections 3.13 and 5.13. The results are
+\begin{equation}
+\vect{p}_{\text{eff}}=-\frac{4\epsilon_0R^3}{3}\,\vect{E}_0,\qquad\vect{m}_{\text{eff}}=\frac{8R^3}{3}\,\vect{H}_0
+\tag{9.75}
+\end{equation}
+where the signs are appropriate for the apertures viewed from the side of the surface where $\vect{E}$ and $\vect{H}$ are nonvanishing, as can be checked from Fig.~9.4. The electric and magnetic polarizabilities are thus
+\begin{equation}
+\gamma^E=-\frac{4R^3}{3},\qquad\gamma^M_{\alpha\beta}=\frac{8R^3}{3}\,\delta_{\alpha\beta}
+\tag{9.76}
+\end{equation}
+
+The use of effective dipole moments to describe the electromagnetic properties of small holes can be traced back to Lord Rayleigh.\fn{Lord Rayleigh, \emph{Phil.\ Mag.}\ \textbf{XLIV}, 28 (1897), reprinted in his \emph{Scientific Papers}, Vol.~IV, p.~305.} The general theory was developed by H. A. Bethe\fn{H. A. Bethe, \emph{Phys.\ Rev.}\ \textbf{66}, 163 (1944).} and has been applied fruitfully to waveguide and
+% Source PDF 450
+\origpage{425}%
+diffraction problems. It is significant in practical applications that the effective dipole moments of arbitrary apertures can be determined experimentally by electrolytic tank measurements.\fn{S. B. Cohn, \emph{Proc.\ IRE} \textbf{39}, 1416 (1951); \textbf{40}, 1069 (1952).}
+
+Examples of the use of multipoles to describe excitation and scattering in waveguides and diffraction are left to several problems at the end of the chapter. Other material can be found in the list of suggested reading.
+
+\section{Spherical Wave Solutions of the Scalar Wave Equation}
+
+In Chapters 3 and 4 spherical harmonic expansions for the solutions of the Laplace or Poisson equations were used in potential problems with spherical boundaries or to develop multipole expansions of charge densities and their fields. Our approach so far for radiating sources has been ``brute force,'' with creation of the lowest order multipoles more or less by hand. Clearly, treatment of higher multipoles demands a more systematic approach. We therefore turn to the development of vector spherical waves and their relation to time-varying sources.
+
+As a prelude to the vector spherical wave problem, we consider the scalar wave equation. A scalar field $\psi(\vect{x},t)$ satisfying the source-free wave equation,
+\begin{equation}
+\nabla^2\psi-\frac{1}{c^2}\,\pdd{\psi}{t}=0
+\tag{9.77}
+\end{equation}
+can be Fourier-analyzed in time as
+\begin{equation}
+\psi(\vect{x},t)=\int_{-\infty}^{\infty}\psi(\vect{x},\omega)e^{-i\omega t}\,d\omega
+\tag{9.78}
+\end{equation}
+with each Fourier component satisfying the Helmholtz wave equation
+\begin{equation}
+(\nabla^2+k^2)\psi(\vect{x},\omega)=0
+\tag{9.79}
+\end{equation}
+with $k^2=\omega^2/c^2$. For problems possessing symmetry properties about some origin, it is convenient to have fundamental solutions appropriate to spherical coordinates. The representation of the Laplacian operator in spherical coordinates is given in equation (3.1). The separation of the angular and radial variables follows the well-known expansion
+\begin{equation}
+\psi(\vect{x},\omega)=\sum_{l,m}f_{lm}(r)Y_{lm}(\theta,\phi)
+\tag{9.80}
+\end{equation}
+where the spherical harmonics $Y_{lm}$ are defined by (3.53). The radial functions $f_{lm}(r)$ satisfy the radial equation, independent of $m$,
+\begin{equation}
+\left[\frac{d^2}{dr^2}+\frac{2}{r}\frac{d}{dr}+k^2-\frac{l(l+1)}{r^2}\right]f_l(r)=0
+\tag{9.81}
+\end{equation}
+With the substitution,
+\begin{equation}
+f_l(r)=\frac{1}{r^{1/2}}\,u_l(r)
+\tag{9.82}
+\end{equation}
+% Source PDF 451
+\origpage{426}%
+equation (9.81) is transformed into
+\begin{equation}
+\left[\frac{d^2}{dr^2}+\frac{1}{r}\frac{d}{dr}+k^2-\frac{(l+\frac12)^2}{r^2}\right]u_l(r)=0
+\tag{9.83}
+\end{equation}
+This equation is just the Bessel equation (3.75) with $\nu=l+\frac12$. Thus the solutions for $f_{lm}(r)$ are
+\begin{equation}
+f_{lm}(r)=\frac{A_{lm}}{r^{1/2}}\,J_{l+1/2}(kr)+\frac{B_{lm}}{r^{1/2}}\,N_{l+1/2}(kr)
+\tag{9.84}
+\end{equation}
+
+It is customary to define \emph{spherical Bessel and Hankel functions}, denoted by $j_l(x)$, $n_l(x)$, $h_l^{(1,2)}(x)$, as follows:
+\begin{equation}
+\begin{aligned}
+j_l(x)&=\left(\frac{\pi}{2x}\right)^{1/2}J_{l+1/2}(x)\\
+n_l(x)&=\left(\frac{\pi}{2x}\right)^{1/2}N_{l+1/2}(x)\\
+h_l^{(1,2)}(x)&=\left(\frac{\pi}{2x}\right)^{1/2}[J_{l+1/2}(x)\pm iN_{l+1/2}(x)]
+\end{aligned}
+\tag{9.85}
+\end{equation}
+For real $x$, $h_l^{(2)}(x)$ is the complex conjugate of $h_l^{(1)}(x)$. From the series expansions (3.82) and (3.83) one can show that
+\begin{equation}
+\begin{aligned}
+j_l(x)&=(-x)^l\left(\frac{1}{x}\frac{d}{dx}\right)^l\left(\frac{\sin x}{x}\right)\\
+n_l(x)&=-(-x)^l\left(\frac{1}{x}\frac{d}{dx}\right)^l\left(\frac{\cos x}{x}\right)
+\end{aligned}
+\tag{9.86}
+\end{equation}
+For the first few values of $l$ the explicit forms are:
+\begin{equation}
+\left.\begin{gathered}
+j_0(x)=\frac{\sin x}{x},\qquad n_0(x)=-\frac{\cos x}{x},\qquad h_0^{(1)}(x)=\frac{e^{ix}}{ix}\\
+j_1(x)=\frac{\sin x}{x^2}-\frac{\cos x}{x},\qquad n_1(x)=-\frac{\cos x}{x^2}-\frac{\sin x}{x}\\
+h_1^{(1)}(x)=-\frac{e^{ix}}{x}\left(1+\frac{i}{x}\right)\\
+j_2(x)=\left(\frac{3}{x^3}-\frac{1}{x}\right)\sin x-\frac{3\cos x}{x^2},\qquad n_2(x)=-\left(\frac{3}{x^3}-\frac{1}{x}\right)\cos x-3\,\frac{\sin x}{x^2}\\
+h_2^{(1)}(x)=\frac{ie^{ix}}{x}\left(1+\frac{3i}{x}-\frac{3}{x^2}\right)\\
+j_3(x)=\left(\frac{15}{x^4}-\frac{6}{x^2}\right)\sin x-\left(\frac{15}{x^3}-\frac{1}{x}\right)\cos x\\
+n_3(x)=-\left(\frac{15}{x^4}-\frac{6}{x^2}\right)\cos x-\left(\frac{15}{x^3}-\frac{1}{x}\right)\sin x\\
+h_3^{(1)}(x)=\frac{e^{ix}}{x}\left(1+\frac{6i}{x}-\frac{15}{x^2}-\frac{15i}{x^3}\right)
+\end{gathered}\;\right\}
+\tag{9.87}
+\end{equation}
+% Source PDF 452
+\origpage{427}%
+From the series (3.82), (3.83), and the definition (3.85) it is possible to calculate the small argument limits ($x\ll1,l$) to be
+\begin{equation}
+\begin{aligned}
+j_l(x)&\to\frac{x^l}{(2l+1)!!}\left(1-\frac{x^2}{2(2l+3)}+\cdots\right)\\
+n_l(x)&\to-\frac{(2l-1)!!}{x^{l+1}}\left(1-\frac{x^2}{2(1-2l)}+\cdots\right),
+\end{aligned}
+\tag{9.88}
+\end{equation}
+where $(2l+1)!!=(2l+1)(2l-1)(2l-3)\cdots(5)\cdot(3)\cdot(1)$. Similarly the large argument limits ($x\gg l$) are
+\begin{equation}
+\begin{aligned}
+j_l(x)&\to\frac{1}{x}\sin\left(x-\frac{l\pi}{2}\right)\\
+n_l(x)&\to-\frac{1}{x}\cos\left(x-\frac{l\pi}{2}\right)\\
+h_l^{(1)}(x)&\to(-i)^{l+1}\,\frac{e^{ix}}{x}
+\end{aligned}
+\tag{9.89}
+\end{equation}
+The spherical Bessel functions satisfy the recursion formulas,
+\begin{equation}
+\begin{aligned}
+\frac{2l+1}{x}\,z_l(x)&=z_{l-1}(x)+z_{l+1}(x)\\
+z_l'(x)&=\frac{1}{2l+1}\,[lz_{l-1}(x)-(l+1)z_{l+1}(x)]\\
+\frac{d}{dx}\,[xz_l(x)]&=xz_{l-1}(x)-lz_l(x)
+\end{aligned}
+\tag{9.90}
+\end{equation}
+where $z_l(x)$ is any one of the functions $j_l(x)$, $n_l(x)$, $h_l^{(1)}(x)$, $h_l^{(2)}(x)$. The Wronskians of the various pairs are
+\begin{equation}
+W(j_l,n_l)=\frac{1}{i}\,W(j_l,h_l^{(1)})=-W(n_l,h_l^{(1)})=\frac{1}{x^2}
+\tag{9.91}
+\end{equation}
+
+The general solution of (9.79) in spherical coordinates can be written
+\begin{equation}
+\psi(\vect{x})=\sum_{l,m}\,[A_{lm}^{(1)}h_l^{(1)}(kr)+A_{lm}^{(2)}h_l^{(2)}(kr)]Y_{lm}(\theta,\phi)
+\tag{9.92}
+\end{equation}
+where the coefficients $A_{lm}^{(1)}$ and $A_{lm}^{(2)}$ will be determined by the boundary conditions.
+
+For reference purposes we present the spherical wave expansion for the outgoing wave Green function $G(\vect{x},\vect{x}')$, which is appropriate to the equation,
+\begin{equation}
+(\nabla^2+k^2)G(\vect{x},\vect{x}')=-\delta(\vect{x}-\vect{x}')
+\tag{9.93}
+\end{equation}
+in the infinite domain. This Green function, as was shown in Chapter 6, is
+\begin{equation}
+G(\vect{x},\vect{x}')=\frac{e^{ik|\vect{x}-\vect{x}'|}}{4\pi\,|\vect{x}-\vect{x}'|}
+\tag{9.94}
+\end{equation}
+The spherical wave expansion for $G(\vect{x},\vect{x}')$ can be obtained in exactly the same way as was done in Section 3.9 for the Poisson equation [see especially (3.117) and text following]. An expansion of the form
+\begin{equation}
+G(\vect{x},\vect{x}')=\sum_{l,m}g_l(r,r')Y_{lm}^*(\theta',\phi')Y_{lm}(\theta,\phi)
+\tag{9.95}
+\end{equation}
+% Source PDF 453
+\origpage{428}%
+substituted into (9.93) leads to an equation for $g_l(r,r')$:
+\begin{equation}
+\left[\frac{d^2}{dr^2}+\frac{2}{r}\frac{d}{dr}+k^2-\frac{l(l+1)}{r^2}\right]g_l=-\frac{1}{r^2}\,\delta(r-r')
+\tag{9.96}
+\end{equation}
+The solution that satisfies the boundary conditions of finiteness at the origin and outgoing waves at infinity is
+\begin{equation}
+g_l(r,r')=Aj_l(kr_<)h_l^{(1)}(kr_>)
+\tag{9.97}
+\end{equation}
+The correct discontinuity in slope is assured if $A=ik$. Thus the expansion of the Green function is
+\begin{equation}
+\frac{e^{ik|\vect{x}-\vect{x}'|}}{4\pi\,|\vect{x}-\vect{x}'|}=ik\sum_{l=0}^{\infty}j_l(kr_<)h_l^{(1)}(kr_>)\sum_{m=-l}^{l}Y_{lm}^*(\theta',\phi')Y_{lm}(\theta,\phi)
+\tag{9.98}
+\end{equation}
+
+Our emphasis so far has been on the radial functions appropriate to the scalar wave equation. We now reexamine the angular functions in order to introduce some concepts of use in considering the vector wave equation. The basic angular functions are the spherical harmonics $Y_{lm}(\theta,\phi)$ (3.53), which are solutions of the equation
+\begin{equation}
+-\left[\frac{1}{\sin\theta}\pd{}{\theta}\left(\sin\theta\,\pd{}{\theta}\right)+\frac{1}{\sin^2\theta}\pdd{}{\phi}\right]Y_{lm}=l(l+1)Y_{lm}
+\tag{9.99}
+\end{equation}
+As is well known in quantum mechanics, this equation can be written in the form:
+\begin{equation}
+L^2Y_{lm}=l(l+1)Y_{lm}
+\tag{9.100}
+\end{equation}
+The differential operator $L^2=L_x^2+L_y^2+L_z^2$, where
+\begin{equation}
+\vect{L}=\frac{1}{i}\,(\vect{r}\times\del)
+\tag{9.101}
+\end{equation}
+is $\hbar^{-1}$ times the orbital angular-momentum operator of wave mechanics.
+
+The components of $\vect{L}$ can be written conveniently in the combinations,
+\begin{equation}
+\begin{aligned}
+L_+&=L_x+iL_y=e^{i\phi}\left(\pd{}{\theta}+i\cot\theta\,\pd{}{\phi}\right)\\
+L_-&=L_x-iL_y=e^{-i\phi}\left(-\pd{}{\theta}+i\cot\theta\,\pd{}{\phi}\right)\\
+L_z&=-i\,\pd{}{\phi}
+\end{aligned}
+\tag{9.102}
+\end{equation}
+We note that $\vect{L}$ operates only on angular variables and is independent of $r$. From definition (9.101) it is evident that
+\begin{equation}
+\vect{r}\cdot\vect{L}=0
+\tag{9.103}
+\end{equation}
+holds as an operator equation. From the explicit forms (9.102) it is easy to verify that $L^2$ is equal to the operator on the left side of (9.99).
+
+From the explicit forms (9.102) and recursion relations for $Y_{lm}$ the following useful relations can be established:
+\begin{equation}
+\begin{aligned}
+L_+Y_{lm}&=\sqrt{(l-m)(l+m+1)}\;Y_{l,m+1}\\
+L_-Y_{lm}&=\sqrt{(l+m)(l-m+1)}\;Y_{l,m-1}\\
+L_zY_{lm}&=mY_{lm}
+\end{aligned}
+\tag{9.104}
+\end{equation}
+% Source PDF 454
+\origpage{429}%
+Finally we note the following operator equations concerning the commutation properties of $\vect{L}$, $L^2$, and $\nabla^2$:
+\begin{equation}
+\left.\begin{aligned}
+L^2\vect{L}&=\vect{L}L^2\\
+\vect{L}\times\vect{L}&=i\vect{L}\\
+L_j\nabla^2&=\nabla^2L_j
+\end{aligned}\right\}
+\tag{9.105}
+\end{equation}
+where
+\begin{equation}
+\nabla^2=\frac{1}{r}\,\pdd{}{r}\,(r)-\frac{L^2}{r^2}
+\tag{9.106}
+\end{equation}
+
+\section{Multipole Expansion of the Electromagnetic Fields}
+
+With the assumption of a time dependence $e^{-i\omega t}$ the Maxwell equations in a source-free region of empty space may be written
+\begin{equation}
+\begin{alignedat}{2}
+\del\times\vect{E}&=ikZ_0\vect{H},&\qquad\del\times\vect{H}&=-ik\vect{E}/Z_0\\
+\del\cdot\vect{E}&=0&\del\cdot\vect{H}&=0
+\end{alignedat}
+\tag{9.107}
+\end{equation}
+where $k=\omega/c$. If $\vect{E}$ is eliminated by combining the two curl equations, we obtain for $\vect{H}$,
+\begin{gather*}
+(\nabla^2+k^2)\vect{H}=0,\qquad\del\cdot\vect{H}=0\\
+\intertext{with $\vect{E}$ given by\hfill(9.108)}
+\vect{E}=\frac{iZ_0}{k}\,\del\times\vect{H}
+\end{gather*}
+Alternatively, $\vect{H}$ can be eliminated to yield
+\begin{gather*}
+(\nabla^2+k^2)\vect{E}=0,\qquad\del\cdot\vect{E}=0\\
+\intertext{with $\vect{H}$ given by\hfill(9.109)}
+\vect{H}=-\frac{i}{kZ_0}\,\del\times\vect{E}
+\end{gather*}
+Either (9.108) or (9.109) is a set of three equations that is equivalent to the Maxwell equations (9.107).
+
+We wish to find multipole solutions for $\vect{E}$ and $\vect{H}$. From (9.108) and (9.109) it is evident that each \emph{Cartesian} component of $\vect{H}$ and $\vect{E}$ satisfies the Helmholtz wave equation (9.79). Hence each such component can be written as an expansion of the general form (9.92). There remains, however, the problem of orchestrating the different components in order to satisfy $\del\cdot\vect{H}=0$ and $\del\cdot\vect{E}=0$ and to give a pure multipole field of order $(l,m)$. We follow a different and somewhat easier path suggested by Bouwkamp and Casimir.\fn{C. J. Bouwkamp and H. B. G. Casimir, \emph{Physica} \textbf{20}, 539 (1954). This paper discusses the relationship among a number of different, but equivalent, approaches to multipole radiation.} Consider the scalar quantity $\vect{r}\cdot\vect{A}$, where $\vect{A}$ is a well-behaved vector field. It is straightforward to verify that the Laplacian operator acting on this scalar gives
+\begin{equation}
+\nabla^2(\vect{r}\cdot\vect{A})=\vect{r}\cdot(\nabla^2\vect{A})+2\del\cdot\vect{A}
+\tag{9.110}
+\end{equation}
+% Source PDF 455
+\origpage{430}%
+From (9.108) and (9.109) it therefore follows that the scalars, $\vect{r}\cdot\vect{E}$ and $\vect{r}\cdot\vect{H}$, both satisfy the Helmholtz wave equation:
+\begin{equation}
+(\nabla^2+k^2)(\vect{r}\cdot\vect{E})=0,\qquad(\nabla^2+k^2)(\vect{r}\cdot\vect{H})=0
+\tag{9.111}
+\end{equation}
+The general solution for $\vect{r}\cdot\vect{E}$ is given by (9.92), and similarly for $\vect{r}\cdot\vect{H}$.
+
+We now \emph{define a magnetic multipole field of order} $(l,m)$ by the conditions,
+\begin{equation}
+\begin{aligned}
+\vect{r}\cdot\vect{H}_{lm}^{(M)}&=\frac{l(l+1)}{k}\,g_l(kr)Y_{lm}(\theta,\phi)\\
+\vect{r}\cdot\vect{E}_{lm}^{(M)}&=0
+\end{aligned}
+\tag{9.112}
+\end{equation}
+where
+\begin{equation}
+g_l(kr)=A_l^{(1)}h_l^{(1)}(kr)+A_l^{(2)}h_l^{(2)}(kr)
+\tag{9.113}
+\end{equation}
+The presence of the factor of $l(l+1)/k$ is for later convenience. Using the curl equation in (9.109) we can relate $\vect{r}\cdot\vect{H}$ to the electric field:
+\begin{equation}
+Z_0k\,\vect{r}\cdot\vect{H}=\frac{1}{i}\,\vect{r}\cdot(\del\times\vect{E})=\frac{1}{i}\,(\vect{r}\times\del)\cdot\vect{E}=\vect{L}\cdot\vect{E}
+\tag{9.114}
+\end{equation}
+where $\vect{L}$ is given by (9.101). With $\vect{r}\cdot\vect{H}$ given by (9.112), the electric field of the magnetic multipole must satisfy
+\begin{equation}
+\vect{L}\cdot\vect{E}_{lm}^{(M)}(r,\theta,\phi)=l(l+1)Z_0g_l(kr)Y_{lm}(\theta,\phi)
+\tag{9.115}
+\end{equation}
+and $\vect{r}\cdot\vect{E}_{lm}^{(M)}=0$. To determine the purely transverse electric field from (9.115), we first observe that the operator $\vect{L}$ acts only on the angular variables $(\theta,\phi)$. This means that the radial dependence of $\vect{E}_{lm}^{(M)}$ must be given by $g_l(kr)$. Second, the operator $\vect{L}$ acting on $Y_{lm}$ transforms the $m$ value according to (9.104), but does not change the $l$ value. Thus the components of $\vect{E}_{lm}^{(M)}$ can be at most linear combinations of $Y_{lm}$'s with different $m$ values and a common $l$, equal to the $l$ value on the right-hand side of (9.115). A moment's thought shows that for $\vect{L}\cdot\vect{E}_{lm}^{(M)}$ to yield a \emph{single} $Y_{lm}$, the components of $\vect{E}_{lm}^{(M)}$ must be prepared beforehand to compensate for whatever raising or lowering of $m$ values is done by $\vect{L}$. Thus, in the term $L_-E_+$, for example, it must be that $E_+$ is proportional to $L_+Y_{lm}$. What this amounts to is that the electric field should be
+\begin{gather*}
+\vect{E}_{lm}^{(M)}=Z_0g_l(kr)\vect{L}Y_{lm}(\theta,\phi)\\
+\intertext{together with\hfill(9.116)}
+\vect{H}_{lm}^{(M)}=-\frac{i}{kZ_0}\,\del\times\vect{E}_{lm}^{(M)}
+\end{gather*}
+Equation (9.116) specifies the electromagnetic fields of a \emph{magnetic} multipole of order $(l,m)$. Because the electric field (9.116) is transverse to the radius vector, these multipole fields are sometimes called \emph{transverse electric (TE)} rather than magnetic.
+
+The fields of an \emph{electric or transverse magnetic (TM) multipole of order} $(l,m)$ are specified similarly by the conditions,
+\begin{equation}
+\begin{aligned}
+\vect{r}\cdot\vect{E}_{lm}^{(E)}&=-Z_0\,\frac{l(l+1)}{k}\,f_l(kr)Y_{lm}(\theta,\phi)\\
+\vect{r}\cdot\vect{H}_{lm}^{(E)}&=0
+\end{aligned}
+\tag{9.117}
+\end{equation}
+% Source PDF 456
+\origpage{431}%
+Then the \emph{electric} multipole fields are
+\begin{equation}
+\begin{aligned}
+\vect{H}_{lm}^{(E)}&=f_l(kr)\vect{L}Y_{lm}(\theta,\phi)\\
+\vect{E}_{lm}^{(E)}&=\frac{iZ_0}{k}\,\del\times\vect{H}_{lm}^{(E)}
+\end{aligned}
+\tag{9.118}
+\end{equation}
+The radial function $f_l(kr)$ is given by an expression like (9.113).
+
+The fields (9.116) and (9.118) are the spherical wave analogs of the TE and TM cylindrical modes of Chapter 8. Just as in the cylindrical waveguide, the two sets of multipole fields (9.116) and (9.118) can be shown to form a complete set of vector solutions to the Maxwell equations in a source-free region. The terminology electric and magnetic multipole fields will be used, rather than TM and TE, since the sources of each type of field will be seen to be the electric-charge density and the magnetic-moment density, respectively. Since the vector spherical harmonic, $\vect{L}Y_{lm}$, plays an important role, it is convenient to introduce the normalized form,\fn{$\vect{X}_{lm}$ is defined to be identically zero for $l=0$. Spherically symmetric solutions to the source-free Maxwell's equations exist only in the static limit $k\to0$. See Section 9.1.}
+\begin{equation}
+\vect{X}_{lm}(\theta,\phi)=\frac{1}{\sqrt{l(l+1)}}\,\vect{L}Y_{lm}(\theta,\phi)
+\tag{9.119}
+\end{equation}
+with the orthogonality properties,
+\begin{equation}
+\int\vect{X}_{l'm'}^*\cdot\vect{X}_{lm}\,d\Omega=\delta_{ll'}\delta_{mm'}
+\tag{9.120}
+\end{equation}
+and
+\begin{equation}
+\int\vect{X}_{l'm'}^*\cdot(\vect{r}\times\vect{X}_{lm})\,d\Omega=0
+\tag{9.121}
+\end{equation}
+for all $l$, $l'$, $m$, $m'$.
+
+By combining the two types of fields we can write the general solution to the Maxwell equations (9.107):
+\begin{equation}
+\begin{aligned}
+\vect{H}&=\sum_{l,m}\left[a_E(l,m)f_l(kr)\vect{X}_{lm}-\frac{i}{k}\,a_M(l,m)\del\times g_l(kr)\vect{X}_{lm}\right]\\
+\vect{E}&=Z_0\sum_{l,m}\left[\frac{i}{k}\,a_E(l,m)\del\times f_l(kr)\vect{X}_{lm}+a_M(l,m)g_l(kr)\vect{X}_{lm}\right]
+\end{aligned}
+\tag{9.122}
+\end{equation}
+where the coefficients $a_E(l,m)$ and $a_M(l,m)$ specify the amounts of electric $(l,m)$ multipole and magnetic $(l,m)$ multipole fields. The radial functions $f_l(kr)$ and $g_l(kr)$ are of the form (9.113). The coefficients $a_E(l,m)$ and $a_M(l,m)$, as well as the relative proportions in (9.113), are determined by the sources and boundary conditions. To make this explicit, we note that the scalars $\vect{r}\cdot\vect{H}$ and $\vect{r}\cdot\vect{E}$ are sufficient to determine the unknowns in (9.122) according to
+\begin{equation}
+\begin{aligned}
+a_M(l,m)g_l(kr)&=\frac{k}{\sqrt{l(l+1)}}\int Y_{lm}^*\vect{r}\cdot\vect{H}\,d\Omega\\
+Z_0a_E(l,m)f_l(kr)&=-\frac{k}{\sqrt{l(l+1)}}\int Y_{lm}^*\vect{r}\cdot\vect{E}\,d\Omega
+\end{aligned}
+\tag{9.123}
+\end{equation}
+% Source PDF 457
+\origpage{432}%
+Knowledge of $\vect{r}\cdot\vect{H}$ and $\vect{r}\cdot\vect{E}$ at two different radii, $r_1$ and $r_2$, in a source-free region will therefore permit a complete specification of the fields, including determination of the relative proportions of $h_l^{(1)}$ and $h_l^{(2)}$ in $f_l$ and $g_l$. The use of the scalars $\vect{r}\cdot\vect{H}$ and $\vect{r}\cdot\vect{E}$ permits the connection between the sources $\rho$, $\vect{J}$ and the multipole coefficients $a_E(l,m)$ and $a_M(l,m)$ to be established with relative ease (see Section 9.10).
+
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Properties of Multipole Fields; Energy and Angular Momentum}}
+\section{Properties of Multipole Fields; Energy and Angular Momentum of Multipole Radiation}
+\let\sectionmark\fullsectionmark
+
+Before considering the connection between the general solution (9.122) and a localized source distribution, we examine the properties of the individual multipole fields (9.116) and (9.118). In the near zone ($kr\ll1$) the radial function $f_l(kr)$ is proportional to $n_l$, given by (9.88), unless its coefficient vanishes identically. Excluding this possibility, the limiting behavior of the magnetic field for an electric $(l,m)$ multipole is
+\begin{equation}
+\vect{H}_{lm}^{(E)}\to-\frac{k}{l}\,\vect{L}\,\frac{Y_{lm}}{r^{l+1}}
+\tag{9.124}
+\end{equation}
+where the proportionality coefficient is chosen for later convenience. To find the electric field we must take the curl of the right-hand side. A useful operator identity is
+\begin{equation}
+i\del\times\vect{L}=\vect{r}\nabla^2-\del\left(1+r\,\pd{}{r}\right)
+\tag{9.125}
+\end{equation}
+The electric field (9.118) is
+\begin{equation}
+\vect{E}_{lm}^{(E)}\to\frac{-i}{l}\,Z_0\del\times\vect{L}\left(\frac{Y_{lm}}{r^{l+1}}\right)
+\tag{9.126}
+\end{equation}
+Since ($Y_{lm}/r^{l+1}$) is a solution of the Laplace equation, the first term in (9.125) vanishes. Consequently the electric field at close distances for an electric $(l,m)$ multipole is
+\begin{equation}
+\vect{E}_{lm}^{(E)}\to-Z_0\del\left(\frac{Y_{lm}}{r^{l+1}}\right)
+\tag{9.127}
+\end{equation}
+This is exactly the electrostatic multipole field of Section 4.1. We note that the magnetic field $\vect{H}_{lm}^{(E)}$ is smaller in magnitude than $\vect{E}_{lm}^{(E)}/Z_0$ by a factor $kr$. Hence, in the near zone, the magnetic field of an electric multipole is always much smaller than the electric field. For the magnetic multipole fields (9.116) evidently the roles of $\vect{E}$ and $\vect{H}$ are interchanged according to the transformation,
+\begin{equation}
+\vect{E}^{(E)}\to-Z_0\vect{H}^{(M)},\qquad\vect{H}^{(E)}\to\vect{E}^{(M)}/Z_0
+\tag{9.128}
+\end{equation}
+
+In the far or radiation zone ($kr\gg1$) the multipole fields depend on the boundary conditions imposed. For definiteness we consider the example of outgoing waves, appropriate to radiation by a localized source. Then the radial function $f_l(kr)$ is proportional to the spherical Hankel function $h_l^{(1)}(kr)$. From the
+% Source PDF 458
+\origpage{433}%
+asymptotic form (9.89) we see that in the radiation zone the magnetic induction for an electric $(l,m)$ multipole goes as
+\begin{equation}
+\vect{H}_{lm}^{(E)}\to(-i)^{l+1}\,\frac{e^{ikr}}{kr}\,\vect{L}Y_{lm}
+\tag{9.129}
+\end{equation}
+Then the electric field can be written
+\begin{equation}
+\vect{E}_{lm}^{(E)}=Z_0\,\frac{(-i)^l}{k^2}\left[\del\left(\frac{e^{ikr}}{r}\right)\times\vect{L}Y_{lm}+\frac{e^{ikr}}{r}\,\del\times\vect{L}Y_{lm}\right]
+\tag{9.130}
+\end{equation}
+Since we have already used the asymptotic form of the spherical Hankel function, we are not justified in keeping powers higher than the first in $(1/r)$. With this restriction and use of the identity (9.125) we find
+\begin{equation}
+\vect{E}_{lm}^{(E)}=-Z_0(-i)^{l+1}\,\frac{e^{ikr}}{kr}\left[\vect{n}\times\vect{L}Y_{lm}-\frac{1}{k}\,(\vect{r}\nabla^2-\del)Y_{lm}\right]
+\tag{9.131}
+\end{equation}
+where $\vect{n}=(\vect{r}/r)$ is a unit vector in the radial direction. The second term is evidently $1/kr$ times some dimensionless function of angles and can be omitted in the limit $kr\gg1$. Then we find that the electric field in the radiation zone is
+\begin{equation}
+\vect{E}_{lm}^{(E)}=Z_0\vect{H}_{lm}^{(E)}\times\vect{n}
+\tag{9.132}
+\end{equation}
+where $\vect{H}_{lm}^{(E)}$ is given by (9.129). These fields are typical radiation fields, transverse to the radius vector and falling off as $r^{-1}$. For magnetic multipoles the same relation holds because the Poynting vector is directed radially outward for both types of multipole.
+
+The multipole fields of a radiating source can be used to calculate the energy and angular momentum carried off by the radiation. For definiteness we consider a linear superposition of electric $(l,m)$ multipoles with different $m$ values, but all having the same $l$, and, following (9.122), write the fields as
+\begin{equation}
+\begin{aligned}
+\vect{H}_l&=\sum_m a_E(l,m)\vect{X}_{lm}h_l^{(1)}(kr)e^{-i\omega t}\\
+\vect{E}_l&=\frac{i}{k}\,Z_0\del\times\vect{H}_l
+\end{aligned}
+\tag{9.133}
+\end{equation}
+For harmonically varying fields the time-averaged energy density is
+\begin{equation}
+u=\frac{\epsilon_0}{4}\,(\vect{E}\cdot\vect{E}^*+Z_0^2\vect{H}\cdot\vect{H}^*)
+\tag{9.134}
+\end{equation}
+In the radiation zone the two terms are equal. Consequently the energy in a spherical shell between $r$ and $(r+dr)$ (for $kr\gg1$) is
+\begin{equation}
+dU=\frac{\mu_0dr}{2k^2}\sum_{m,m'}a_E^*(l,m')a_E(l,m)\int\vect{X}_{lm'}^*\cdot\vect{X}_{lm}\,d\Omega
+\tag{9.135}
+\end{equation}
+where the asymptotic form (9.89) of the spherical Hankel function has been used. With the orthogonality integral (9.120) this becomes
+\begin{equation}
+\od{U}{r}=\frac{\mu_0}{2k^2}\sum_m|a_E(l,m)|^2
+\tag{9.136}
+\end{equation}
+% Source PDF 459
+\origpage{434}%
+independent of the radius. For a general superposition of electric and magnetic multipoles the sum over $m$ becomes a sum over $l$ and $m$ and $|a_E|^2$ becomes $|a_E|^2+|a_M|^2$. The total energy in a spherical shell in the radiation zone is thus an \emph{incoherent sum} over all multipoles.
+
+The time-averaged angular-momentum density is
+\begin{equation}
+\vect{m}=\frac{1}{2c^2}\Real[\vect{r}\times(\vect{E}\times\vect{H}^*)]
+\tag{9.137}
+\end{equation}
+The triple cross product can be expanded and the electric field (9.133) substituted to yield, for a superposition of electric multipoles,
+\begin{equation}
+\vect{m}=\frac{\mu_0}{2\omega}\Real[\vect{H}^*(\vect{L}\cdot\vect{H})]
+\tag{9.138}
+\end{equation}
+Then the angular momentum in a spherical shell between $r$ and $(r+dr)$ in the radiation zone is
+\begin{equation}
+d\vect{M}=\frac{\mu_0dr}{2\omega k^2}\Real\sum_{m,m'}a_E^*(l,m')a_E(l,m)\int(\vect{L}\cdot\vect{X}_{lm'})^*\vect{X}_{lm}\,d\Omega
+\tag{9.139}
+\end{equation}
+With the explicit form (9.119) for $\vect{X}_{lm}$, (9.139) can be written
+\begin{equation}
+\od{\vect{M}}{r}=\frac{\mu_0}{2\omega k^2}\Real\sum_{m,m'}a_E^*(l,m')a_E(l,m)\int Y_{lm'}^*\vect{L}Y_{lm}\,d\Omega
+\tag{9.140}
+\end{equation}
+From the properties of $\vect{L}Y_{lm}$ listed in (9.104) and the orthogonality of the spherical harmonics we obtain the following expressions for the Cartesian components of $d\vect{M}/dr$:
+\begin{align}
+&\begin{aligned}
+\od{M_x}{r}={}&\frac{\mu_0}{4\omega k^2}\Real\sum_m\,[\sqrt{(l-m)(l+m+1)}\;a_E^*(l,m+1)\\
+&+\sqrt{(l+m)(l-m+1)}\;a_E^*(l,m-1)]a_E(l,m)
+\end{aligned}
+\tag{9.141}\\
+&\begin{aligned}
+\od{M_y}{r}={}&\frac{\mu_0}{4\omega k^2}\Imag\sum_m\,[\sqrt{(l-m)(l+m+1)}\;a_E^*(l,m+1)\\
+&-\sqrt{(l+m)(l-m+1)}\;a_E^*(l,m-1)]a_E(l,m)
+\end{aligned}
+\tag{9.142}\\
+&\od{M_z}{r}=\frac{\mu_0}{2\omega k^2}\sum_m m\,|a_E(l,m)|^2
+\tag{9.143}
+\end{align}
+These equations show that for a general $l$th-order electric multipole that consists of a superposition of different $m$ values only the $z$ component of angular momentum is relatively simple.
+
+For a multipole with a single $m$ value, $M_x$ and $M_y$ vanish, while a comparison of (9.143) and (9.136) shows that
+\begin{equation}
+\od{M_z}{r}=\frac{m}{\omega}\,\od{U}{r}
+\tag{9.144}
+\end{equation}
+independent of $r$. This has the obvious quantum interpretation that the radiation from a multipole of order $(l,m)$ carries off $m\hbar$ units of $z$ component of angular momentum per photon of energy $\hbar\omega$. Even with a superposition of different $m$ values, the same interpretation of (9.143) holds, with each multipole of definite
+% Source PDF 460
+\origpage{435}%
+$m$ contributing \emph{incoherently} its share of the $z$ component of angular momentum. Now, however, the $x$ and $y$ components are in general nonvanishing, with multipoles of adjacent $m$ values contributing in a weighted coherent sum. The behavior contained in (9.140) and exhibited explicitly in (9.141)--(9.143) is familiar in the quantum mechanics of a vector operator and its representation with respect to basis states of $J^2$ and $J_z$.\fn{See for example, E. U. Condon and G. H. Shortley, \emph{The Theory of Atomic Spectra}, Cambridge University Press, Cambridge (1953), p. 63.} The angular momentum of multipole fields affords a classical example of this behavior, with the $z$ component being diagonal in the $(l,m)$ multipole basis and the $x$ and $y$ components not.
+
+The characteristics of the angular momentum just presented hold true generally, even though our example (9.133) was somewhat specialized. For a superposition of both electric and magnetic multipoles of various $(l,m)$ values, the angular momentum expression (9.139) is generalized to
+\begin{equation}
+\begin{aligned}
+\od{\vect{M}}{r}={}&\frac{\mu_0}{2\omega k^2}\Real\sum_{\substack{l,m\\l',m'}}\left\{[a_E^*(l',m')a_E(l,m)+a_M^*(l',m')a_M(l,m)]\int(\vect{L}\cdot\vect{X}_{l'm'})^*\vect{X}_{lm}\,d\Omega\right.\\
+&\left.{}+i^{l'-l}[a_E^*(l',m')a_M(l,m)-a_M^*(l',m')a_E(l,m)]\int(\vect{L}\cdot\vect{X}_{l'm'})^*\vect{n}\times\vect{X}_{lm}\,d\Omega\right\}
+\end{aligned}
+\tag{9.145}
+\end{equation}
+The first term in (9.145) is of the same form as (9.139) and represents the sum of the electric and magnetic multipoles separately. The second term is an interference between electric and magnetic multipoles. Examination of the structure of its angular integral shows that the interference is between electric and magnetic multipoles whose $l$ values differ by unity. This is a necessary consequence of the parity properties of the multipole fields (see below). Apart from this complication of interference, the properties of $d\vect{M}/dr$ are as before.
+
+The quantum-mechanical interpretation of (9.144) concerned the $z$ component of angular momentum carried off by each photon. In further analogy with quantum mechanics we would expect the ratio of the square of the angular momentum to the square of the energy to have value
+\begin{equation}
+\frac{M^{(q)^2}}{U^2}=\frac{(M_x^2+M_y^2+M_z^2)_q}{U^2}=\frac{l(l+1)}{\omega^2}
+\tag{9.146}
+\end{equation}
+But from (9.136) and (9.141)--(9.143) the classical result for a pure $(l,m)$ multipole is
+\begin{equation}
+\frac{M^{(c)^2}}{U^2}=\frac{|M_z|^2}{U^2}=\frac{m^2}{\omega^2}
+\tag{9.147}
+\end{equation}
+The reason for this difference lies in the quantum nature of the electromagnetic fields for a single photon. If the $z$ component of angular momentum of a single photon is known precisely, the uncertainty principle requires that the other components be uncertain, with mean square values such that (9.146) holds. On the other hand, for a state of the radiation field containing many photons (the classical limit), the mean square values of the transverse components of angular momentum can be made negligible compared to the square of the $z$ component.
+% Source PDF 461
+\origpage{436}%
+Then the classical limit (9.147) applies. For a $(l,m)$ multipole field containing $N$ photons it can be shown\fn{C. Morette De Witt, and J. H. D. Jensen, \emph{Z. Naturforsch.}\ \textbf{8a}, 267 (1953). Their treatment parallels ours closely, with our classical multipole coefficients $a_E(l,m)$ and $a_M(l,m)$ becoming quantum-mechanical photon annihilation operators (the complex conjugates, $a_E^*$ and $a_M^*$, become Hermitian conjugate creation operators).} that
+\begin{equation}
+\frac{[M^{(q)}(N)]^2}{[U(N)]^2}=\frac{N^2m^2+Nl(l+1)-m^2}{N^2\omega^2}
+\tag{9.148}
+\end{equation}
+This contains (9.146) and (9.147) as limiting cases.
+
+The quantum-mechanical interpretation of the radiated angular momentum per photon for multipole fields contains the selection rules for multipole transitions between quantum states. A multipole transition of order $(l,m)$ will connect an initial quantum state specified by total angular momentum $J$ and $z$ component $M$ to a final quantum state with $J'$ in the range $|J-l|\le J'\le J+l$ and $M'=M-m$. Or, alternatively, with two states $(J,M)$ and $(J',M')$, possible multipole transitions have $(l,m)$ such that $|J-J'|\le l\le J+J'$ and $m=M-M'$.
+
+To complete the quantum-mechanical specification of a multipole transition it is necessary to state whether the parities of the initial and final states are the same or different. The parity of the initial state is equal to the product of the parities of the final state and the multipole field. To determine the parity of a multipole field we merely examine the behavior of the magnetic field $\vect{H}_{lm}$ under the parity transformation of inversion through the origin ($\vect{r}\to-\vect{r}$). One way of seeing that $\vect{H}_{lm}$ specifies the parity of a multipole field is to recall that the interaction of a charged particle and the electromagnetic field is proportional to $(\vect{v}\cdot\vect{A})$. If $\vect{H}_{lm}$ has a certain parity (even or odd) for a multipole transition, then the corresponding $\vect{A}_{lm}$ will have the opposite parity, since the curl operation changes parity. Then, because $\vect{v}$ is a polar vector with odd parity, the states connected by the interaction operator $(\vect{v}\cdot\vect{A})$ will differ in parity by the parity of the magnetic field $\vect{H}_{lm}$.
+
+For electric multipoles the magnetic field is given by (9.133). The parity transformation ($\vect{r}\to-\vect{r}$) is equivalent to ($r\to r$, $\theta\to\pi-\theta$, $\phi\to\phi+\pi$) in spherical coordinates. The operator $\vect{L}$ is invariant under inversion. Consequently the parity properties of $\vect{H}_{lm}$ for electric multipoles are specified by the transformation of $Y_{lm}(\theta,\phi)$. From (3.53) and (3.50) it is evident that the parity of $Y_{lm}$ is $(-1)^l$. Thus we see that the \emph{parity} of fields of \emph{an electric multipole of order $(l,m)$ is} $(-1)^l$. Specifically, the magnetic induction $\vect{H}_{lm}$ has parity $(-1)^l$, while the electric field $\vect{E}_{lm}$ has parity $(-1)^{l+1}$, since $\vect{E}_{lm}=iZ_0\del\times\vect{H}_{lm}/k$.
+
+For a \emph{magnetic multipole of order} $(l,m)$ the \emph{parity is} $(-1)^{l+1}$. In this case the electric field $\vect{E}_{lm}$ is of the same form as $\vect{H}_{lm}$ for electric multipoles. Hence the parities of the fields are just opposite to those of an electric multipole of the same order.
+
+Correlating the parity changes and angular-momentum changes in quantum transitions, we see that only certain combinations of multipole transitions can occur. For example, if the states have $J=\frac12$ and $J'=\frac32$, the allowed multipole orders are $l=1,2$. If the parities of the two states are the same, we see that parity conservation restricts the possibilities, so that only magnetic dipole and electric quadruple transitions occur. If the states differ in parity, then electric dipole and magnetic quadrupole radiation can be emitted or absorbed.
+
+% Source PDF 462
+\origpage{437}%
+\section{Angular Distribution of Multipole Radiation}
+
+For a general localized source distribution, the fields in the radiation zone are given by the superposition
+\begin{equation}
+\begin{aligned}
+\vect{H}&\to\frac{e^{ikr-i\omega t}}{kr}\sum_{l,m}(-i)^{l+1}[a_E(l,m)\vect{X}_{lm}+a_M(l,m)\vect{n}\times\vect{X}_{lm}]\\
+\vect{E}&\to Z_0\vect{H}\times\vect{n}
+\end{aligned}
+\tag{9.149}
+\end{equation}
+The coefficients $a_E(l,m)$ and $a_M(l,m)$ will be related to the properties of the source in the next section. The time-averaged power radiated per unit solid angle is
+\begin{equation}
+\od{P}{\Omega}=\frac{Z_0}{2k^2}\left|\sum_{l,m}(-i)^{l+1}[a_E(l,m)\vect{X}_{lm}\times\vect{n}+a_M(l,m)\vect{X}_{lm}]\right|^2
+\tag{9.150}
+\end{equation}
+Within the absolute value signs the dimensions are those of magnetic field, but the polarization of the radiation is specified by the directions of the vectors. We note that electric and magnetic multipoles of a given $(l,m)$ have the same angular dependence but have polarizations at right angles to one another. Thus the multipole order may be determined by measurement of the angular distribution of radiated power, but the character of the radiation (electric or magnetic) can be determined only by a polarization measurement.
+
+For a pure multipole of order $(l,m)$ the angular distribution (9.150) reduces to a single term,
+\begin{equation}
+\od{P(l,m)}{\Omega}=\frac{Z_0}{2k^2}\,|a(l,m)|^2\,|\vect{X}_{lm}|^2
+\tag{9.151}
+\end{equation}
+From definition (9.119) of $\vect{X}_{lm}$ and properties (9.104), this can be transformed into the explicit form:
+\begin{equation}
+\od{P(l,m)}{\Omega}=\frac{Z_0\,|a(l,m)|^2}{2k^2l(l+1)}\left\{\begin{gathered}
+\tfrac12(l-m)(l+m+1)\,|Y_{l,m+1}|^2\\
+{}+\tfrac12(l+m)(l-m+1)\,|Y_{l,m-1}|^2+m^2\,|Y_{lm}|^2
+\end{gathered}\right\}
+\tag{9.152}
+\end{equation}
+Table~9.1 lists some of the simpler angular distributions.
+
+\begin{table}[htb]
+  \tabcaption{9.1}{Some Angular Distributions: $|\vect{X}_{lm}(\theta,\phi)|^2$}
+  \small\centering
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{$\bm{m}$}\\
+    \cmidrule{2-4}
+    $\bm{l}$ & $\mathbf{0}$ & $\bm{\pm}\mathbf{1}$ & $\bm{\pm}\mathbf{2}$\\
+    \midrule
+    \begin{tabular}{@{}c@{}}1\\Dipole\end{tabular} & $\dfrac{3}{8\pi}\sin^2\theta$ & $\dfrac{3}{16\pi}\,(1+\cos^2\theta)$ & \\[2.5ex]
+    \begin{tabular}{@{}c@{}}2\\Quadrupole\end{tabular} & $\dfrac{15}{8\pi}\sin^2\theta\cos^2\theta$ & $\dfrac{5}{16\pi}\,(1-3\cos^2\theta+4\cos^4\theta)$ & $\dfrac{5}{16\pi}\,(1-\cos^4\theta)$\\[1.5ex]
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+The dipole distributions are seen to be those of a dipole oscillating parallel to the $z$ axis ($m=0$) and of two dipoles, one along the $x$ axis and one along the $y$ axis, $90^\circ$ out of phase ($m=\pm1$). The dipole and quadrupole angular distributions are plotted as polar intensity diagrams in Fig.~9.5. These are representative of $l=1$ and $l=2$ multipole angular distributions, although a general multipole
+% Source PDF 463
+\origpage{438}%
+distribution of order $l$ will involve a coherent superposition of the $(2l+1)$ amplitudes for different $m$, as shown in (9.150).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-05}
+  \figcaption{9.5}{Dipole and quadrupole radiation patterns for pure $(l,m)$ multipoles.}
+\end{figure}
+
+It can be shown by means of (3.69) that the absolute squares of the vector spherical harmonics obey the sum rule,
+\begin{equation}
+\sum_{m=-l}^{l}|\vect{X}_{lm}(\theta,\phi)|^2=\frac{2l+1}{4\pi}
+\tag{9.153}
+\end{equation}
+Hence the radiation distribution will be isotropic from a source that consists of a set of multipoles of order $l$, with coefficients $a(l,m)$ independent of $m$,
+% Source PDF 464
+\origpage{439}%
+superposed incoherently. This situation usually prevails in atomic and nuclear radiative transitions unless the initial state has been prepared in a special way.
+
+The total power radiated by a pure multipole of order $(l,m)$ is given by the integral of (9.151) over all angles. Since the $\vect{X}_{lm}$ are normalized to unity, the power radiated is
+\begin{equation}
+P(l,m)=\frac{Z_0}{2k^2}\,|a(l,m)|^2
+\tag{9.154}
+\end{equation}
+For a general source the angular distribution is given by the coherent sum (9.150). On integration over angles it is easy to show that the interference terms do not contribute. Hence the total power radiated is just an incoherent sum of contributions from the different multipoles:
+\begin{equation}
+P=\frac{Z_0}{2k^2}\sum_{l,m}\,[|a_E(l,m)|^2+|a_M(l,m)|^2]
+\tag{9.155}
+\end{equation}
+
+\section{Sources of Multipole Radiation; Multipole Moments}
+
+Having discussed the properties of multipole fields, the radiation patterns, and the angular momentum and energy carried off, we now turn to the connection of the fields with the sources that generate them. We assume that there exist localized well-behaved distributions of charge $\rho(\vect{x},t)$, current $\vect{J}(\vect{x},t)$, and intrinsic magnetization $\bvec{\mathcal{M}}(\vect{x},t)$. Furthermore, we assume that the time dependence can be analyzed into its Fourier components, and we consider only harmonically varying sources,
+\begin{equation}
+\rho(\vect{x})e^{-i\omega t},\qquad\vect{J}(\vect{x})e^{-i\omega t},\qquad\bvec{\mathcal{M}}(\vect{x})e^{-i\omega t}
+\tag{9.156}
+\end{equation}
+where it is understood that we take the real part of such complex quantities. A more general time dependence can be obtained by linear superposition (see also Problem 9.1).
+
+The Maxwell equations for $\vect{E}$ and $\vect{H}'=\vect{B}/\mu_0$ are
+\begin{equation}
+\begin{alignedat}{2}
+\del\cdot\vect{H}'&=0,&\qquad\del\times\vect{E}-ikZ_0\vect{H}'&=0\\
+\del\cdot\vect{E}&=\rho/\epsilon_0,&\del\times\vect{H}'+ik\vect{E}/Z_0&=\vect{J}+\del\times\bvec{\mathcal{M}}
+\end{alignedat}
+\tag{9.157}
+\end{equation}
+with the continuity equation,
+\begin{equation}
+i\omega\rho=\del\cdot\vect{J}
+\tag{9.158}
+\end{equation}
+It is convenient to deal with divergenceless fields. Accordingly, we use as field variables, $\vect{H}'$ and
+\begin{equation}
+\vect{E}'=\vect{E}+\frac{i}{\omega\epsilon_0}\,\vect{J}
+\tag{9.159}
+\end{equation}
+In the region outside the sources, $\vect{E}'$ reduces to $\vect{E}$ and $\vect{H}'$ to $\vect{H}$. In terms of these fields the Maxwell equations read
+\begin{equation}
+\begin{alignedat}{2}
+\del\cdot\vect{H}'&=0,&\qquad\del\times\vect{E}'-ikZ_0\vect{H}'&=\frac{i}{\omega\epsilon_0}\,\del\times\vect{J}\\
+\del\cdot\vect{E}'&=0,&\del\times\vect{H}'+ik\vect{E}'/Z_0&=\del\times\bvec{\mathcal{M}}
+\end{alignedat}
+\tag{9.160}
+\end{equation}
+% Source PDF 465
+\origpage{440}%
+The curl equations can be combined to give the inhomogeneous Helmholtz wave equations
+\begin{gather*}
+(\nabla^2+k^2)\vect{H}'=-\del\times(\vect{J}+\del\times\bvec{\mathcal{M}})\\
+\intertext{and\hfill(9.161)}
+(\nabla^2+k^2)\vect{E}'=-iZ_0k\del\times\left(\bvec{\mathcal{M}}+\frac{1}{k^2}\,\del\times\vect{J}\right)
+\end{gather*}
+These wave equations, together with $\del\cdot\vect{H}'=0$, $\del\cdot\vect{E}'=0$, and the curl equations giving $\vect{E}'$ in terms of $\vect{H}'$ or vice versa, are the counterparts of (9.108) and (9.109) when sources are present.
+
+Since the multipole coefficients in (9.122) are determined according to (9.123) from the scalars $\vect{r}\cdot\vect{H}'$ and $\vect{r}\cdot\vect{E}'$, it is sufficient to consider wave equations for them, rather than the vector fields $\vect{E}'$ and $\vect{H}'$. From (9.110), (9.161) and the vector relation, $\vect{r}\cdot(\del\times\vect{A})=(\vect{r}\times\del)\cdot\vect{A}=i\vect{L}\cdot\vect{A}$ for any vector field $\vect{A}$, we find the inhomogeneous wave equations
+\begin{equation}
+\begin{aligned}
+(\nabla^2+k^2)\vect{r}\cdot\vect{H}'&=-i\vect{L}\cdot(\vect{J}+\del\times\bvec{\mathcal{M}})\\
+(\nabla^2+k^2)\vect{r}\cdot\vect{E}'&=Z_0k\vect{L}\cdot\left(\bvec{\mathcal{M}}+\frac{1}{k^2}\,\del\times\vect{J}\right)
+\end{aligned}
+\tag{9.162}
+\end{equation}
+The solutions of these scalar wave equations follow directly from the development in Section 6.4. With the boundary condition of outgoing waves at infinity, we have
+\begin{equation}
+\begin{aligned}
+\vect{r}\cdot\vect{H}'(\vect{x})&=\frac{i}{4\pi}\int\frac{e^{ik|\vect{x}-\vect{x}'|}}{|\vect{x}-\vect{x}'|}\,\vect{L}'\cdot[\vect{J}(\vect{x}')+\del'\times\bvec{\mathcal{M}}(\vect{x}')]\,d^3x'\\
+\vect{r}\cdot\vect{E}'(\vect{x})&=-\frac{Z_0k}{4\pi}\int\frac{e^{ik|\vect{x}-\vect{x}'|}}{|\vect{x}-\vect{x}'|}\,\vect{L}'\cdot\left[\bvec{\mathcal{M}}(\vect{x}')+\frac{1}{k^2}\,\del'\times\vect{J}(\vect{x}')\right]d^3x'
+\end{aligned}
+\tag{9.163}
+\end{equation}
+To evaluate the multipole coefficients by means of (9.123), we first observe that the requirement of outgoing waves at infinity makes $A_l^{(2)}=0$ in (9.113). Thus we choose $f_l(kr)=g_l(kr)=h_l^{(1)}(kr)$ in (9.122) as the representation of $\vect{E}$ and $\vect{H}$ outside the sources. Next we consider the spherical wave representation (9.98) for the Green function in (9.163) and assume that the point $\vect{x}$ is outside a spherical surface completely enclosing the sources. Then in the integrations in (9.163), $r_<=r'$, $r_>=r$. The spherical wave projection needed for (9.123) is
+\begin{equation}
+\frac{1}{4\pi}\int d\Omega\;Y_{lm}^*(\theta,\phi)\,\frac{e^{ik|\vect{x}-\vect{x}'|}}{|\vect{x}-\vect{x}'|}=ik\,h_l^{(1)}(kr)j_l(kr')Y_{lm}^*(\theta',\phi')
+\tag{9.164}
+\end{equation}
+By means of this projection we see that $a_M(l,m)$ and $a_E(l,m)$ are given in terms of the integrands in (9.163) by
+\begin{equation}
+\begin{aligned}
+a_E(l,m)&=\frac{ik^3}{\sqrt{l(l+1)}}\int j_l(kr)Y_{lm}^*\vect{L}\cdot\left(\bvec{\mathcal{M}}+\frac{1}{k^2}\,\del\times\vect{J}\right)d^3x\\
+a_M(l,m)&=\frac{-k^2}{\sqrt{l(l+1)}}\int j_l(kr)Y_{lm}^*\vect{L}\cdot(\vect{J}+\del\times\bvec{\mathcal{M}})\,d^3x
+\end{aligned}
+\tag{9.165}
+\end{equation}
+
+The expressions in (9.165) give the strengths of the various multipole fields outside the source in terms of integrals over the source densities $\vect{J}$ and $\bvec{\mathcal{M}}$. They
+% Source PDF 466
+\origpage{441}%
+can be transformed into more useful forms by means of the following identities: Let $\vect{A}(\vect{x})$ be any well-behaved vector field. Then
+\begin{equation}
+\begin{aligned}
+\vect{L}\cdot\vect{A}&=i\del\cdot(\vect{r}\times\vect{A})\\
+\vect{L}\cdot(\del\times\vect{A})&=i\nabla^2(\vect{r}\cdot\vect{A})-\frac{i}{r}\pd{}{r}\,(r^2\del\cdot\vect{A})
+\end{aligned}
+\tag{9.166}
+\end{equation}
+These follow from the definition (9.101) of $\vect{L}$ and simple vector identities. With $\vect{A}=\bvec{\mathcal{M}}$ in the first equation and $\vect{A}=\vect{J}$ in the second, the integral for $a_E(l,m)$ in (9.165) becomes
+\begin{align*}
+a_E(l,m)=-\frac{k^3}{\sqrt{l(l+1)}}\int j_l(kr)Y_{lm}^*&\left[\del\cdot(\vect{r}\times\bvec{\mathcal{M}})\vphantom{\frac{1}{k^2}}\right.\\
+&\left.{}+\frac{1}{k^2}\,\nabla^2(\vect{r}\cdot\vect{J})-\frac{ic}{k}\,\frac{1}{r}\pd{}{r}\,(r^2\rho)\right]d^3x
+\end{align*}
+where we have used (9.158) to express $\del\cdot\vect{J}$ in terms of $\rho$. Use of Green's theorem on the second term replaces $\nabla^2$ by $-k^2$, while a radial integration by parts on the third term casts the radial derivative over onto the spherical Bessel function. The result for the \emph{electric multipole coefficient} is
+\begin{equation}
+a_E(l,m)=\frac{k^2}{i\sqrt{l(l+1)}}\int Y_{lm}^*\left\{\begin{gathered}
+c\rho\,\pd{}{r}\,[rj_l(kr)]+ik(\vect{r}\cdot\vect{J})j_l(kr)\\
+{}-ik\del\cdot(\vect{r}\times\bvec{\mathcal{M}})j_l(kr)
+\end{gathered}\right\}d^3x
+\tag{9.167}
+\end{equation}
+The analogous manipulation with the second equation in (9.165) leads to the \emph{magnetic multipole coefficient},
+\begin{equation}
+a_M(l,m)=\frac{k^2}{i\sqrt{l(l+1)}}\int Y_{lm}^*\left\{\begin{gathered}
+\del\cdot(\vect{r}\times\vect{J})j_l(kr)+\del\cdot\bvec{\mathcal{M}}\,\pd{}{r}\,[rj_l(kr)]\\
+{}-k^2(\vect{r}\cdot\bvec{\mathcal{M}})j_l(kr)
+\end{gathered}\right\}d^3x
+\tag{9.168}
+\end{equation}
+These results are exact expressions, valid for arbitrary frequency and source size.
+
+For many applications in atomic and nuclear physics the source dimensions are very small compared to a wavelength ($kr_{\text{max}}\ll1$). Then the multipole coefficients can be simplified considerably. The small argument limit (9.88) can be used for the spherical Bessel functions. Keeping only the lowest powers in $kr$ for terms involving $\rho$ or $\vect{J}$ and $\bvec{\mathcal{M}}$, we find the approximate electric multipole coefficient,
+\begin{equation}
+a_E(l,m)\simeq\frac{ck^{l+2}}{i(2l+1)!!}\left(\frac{l+1}{l}\right)^{1/2}(Q_{lm}+Q_{lm}')
+\tag{9.169}
+\end{equation}
+where the multipole moments are
+\begin{equation}
+\left.\begin{alignedat}{2}
+&&Q_{lm}&=\int r^lY_{lm}^*\rho\,d^3x\\
+&\text{and}\qquad\\
+&&Q_{lm}'&=\frac{-ik}{(l+1)c}\int r^lY_{lm}^*\,\del\cdot(\vect{r}\times\bvec{\mathcal{M}})\,d^3x
+\end{alignedat}\right\}
+\tag{9.170}
+\end{equation}
+The moment $Q_{lm}$ is seen to be the same in form as the electrostatic multipole moment $q_{lm}$ (4.3). The moment $Q_{lm}'$ is an induced electric multipole moment due
+% Source PDF 467
+\origpage{442}%
+to the magnetization. It is generally at least a factor $kr$ smaller than the normal moment $Q_{lm}$. For the magnetic multipole coefficient $a_M(l,m)$ the corresponding long-wavelength approximation is
+\begin{equation}
+a_M(l,m)\simeq\frac{ik^{l+2}}{(2l+1)!!}\left(\frac{l+1}{l}\right)^{1/2}(M_{lm}+M_{lm}')
+\tag{9.171}
+\end{equation}
+where the magnetic multipole moments are
+\begin{equation}
+\left.\begin{alignedat}{2}
+&&M_{lm}&=-\frac{1}{l+1}\int r^lY_{lm}^*\,\del\cdot(\vect{r}\times\vect{J})\,d^3x\\
+&\text{and}\qquad\\
+&&M_{lm}'&=-\int r^lY_{lm}^*\,\del\cdot\bvec{\mathcal{M}}\,d^3x
+\end{alignedat}\right\}
+\tag{9.172}
+\end{equation}
+In contrast to the electric multipole moments $Q_{lm}$ and $Q_{lm}'$, for a system with intrinsic magnetization the magnetic moments $M_{lm}$ and $M_{lm}'$ are generally of the same order of magnitude.
+
+In the long-wavelength limit we see clearly that electric multipole fields are related to the electric-charge density $\rho$, while the magnetic multipole fields are determined by the magnetic-moment densities, $(\vect{r}\times\vect{J})/2$ and $\bvec{\mathcal{M}}$.
+
+\section{Multipole Radiation in Atoms and Nuclei}
+
+Although a full discussion of radiative transitions in atoms and nuclei requires a quantum-mechanical treatment, the qualitative aspects can be gleaned from our classical formulas by means of semiclassical arguments and simple estimates of the effective multipole moments. First of all, we note that the transition probability $\Gamma$ (reciprocal mean life) for emission of a photon of energy $\hbar\omega$ is given by the radiated power divided by $\hbar\omega$. From (9.154) for the power and (9.169) and (9.171) for the amplitudes $a_E$ and $a_M$ in terms of the long-wavelength multipoles, we find the transition probability for an electric multipole $(l,m)$,
+\begin{equation}
+\Gamma_E(l,m)=\frac{\omega Z_0k^{2l}}{2\hbar[(2l+1)!!]^2}\left(\frac{l+1}{l}\right)|Q_{lm}+Q_{lm}'|^2
+\tag{9.173}
+\end{equation}
+For a magnetic multipole, $Q_{lm}+Q_{lm}'\to(1/c)[M_{lm}+M_{lm}']$.
+
+The effective multipole moments can be estimated as to order of magnitude as follows. Suppose that for the system under consideration the effective charge is $e$, the effective mass of the radiating constituents is $m$, and the effective size is $R$. Then the effective magnetization is $|\bvec{\mathcal{M}}|=O(e\hbar/mR^3)$, where $e\hbar/m$ is the effective magnetic moment of the constituents. The most naive estimates of the multipole coefficients are then
+\begin{gather*}
+|Q_{lm}|=O(eR^l);\qquad|Q_{lm}'|=O\left(\frac{\hbar\omega}{mc^2}\,eR^l\right)\\
+\intertext{and\hfill(9.174)}
+\frac{1}{c}\,|M_{lm}+M_{lm}'|=O\left(\frac{e\hbar}{mc}\,R^{l-1}\right)
+\end{gather*}
+% Source PDF 468
+\origpage{443}%
+With these order-of-magnitude estimates some qualitative features of atomic and nuclear radiative transitions can be abstracted. In atoms and in nuclei the transition energies $\hbar\omega$ are invariably small compared to the rest energy $mc^2$ of the constituents. We thus see that $|Q_{lm}'|\ll|Q_{lm}|$ is a universal expectation. Electric multipole transitions of order $l$ (denoted by $El$) are dominated by the transitional charge density, with negligible contribution from the ``magnetization charge.'' On the other hand, magnetic multipole transitions ($Ml$) generally have comparable contributions from the orbital and intrinsic magnetizations.
+
+In atoms the electrons are the radiating constituents. The size of the system is $R=O(a_0/Z_{\text{eff}})$, where $a_0$ is the Bohr radius and $Z_{\text{eff}}$ is of order unity for valence electron transitions and of order $Z$ for K- or L-shell x-ray transitions. From (9.174) the relative size of the magnetic multipole moments with respect to the electric of the same order $l$ is $|M|/c|Q|=O(\hbar/mcR)=O(Z_{\text{eff}}/137)$. For the same transition energy, the transition probabilities will be in the ratio
+\begin{equation}
+\frac{\Gamma_M(l)}{\Gamma_E(l)}=O\left(\frac{Z_{\text{eff}}^2}{(137)^2}\right)
+\tag{9.175}
+\end{equation}
+Only for x-ray transitions in heavy elements are magnetic multipoles even remotely competitive with electric multipoles of the same order. [Note, however, that the $Ml$ transitions have the opposite parity properties to the $El$ for the same $l$.]
+
+Of interest is the relative size of transition probabilities for multipoles differing by one unit in order. Ignoring factors of order unity, we see from (9.173) and (9.174) that
+\begin{equation}
+\frac{\Gamma_{E,M}(l+1)}{\Gamma_{E,M}(l)}=O(k^2R^2)
+\tag{9.176}
+\end{equation}
+{\emergencystretch=5em In atoms the transition energies are of order $Z_{\text{eff}}^2mc^2/(137)^2$, while the size is $R=O(137\,\hbar/mcZ_{\text{eff}})$. We thus find $kR=O(Z_{\text{eff}}/137)$ and the ratio for successive $El$ multipoles is of the same order as (9.175). For atomic transitions in which the angular-momentum selection rules permit several multipoles, the lowest multipole generally dominates. For example, if the initial and final angular momenta are $J=\frac12$ and $J'=\frac32$ and the states have the opposite parity, the allowed multipoles are $E1$ and $M2$. The $E1$ transition will dominate by a factor of order $(Z_{\text{eff}}/137)^4$. If the parities are the same, the allowed transitions are $M1$ and $E2$. Now the two transition mechanisms may be comparable, with transition probabilities much smaller than for opposite parities. In atoms the dominant transitions are $E1$; high angular momentum states de-excite by a cascade of $E1$ transitions, if at all possible.\par}
+
+In nuclei the situation is somewhat different. Successive multipoles of the same type still obey the estimate (9.176), but the transition energies vary significantly. With the nuclear radius $R=1.4\,A^{1/3}\times10^{-15}$~m as the effective size, numerically we have $kR\leqq[\hbar\omega(\text{MeV})]\,A^{1/3}/140$. Energies vary from a few keV to several MeV. In heavy nuclei, this corresponds to a range, $kR\leqq10^{-4}$--$10^{-1}$. Evidently, for energetic nuclear transitions successive multipoles of the same type are not as suppressed as in atoms. For low energies, however, the suppression of rate with multipole order is dramatic. $M4$ isomeric transitions with energies of the order of 100 keV or less can have mean lives of hours. The nuclear estimates
+% Source PDF 469
+\origpage{444}%
+for magnetic relative to electric transition rates of the same order, and for an electric multipole of one higher order relative to a magnetic transition, are
+\begin{equation}
+\frac{\Gamma_M(l)}{\Gamma_E(l)}=O(0.2\,A^{-2/3});\qquad\frac{\Gamma_E(l+1)}{\Gamma_M(l)}=O\left(\frac{(\hbar\omega[\text{MeV}])^2\,A^{4/3}}{4000}\right)
+\tag{9.177}
+\end{equation}
+In these estimates we have taken the effective magnetization to be roughly $3\,e\hbar/m_{\text{N}}R^3$, with a $g$ factor of 3 to account for the magnetic moments of nucleons.
+
+Our estimates of the nuclear transition rates are subject to exceptions ascribable to special properties of the nuclear states and interactions. In light to medium mass nuclei, $E1$ transitions are strongly suppressed by the isospin symmetry of nuclear forces, at least at low energies. $M1$ transitions are far commoner than $E1$ transitions and just as intense. In rare earth and transuranic nuclei, $E2$ transitions are often 100 times stronger than our estimate because of significant static and transitional quadrupole moments in these nonspherical nuclei. If allowed by spin-parity, $E2$ transitions then compete favorably with $M1$ transitions.
+
+A proper quantum-mechanical treatment of multipole radiation can be found in \emph{Blatt and Weisskopf}, Chapter XII. Applications to nuclear transitions are cited in the References and Suggested Reading at the end of the chapter.
+
+\section{Multipole Radiation from a Linear, Center-Fed Antenna}
+
+As an illustration of the use of a multipole expansion for a source whose dimensions are comparable to a wavelength, we consider the radiation from a thin, linear, center-fed antenna, as shown in Fig.~9.6. We have already given in Section 9.4 a direct solution for the fields when the current distribution is taken to be sinusoidal. This will serve as a basis of comparison to test the convergence of the multipole expansion. We assume the antenna to lie along the $z$ axis from $-(d/2)\leq z\leq(d/2)$, and to have a small gap at its center so that it can be suitably
+% Source PDF 470
+\origpage{445}%
+excited. The current along the antenna vanishes at the end points and is an even function of $z$. For the moment we will not specify it more than to write
+\begin{equation}
+I(z,t)=I(|z|)e^{-i\omega t},\qquad I\left(\frac{d}{2}\right)=0
+\tag{9.178}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-06}
+  \figcaption{9.6}{Linear, center-fed antenna.}
+\end{figure}
+
+Since the current flows radially, $(\vect{r}\times\vect{J})=0$. Furthermore there is no intrinsic magnetization. Consequently all magnetic multipole coefficients $a_M(l,m)$ vanish. To calculate the electric multipole coefficient $a_E(l,m)$ (9.167) we need expressions for the charge and current densities. The current density $\vect{J}$ is a radial current, confined to the $z$ axis. In spherical coordinates this can be written for $r<(d/2)$
+\begin{equation}
+\vect{J}(\vect{x})=\uvec{r}\,\frac{I(r)}{2\pi r^2}\,[\delta(\cos\theta-1)-\delta(\cos\theta+1)]
+\tag{9.179}
+\end{equation}
+where the delta functions cause the current to flow only upward (or downward) along the $z$ axis. From the continuity equation (9.158) we find the charge density
+\begin{equation}
+\rho(\vect{x})=\frac{1}{i\omega}\,\frac{dI(r)}{dr}\left[\frac{\delta(\cos\theta-1)-\delta(\cos\theta+1)}{2\pi r^2}\right]
+\tag{9.180}
+\end{equation}
+
+These expressions for $\vect{J}$ and $\rho$ can be inserted into (9.167) to give
+\begin{equation}
+\begin{aligned}
+a_E(l,m)={}&\frac{k^2}{2\pi\sqrt{l(l+1)}}\int_0^{d/2}dr\left\{krj_l(kr)I(r)-\frac{1}{k}\,\frac{dI}{dr}\,\frac{d}{dr}\,[rj_l(kr)]\right\}\\
+&\times\int d\Omega\;Y_{lm}^*[\delta(\cos\theta-1)-\delta(\cos\theta+1)]
+\end{aligned}
+\tag{9.181}
+\end{equation}
+The integral over angles is
+\[
+\int d\Omega=2\pi\delta_{m,0}[Y_{l0}(0)-Y_{l0}(\pi)]
+\]
+showing that only $m=0$ multipoles occur. This is obvious from the cylindrical symmetry of the antenna. The Legendre polynomials are even (odd) about $\theta=\pi/2$ for $l$ even (odd). Hence, the only nonvanishing multipoles have $l$ odd. The the angular integral has the value,
+\[
+\int d\Omega=\sqrt{4\pi(2l+1)},\qquad l\text{ odd},\ m=0
+\]
+With slight manipulation (9.181) can be written
+\begin{equation}
+\begin{aligned}
+a_E(l,0)={}&\frac{k}{2\pi}\left[\frac{4\pi(2l+1)}{l(l+1)}\right]^{1/2}\int_0^{d/2}\left\{-\frac{d}{dr}\left[rj_l(kr)\,\frac{dI}{dr}\right]\right.\\
+&\left.{}+rj_l(kr)\left(\frac{d^2I}{dr^2}+k^2I\right)\right\}dr
+\end{aligned}
+\tag{9.182}
+\end{equation}
+
+To evaluate (9.182) we must specify the current $I(z)$ along the antenna. If no radiation occurred, the sinusoidal variation in time at frequency $\omega$ would imply a sinusoidal variation in space with wave number $k=\omega/c$. But as discussed in Section 9.4.B, the emission of radiation modifies the current distribution unless
+% Source PDF 471
+\origpage{446}%
+the antenna is infinitely thin. The correct current $I(z)$ can be found only by solving a complicated boundary-value problem. Since our purpose here is to compare a multipole expansion with a closed form of solution for a \emph{known} current distribution, we make the same assumption about $I(z)$ as in Section 9.4.A, namely,
+\begin{equation}
+I(z)=I\sin\left(\frac{kd}{2}-k|z|\right)
+\tag{9.183}
+\end{equation}
+where $I$ is the peak current, and the phase is chosen to ensure that the current vanishes at the ends of the antenna. With a sinusoidal current the second part of the integrand in (9.182) vanishes. The first part is a perfect differential. Consequently we immediately obtain, with $I(z)$ from (9.183),
+\begin{equation}
+a_E(l,0)=\frac{I}{\pi d}\left[\frac{4\pi(2l+1)}{l(l+1)}\right]^{1/2}\left[\left(\frac{kd}{2}\right)^2j_l\left(\frac{kd}{2}\right)\right],\qquad l\text{ odd}
+\tag{9.184}
+\end{equation}
+
+Since we wish to test the multipole expansion when the source dimensions are comparable to a wavelength, we consider the special cases of a half-wave antenna ($kd=\pi$) and a full-wave antenna ($kd=2\pi$). Table 9.2 shows the $l=1$ coefficient for these two values of $kd$, along with the relative values for $l=3,5$. From the table it is evident that (a) the coefficients decrease rapidly in magnitude as $l$ increases, and (b) higher $l$ coefficients are more important the larger the source dimensions. But even for the full-wave antenna it is probably adequate to keep only $l=1$ and $l=3$ in the angular distribution and certainly adequate for the total power (which involves the squares of the coefficients).
+
+\begin{table}[htb]
+  \centering
+  \begin{minipage}{.74\textwidth}
+  \tabcaption{9.2}{Multipole Coefficients for Linear Antenna}
+  \small
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}ccc@{}}
+    \toprule
+    $\bm{kd}$ & $\bm{a_E(1,0)}$ & $\bm{a_E(3,0)/a_E(1,0)}$ & $\bm{a_E(5,0)/a_E(1,0)}$\\
+    \midrule
+    \rule{0pt}{4ex}$\pi$ & $\sqrt{\dfrac{6}{\pi}}\,\dfrac{I}{d}$ & $4.95\times10^{-2}$ & $1.02\times10^{-3}$\\[3ex]
+    $2\pi$ & $\sqrt{6\pi}\,\dfrac{I}{d}$ & $0.3242$ & $2.39\times10^{-2}$\\[2ex]
+    \bottomrule
+  \end{tabular*}
+  \end{minipage}
+\end{table}
+
+With only dipole and octupole terms in the angular distribution we find that the power radiated per unit solid angle (9.150) is
+\begin{equation}
+\frac{dP}{d\Omega}=\frac{Z_0\,|a_E(1,0)|^2}{4k^2}\left|\vect{L}Y_{1,0}-\frac{a_E(3,0)}{\sqrt{6}\,a_E(1,0)}\,\vect{L}Y_{3,0}\right|^2
+\tag{9.185}
+\end{equation}
+The various factors in the absolute square are
+\begin{equation}
+\begin{aligned}
+|\vect{L}Y_{1,0}|^2&=\frac{3}{4\pi}\sin^2\theta\\[1ex]
+|\vect{L}Y_{3,0}|^2&=\frac{63}{16\pi}\sin^2\theta(5\cos^2\theta-1)^2\\[1ex]
+(\vect{L}Y_{1,0})^*\cdot(\vect{L}Y_{3,0})&=\frac{3\sqrt{21}}{8\pi}\sin^2\theta(5\cos^2\theta-1)
+\end{aligned}
+\tag{9.186}
+\end{equation}
+% Source PDF 472
+\origpage{447}%
+With these angular factors (9.185) becomes
+\begin{equation}
+\frac{dP}{d\Omega}=\lambda\,\frac{3Z_0I^2}{\pi^3}\left(\frac{3}{8\pi}\sin^2\theta\right)\left|1-\sqrt{\frac{7}{8}}\,\frac{a_E(3,0)}{a_E(1,0)}\,(5\cos^2\theta-1)\right|^2
+\tag{9.187}
+\end{equation}
+where the factor $\lambda$ is equal to 1 for the half-wave antenna and $(\pi^2/4)$ for the full wave. The coefficient of $(5\cos^2\theta-1)$ in (9.187) is 0.0463 and 0.3033 for the half-wave and full-wave antenna, respectively.
+
+A numerical comparison of the exact and approximate angular distributions, (9.57) and (9.187), is shown in Fig.~9.7. The solid curves are the exact results, the dashed curves the two-term multipole expansions. For the half-wave case (Fig.~9.7\emph{a}) the simple dipole result [first term in (9.187)] is also shown as a dotted curve. The two-term multipole expansion is almost indistinguishable from the exact result for $kd=\pi$. Even the lowest order approximation is not very far off in this case. For the full-wave antenna (Fig.~9.7\emph{b}) the dipole approximation is evidently quite poor. But the two-term multipole expansion is reasonably good, differing by less than 5\% in the region of appreciable radiation.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-07}
+  \figcaption{9.7}{Comparison of exact radiation patterns (solid curves) for half-wave ($kd=\pi$) and full-wave ($kd=2\pi$) center-fed antennas with two-term multipole expansions (dashed curves). For the half-wave pattern, the dipole approximation (dotted curve) is also shown. The agreement between the exact and two-term multipole results is excellent, especially for $kd=\pi$.}
+\end{figure}
+
+The total power radiated is, according to (9.155),
+\begin{equation}
+P=\frac{Z_0}{2k^2}\sum_{l\text{ odd}}|a_E(l,0)|^2
+\tag{9.188}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-08}
+  \figcaption{9.8}{Total power radiated by center-fed antenna with sinusoidal current distribution (9.183) versus $kd$. The ordinate is $4\pi P/Z_0I^2$, with $I$ the peak current in (9.183). The curve labeled ``Long-wavelength dipole approx.'' employs the long-wavelength dipole moment (9.170) rather than the exact (9.167) used for the curve labeled ``Exact dipole term.'' The curve labeled ``All multipoles'' is the sum (9.188) [actually up to $E9$].}
+\end{figure}
+
+% Source PDF 473
+\origpage{448}%
+\noindent
+For the half-wave antenna the coefficients in Table 9.2 show that the power radiated is a factor 1.00244 times larger than the simple dipole result, $(3Z_0I^2/\pi^3)$. For the full-wave antenna, the power is a factor 1.10565 times larger than the dipole form $(3Z_0I^2/4\pi)$.
+
+A comparison of the total power (9.188) for the center-fed linear antenna with the lowest multipole power, for both the exact lowest multipole and its long-wavelength approximation, is shown in Fig.~9.8 versus $kd$. For $kd\leqq 2\pi$, the power is dominated by the $E1$ multipole, as we have just seen, but for larger $kd$ the higher multipoles contribute more and more. It is noteworthy that the long-wavelength dipole approximation departs significantly from the exact dipole result (and the total power) for $kd>\pi$. The departure, which becomes gross for larger $kd$, is a consequence of differences between exact multipole moments and the long-wavelength approximations to them when the wavelength becomes comparable to or smaller than source size.
+
+\readings
+
+The simple theory of radiation from a localized source distribution is discussed in all modern textbooks. Treatments analogous to that given here may be found in
+\begin{reflist}
+\item Panofsky and Phillips, Chapter 13
+\item Smythe, Chapter 12
+\item Stratton, Chapter 8
+\end{reflist}
+
+% Source PDF 474
+\origpage{449}%
+More complete discussions of antennas and antenna arrays are given in applied works, such as
+\begin{reflist}
+\item Jordan and Balmain
+\item Kraus
+\item Schelkunoff and Friis
+\item Silver
+\end{reflist}
+
+Treatments of antennas as boundary-value problems from various points of view can be found in
+\begin{reflist}
+\item Hall\'en
+\item Jones
+\item Schelkunoff, \emph{Advanced Antenna Theory}
+\end{reflist}
+
+The subject of excitation of waveguides by localized sources and the use of multipole moments is discussed by
+\begin{reflist}
+\item Collin
+\end{reflist}
+
+The original literature on the description of small apertures (Bethe holes) in terms of effective dipole moments has been cited in Section 9.5. The basic theory and some applications appear in
+\begin{reflist}
+\item Collin
+\item Montgomery, Dicke, and Purcell (pp.\ 176 ff.\ and pp.\ 296 ff.)
+\item Van Bladel
+\end{reflist}
+
+The theory of vector spherical harmonics and multipole vector fields is discussed thoroughly by
+\begin{reflist}
+\item Blatt and Weisskopf, Appendix B
+\item Morse and Feshbach, Section 13.3
+\end{reflist}
+
+Applications to nuclear multipole radiation are given in
+\begin{reflist}
+\item Blatt and Weisskopf, Chapter XII
+\item Siegbahn, Chapter XIII by S. A. Moszkowski and Chapter XVI (II) by M. Goldhaber and A. W. Sunyar
+\end{reflist}
+
+\problems
+
+\begin{problemlist}
+\problem{9.1} A common textbook example of a radiating system (see Problem 9.2) is a configuration of charges fixed relative to each other but in rotation. The charge density is obviously a function of time, but it is not in the form of (9.1).
+\begin{parts}
+\item Show that for rotating charges one alternative is to calculate \emph{real} time-dependent multipole moments using $\rho(\vect{x},t)$ directly and then compute the multipole moments for a given harmonic frequency with the convention of (9.1) by inspection or Fourier decomposition of the time-dependent moments. Note that care must be taken when calculating $q_{lm}(t)$ to form linear combinations that are real before making the connection.
+\item Consider a charge density $\rho(\vect{x},t)$ that is periodic in time with period $T=2\pi/\omega_0$. By making a Fourier \emph{series} expansion, show that it can be written as
+\[
+\rho(\vect{x},t)=\rho_0(\vect{x})+\sum_{n=1}^{\infty}\Real[2\rho_n(\vect{x})e^{-in\omega_0t}]
+\]
+where
+\[
+\rho_n(\vect{x})=\frac{1}{T}\int_0^T\rho(\vect{x},t)e^{in\omega_0t}\,dt
+\]
+This shows explicitly how to establish connection with (9.1).
+% Source PDF 475
+\origpage{450}%
+\item For a single charge $q$ rotating about the origin in the $x$-$y$ plane in a circle of radius $R$ at constant angular speed $\omega_0$, calculate the $l=0$ and $l=1$ multipole moments by the methods of parts a and b and compare. In method b express the charge density $\rho_n(\vect{x})$ in cylindrical coordinates. Are there higher multipoles, for example, quadrupole? At what frequencies?
+\end{parts}
+
+\problem{9.2} A radiating quadrupole consists of a square of side $a$ with charges $\pm q$ at alternate corners. The square rotates with angular velocity $\omega$ about an axis normal to the plane of the square and through its center. Calculate the quadrupole moments, the radiation fields, the angular distribution of radiation, and the total radiated power, all in the long-wavelength approximation. What is the frequency of the radiation?
+
+\problem{9.3} Two halves of a spherical metallic shell of radius $R$ and infinite conductivity are separated by a very small insulating gap. An alternating potential is applied between the two halves of the sphere so that the potentials are $\pm V\cos\omega t$. In the long-wavelength limit, find the radiation fields, the angular distribution of radiated power, and the total radiated power from the sphere.
+
+\problem{9.4} Apply the approach of Problem 9.1b to the current and magnetization densities of the particle of charge $q$ rotating about the origin in the $x$-$y$ plane in a circle of radius $R$ at constant angular speed $\omega_0$. The motion is such that $\omega_0R\ll c$.
+\begin{parts}
+\item Find $(J_x)_n$, $(J_y)_n$, and $(J_z)_n$ in terms of cylindrical coordinates for all $n$. Also determine the components of the orbital ``magnetization,'' $(\vect{x}\times\vect{J}_n)/2$, and its divergence [which plays the role of a magnetic charge density for magnetic multipoles, as in $M_{lm}$ (9.172)].
+\item What long-wavelength magnetic multipoles $(l,m)$ occur and at what frequencies? [Remember that the multipole order $l$ does not necessarily equal the harmonic number $n$.]
+\item Use linear superposition to generalize your argument to the four charges rotating in Problem 9.2 at radius $R=a/\sqrt{2}$. What harmonics occur, and what magnetic multipoles at each harmonic? Is there a magnetic multipole contribution at the $E2$ frequency of Problem 9.2? Is it significant relative to the $E2$ radiation?
+\end{parts}
+
+\problem{9.5}
+\begin{parts}
+\item Show that for harmonic time variation at frequency $\omega$ the electric dipole scalar and vector potentials in the Lorenz gauge and the long-wavelength limit are
+\begin{align*}
+\Phi(\vect{x})&=\frac{e^{ikr}}{4\pi\epsilon_0r^2}\,\vect{n}\cdot\vect{p}(1-ikr)\\
+\vect{A}(\vect{x})&=-i\,\frac{\mu_0\omega}{4\pi}\,\frac{e^{ikr}}{r}\,\vect{p}\qquad[\text{this is (9.16)}]
+\end{align*}
+where $k=\omega/c$, $\vect{n}$ is a unit vector in the radial direction, $\vect{p}$ is the dipole moment (9.17), and the time dependence $e^{-i\omega t}$ is understood.
+\item Calculate the electric and magnetic fields \emph{from the potentials} and show that they are given by (9.18).
+\end{parts}
+
+\problem{9.6}
+\begin{parts}
+\item Starting from the general expression (9.2) for $\vect{A}$ and the corresponding expression for $\Phi$, expand both $R=|\vect{x}-\vect{x}'|$ and $t'=t-R/c$ to first order in $|\vect{x}'|/r$ to obtain the electric dipole potentials for arbitrary time variation
+\begin{align*}
+\Phi(\vect{x},t)&=\frac{1}{4\pi\epsilon_0}\left[\frac{1}{r^2}\,\vect{n}\cdot\vect{p}_{\text{ret}}+\frac{1}{cr}\,\vect{n}\cdot\pd{\vect{p}_{\text{ret}}}{t}\right]\\
+\vect{A}(\vect{x},t)&=\frac{\mu_0}{4\pi r}\,\pd{\vect{p}_{\text{ret}}}{t}
+\end{align*}
+% Source PDF 476
+\origpage{451}%
+where $\vect{p}_{\text{ret}}=\vect{p}(t'=t-r/c)$ is the dipole moment evaluated at the retarded time measured from the origin.
+\item Calculate the dipole electric and magnetic fields directly from these potentials and show that
+\begin{align*}
+\vect{B}(\vect{x},t)&=\frac{\mu_0}{4\pi}\left[-\frac{1}{cr^2}\,\vect{n}\times\pd{\vect{p}_{\text{ret}}}{t}-\frac{1}{c^2r}\,\vect{n}\times\pdd{\vect{p}_{\text{ret}}}{t}\right]\\
+\vect{E}(\vect{x},t)&=\frac{1}{4\pi\epsilon_0}\left\{\left(1+\frac{r}{c}\,\pd{}{t}\right)\left[\frac{3\vect{n}(\vect{n}\cdot\vect{p}_{\text{ret}})-\vect{p}_{\text{ret}}}{r^3}\right]+\frac{1}{c^2r}\,\vect{n}\times\left(\vect{n}\times\pdd{\vect{p}_{\text{ret}}}{t}\right)\right\}
+\end{align*}
+\item Show explicitly how you can go back and forth between these results and the harmonic fields of (9.18) by the substitutions $-i\omega\leftrightarrow\partial/\partial t$ and $\vect{p}e^{ikr-i\omega t}\leftrightarrow\vect{p}_{\text{ret}}(t')$.
+\end{parts}
+
+\problem{9.7}
+\begin{parts}
+\item By means of Fourier superposition of different frequencies or equivalent means, show for a real electric dipole $\vect{p}(t)$ that the instantaneous radiated power per unit solid angle at a distance $r$ from the dipole in a direction $\vect{n}$ is
+\[
+\frac{dP(t)}{d\Omega}=\frac{Z_0}{16\pi^2c^2}\left|\left[\vect{n}\times\frac{d^2\vect{p}}{dt'^2}\,(t')\right]\times\vect{n}\right|^2
+\]
+where $t'=t-r/c$ is the retarded time. For a magnetic dipole $\vect{m}(t)$, substitute $(1/c)\ddot{\vect{m}}\times\vect{n}$ for $(\vect{n}\times\ddot{\vect{p}})\times\vect{n}$.
+\item Show similarly for a real quadrupole tensor $Q_{\alpha\beta}(t)$ given by (9.41) with a real charge density $\rho(\vect{x},t)$ that the instantaneous radiated power per unit solid angle is
+\[
+\frac{dP(t)}{d\Omega}=\frac{Z_0}{576\pi^2c^4}\left|\left[\vect{n}\times\frac{d^3\vect{Q}}{dt'^3}\,(\vect{n},t')\right]\times\vect{n}\right|^2
+\]
+where $\vect{Q}(\vect{n},t)$ is defined by (9.43).
+\end{parts}
+
+\problem{9.8}
+\begin{parts}
+\item Show that a classical oscillating electric dipole $\vect{p}$ with fields given by (9.18) radiates electromagnetic angular momentum to infinity at the rate
+\[
+\od{\vect{L}}{t}=\frac{k^3}{12\pi\epsilon_0}\,\Imag[\vect{p}^*\times\vect{p}]
+\]
+\item What is the ratio of angular momentum radiated to energy radiated? Interpret.
+\item For a charge $e$ rotating in the $x$-$y$ plane at radius $a$ and angular speed $\omega$, show that there is only a $z$ component of radiated angular momentum with magnitude $dL_z/dt=e^2k^3a^2/6\pi\epsilon_0$. What about a charge oscillating along the $z$ axis?
+\item What are the results corresponding to parts a and b for magnetic dipole radiation?
+\end{parts}
+\noindent\emph{Hint:} The electromagnetic angular momentum density comes from more than the transverse (radiation zone) components of the fields.
+
+\problem{9.9}
+\begin{parts}
+\item From the electric dipole fields with general time dependence of Problem 9.6, show that the total power and the total rate of radiation of angular momentum through a sphere at large radius $r$ and time $t$ are
+\begin{align*}
+P(t)&=\frac{1}{6\pi\epsilon_0c^3}\left(\pdd{\vect{p}_{\text{ret}}}{t}\right)^2\\
+\od{\vect{L}_{em}}{t}&=\frac{1}{6\pi\epsilon_0c^3}\left(\pd{\vect{p}_{\text{ret}}}{t}\times\pdd{\vect{p}_{\text{ret}}}{t}\right)
+\end{align*}
+where the dipole moment $\vect{p}$ is evaluated at the retarded time $t'=t-r/c$.
+% Source PDF 477
+\origpage{452}%
+\item The dipole moment is caused by a particle of mass $m$ and charge $e$ moving nonrelativistically in a fixed central potential $V(r)$. Show that the radiated power and angular momentum for such a particle can be written as
+\begin{align*}
+P(t)&=\frac{\tau}{m}\left(\frac{dV}{dr}\right)^2\\
+\od{\vect{L}_{em}}{t}&=\frac{\tau}{m}\left(\frac{dV}{rdr}\right)\vect{L}
+\end{align*}
+where $\tau=e^2/6\pi\epsilon_0mc^3$ ($=2e^2/3mc^3$ in Gaussian units) is a characteristic time, $\vect{L}$ is the particle's angular momentum, and the right-hand sides are evaluated at the retarded time. Relate these results to those from the Abraham--Lorentz equation for radiation damping [Section 16.2].
+\item Suppose the charged particle is an electron in a hydrogen atom. Show that the inverse time defined by the ratio of the rate of angular momentum radiated to the particle's angular momentum is of the order of $\alpha^4c/a_0$, where $\alpha=e^2/4\pi\epsilon_0\hbar c\approx1/137$ is the fine structure constant and $a_0$ is the Bohr radius. How does this inverse time compare to the observed rate of radiation in hydrogen atoms?
+\item Relate the expressions in parts a and b to those for harmonic time dependence in Problem 9.8.
+\end{parts}
+
+\problem{9.10} The transitional charge and current densities for the radiative transition from the $m=0$, $2p$ state in hydrogen to the $1s$ ground state are, in the notation of (9.1) and with the neglect of spin,
+\begin{align*}
+\rho(r,\theta,\phi,t)&=\frac{2e}{\sqrt{6}\,a_0^4}\cdot re^{-3r/2a_0}Y_{00}Y_{10}e^{-i\omega_0t}\\
+\vect{J}(r,\theta,\phi,t)&=\frac{-iv_0}{2}\left(\frac{\uvec{r}}{2}+\frac{a_0}{z}\,\uvec{z}\right)\rho(r,\theta,\phi,t)
+\end{align*}
+where $a_0=4\pi\epsilon_0\hbar^2/me^2=0.529\times10^{-10}$~m is the Bohr radius, $\omega_0=3e^2/32\pi\epsilon_0\hbar a_0$ is the frequency difference of the levels, and $v_0=e^2/4\pi\epsilon_0\hbar=\alpha c\approx c/137$ is the Bohr orbit speed.
+\begin{parts}
+\item Show that the effective transitional (orbital) ``magnetization'' is
+\[
+\text{``}\bvec{\mathcal{M}}\text{''}(r,\theta,\phi,t)=-i\,\frac{\alpha ca_0}{4}\tan\theta(\uvec{x}\sin\phi-\uvec{y}\cos\phi)\cdot\rho(r,\theta,\phi,t)
+\]
+Calculate $\del\cdot\text{``}\bvec{\mathcal{M}}\text{''}$ and evaluate all the nonvanishing radiation multipoles in the long-wavelength limit.
+\item In the electric dipole approximation calculate the total time-averaged power radiated. Express your answer in units of $(\hbar\omega_0)\cdot(\alpha^4c/a_0)$, where $\alpha=e^2/4\pi\epsilon_0\hbar c$ is the fine structure constant.
+\item Interpreting the classically calculated power as the photon energy $(\hbar\omega_0)$ times the transition probability, evaluate numerically the transition probability in units of reciprocal seconds.
+\item If, instead of the semiclassical charge density used above, the electron in the $2p$ state was described by a \emph{circular} Bohr orbit of radius $2a_0$, rotating with the transitional frequency $\omega_0$, what would the radiated power be? Express your answer in the same units as in part b and evaluate the ratio of the two powers numerically.
+\end{parts}
+
+\problem{9.11} Three charges are located along the $z$ axis, a charge $+2q$ at the origin, and charges $-q$ at $z=\pm a\cos\omega t$. Determine the lowest nonvanishing multipole moments,
+% Source PDF 478
+\origpage{453}%
+the angular distribution of radiation, and the total power radiated. Assume that $ka\ll1$.
+
+\problem{9.12} An almost spherical surface defined by
+\[
+R(\theta)=R_0[1+\beta P_2(\cos\theta)]
+\]
+has inside of it a uniform volume distribution of charge totaling $Q$. The small parameter $\beta$ varies harmonically in time at frequency $\omega$. This corresponds to surface waves on a sphere. Keeping only lowest order terms in $\beta$ and making the long-wavelength approximation, calculate the nonvanishing multipole moments, the angular distribution of radiation, and the total power radiated.
+
+\problem{9.13} The uniform charge density of Problem 9.12 is replaced by a uniform density of intrinsic magnetization parallel to the $z$ axis and having total magnetic moment $M$. With the same approximations as above calculate the nonvanishing radiation multipole moments, the angular distribution of radiation, and the total power radiated.
+
+\problem{9.14} An antenna consists of a circular loop of wire of radius $a$ located in the $x$-$y$ plane with its center at the origin. The current in the wire is
+\[
+I=I_0\cos\omega t=\Real I_0e^{-i\omega t}
+\]
+\begin{parts}
+\item Find the expressions for $\vect{E}$, $\vect{H}$ in the radiation zone without approximations as to the magnitude of $ka$. Determine the power radiated per unit solid angle.
+\item What is the lowest nonvanishing multipole moment ($Q_{l,m}$ or $M_{l,m}$)? Evaluate this moment in the limit $ka\ll1$.
+\end{parts}
+
+\problem{9.15} Two fixed electric dipoles of dipole moment $p$ are located in the $x$-$y$ plane a distance $2a$ apart, their axes parallel and perpendicular to the plane, but their moments directed oppositely. The dipoles rotate with constant angular speed $\omega$ about a $z$ axis located halfway between them. The motion is nonrelativistic ($\omega a/c\ll1$).
+\begin{parts}
+\item Find the lowest nonvanishing multipole moments.
+\item Show that the magnetic field in the radiation zone is, apart from an overall phase factor,
+\[
+\vect{H}=\frac{cpa}{2\pi}\,k^3[(\uvec{x}+i\uvec{y})\cos\theta-\uvec{z}\sin\theta\,e^{i\phi}]\cos\theta\,\frac{e^{ikr}}{r}
+\]
+\item Show that the angular distribution of the radiation is proportional to $(\cos^2\theta+\cos^4\theta)$ and the total time-averaged power radiated is
+\[
+P=\frac{4}{15\pi\epsilon_0}\,ck^6p^2a^2
+\]
+\end{parts}
+\noindent\emph{Hint:} Problem 6.21 is relevant.
+
+\problem{9.16} A thin linear antenna of length $d$ is excited in such a way that the sinusoidal current makes a full wavelength of oscillation as shown in the figure.
+\probfig{figp9-16}{9.16}
+\begin{parts}
+\item Calculate exactly the power radiated per unit solid angle and plot the angular distribution of radiation.
+\item Determine the total power radiated and find a numerical value for the radiation resistance.
+\end{parts}
+
+% Source PDF 479
+\origpage{454}%
+\problem{9.17} Treat the linear antenna of Problem 9.16 by the multipole expansion method.
+\begin{parts}
+\item Calculate the multipole moments (electric dipole, magnetic dipole, and electric quadrupole) exactly and in the long-wavelength approximation.
+\item Compare the shape of the angular distribution of radiated power for the lowest nonvanishing multipole with the exact distribution of Problem 9.16.
+\item Determine the total power radiated for the lowest multipole and the corresponding radiation resistance using both multipole moments from part a. Compare with Problem 9.16b. Is there a paradox here?
+\end{parts}
+
+\problem{9.18} A qualitative understanding of the result for the reactance of a short antenna whose radiation fields are described by the electric dipole fields of Section 9.2 can be achieved by considering the idealized dipole fields (9.18).
+\begin{parts}
+\item Show that the integral over all angles at fixed distance $r$ of $\epsilon_0|\vect{E}|^2-\mu_0|\vect{H}|^2$ is
+\[
+\int[\epsilon_0|\vect{E}|^2-\mu_0|\vect{H}|^2]\,d\Omega=\frac{1}{2\pi\epsilon_0}\,\frac{|\vect{p}|^2}{r^6}
+\]
+\item Using (6.140) for the reactance, show that the contribution $X_a$ to the reactance from fields at distances $r>a$ is
+\[
+X_a=-\frac{\omega\,|\vect{p}|^2}{6\pi\epsilon_0\,|I_i|^2\,a^3}
+\]
+where $I_i$ is the input current.
+\item For the short center-fed antenna of Section 9.2 show that $X_a\simeq-\,d^2/24\pi\epsilon_0\omega a^3$, corresponding to an effective capacitance $24\pi\epsilon_0a^3/d^2$. With $a=d/2$, $X_a$ gives only a small fraction of the total negative reactance of a short antenna. The fields close to the antenna, obviously not dipole in character, contribute heavily. For calculations of reactances of short antennas, see the book by \emph{Schelkunoff and Friis}.
+\end{parts}
+
+\problem{9.19} Consider the excitation of a waveguide in Problem 8.19 from the point of view of multipole moments of the source.
+\begin{parts}
+\item For the linear probe antenna calculate the multipole moment components of $\vect{p}$, $\vect{m}$, $Q_{\alpha\beta}$, $Q_{\alpha\beta}^M$ that enter (9.69).
+\item Calculate the amplitudes for excitation of the TE$_{1,0}$ mode and evaluate the power flow. Compare the multipole expansion result with the answer given in Problem 8.19b. Discuss the reasons for agreement or disagreement. What about the comparison for excitation of other modes?
+\end{parts}
+
+\problem{9.20}
+\begin{parts}
+\item Verify by direct calculation that the \emph{static} tangential electric field (3.186) in a circular opening in a flat conducting plane, when inserted into the defining equation (9.72) for the electric dipole moment $\vect{p}_{\text{eff}}$, leads to the expression (9.75).
+\item Determine the value of $i\mu\omega\vect{m}_{\text{eff}}$ given by (9.72) with the static electric field in part~a.
+\item Use the \emph{static} normal magnetic field (5.132) for the corresponding magnetic boundary problem with a circular opening to compute via (9.74) the magnetic dipole moment $\vect{m}_{\text{eff}}$ and compare with (9.75).
+\item Comment on the differences between the results of parts b and c and the use of the definitions (9.72) in a consistent fashion. [See Section 9 of the article, Diffraction Theory, by C.~J.~B. Bouwkamp in \emph{Reports on Progress in Physics}, Vol.~17, ed.\ A.~C. Strickland, The Physical Society, London (1954).]
+\end{parts}
+
+% Source PDF 480
+\origpage{455}%
+\problem{9.21} The fields representing a transverse magnetic wave propagating in a cylindrical waveguide of radius $R$ are:
+\begin{alignat*}{2}
+E_z&=J_m(\gamma r)e^{im\phi}e^{i\beta z-i\omega t},&\qquad H_z&=0\\
+E_\phi&=\frac{-m\beta}{\gamma^2}\,\frac{E_z}{r},&\qquad H_r&=-\frac{k}{Z_0\beta}\,E_\phi\\[1ex]
+E_r&=\frac{i\beta}{\gamma^2}\,\pd{E_z}{r},&\qquad H_\phi&=\frac{k}{Z_0\beta}\,E_r
+\end{alignat*}
+where $m$ is the index specifying the angular dependence, $\beta$ is the propagation constant, $\gamma^2=k^2-\beta^2$ ($k=\omega/c$), where $\gamma$ is such that $J_m(\gamma R)=0$. Calculate the ratio of the $z$ component of the electromagnetic angular momentum to the energy in the field. It may be advantageous to perform some integrations by parts, and to use the differential equation satisfied by $E_z$, to simplify your calculations.
+
+\problem{9.22} A spherical hole of radius $a$ in a conducting medium can serve as an electromagnetic resonant cavity.
+\begin{parts}
+\item Assuming infinite conductivity, determine the transcendental equations for the characteristic frequencies $\omega_{lm}$ of the cavity for TE and TM modes.
+\item Calculate numerical values for the wavelength $\lambda_{lm}$ in units of the radius $a$ for the four lowest modes for TE and TM waves.
+\item Calculate explicitly the electric and magnetic fields inside the cavity for the lowest TE and lowest TM mode.
+\end{parts}
+
+\problem{9.23} The spherical resonant cavity of Problem 9.22 has nonpermeable walls of large, but finite, conductivity. In the approximation that the skin depth $\delta$ is small compared to the cavity radius $a$, show that the $Q$ of the cavity, defined by equation (8.86), is given by
+\begin{alignat*}{2}
+Q&=\frac{a}{\delta}&\qquad&\text{for all TE modes}\\
+Q&=\frac{a}{\delta}\left(1-\frac{l(l+1)}{x_{lm}^2}\right)&&\text{for TM modes}
+\end{alignat*}
+where $x_{lm}=(a/c)\omega_{lm}$ for TM modes.
+
+\problem{9.24} Discuss the normal modes of oscillation of a perfectly conducting solid sphere of radius $a$ in free space. (This problem was solved by J.~J. Thomson in the 1880s.)
+\begin{parts}
+\item Determine the characteristic equations for the eigenfrequencies for TE and TM modes of oscillation. Show that the roots for $\omega$ always have a negative imaginary part, assuming a time dependence of $e^{-i\omega t}$.
+\item Calculate the eigenfrequencies for the $l=1$ and $l=2$ TE and TM modes. Tabulate the wavelength (defined in terms of the real part of the frequency) in units of the radius $a$ and the decay time (defined as the time taken for the \emph{energy} to fall to $e^{-1}$ of its initial value) in units of the transit time $(a/c)$ for each of the modes.
+\end{parts}
+\end{problemlist}

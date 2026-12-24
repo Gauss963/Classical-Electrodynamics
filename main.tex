@@ -58,7 +58,12 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE]{\textbf{\thepage}\quad\footnotesize\bfseries\leftmark}
-\fancyhead[RO]{\footnotesize\bfseries\rightmark\quad\normalsize\textbf{\thepage}}
+% The section title is narrowed a little when it would not fit on one line (5.18).
+\newsavebox{\headbox}
+\newcommand{\fitmark}[1]{\sbox{\headbox}{\footnotesize\bfseries #1}%
+  \ifdim\wd\headbox>\dimexpr\textwidth-3.2em\relax
+    \resizebox{\dimexpr\textwidth-3.2em\relax}{!}{\usebox{\headbox}}\else\usebox{\headbox}\fi}
+\fancyhead[RO]{\fitmark{\rightmark}\quad\textbf{\thepage}}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\chaptermark}[1]{\markboth{{\mdseries\chaptername\ \thechapter}\quad #1\bookunits}{}}
 \renewcommand{\sectionmark}[1]{\markright{Sect.\ \thesection\quad #1}}
@@ -77,11 +82,13 @@
 \titlespacing*{\section}{0pt}{4ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 % Lettered subsections "A. Title" as printed.
 \titleformat{\subsection}
-  {\normalfont\normalsize\bfseries}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{1ex}
+  {\normalfont\normalsize\bfseries\itshape}{}{0pt}{}
+\titlespacing{\subsection}{1.5em}{2ex plus .5ex}{1ex} % indented, and so is the paragraph after it
 \setcounter{secnumdepth}{1}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}
+\renewcommand{\@pnumwidth}{2.1em}
+\renewcommand{\@tocrmarg}{3.6em plus 1fil}% long titles break before the page number
 \makeatother
 
 % Equation numbers are given explicitly with \tag{1.2}, \tag{I.3}, ...
@@ -97,12 +104,23 @@
 \newcommand{\tabcaption}[2]{%
   \renewcommand{\thetable}{#1}\caption{#2}\label{tab:#1}}
 
+% The opening "Introduction and Survey" has no chapter number: its sections are
+% I.1, I.2, ..., its equations (I.1), its figures I.1, and its running head no units.
+\newcommand{\headprefix}{Ch.\ \thechapter\quad}
+\newcommand{\introduction}[1]{%
+  \chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}%
+  \setcounter{section}{0}%
+  \renewcommand{\thesection}{I.\arabic{section}}\renewcommand{\headprefix}{}}
+% \frontchapter{Preface}: unnumbered front-matter heading, listed in the contents.
+\newcommand{\frontchapter}[1]{%
+  \chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
+
 % ---------- References and Suggested Reading / Problems ----------
 \newcommand{\tocitalic}[1]{\addcontentsline{toc}{section}{\protect\numberline{}\textit{#1}}}
 % \readings opens the section; reflist holds the indented lists of authors and books.
 \newcommand{\readings}{\par\Needspace{6\baselineskip}\bigskip
   \section*{References and Suggested Reading}\tocitalic{References and Suggested Reading}%
-  \markright{Ch.\ \thechapter\quad References}}
+  \markright{\headprefix References}}
 \newenvironment{reflist}
   {\begin{list}{}{\setlength{\leftmargin}{4.5em}\setlength{\itemindent}{-1.5em}%
      \setlength{\topsep}{.2ex}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}}
@@ -111,7 +129,7 @@
 % problemlist, so displays, parts and figures inside them keep the indent:
 %   \begin{problemlist} \problem{1.1} ... \end{problemlist}
 \newcommand{\problems}{\par\Needspace{6\baselineskip}\bigskip
-  \section*{Problems}\tocitalic{Problems}\markright{Ch.\ \thechapter\quad Problems}}
+  \section*{Problems}\tocitalic{Problems}\markright{\headprefix Problems}}
 \newenvironment{problemlist}
   {\begin{list}{}{\setlength{\leftmargin}{3.2em}\setlength{\labelwidth}{2.8em}%
      \setlength{\labelsep}{.4em}\setlength{\topsep}{0pt}\setlength{\itemsep}{1.2ex plus .3ex}%
@@ -135,6 +153,8 @@
 \newcommand{\del}{\bm{\nabla}}                             % bold del of grad, div, curl; \nabla^2 is light
 \newcommand{\avg}[1]{\langle #1\rangle}                    % <psi>
 \newcommand{\aavg}[1]{\langle\mkern-2mu\langle #1\rangle\mkern-2mu\rangle} % <<psi>>
+\newcommand{\dyad}[1]{\overset{\leftrightarrow}{\vect{#1}}}  % dyadics: T with a double-headed arrow
+\newcommand{\lambdabar}{{\lambda\mkern-9.2mu\raisebox{.44em}{\rotatebox{16}{\rule{.38em}{.045em}}}\mkern2.2mu}} % lambda-bar
 \newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
 \newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
 \newcommand{\od}[2]{\frac{d #1}{d #2}}
@@ -169,7 +189,7 @@
   \end{tikzpicture}%
   \null\clearpage}
 \coverpage{cover/cover.pdf}
-\thispagestyle{empty}\null\clearpage
+\thispagestyle{empty}\input{formulas}\null\clearpage % inside front cover
 \hypersetup{pageanchor=true}
 \begin{titlepage}
   \raggedright
@@ -195,12 +215,14 @@
 \setcounter{page}{7}
 \input{preface}
 
-\tableofcontents
+{\makeatletter\renewcommand{\@mkboth}[2]{\markboth{Contents}{Contents}}\makeatother\tableofcontents}
 \markboth{Contents}{Contents}
 
 % ================= Main matter =================
 \mainmatter
-\input{chapter0}% Introduction and Survey (equations I.1, ...)
+\begingroup
+\input{chapter0}% Introduction and Survey (sections I.1, ...; equations I.1, ...)
+\clearpage\endgroup
 \input{chapter1}
 \input{chapter2}
 \input{chapter3}
@@ -211,6 +233,7 @@
 \input{chapter8}
 \input{chapter9}
 \input{chapter10}
+\renewcommand{\bookunits}{---G}% Gaussian units from here on
 \input{chapter11}
 \input{chapter12}
 \input{chapter13}

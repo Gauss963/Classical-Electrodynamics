@@ -1,0 +1,35 @@
+% Figure 10.13: the hole is the ellipse 52.2 x 18.4 about the origin; the arc of phi is the same ellipse
+% scaled by .62, so it lies in the plane of the screen. Units pt.
+\begin{tikzpicture}[x=1.35pt,y=1.35pt,font=\small,
+  tip/.style={thin,-{Straight Barb[length=1.6mm,width=1.4mm]}},
+  heavy/.style={line width=1.1pt,-{Straight Barb[length=2mm,width=1.8mm]}},
+  dashes/.style={thin,dash pattern=on 5pt off 2.2pt}]
+  \fill[Shade] (-69.2,-39.6) rectangle (99.3,38);
+  \filldraw[fill=white,semithick] (0,0) ellipse[x radius=52.2,y radius=18.4];
+  \draw[thin] (0,0)--(0,90.5) node[above=0pt] {$z$};
+  \draw[thin] (0,0)--(91,0) node[right=0pt] {$y$};
+  \draw[thin] (0,0)--(-38.7,-27.8);
+  \node at (-43,-31.3) {$x$};
+  \draw[dashes] (78,60.2)--(78,-33.8) (0,0)--(78,-33.89) (52.2,0)--(52.2,57.5);
+  \draw[dashes] (-22.99,-16.52)--(-22.99,-34.8);
+  \draw[heavy] (0,0)--(78,60.2) node[right=-1pt] {$\vect{k}$};
+  \draw[heavy] (0,0)--(-22.7,82.2);
+  \node at (-28,74) {$\vect{k}_0$};
+  \draw[heavy] (0,0)--(52.2,0);
+  \node at (27.5,6.7) {$\vect{B}_i$};
+  \draw[heavy] (0,0)--(-22.99,-34.8);
+  \node at (-13,-33) {$\vect{E}_i$};
+  % radius a
+  \draw[{Straight Barb[length=1.6mm,width=1.4mm]}-{Straight Barb[length=1.6mm,width=1.4mm]},thin] (0,55)--(52.2,55)
+    node[midway,fill=white,inner sep=1.5pt] {$a$};
+  % angles
+  \draw[thin] (90:35) arc[start angle=90,end angle=70,radius=35];
+  \draw[tip] (57:35) arc[start angle=57,end angle=37.661,radius=35];
+  \node at (63.5:35) {$\theta$};
+  \draw[thin] (0,63.5)--(-3.3,62.7);
+  \draw[tip] (-9.8,60.3) ..controls (-11.8,59.2) and (-13.8,57.9).. (-15.55,56.31);
+  \node at (-6.6,61.7) {$\alpha$};
+  \draw[thin] (-14.26,-10.24) arc[start angle=-116.13,end angle=-91,x radius=32.364,y radius=11.408];
+  \draw[tip] (6.18,-11.20) arc[start angle=-79,end angle=-50.95,x radius=32.364,y radius=11.408];
+  \node at (2.8,-11.4) {$\phi$};
+\end{tikzpicture}%

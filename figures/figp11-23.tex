@@ -1,0 +1,53 @@
+% Problem 11.23: momentum vectors in the laboratory frame and in the cm frame.
+\begin{tikzpicture}[x=1.32pt,y=-1.32pt,font=\small,
+    turn/.style={thin,-{Latex[length=1.7mm]}}]
+  % ---- laboratory frame (y axis points down); the arcs are centred where p3, p4 meet the beam line
+  \def\yo{37.7}
+  \coordinate (m3) at (99,35.9);  \coordinate (p3) at (149.3,21.3);
+  \coordinate (m4) at (98.6,41);  \coordinate (p4) at (117,56);
+  \pgfmathsetmacro{\Aa}{atan2(35.9-21.3,149.3-99)}
+  \pgfmathsetmacro{\xa}{99-(\yo-35.9)/tan(\Aa)}
+  \pgfmathsetmacro{\Ab}{atan2(56-41,117-98.6)}
+  \pgfmathsetmacro{\xb}{98.6-(41-\yo)/tan(\Ab)}
+  \draw[vector] (30,\yo)--(94.2,\yo);
+  \draw[thin,dash pattern=on 5.5pt off 2.5pt] (100,\yo)--(149,\yo);
+  \draw[vector] (m3)--(p3);
+  \draw[vector] (m4)--(p4);
+  \draw[line width=.7pt,-{Latex[length=1.8mm]}] (90.2,29.2)--(94.8,36.1);
+  \draw[turn] (124,\yo) arc[start angle=0,end angle=-\Aa,radius={124-\xa}];
+  \draw[turn] (110,\yo) arc[start angle=0,end angle=\Ab,radius={110-\xb}];
+  \foreach \p in {(30,\yo),(95.6,\yo),(m3),(m4)} \fill \p circle[radius=1.5];
+  \node[left,inner sep=5pt] at (30,\yo) {$m_1$};
+  \node at (57,31.5) {$\vect{p}_{\text{LAB}}$};
+  \node at (86,26) {$m_2$};
+  \node at (101.5,29.3) {$m_3$};
+  \node at (95.5,46.8) {$m_4$};
+  \node at (136,18.5) {$\vect{p}_3$};
+  \node at (117.5,61) {$\vect{p}_4$};
+  \node at (129.6,32.6) {$\theta_3$};
+  \node at (115.6,43.7) {$\theta_4$};
+  \node at (84,75) {Laboratory frame};
+  % ---- cm frame
+  \begin{scope}[shift={(155.5,0)}]
+    \def\yo{37}
+    \coordinate (n3) at (79.5,35.4); \coordinate (n4) at (74.5,38.6);
+    \pgfmathsetmacro{\Ac}{atan2(17.6,35)}
+    \pgfmathsetmacro{\xc}{79.5-(\yo-35.4)/tan(\Ac)}
+    \draw[vector] (27,\yo)--(75,\yo);
+    \draw[vector] (127,\yo)--(79.6,\yo);
+    \draw[vector] (n3)--++(35,-17.6);
+    \draw[vector] (n4)--++(-35,17.6);
+    \draw[turn] (104,\yo) arc[start angle=0,end angle=-\Ac,radius={104-\xc}];
+    \foreach \p in {(27,\yo),(127,\yo),(n3),(n4)} \fill \p circle[radius=1.5];
+    \node[left,inner sep=5pt] at (27,\yo) {$m_1$};
+    \node[right,inner sep=5pt] at (127,\yo) {$m_2$};
+    \node at (51,31) {$\vect{p}'$};
+    \node at (111,42.6) {$-\vect{p}'$};
+    \node at (78,28.6) {$m_3$};
+    \node at (77.5,44.4) {$m_4$};
+    \node at (119.5,16) {$\vect{q}'$};
+    \node at (54,57) {$-\vect{q}'$};
+    \node at (109,30.3) {$\theta'$};
+    \node at (79,75) {cm frame};
+  \end{scope}
+\end{tikzpicture}

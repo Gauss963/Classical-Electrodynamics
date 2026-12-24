@@ -1,0 +1,18 @@
+% Problem 7.2: plane wave incident on a layer of index n2 between media n1 and n3.
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small]
+  % media (equal widths), light to dark as printed
+  \fill[Shade] (79.5,15) rectangle (115,119);
+  \fill[Shade!35] (115,15) rectangle (150.5,119);
+  \fill[Shade!82!black] (150.5,15) rectangle (186,119);
+  \draw[profile] (115,15) -- (115,119) (150.5,15) -- (150.5,119);
+  \node at (98,43) {$n_1$};
+  \node at (133.5,43) {$n_2$};
+  \node at (169,43) {$n_3$};
+  % thickness of the layer
+  \draw[thin,{Latex[length=2mm]}-{Latex[length=2mm]}] (115,107) -- (150.5,107)
+    node[midway,fill=Shade!35,inner xsep=3pt,inner ysep=1pt] {$d$};
+  % incident wave
+  \draw[line width=.7pt,-{Latex[length=2.2mm]}] (47.7,71) -- (47.7,34) node[above,inner sep=2pt] {$E_i$};
+  \draw[line width=.7pt,-{Latex[length=2.2mm]}] (47.7,71) -- (106.5,71);
+  \draw[line width=.7pt,-{Latex[length=2.2mm]}] (47.7,71) -- (31,87.7) node[below left,inner sep=1pt] {$B_i$};
+\end{tikzpicture}

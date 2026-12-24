@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,line join=round,line cap=round,
+  small tip/.style={thin,{Straight Barb[length=1.4mm,width=1.4mm]}-{Straight Barb[length=1.4mm,width=1.4mm]}}]
+  \pgfmathsetmacro{\Th}{atan2(68,110.5)}
+  \draw[thin,dash pattern=on 5pt off 3pt] (0,68)--(110.5,68)--(110.5,0);
+  \draw[vector] (0,0)--(110.5,0);
+  \draw[vector] (0,0)--(0,68);
+  \draw[vector] (0,0)--(110.5,68);
+  \draw[vector] (0,0)--(22,0);
+  \draw[vector] (0,0)--(0,20.5);
+  \draw[small tip] (0:30.2) arc[start angle=0,end angle=\Th,radius=30.2];
+  \node at (16:36) {$\theta$};
+  \node[below=2pt] at (18.5,0) {$\bvec{\epsilon}_1$};
+  \node[left=1pt] at (0,15.5) {$\bvec{\epsilon}_2$};
+  \node[below=2pt] at (107.5,0) {$\vect{E}_1$};
+  \node[left=1pt] at (0,66.5) {$\vect{E}_2$};
+  \node[right=1pt] at (110.5,68) {$\vect{E}$};
+\end{tikzpicture}%

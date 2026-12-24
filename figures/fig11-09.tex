@@ -1,0 +1,67 @@
+% (a) curves from (11.152): lengths in units of b (39), fields in units of q/b^2 (38.5), gamma = 3.
+% (b) at rest: lines every 10 degrees; in motion: lines equally spaced in flux, contracted by gamma = 3.
+\begin{tikzpicture}[x=1.27pt,y=-1.27pt,font=\footnotesize,line join=round,line cap=round,
+  declare function={
+    Etwo(\u)=1/((1+\u*\u)*sqrt(1+\u*\u));
+    Eone(\u)=-\u/((1+\u*\u)*sqrt(1+\u*\u));},
+  rest curve/.style={line width=.6pt,dash pattern=on 5pt off 3pt},
+  point/.style={thin,-{Straight Barb[length=1.5mm,width=1.5mm]}}]
+  \pgfmathsetmacro{\A}{38.5}\pgfmathsetmacro{\b}{39}
+  % ---- (a) left: transverse field
+  \begin{scope}[shift={(92.5,175)}]
+    \draw[thin] (-78,0)--(77,0) (0,0)--(0,-152.5);
+    \draw[rest curve] plot[domain=-2:2,samples=81,variable=\u] ({\b*\u},{-\A*Etwo(\u)});
+    \draw[profile] plot[domain=-4.2:4.2,samples=169,variable=\u] ({\b*\u/3},{-3*\A*Etwo(\u)});
+    \draw[thin,dash pattern=on 5pt off 3pt] (-47.5,-3*\A)--(0,-3*\A);
+    \node[left] at (-47.5,-3*\A) {$\dfrac{\gamma q}{b^2}$};
+    \draw[point] (8.5,-146.5)--(8.5,-165);
+    \node[anchor=west] at (3,-138.5) {$E_2=\dfrac{1}{\beta}B_3$};
+    % half-height width
+    \pgfmathsetmacro{\hw}{\b/3*sqrt(2^(2/3)-1)}
+    \draw[point] (-27,-1.5*\A)--(-\hw,-1.5*\A);
+    \draw[point] (24,-1.5*\A)--(\hw,-1.5*\A);
+    \node[anchor=west] at (22,-61.5) {$\Delta t\sim\dfrac{b}{\gamma v}$};
+    \draw[point] (-22,-89.5) to[bend left=6] (-5.93,-87);
+    \node[left] at (-21,-89) {$\beta\lesssim1$};
+    \draw[point] (-38,-28.5) to[bend left=18] (-26.5,-21.8);
+    \node[left] at (-37,-28) {$\beta\simeq0$};
+    \node[below=1pt] at (0,0) {0};
+    \draw[point] (39.5,5.5)--(58,5.5);
+    \node[left] at (40,5) {$vt$};
+  \end{scope}
+  % ---- (a) right: longitudinal field
+  \begin{scope}[shift={(239.6,90.5)}]
+    \pgfmathsetmacro{\pk}{\b/3/sqrt(2)}\pgfmathsetmacro{\top}{2/3/sqrt(3)*\A}
+    \draw[thin] (-78,0)--(78,0) (0,84.5)--(0,-67.5);
+    \draw[rest curve] plot[domain=-2:2,samples=81,variable=\u] ({\b*\u},{-\A*Eone(\u)});
+    \draw[profile] plot[domain=-6:6,samples=241,variable=\u] ({\b*\u/3},{-\A*Eone(\u)});
+    \draw[thin,dash pattern=on 5pt off 3pt] (-78,-\top)--(0,-\top);
+    \draw[thin,dash pattern=on 5pt off 3pt] (-\pk,-43.5)--(-\pk,37) (\pk,-43.5)--(\pk,37);
+    \node[left] at (-79,-12.5) {$\sqrt{\dfrac{4}{27}}\;\dfrac{q}{b^2}$};
+    \draw[point] (-23.5,-23)--(-\pk,-23);
+    \draw[point] (26,-23)--(\pk,-23);
+    \node[left] at (-23,-25) {$\Delta t$};
+    \draw[point] (8.5,-63)--(8.5,-80.5);
+    \node[anchor=west] at (3,-57) {$E_1$};
+    \draw[point] (57,-7)--(76,-7);
+    \node[left] at (57.5,-7) {$vt$};
+    \draw[point] (-45,9) to[bend right=25] (-32,-5.05);
+    \node[left] at (-44.5,9) {$\beta\lesssim1$};
+    \draw[point] (52,24) to[bend left=22] (40,13.4);
+    \node[right] at (51.5,24) {$\beta\simeq0$};
+  \end{scope}
+  \node at (166,188) {(\emph{a})};
+  % ---- (b) left: at rest
+  \begin{scope}[shift={(74.5,267.5)}]
+    \foreach \k in {0,...,35} \draw[line width=.85pt] (0,0)--(10*\k:66);
+  \end{scope}
+  % ---- (b) right: in motion
+  \begin{scope}[shift={(231.5,267.5)}]
+    \foreach \k in {-8,...,8} {
+      \pgfmathsetmacro{\an}{atan((\k/9)/sqrt(1-(\k/9)^2)/3)}
+      \draw[line width=.85pt] ({90+\an}:66)--({\an-90}:66);
+      }
+    \draw[vector] (0,0)--(36,0) node[right] {$\vect{v}$};
+  \end{scope}
+  \node at (166,339.5) {(\emph{b})};
+\end{tikzpicture}%

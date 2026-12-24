@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,line join=round,line cap=round,
+  small tip/.style={thin,{Straight Barb[length=1mm,width=1.1mm]}-{Straight Barb[length=1mm,width=1.1mm]}}]
+  % semi-axes 53.6 and 27, major axis of the E ellipse at alpha/2 = 20 degrees;
+  % cB is E turned through 90 degrees.
+  \pgfmathsetmacro{\Ea}{53.6}\pgfmathsetmacro{\Eb}{27}
+  \pgfmathsetmacro{\Half}{20}\pgfmathsetmacro{\Dir}{41.3}
+  \pgfmathsetmacro{\Rad}{1/sqrt((cos(\Dir-\Half)/\Ea)^2+(sin(\Dir-\Half)/\Eb)^2)}
+  \begin{scope}
+    \draw[thin] (-73.5,0)--(64.5,0) node[right=0pt] {$x$};
+    \draw[thin] (0,-59.5)--(0,64.5) node[above=0pt] {$y$};
+    \draw[semithick,rotate=\Half] (0,0) ellipse[x radius=\Ea,y radius=\Eb];
+    \draw[thin] (\Half+180:\Ea)--(\Half:\Ea) (\Half+90:\Eb)--(\Half-90:\Eb);
+    \draw[vector] (0,0)--(\Dir:\Rad);
+    \draw[small tip] (0:32.3) arc[start angle=0,end angle=\Half,radius=32.3];
+    \node[inner sep=0pt] at (38,7.1) {\fontsize{6.5}{7}\selectfont$\dfrac{\alpha}{2}$};
+    \node[above right=0pt and -3pt] at (\Dir:\Rad) {$\vect{E}$};
+  \end{scope}
+  \begin{scope}[shift={(148,0)}]
+    \draw[thin] (-60.5,0)--(56,0) node[right=0pt] {$x$};
+    \draw[thin] (0,-58.5)--(0,64.5) node[above=0pt] {$y$};
+    \draw[semithick,rotate=\Half+90] (0,0) ellipse[x radius=\Ea,y radius=\Eb];
+    \draw[thin] (\Half+180:\Eb)--(\Half:\Eb) (\Half+90:\Ea)--(\Half-90:\Ea);
+    \draw[vector] (0,0)--(\Dir+90:\Rad);
+    \draw[thin,{Straight Barb[length=.8mm,width=.9mm]}-{Straight Barb[length=.8mm,width=.9mm]}] (0:20.5) arc[start angle=0,end angle=\Half,radius=20.5];
+    \draw[thin] (30,9.8) .. controls (26,8.8) and (23.5,6.8) .. (21,4.2);
+    \node at (34,10) {\fontsize{6.5}{7}\selectfont$\dfrac{\alpha}{2}$};
+    \node[left=0pt] at (\Dir+90:\Rad) {$c\vect{B}$};
+  \end{scope}
+\end{tikzpicture}%

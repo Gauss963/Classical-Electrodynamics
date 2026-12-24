@@ -1,0 +1,27 @@
+% Figure 10.10: S_b is exactly the piece missing from S_a; the thick edges are the same outline
+% displaced sideways, as in the book. Units pt, y downwards.
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line join=round]
+  \def\screen{(20.5,3) ..controls (33,14.3) and (71,14.3).. (94.3,5) -- (93.4,138)
+    ..controls (71,148) and (32,148.5).. (19.8,135) -- cycle}
+  \fill \screen;
+  \begin{scope}
+    \clip \screen;
+    \shade[left color=black!72,right color=black!27] (19,0) rectangle (58,150);
+    \shade[left color=black!27,right color=white] (57.9,0) rectangle (83,150);
+    \fill[white] (82.9,0) rectangle (96,150);
+  \end{scope}
+  \draw[semithick] (19.8,135)--(20.5,3) ..controls (33,14.3) and (71,14.3).. (94.3,5);
+  \draw[line width=1.8pt] (94.3,4.6) -- (93.4,137.8);
+  \filldraw[thin] (19.8,135) ..controls (32,148.5) and (71,148).. (94,138.3) -- (94,136.8)
+    ..controls (71,146.3) and (32,147.3).. cycle;
+  \fill (58.95,44.13) arc[start angle=-78.67,end angle=258.67,x radius=14,y radius=27.4]
+    -- (53.45,63.86) arc[start angle=234.19,end angle=-54.19,x radius=4.7,y radius=8.8] -- cycle;
+  \path[fill=white,draw=black,semithick] (60.25,44.13) arc[start angle=-78.67,end angle=258.67,x radius=14,y radius=27.4]
+    -- (54.75,63.86) arc[start angle=234.19,end angle=-54.19,x radius=4.7,y radius=8.8] -- cycle;
+  \fill (127.25,44.63) arc[start angle=-78.67,end angle=258.67,x radius=14,y radius=27.4]
+    -- (121.75,64.36) arc[start angle=234.19,end angle=-54.19,x radius=4.7,y radius=8.8] -- cycle;
+  \path[fill=black!27,draw=black,semithick] (126.05,44.63) arc[start angle=-78.67,end angle=258.67,x radius=14,y radius=27.4]
+    -- (120.55,64.36) arc[start angle=234.19,end angle=-54.19,x radius=4.7,y radius=8.8] -- cycle;
+  \node at (56.5,152.8) {$S_a$};
+  \node at (124,106.3) {$S_b$};
+\end{tikzpicture}%

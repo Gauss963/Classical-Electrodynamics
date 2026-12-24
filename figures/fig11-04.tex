@@ -1,0 +1,34 @@
+% Figure 11.4: addition of velocities. Units pt of the scan, y downwards.
+\begin{tikzpicture}[x=1.15pt,y=-1.15pt,font=\small,line cap=round,
+  barb/.style={-{Straight Barb[length=1.7mm,width=1.7mm]}}]
+  \coordinate (O)  at (79.5,165.5);
+  \coordinate (Op) at (84.5,115);
+  \coordinate (P)  at (126.3,56);
+  \coordinate (Q)  at (126.3,136.8); % projection of P on the x2'-x3' plane
+  % frame K
+  \draw[semithick] (O)--(79.5,46.5) (O)--(183.5,165.5) (O)--(22,217);
+  % frame K'
+  \draw[semithick] (Op)--(84.5,20.5) (Op)--(190,115) (Op)--(28,158);
+  % velocity of K' and of the point P
+  \draw[vector] (84.5,165.5)--(Op);
+  \draw[vector] (Op)--(P);
+  \draw[semithick,dash pattern=on 5.5pt off 2.5pt] (Op)--(Q)--(P);
+  \fill (O) circle[radius=1.9pt] (Op) circle[radius=1.9pt];
+  % theta': unit circle in the plane of x1' and u', seen in the same oblique projection
+  \draw[semithick,barb] plot[domain=0:28.5,samples=20,smooth]
+    ({84.5+34.57*sin(\x)},{115-36.5*cos(\x)+18.03*sin(\x)});
+  \draw[semithick,barb] (71,125.3) .. controls (78.5,131) and (91,129.7) .. (99.3,122.7);
+  \node[above=1pt] at (84.5,20.5) {$x_1'$};
+  \node[above left=0pt and -5pt] at (79.5,46.5) {$x_1$};
+  \node[above right=0pt and -4pt] at (P) {$P$};
+  \node at (110,67.5) {$\vect{u}'$};
+  \node at (98,76.5) {$\theta'$};
+  \node at (73,109.5) {$O'$};
+  \node at (72,133.5) {$\varphi'$};
+  \node at (90.5,142) {$\vect{v}$};
+  \node[right=1pt] at (190,115) {$x_3'$};
+  \node[right=1pt] at (183.5,165.5) {$x_3$};
+  \node[left=1pt] at (28,158.5) {$x_2'$};
+  \node[left=1pt] at (22,218.5) {$x_2$};
+  \node at (72.5,163) {$O$};
+\end{tikzpicture}%

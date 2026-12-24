@@ -1,0 +1,20 @@
+% Figure 4.6: P at 24.05 deg, distance 82.7; sphere of radius a = 32.1.
+\begin{tikzpicture}[x=1.42pt,y=1.42pt,font=\small,line width=.6pt,
+  fl/.style={-{Straight Barb[length=4.4pt,width=4.6pt]}}]
+  \coordinate (O) at (0,0);
+  \draw[fill=black!22,line width=.8pt] (O) circle[radius=32.1];
+  \draw (-106.7,0)--(127,0) node[right=0pt] {$z$};
+  \draw[fl] (O)--(24.05:82.7) node[right=0pt,yshift=1pt] {$P$};
+  \node at (56.2,30.6) {$r$};
+  \draw[fl] (O)--(157.5:32.1);
+  \node at (-11.6,10) {$a$};
+  \node at (0,-14.2) {$\epsilon$};
+  \draw[thin] (47.8,0) arc[start angle=0,end angle=6,radius=47.8];
+  \draw[thin,fl] (15.2:47.8) arc[start angle=15.2,end angle=24.05,radius=47.8];
+  \node at (10.6:47.8) {$\theta$};
+  \foreach \y in {29.1,14.5,-15,-30.7}{
+    \draw[fl] (-107.4,\y)--(-72.6,\y);
+    \draw[fl] (115.3,\y)--(150,\y);}
+  \node at (-111,7) {$E_0$};
+  \node at (146.6,6.8) {$E_0$};
+\end{tikzpicture}%

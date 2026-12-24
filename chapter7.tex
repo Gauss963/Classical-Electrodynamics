@@ -1,0 +1,1818 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 7: Plane Electromagnetic Waves and Wave Propagation (book pages 295--351, source PDF 320--376)
+% Source PDF 320
+\chapter{Plane Electromagnetic Waves and Wave Propagation}
+\origpage{295}%
+This chapter on plane waves in unbounded, or perhaps semi-infinite, media treats first the basic properties of plane electromagnetic waves in nonconducting media---their transverse nature, linear and circular polarization states. Then the important Fresnel formulas for reflection and refraction at a plane interface are derived and applied. This is followed by a survey of the high-frequency dispersion properties of dielectrics, conductors, and plasmas. The richness of nature is illustrated with a panoramic view (Fig.~7.9) of the index of refraction and absorption coefficient of liquid water over 20 decades of frequency. Then comes a simplified discussion of propagation in the ionosphere, and of magnetohydrodynamic waves in a conducting fluid. The ideas of phase and group velocities and the spreading of a pulse or wave packet as it propagates in a dispersive medium come next. The important subject of causality and its consequences for the dispersive properties of a medium are discussed in some detail, including the Kramers--Kronig dispersion relations and various sum rules derived from them. The chapter concludes with a treatment of the classic problem of the arrival of a signal in a dispersive medium, first discussed by Sommerfeld and Brillouin (1914) but only recently subjected to experimental test.
+
+\section{Plane Waves in a Nonconducting Medium}
+
+A basic feature of the Maxwell equations for the electromagnetic field is the existence of traveling wave solutions which represent the transport of energy from one point to another. The simplest and most fundamental electromagnetic waves are transverse, plane waves. We proceed to see how such solutions can be obtained in simple nonconducting media described by spatially constant permeability and susceptibility. In the absence of sources, the Maxwell equations in an infinite medium are
+\begin{equation}
+\begin{aligned}
+\del\cdot\vect{B}&=0, &\qquad \del\times\vect{E}+\pd{\vect{B}}{t}&=0\\[1ex]
+\del\cdot\vect{D}&=0, &\qquad \del\times\vect{H}-\pd{\vect{D}}{t}&=0
+\end{aligned}
+\tag{7.1}
+\end{equation}
+Assuming solutions with harmonic time dependence $e^{-i\omega t}$, from which we can build an arbitrary solution by Fourier superposition, the equations for the amplitudes $\vect{E}(\omega,\vect{x})$, etc.\ read
+\[
+\begin{aligned}
+\del\cdot\vect{B}&=0, &\qquad \del\times\vect{E}-i\omega\vect{B}&=0\\
+\del\cdot\vect{D}&=0, &\qquad \del\times\vect{H}+i\omega\vect{D}&=0
+\end{aligned}
+\]
+% Source PDF 321
+\origpage{296}%
+For uniform isotropic linear media we have $\vect{D}=\epsilon\vect{E}$, $\vect{B}=\mu\vect{H}$, where $\epsilon$ and $\mu$ may in general be complex functions of $\omega$. We assume for the present that they are real and positive (no losses). Then the equations for $\vect{E}$ and $\vect{H}$ are
+\begin{equation}
+\del\times\vect{E}-i\omega\vect{B}=0,\qquad \del\times\vect{B}+i\omega\mu\epsilon\vect{E}=0
+\tag{7.2}
+\end{equation}
+The zero-divergence equations are not independent, but are obtained by taking divergences in (7.2). By combining the two equations we get the Helmholtz wave equation
+\begin{equation}
+(\nabla^2+\mu\epsilon\omega^2)\begin{Bmatrix}\vect{E}\\[.5ex] \vect{B}\end{Bmatrix}=0
+\tag{7.3}
+\end{equation}
+Consider as a possible solution a plane wave traveling in the $x$ direction, $e^{ikx-i\omega t}$. From (7.3) we find the requirement that the wave number $k$ and the frequency $\omega$ are related by
+\begin{equation}
+k=\sqrt{\mu\epsilon}\;\omega
+\tag{7.4}
+\end{equation}
+The \emph{phase velocity} of the wave is
+\begin{equation}
+v=\frac{\omega}{k}=\frac{1}{\sqrt{\mu\epsilon}}=\frac{c}{n},\qquad n=\sqrt{\frac{\mu}{\mu_0}\,\frac{\epsilon}{\epsilon_0}}
+\tag{7.5}
+\end{equation}
+The quantity $n$ is called the \emph{index of refraction} and is usually a function of frequency. The primordial solution in one dimension is
+\begin{equation}
+u(x,t)=ae^{ikx-i\omega t}+be^{-ikx-i\omega t}
+\tag{7.6}
+\end{equation}
+Using $\omega=kv$ from (7.5), this can be written
+\[
+u_k(x,t)=ae^{ik(x-vt)}+be^{-ik(x+vt)}
+\]
+If the medium is nondispersive ($\mu\epsilon$ independent of frequency), the Fourier superposition theorem (2.44) and (2.45) can be used to construct a general solution of the form
+\begin{equation}
+u(x,t)=f(x-vt)+g(x+vt)
+\tag{7.7}
+\end{equation}
+where $f(z)$ and $g(z)$ are arbitrary functions. Equation (7.7) represents waves traveling in the positive and negative $x$ directions with speeds equal to the phase velocity $v$.
+
+If the medium is dispersive, the basic solution (7.6) still holds, but when we build up a wave as an arbitrary function of $x$ and $t$, the dispersion produces modifications. Equation (7.7) no longer holds. The wave changes shape as it propagates (see Sections 7.8, 7.9, and 7.11).
+
+We now consider an electromagnetic plane wave of frequency $\omega$ and wave vector $\vect{k}=k\vect{n}$ and require that it satisfy not only the Helmholtz wave equation (7.3) but also all the Maxwell equations. The constraint imposed by (7.3) is essentially kinematic; those imposed by the Maxwell equations, dynamic. With the convention that the physical electric and magnetic fields are obtained by taking the real parts of complex quantities, we write the plane wave fields as
+\begin{equation}
+\begin{aligned}
+\vect{E}(\vect{x},t)&=\bvec{\mathcal{E}}e^{ik\vect{n}\cdot\vect{x}-i\omega t}\\
+\vect{B}(x,t)&=\bvec{\mathcal{B}}e^{ik\vect{n}\cdot\vect{x}-i\omega t}
+\end{aligned}
+\tag{7.8}
+\end{equation}
+% Source PDF 322
+\origpage{297}%
+where $\bvec{\mathcal{E}}$, $\bvec{\mathcal{B}}$, and $\vect{n}$ are constant vectors. Each component of $\vect{E}$ and $\vect{B}$ satisfies (7.3) provided
+\begin{equation}
+k^2\,\vect{n}\cdot\vect{n}=\mu\epsilon\omega^2
+\tag{7.9}
+\end{equation}
+To recover (7.4) it is necessary that $\vect{n}$ be a unit vector such that $\vect{n}\cdot\vect{n}=1$. With the wave equation satisfied, there only remains the fixing of the vectorial properties so that the Maxwell equations (7.1) are valid. The divergence equations in (7.1) demand that
+\begin{equation}
+\vect{n}\cdot\bvec{\mathcal{E}}=0\qquad\text{and}\qquad\vect{n}\cdot\bvec{\mathcal{B}}=0
+\tag{7.10}
+\end{equation}
+This means that $\vect{E}$ and $\vect{B}$ are both perpendicular to the direction of propagation $\vect{n}$. Such a wave is called a \emph{transverse wave}. The curl equations provide a further restriction, namely
+\begin{equation}
+\bvec{\mathcal{B}}=\sqrt{\mu\epsilon}\,\vect{n}\times\bvec{\mathcal{E}}
+\tag{7.11}
+\end{equation}
+The factor $\sqrt{\mu\epsilon}$ can be written $\sqrt{\mu\epsilon}=n/c$, where $n$ is the index of refraction defined in (7.5). We thus see that $c\vect{B}$ and $\vect{E}$, which have the \emph{same dimensions}, have the \emph{same magnitude} for plane electromagnetic waves in free space and differ by the index of refraction in ponderable media. In engineering literature the magnetic field $\vect{H}$ is often displayed in parallel to $\vect{E}$ instead of $\vect{B}$. The analog of (7.11) for $\vect{H}$ is
+\begin{equation}
+\bvec{\mathcal{H}}=\vect{n}\times\bvec{\mathcal{E}}/Z
+\tag{7.11$'$}
+\end{equation}
+where $Z=\sqrt{\mu/\epsilon}$ is an impedance. In vacuum, $Z=Z_0=\sqrt{\mu_0/\epsilon_0}\approx376.7$ ohms, the impedance of free space.
+
+If $\vect{n}$ is real, (7.11) implies that $\bvec{\mathcal{E}}$ and $\bvec{\mathcal{B}}$ have the same phase. It is then useful to introduce a set of real mutually orthogonal unit vectors $(\bvec{\epsilon}_1,\bvec{\epsilon}_2,\vect{n})$, as shown in Fig.~7.1. In terms of these unit vectors the field strengths $\bvec{\mathcal{E}}$ and $\bvec{\mathcal{B}}$ are
+\begin{equation}
+\bvec{\mathcal{E}}=\bvec{\epsilon}_1E_0,\qquad\bvec{\mathcal{B}}=\bvec{\epsilon}_2\sqrt{\mu\epsilon}\,E_0
+\tag{7.12}
+\end{equation}
+or
+\begin{equation}
+\bvec{\mathcal{E}}=\bvec{\epsilon}_2E_0',\qquad\bvec{\mathcal{B}}=-\bvec{\epsilon}_1\sqrt{\mu\epsilon}\,E_0'
+\tag{7.12$'$}
+\end{equation}
+where $E_0$ and $E_0'$ are constants, possibly complex. The wave described by (7.8) and (7.12) or (7.12$'$) is a transverse wave propagating in the direction $\vect{n}$. It represents
+% Source PDF 323
+\origpage{298}%
+a time-averaged flux of energy given by the real part of the complex Poynting vector:
+\[
+\vect{S}=\frac{1}{2}\,\vect{E}\times\vect{H}^*
+\]
+The energy flow (energy per unit area per unit time) is
+\begin{equation}
+\vect{S}=\frac{1}{2}\sqrt{\frac{\epsilon}{\mu}}\,|E_0|^2\,\vect{n}
+\tag{7.13}
+\end{equation}
+The time-averaged energy density $u$ is correspondingly
+\[
+u=\frac{1}{4}\left(\epsilon\vect{E}\cdot\vect{E}^*+\frac{1}{\mu}\,\vect{B}\cdot\vect{B}^*\right)
+\]
+This gives
+\begin{equation}
+u=\frac{\epsilon}{2}\,|E_0|^2
+\tag{7.14}
+\end{equation}
+The ratio of the magnitude of (7.13) to (7.14) shows that the speed of energy flow is $v=1/\sqrt{\mu\epsilon}$, as expected from (7.5).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-01}
+  \figcaption{7.1}{Propagation vector $\vect{k}$ and two orthogonal polarization vectors $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$.}
+\end{figure}
+
+In the discussion that follows (7.11) we assumed that $\vect{n}$ was a real unit vector. This does not yield the most general possible solution for a plane wave. Suppose that $\vect{n}$ is complex, and written as $\vect{n}=\vect{n}_R+i\vect{n}_I$. Then the exponential in (7.8) becomes
+\[
+e^{ik\vect{n}\cdot\vect{x}-i\omega t}=e^{-k\vect{n}_I\cdot\vect{x}}e^{ik\vect{n}_R\cdot\vect{x}-i\omega t}
+\]
+The wave possesses exponential growth or decay in some directions. It is then called an \emph{inhomogeneous plane wave}. The surfaces of constant amplitude and constant phase are still planes, but they are no longer parallel. The relations (7.10) and (7.11) still hold. The requirement $\vect{n}\cdot\vect{n}=1$ has real and imaginary parts,\fn{Note that if $\vect{n}$ is complex it does not have unit magnitude, that is, $\vect{n}\cdot\vect{n}=1$ does not imply $|\vect{n}|^2=1$.}
+\begin{equation}
+\begin{aligned}
+n_R^2-n_I^2&=1\\
+\vect{n}_R\cdot\vect{n}_I&=0
+\end{aligned}
+\tag{7.15}
+\end{equation}
+The second of these conditions shows that $\vect{n}_R$ and $\vect{n}_I$ are orthogonal. The coordinate axes can be oriented so that $\vect{n}_R$ is in the $x$ direction and $\vect{n}_I$ in the $y$ direction. The first equation in (7.15) can be satisfied generally by writing
+\begin{equation}
+\vect{n}=\vect{e}_1\cosh\theta+i\vect{e}_2\sinh\theta
+\tag{7.16}
+\end{equation}
+where $\theta$ is a real constant and $\vect{e}_1$ and $\vect{e}_2$ are real unit vectors in the $x$ and $y$ directions (not to be confused with $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$!). The most general vector $\bvec{\mathcal{E}}$ satisfying $\vect{n}\cdot\bvec{\mathcal{E}}=0$ is then
+\begin{equation}
+\bvec{\mathcal{E}}=(i\vect{e}_1\sinh\theta-\vect{e}_2\cosh\theta)A+\vect{e}_3A'
+\tag{7.17}
+\end{equation}
+where $A$ and $A'$ are complex constants. For $\theta\ne0$, $\bvec{\mathcal{E}}$ in general has components in the direction(s) of $\vect{n}$. It is easily verified that for $\theta=0$, the solutions (7.12) and (7.12$'$) are recovered.
+
+We encounter simple examples of inhomogeneous plane waves in the discussion of total internal reflection and refraction in a conducting medium later in the chapter, although in the latter case the inhomogeneity arises from a complex
+% Source PDF 324
+\origpage{299}%
+wave number, not a complex unit vector $\vect{n}$. Inhomogeneous plane waves form a general basis for the treatment of boundary-value problems for waves and are especially useful in the solution of diffraction in two dimensions. The interested reader can refer to the book by \emph{Clemmow} for an extensive treatment with examples.
+
+\section{Linear and Circular Polarization; Stokes Parameters}
+
+The plane wave (7.8) and (7.12) is a wave with its electric field vector always in the direction $\bvec{\epsilon}_1$. Such a wave is said to be linearly polarized with polarization vector $\bvec{\epsilon}_1$. Evidently the wave described in (7.12$'$) is linearly polarized with polarization vector $\bvec{\epsilon}_2$ and is linearly independent of the first. Thus the two waves,
+\begin{equation}
+\begin{aligned}
+\vect{E}_1&=\bvec{\epsilon}_1E_1e^{i\vect{k}\cdot\vect{x}-i\omega t}\\
+\vect{E}_2&=\bvec{\epsilon}_2E_2e^{i\vect{k}\cdot\vect{x}-i\omega t}\\[1ex]
+\mathllap{\text{with}\hspace{4em}}\vect{B}_j&=\sqrt{\mu\epsilon}\,\frac{\vect{k}\times\vect{E}_j}{k},\qquad j=1,2
+\end{aligned}
+\tag{7.18}
+\end{equation}
+can be combined to give the most general homogeneous plane wave propagating in the direction $\vect{k}=k\vect{n}$,
+\begin{equation}
+\vect{E}(\vect{x},t)=(\bvec{\epsilon}_1E_1+\bvec{\epsilon}_2E_2)e^{i\vect{k}\cdot\vect{x}-i\omega t}
+\tag{7.19}
+\end{equation}
+The amplitudes $E_1$ and $E_2$ are complex numbers, to allow the possibility of a phase difference between waves of different linear polarization.
+
+If $E_1$ \emph{and} $E_2$ have the \emph{same phase}, (7.19) represents a \emph{linearly polarized} wave, with its polarization vector making an angle $\theta=\tan^{-1}(E_2/E_1)$ with $\bvec{\epsilon}_1$ and a magnitude $E=\sqrt{E_1^2+E_2^2}$, as shown in Fig.~7.2.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-02}
+  \figcaption{7.2}{Electric field of a linearly polarized wave.}
+\end{figure}
+
+If $E_1$ \emph{and} $E_2$ have \emph{different phases}, the wave (7.19) is \emph{elliptically polarized}. To understand what this means let us consider the simplest case, \emph{circular polarization}. Then $E_1$ and $E_2$ have the same magnitude, but differ in phase by $90^\circ$. The wave (7.19) becomes:
+\begin{equation}
+\vect{E}(\vect{x},t)=E_0(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)e^{i\vect{k}\cdot\vect{x}-i\omega t}
+\tag{7.20}
+\end{equation}
+with $E_0$ the common real amplitude. We imagine axes chosen so that the wave is propagating in the positive $z$ direction, while $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$ are in the $x$ and $y$ directions, respectively. Then the components of the actual electric field, obtained by taking the real part of (7.20), are
+\begin{equation}
+\left.\begin{aligned}
+E_x(\vect{x},t)&=E_0\cos(kz-\omega t)\\
+E_y(\vect{x},t)&=\mp E_0\sin(kz-\omega t)
+\end{aligned}\right\}
+\tag{7.21}
+\end{equation}
+% Source PDF 325
+\origpage{300}%
+At a \emph{fixed point in space}, the fields (7.21) are such that the electric vector is constant in magnitude, but sweeps around in a circle at a frequency $\omega$, as shown in Fig.~7.3. For the upper sign $(\bvec{\epsilon}_1+i\bvec{\epsilon}_2)$, the rotation is counterclockwise when the observer is facing into the oncoming wave. This wave is called \emph{left circularly polarized} in optics. In the terminology of modern physics, however, such a wave is said to have \emph{positive helicity}. The latter description seems more appropriate because such a wave has a positive projection of angular momentum on the $z$ axis (see Problem 7.29). For the lower sign $(\bvec{\epsilon}_1-i\bvec{\epsilon}_2)$, the rotation of $\vect{E}$ is clockwise when looking into the wave; the wave is \emph{right circularly polarized} (optics); it has \emph{negative helicity}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-03}
+  \figcaption{7.3}{Electric field of a circularly polarized wave.}
+\end{figure}
+
+The two circularly polarized waves (7.20) form an equally acceptable set of basic fields for description of a general state of polarization. We introduce the complex orthogonal unit vectors:
+\begin{equation}
+\bvec{\epsilon}_\pm=\frac{1}{\sqrt{2}}\,(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)
+\tag{7.22}
+\end{equation}
+with properties
+\begin{equation}
+\begin{aligned}
+\bvec{\epsilon}_\pm^*\cdot\bvec{\epsilon}_\mp&=0\\
+\bvec{\epsilon}_\pm^*\cdot\bvec{\epsilon}_3&=0\\
+\bvec{\epsilon}_\pm^*\cdot\bvec{\epsilon}_\pm&=1
+\end{aligned}
+\tag{7.23}
+\end{equation}
+Then a general representation, equivalent to (7.19), is
+\begin{equation}
+\vect{E}(\vect{x},t)=(E_+\bvec{\epsilon}_++E_-\bvec{\epsilon}_-)e^{i\vect{k}\cdot\vect{x}-i\omega t}
+\tag{7.24}
+\end{equation}
+where $E_+$ and $E_-$ are complex amplitudes. If $E_+$ and $E_-$ have different magnitudes, but the same phase, (7.24) represents an elliptically polarized wave with principal axes of the ellipse in the directions of $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$. The ratio of semimajor to semiminor axis is $|(1+r)/(1-r)|$, where $E_-/E_+=r$. If the amplitudes have a phase difference between them, $E_-/E_+=re^{i\alpha}$, then it is easy to show that the ellipse traced out by the $\vect{E}$ vector has its axes rotated by an angle $(\alpha/2)$. Figure 7.4 shows the general case of elliptical polarization and the ellipses traced out by both $\vect{E}$ and $\vect{B}$ at a given point in space.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-04}
+  \figcaption{7.4}{Electric field and magnetic induction for an elliptically polarized wave.}
+\end{figure}
+
+For $r=\pm1$ we get back a linearly polarized wave.
+
+The polarization content of a plane electromagnetic wave is known if it can be written in the form of either (7.19) or (7.24) with known coefficients $(E_1,E_2)$ or $(E_+,E_-)$. In practice, the converse problem arises. Given that the wave is of the form (7.8), how can we determine from observations on the beam the state of polarization in all its particulars? A useful vehicle for this are the four \emph{Stokes
+% Source PDF 326
+\origpage{301}%
+parameters}, proposed by G. G. Stokes in 1852. These parameters are quadratic in the field strength and can be determined through intensity measurements only, in conjunction with a linear polarizer and a quarter-wave plate or equivalents. Their measurement determines completely the state of polarization of the wave.
+
+The Stokes parameters can be motivated by observing that for a wave propagating in the $z$ direction, the scalar products,
+\begin{equation}
+\bvec{\epsilon}_1\cdot\vect{E},\qquad\bvec{\epsilon}_2\cdot\vect{E},\qquad\bvec{\epsilon}_+^*\cdot\vect{E},\qquad\bvec{\epsilon}_-^*\cdot\vect{E}
+\tag{7.25}
+\end{equation}
+are the amplitudes of radiation, respectively, with linear polarization in the $x$ direction, linear polarization in the $y$ direction, positive helicity, and negative helicity. Note that for circular polarization the \emph{complex conjugate} of the appropriate polarization vector must be used, in accord with (7.23). The squares of these amplitudes give a measure of the intensity of each type of polarization. Phase information is also needed; this is obtained from cross products. We give definitions of the Stokes parameters with respect to both the linear polarization and the circular polarization bases, in terms of the projected amplitudes (7.25) and also explicitly in terms of the magnitudes and relative phases of the components. For the latter purpose we define each of the scalar coefficients in (7.19) and (7.24) as a magnitude times a phase factor:
+\begin{equation}
+\begin{aligned}
+E_1&=a_1e^{i\delta_1}, &\qquad E_2&=a_2e^{i\delta_2}\\
+E_+&=a_+e^{i\delta_+}, &\qquad E_-&=a_-e^{i\delta_-}
+\end{aligned}
+\tag{7.26}
+\end{equation}
+
+In terms of the linear polarization basis $(\bvec{\epsilon}_1,\bvec{\epsilon}_2)$, the Stokes parameters are\fn{The notation for the Stokes parameters is unfortunately not uniform. Stokes himself used $(A,B,C,D)$; other labelings are $(I,Q,U,V)$ and $(I,M,C,S)$. Our notation is that of \emph{Born and Wolf}.}
+\begin{equation}
+\begin{aligned}
+s_0&=|\bvec{\epsilon}_1\cdot\vect{E}|^2+|\bvec{\epsilon}_2\cdot\vect{E}|^2=a_1^2+a_2^2\\
+s_1&=|\bvec{\epsilon}_1\cdot\vect{E}|^2-|\bvec{\epsilon}_2\cdot\vect{E}|^2=a_1^2-a_2^2\\
+s_2&=2\Real[(\bvec{\epsilon}_1\cdot\vect{E})^*(\bvec{\epsilon}_2\cdot\vect{E})]=2a_1a_2\cos(\delta_2-\delta_1)\\
+s_3&=2\Imag[(\bvec{\epsilon}_1\cdot\vect{E})^*(\bvec{\epsilon}_2\cdot\vect{E})]=2a_1a_2\sin(\delta_2-\delta_1)
+\end{aligned}
+\tag{7.27}
+\end{equation}
+If the circular polarization basis $(\bvec{\epsilon}_+,\bvec{\epsilon}_-)$ is used instead, the definitions read
+\begin{equation}
+\begin{aligned}
+s_0&=|\bvec{\epsilon}_+^*\cdot\vect{E}|^2+|\bvec{\epsilon}_-^*\cdot\vect{E}|^2=a_+^2+a_-^2\\
+s_1&=2\Real[(\bvec{\epsilon}_+^*\cdot\vect{E})^*(\bvec{\epsilon}_-^*\cdot\vect{E})]=2a_+a_-\cos(\delta_--\delta_+)\\
+s_2&=2\Imag[(\bvec{\epsilon}_+^*\cdot\vect{E})^*(\bvec{\epsilon}_-^*\cdot\vect{E})]=2a_+a_-\sin(\delta_--\delta_+)\\
+s_3&=|\bvec{\epsilon}_+^*\cdot\vect{E}|^2-|\bvec{\epsilon}_-^*\cdot\vect{E}|^2=a_+^2-a_-^2
+\end{aligned}
+\tag{7.28}
+\end{equation}
+% Source PDF 327
+\origpage{302}%
+The expressions (7.27) and (7.28) show an interesting rearrangement of roles of the Stokes parameters with respect to the two bases. The parameter $s_0$ measures the relative intensity of the wave in either case. The parameter $s_1$ gives the preponderance of $x$-linear polarization over $y$-linear polarization, while $s_2$ and $s_3$ in the linear basis give phase information. We see from (7.28) that $s_3$ has the interpretation of the difference in relative intensity of positive and negative helicity, while in this basis $s_1$ and $s_2$ concern the phases. The four Stokes parameters are not independent, since they depend on only three quantities, $a_1$, $a_2$, and $\delta_2-\delta_1$. They satisfy the relation
+\begin{equation}
+s_0^2=s_1^2+s_2^2+s_3^2
+\tag{7.29}
+\end{equation}
+
+Discussion of the operational steps needed to measure the Stokes parameters and so determine the state of polarization of a plane wave would take us too far afield. We refer the reader to Section 13.13 of \emph{Stone} for details. Also neglected, except for the barest mention, is the important problem of quasi-monochromatic radiation. Beams of radiation, even if monochromatic enough for the purposes at hand, actually consist of a superposition of finite wave trains. By Fourier's theorem they thus contain a range of frequencies and are not completely monochromatic. One way of viewing this is to say that the magnitudes and phases $(a_i\;\delta_i)$ in (7.26) vary slowly in time, slowly, that is, when compared to the frequency $\omega$. The observable Stokes parameters then become averages over a relatively long time interval, and are written as
+\[
+s_2=2\avg{a_1a_2\cos(\delta_2-\delta_1)}
+\]
+for example, where the angle brackets indicate the macroscopic time average. One consequence of the averaging process is that the Stokes parameters for a quasi-monochromatic beam satisfy an inequality,
+\[
+s_0^2\ge s_1^2+s_2^2+s_3^2
+\]
+rather than the equality, (7.29). ``Natural light,'' even if monochromatic to a high degree, has $s_1=s_2=s_3=0$. Further discussion of quasi-monochromatic light and partial coherence can be found in \emph{Born and Wolf}, Chapter 10.
+
+An astrophysical example of the use of Stokes parameters to describe the state of polarization is afforded by the study of optical and radiofrequency radiation from the pulsar in the Crab nebula. The optical light shows some small amount of linear polarization, while the radio emission at $\omega\simeq2.5\times10^9\ \text{s}^{-1}$ has a high degree of linear polarization.\fn{See \emph{The Crab Nebula and Related Supernova Remnants}, eds.\ M. C. Kafatos and R. B. C. Henry, Cambridge University Press, New York (1985).} At neither frequency is there evidence for circular polarization. Information of this type obviously helps to elucidate the mechanism of radiation from these fascinating objects.
+
+% The running head of this section is shortened in the book.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Reflection and Refraction of Electromagnetic Waves at an Interface}}
+\section{Reflection and Refraction of Electromagnetic Waves at a Plane Interface Between Dielectrics}
+\let\sectionmark\fullsectionmark
+
+The reflection and refraction of light at a plane surface between two media of different dielectric properties are familiar phenomena. The various aspects of the phenomena divide themselves into two classes.
+% Source PDF 328
+\origpage{303}%
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Kinematic properties:
+  \begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Angle of reflection equals angle of incidence.
+  \item Snell's law: $(\sin i)/(\sin r)=n'/n$, where $i$, $r$ are the angles of incidence and refraction, while $n$, $n'$ are the corresponding indices of refraction.
+  \end{enumerate}
+\item Dynamic properties:
+  \begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Intensities of reflected and refracted radiation.
+  \item Phase changes and polarization.
+  \end{enumerate}
+\end{enumerate}
+
+The kinematic properties follow immediately from the wave nature of the phenomena and from the fact that there are boundary conditions to be satisfied. But they do not depend on the detailed nature of the waves or the boundary conditions. On the other hand, the dynamic properties depend entirely on the specific nature of electromagnetic fields and their boundary conditions.
+
+The coordinate system and symbols appropriate to the problem are shown in Fig.~7.5. The media below and above the plane $z=0$ have permeabilities and permittivities $\mu$, $\epsilon$ and $\mu'$, $\epsilon'$, respectively. The indices of refraction, defined through (7.5), are $n=\sqrt{\mu\epsilon/\mu_0\epsilon_0}$ and $n'=\sqrt{\mu'\epsilon'/\mu_0\epsilon_0}$. A plane wave with wave vector $\vect{k}$ and frequency $\omega$ is incident from medium $\mu$, $\epsilon$. The refracted and reflected waves have wave vectors $\vect{k}'$ and $\vect{k}''$, respectively, and $\vect{n}$ is a unit normal directed from medium $\mu$, $\epsilon$ into medium $\mu'$, $\epsilon'$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-05}
+  \figcaption{7.5}{Incident wave $\vect{k}$ strikes plane interface between different media, giving rise to a reflected wave $\vect{k}''$ and a refracted wave $\vect{k}'$.}
+\end{figure}
+
+According to (7.18), the three waves are:
+
+\medskip\noindent\textsc{Incident}
+\begin{equation}
+\begin{aligned}
+\vect{E}&=\vect{E}_0e^{i\vect{k}\cdot\vect{x}-i\omega t}\\
+\vect{B}&=\sqrt{\mu\epsilon}\,\frac{\vect{k}\times\vect{E}}{k}
+\end{aligned}
+\tag{7.30}
+\end{equation}
+
+\noindent\textsc{Refracted}
+\begin{equation}
+\begin{aligned}
+\vect{E}'&=\vect{E}_0'e^{i\vect{k}'\cdot\vect{x}-i\omega t}\\
+\vect{B}'&=\sqrt{\mu'\epsilon'}\,\frac{\vect{k}'\times\vect{E}'}{k'}
+\end{aligned}
+\tag{7.31}
+\end{equation}
+
+% Source PDF 329
+\origpage{304}%
+\noindent\textsc{Reflected}
+\begin{equation}
+\begin{aligned}
+\vect{E}''&=\vect{E}_0''e^{i\vect{k}''\cdot\vect{x}-i\omega t}\\
+\vect{B}''&=\sqrt{\mu\epsilon}\,\frac{\vect{k}''\times\vect{E}''}{k}
+\end{aligned}
+\tag{7.32}
+\end{equation}
+The wave numbers have the magnitudes
+\begin{equation}
+\begin{aligned}
+|\vect{k}|=|\vect{k}''|=k&=\omega\sqrt{\mu\epsilon}\\
+|\vect{k}'|=k'&=\omega\sqrt{\mu'\epsilon'}
+\end{aligned}
+\tag{7.33}
+\end{equation}
+
+The existence of boundary conditions at $z=0$, which must be satisfied at all points on the plane at all times, implies that the spatial (and time) variation of all fields must be the same at $z=0$. Consequently, we must have the phase factors all equal at $z=0$,
+\begin{equation}
+(\vect{k}\cdot\vect{x})_{z=0}=(\vect{k}'\cdot\vect{x})_{z=0}=(\vect{k}''\cdot\vect{x})_{z=0}
+\tag{7.34}
+\end{equation}
+independent of the nature of the boundary conditions. Equation (7.34) contains the kinematic aspects of reflection and refraction. We see immediately that all three wave vectors must lie in a plane. Furthermore, in the notation of Fig.~7.5,
+\begin{equation}
+k\sin i=k'\sin r=k''\sin r'
+\tag{7.35}
+\end{equation}
+Since $k''=k$, we find $i=r'$; the angle of incidence equals the angle of reflection. Snell's law is
+\begin{equation}
+\frac{\sin i}{\sin r}=\frac{k'}{k}=\sqrt{\frac{\mu'\epsilon'}{\mu\epsilon}}=\frac{n'}{n}
+\tag{7.36}
+\end{equation}
+
+The dynamic properties are contained in the boundary conditions---normal components of $\vect{D}$ and $\vect{B}$ are continuous; tangential components of $\vect{E}$ and $\vect{H}$ are continuous. In terms of fields (7.30)--(7.32) these boundary conditions at $z=0$ are:
+\begin{equation}
+\begin{aligned}
+[\epsilon(\vect{E}_0+\vect{E}_0'')-\epsilon'\vect{E}_0']\cdot\vect{n}&=0\\
+[\vect{k}\times\vect{E}_0+\vect{k}''\times\vect{E}_0''-\vect{k}'\times\vect{E}_0']\cdot\vect{n}&=0\\
+(\vect{E}_0+\vect{E}_0''-\vect{E}_0')\times\vect{n}&=0\\
+\left[\frac{1}{\mu}\,(\vect{k}\times\vect{E}_0+\vect{k}''\times\vect{E}_0'')-\frac{1}{\mu'}\,(\vect{k}'\times\vect{E}_0')\right]\times\vect{n}&=0
+\end{aligned}
+\tag{7.37}
+\end{equation}
+
+In applying these boundary conditions it is convenient to consider two separate situations, one in which the incident plane wave is linearly polarized with its polarization vector perpendicular to the plane of incidence (the plane defined by $\vect{k}$ and $\vect{n}$), and the other in which the polarization vector is parallel to the plane of incidence. The general case of arbitrary elliptic polarization can be obtained by appropriate linear combinations of the two results, following the methods of Section 7.2.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-06}
+  \figcaption{7.6}{Reflection and refraction with polarization (\emph{a}) perpendicular and (\emph{b}) parallel to the plane of incidence.}
+\end{figure}
+
+We first consider the electric field perpendicular to the plane of incidence, as shown in Fig.~7.6\emph{a}. All the electric fields are shown directed away from the viewer. The orientations of the $\vect{B}$ vectors are chosen to give a positive flow of energy in the direction of the wave vectors. Since the electric fields are all parallel
+% Source PDF 330
+\origpage{305}%
+to the surface, the first boundary condition in (7.37) yields nothing. The third and fourth equations in (7.37) give
+\begin{equation}
+\begin{aligned}
+E_0+E_0''-E_0'&=0\\
+\sqrt{\frac{\epsilon}{\mu}}\,(E_0-E_0'')\cos i-\sqrt{\frac{\epsilon'}{\mu'}}\,E_0'\cos r&=0
+\end{aligned}
+\tag{7.38}
+\end{equation}
+while the second, using Snell's law, duplicates the third. The relative amplitudes of the refracted and reflected waves can be found from (7.38). These are:
+
+\medskip\noindent$\vect{E}$ \textsc{Perpendicular to Plane of Incidence}
+\begin{equation}
+\begin{aligned}
+\frac{E_0'}{E_0}&=\frac{2n\cos i}{\rule{0pt}{4ex}n\cos i+\dfrac{\mu}{\mu'}\sqrt{n'^2-n^2\sin^2 i}}\\[1.5ex]
+\frac{E_0''}{E_0}&=\frac{n\cos i-\dfrac{\mu}{\mu'}\sqrt{n'^2-n^2\sin^2 i}}{\rule{0pt}{4ex}n\cos i+\dfrac{\mu}{\mu'}\sqrt{n'^2-n^2\sin^2 i}}
+\end{aligned}
+\tag{7.39}
+\end{equation}
+The square root in these expressions is $n'\cos r$, but Snell's law has been used to express it in terms of the angle of incidence. For optical frequencies it is usually
+% Source PDF 331
+\origpage{306}%
+permitted to put $\mu/\mu'=1$. Equations (7.39), and (7.41) and (7.42) below, are most often employed in optical contexts with real $n$ and $n'$, but they are also valid for complex dielectric constants.
+
+If the electric field is parallel to the plane of incidence, as shown in Fig.~7.6\emph{b}, the boundary conditions involved are normal $D$, tangential $E$, and tangential $H$ [the first, third, and fourth equations in (7.37)]. The tangential $E$ and $H$ continuous demand that
+\begin{equation}
+\begin{aligned}
+\cos i(E_0-E_0'')-\cos r\,E_0'&=0\\
+\sqrt{\frac{\epsilon}{\mu}}\,(E_0+E_0'')-\sqrt{\frac{\epsilon'}{\mu'}}\,E_0'&=0
+\end{aligned}
+\tag{7.40}
+\end{equation}
+Normal $D$ continuous, plus Snell's law, merely duplicates the second of these equations. The relative amplitudes of refracted and reflected fields are therefore
+
+\medskip\noindent$\vect{E}$ \textsc{Parallel to Plane of Incidence}
+\begin{equation}
+\begin{aligned}
+\frac{E_0'}{E_0}&=\frac{2nn'\cos i}{\rule{0pt}{4ex}\dfrac{\mu}{\mu'}\,n'^2\cos i+n\sqrt{n'^2-n^2\sin^2 i}}\\[1.5ex]
+\frac{E_0''}{E_0}&=\frac{\dfrac{\mu}{\mu'}\,n'^2\cos i-n\sqrt{n'^2-n^2\sin^2 i}}{\rule{0pt}{4ex}\dfrac{\mu}{\mu'}\,n'^2\cos i+n\sqrt{n'^2-n^2\sin^2 i}}
+\end{aligned}
+\tag{7.41}
+\end{equation}
+
+For normal incidence ($i=0$), both (7.39) and (7.41) reduce to
+\begin{equation}
+\left.\begin{aligned}
+\frac{E_0'}{E_0}&=\frac{2}{\sqrt{\dfrac{\mu\epsilon'}{\mu'\epsilon}}+1}\to\frac{2n}{n'+n}\\[1.5ex]
+\frac{E_0''}{E_0}&=\frac{\sqrt{\dfrac{\mu\epsilon'}{\mu'\epsilon}}-1}{\sqrt{\dfrac{\mu\epsilon'}{\mu'\epsilon}}+1}\to\frac{n'-n}{n'+n}
+\end{aligned}\right\}
+\tag{7.42}
+\end{equation}
+where the results on the right hold for $\mu'=\mu$. For the reflected wave the sign convention is that for polarization parallel to the plane of incidence. This means that if $n'>n$ there is a phase reversal for the reflected wave.
+
+\section{Polarization by Reflection and Total Internal Reflection; Goos--H\"anchen Effect}
+
+Two aspects of the dynamical relations on reflection and refraction are worthy of mention. The first is that for polarization parallel to the plane of incidence there is an angle of incidence, called \emph{Brewster's angle}, for which there is no reflected wave. With $\mu'=\mu$ for simplicity, we find that the amplitude of the reflected
+% Source PDF 332
+\origpage{307}%
+wave in (7.41) vanishes when the angle of incidence is equal to Brewster's angle,
+\begin{equation}
+i_B=\tan^{-1}\left(\frac{n'}{n}\right)
+\tag{7.43}
+\end{equation}
+For a typical ratio $n'/n=1.5$, $i_B\simeq56^\circ$. If a plane wave of mixed polarization is incident on a plane interface at the Brewster angle, the reflected radiation is \emph{completely} plane-\emph{polarized} with polarization vector \emph{perpendicular} to the plane of incidence. This behavior can be utilized to produce beams of plane-polarized light but is not as efficient as other means employing anisotropic properties of some dielectric media. Even if the unpolarized wave is reflected at angles other than the Brewster angle, there is a tendency for the reflected wave to be predominantly polarized perpendicular to the plane of incidence. The success of dark glasses that selectively transmit only one direction of polarization depends on this fact. In the domain of radiofrequencies, receiving antennas can be oriented to discriminate against surface-reflected waves (and also waves reflected from the ionosphere) in favor of the directly transmitted wave.
+
+The second phenomenon is called \emph{total internal reflection}. The word ``internal'' implies that the incident and reflected waves are in a medium of larger index of refraction than the refracted wave ($n>n'$). Snell's law (7.36) shows that, if $n>n'$, then $r>i$. Consequently, $r=\pi/2$ when $i=i_0$, where
+\begin{equation}
+i_0=\sin^{-1}\left(\frac{n'}{n}\right)
+\tag{7.44}
+\end{equation}
+For waves incident at $i=i_0$, the refracted wave is propagated parallel to the surface. There can be no energy flow across the surface. Hence at that angle of incidence there must be total reflection. What happens if $i>i_0$? To answer this we first note that, for $i>i_0$, $\sin r>1$. This means that $r$ is a complex angle with a purely imaginary cosine.
+\begin{equation}
+\cos r=i\sqrt{\left(\frac{\sin i}{\sin i_0}\right)^2-1}
+\tag{7.45}
+\end{equation}
+The meaning of these complex quantities becomes clear when we consider the propagation factor for the refracted wave:
+\begin{equation}
+e^{i\vect{k}'\cdot\vect{x}}=e^{ik'(x\sin r+z\cos r)}=e^{-k'[(\sin i/\sin i_0)^2-1]^{1/2}z}\,e^{ik'(\sin i/\sin i_0)x}
+\tag{7.46}
+\end{equation}
+This shows that, for $i>i_0$, the refracted wave is propagated only parallel to the surface and is attenuated exponentially beyond the interface. The attenuation occurs within a very few wavelengths of the boundary, except for $i\simeq i_0$.
+
+Even though fields exist on the other side of the surface there is no energy flow through the surface. Hence total internal reflection occurs for $i\ge i_0$. The lack of energy flow can be verified by calculating the time-averaged \emph{normal} component of the Poynting vector just inside the surface:
+\begin{equation}
+\vect{S}\cdot\vect{n}=\frac{1}{2}\Real[\vect{n}\cdot(\vect{E}'\times\vect{H}'^*)]
+\tag{7.47}
+\end{equation}
+% Source PDF 333
+\origpage{308}%
+with $\vect{H}'=(\vect{k}'\times\vect{E}')/\mu'\omega$, we find
+\[
+\vect{S}\cdot\vect{n}=\frac{1}{2\omega\mu'}\Real[(\vect{n}\cdot\vect{k}')\;|\vect{E}_0'|^2]
+\]
+But $\vect{n}\cdot\vect{k}'=k'\cos r$ is purely imaginary, so that $\vect{S}\cdot\vect{n}=0$.
+
+The purely imaginary value (7.45) of $\cos r$, times $n'$, is the appropriate quantity to replace the square root appearing in the Fresnel formula, (7.39) and (7.41). Inspection shows that the ratios $E_0''/E_0$ are now of modulus unity, as is expected physically for \emph{total} internal reflection. The reflected wave does, however, suffer a phase change that is different for the two kinds of incidence and depends on the angle of incidence and on $(n/n')$. These phase changes can be utilized to convert one kind of polarization into another. Fresnel's rhombus is one such device, whereby linearly polarized light with equal amplitudes in the plane of incidence and perpendicular to it is converted by two successive internal reflections, each involving a relative phase change of $45^\circ$, into circularly polarized light (see \emph{Born and Wolf}, p.~50).
+
+The evanescent wave penetrating into the region $z>0$ has an exponential decay in the perpendicular direction, $e^{-z/\delta}$, where $\delta^{-1}=k\sqrt{\sin^2 i-\sin^2 i_0}$. The penetration of the wave into the ``forbidden'' region is the physical origin of the \emph{Goos--H\"anchen effect}: If a beam of radiation having a finite transverse extent undergoes total internal reflection, the reflected beam emerges displaced laterally with respect to the prediction of a geometrical ray reflected at the boundary.\fn{F. Goos and H. H\"anchen, \emph{Ann.\ Phys.\ (Leipzig)} (6) \textbf{1}, 333--346 (1947). For an extensive discussion of the effect, with many references, see the four-part article, H. K. V. Lotsch, \emph{Optik}, \textbf{32}, 116--137, 189--204, 299--319, 553--568 (1970).} If we imagine that the beam is reflected from the plane a distance $\delta$ beyond the boundary, as indicated in Fig.~7.7, the beam should emerge with a transverse displacement of $D\approx2\delta\sin i$. More careful calculation (see Problem 7.7) shows that this naive result is modified somewhat, with $D$ dependent on the state of polarization of the radiation. The first-order expressions for $D$ for the two states of linear polarization are
+\begin{equation}
+D_\perp=\frac{\lambda}{\pi}\,\frac{\sin i}{\sqrt{\sin^2 i-\sin^2 i_0}};\qquad D_\parallel=D_\perp\cdot\frac{\sin^2 i_0}{[\sin^2 i-\cos^2 i\cdot\sin^2 i_0]}
+\tag{7.48}
+\end{equation}
+where $\lambda$ is the wavelength in the medium of higher index of refraction.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-07}
+  \figcaption{7.7}{Geometrical interpretation of the Goos-H\"anchen effect, the lateral displacement of a totally internally-reflected beam of radiation because of the penetration of the evanescent wave into the region of smaller index refraction.}
+\end{figure}
+
+The phenomenon of internal reflection is exploited in many applications where it is desired to transmit light without loss in intensity. In nuclear and
+% Source PDF 334
+\origpage{309}%
+particle physics, plastic ``light pipes'' are used to carry light from scintillators (excited by the passage of a charged particle or energetic photon) to photomultipliers, where the light is converted into useful electrical signals. If the light pipe is large in cross-sectional dimension compared to the wavelength of the light involved, the considerations presented here for a plane interface have approximate validity. In telecommunications, optical fibers exploit total internal reflection for transmission of modulated light signals over long distances. The various transverse dimensions of a multilayered fiber are not always very large compared to a wavelength. Then the precise geometry must be taken into account; the language of modes in a waveguide may be more appropriate---see Chapter 8.
+
+\section{Frequency Dispersion Characteristics of Dielectrics, Conductors, and Plasmas}
+
+In Section 7.1 we saw that in the absence of dispersion an arbitrary wave train (7.7) travels without distortion. In reality all media show some dispersion. Only over a limited range of frequencies, or in vacuum, can the velocity of propagation be treated as constant in frequency. Of course, all the results of the preceding sections that involve a single frequency component are valid in the presence of dispersion. The values of $\mu$ and $\epsilon$ need only be interpreted as those appropriate to the frequency being considered. Where a superposition of a range of frequencies occurs, however, new effects arise as a result of the frequency dependence of $\epsilon$ and $\mu$. To examine some of these consequences, we need to develop at least a simple model of dispersion.
+
+\subsection*{A. Simple Model for \texorpdfstring{$\bvec{\epsilon(\omega)}$}{epsilon(omega)}}
+
+Almost all of the physics of dispersion is illustrated by an extension to time-varying fields of the classical model described in Section 4.6. For simplicity we neglect the difference between the applied electric field and the local field. The model is therefore appropriate only for substances of relatively low density. [This deficiency can be removed by use of (4.69), if desired.] The relative permeability will be taken equal to unity. The equation of motion for an electron of charge $-e$ bound by a harmonic force (4.71) and acted on by an electric field $\vect{E}(\vect{x},t)$ is
+\begin{equation}
+m[\ddot{\vect{x}}+\gamma\dot{\vect{x}}+\omega_0^2\vect{x}]=-e\vect{E}(\vect{x},t)
+\tag{7.49}
+\end{equation}
+where $\gamma$ measures the phenomenological damping force. Magnetic force effects are neglected in (7.49). We make the additional approximation that the amplitude of oscillation is small enough to permit evaluation of the electric field at the average position of the electron. If the field varies harmonically in time with frequency $\omega$ as $e^{-i\omega t}$, the dipole moment contributed by one electron is
+\begin{equation}
+\vect{p}=-e\vect{x}=\frac{e^2}{m}(\omega_0^2-\omega^2-i\omega\gamma)^{-1}\vect{E}
+\tag{7.50}
+\end{equation}
+If we suppose that there are $N$ molecules per unit volume with $Z$ electrons per molecule, and that, instead of a single binding frequency for all, there are $f_j$
+% Source PDF 335
+\origpage{310}%
+electrons per molecule with binding frequency $\omega_j$ and damping constant $\gamma_j$, then the dielectric constant, $\epsilon/\epsilon_0=1+\chi_e$, is given by
+\begin{equation}
+\frac{\epsilon(\omega)}{\epsilon_0}=1+\frac{Ne^2}{\epsilon_0 m}\sum_j f_j(\omega_j^2-\omega^2-i\omega\gamma_j)^{-1}
+\tag{7.51}
+\end{equation}
+where the \emph{oscillator strengths} $f_j$ satisfy the sum rule,
+\begin{equation}
+\sum_j f_j=Z
+\tag{7.52}
+\end{equation}
+With suitable quantum-mechanical definitions of $f_j$, $\gamma_j$, and $\omega_j$, (7.51) is an accurate description of the atomic contribution to the dielectric constant.
+
+\subsection*{B. Anomolous Dispersion and Resonant Absorption}
+
+The damping constants $\gamma_j$ are generally small compared with the binding or \emph{resonant frequencies} $\omega_j$. This means that $\epsilon(\omega)$ is approximately real for most frequencies. The factor $(\omega_j^2-\omega^2)^{-1}$ is positive for $\omega<\omega_j$ and negative for $\omega>\omega_j$. Thus, at low frequencies, below the smallest $\omega_j$, all the terms in the sum in (7.51) contribute with the same positive sign and $\epsilon(\omega)$ is greater than unity. As successive $\omega_j$ values are passed, more and more negative terms occur in the sum, until finally the whole sum is negative and $\epsilon(\omega)$ is less than one. In the neighborhood of any $\omega_j$, of course, there is rather violent behavior. The real part of the denominator in (7.51) vanishes for that term at $\omega=\omega_j$ and the term is large and purely imaginary. The general features of the real and imaginary parts of $\epsilon(\omega)$ around two successive resonant frequencies are shown in Fig.~7.8. \emph{Normal dispersion} is associated with an increase in $\Real\,\epsilon(\omega)$ with $\omega$, \emph{anomalous dispersion} with the reverse. Normal dispersion is seen to occur everywhere except in the neighborhood of a resonant frequency. And only where there is anomalous dispersion is the imaginary part of $\epsilon$ appreciable. Since a positive imaginary part to $\epsilon$ represents dissipation of energy from the electromagnetic wave into the medium, the regions where $\Imag\,\epsilon$ is large are called regions of \emph{resonant absorption}.\fn{If $\Imag\,\epsilon<0$, energy is given to the wave by the medium; amplification occurs, as in a maser or laser. See M. Borenstein and W. E. Lamb, \emph{Phys. Rev.} \textbf{A5}, 1298 (1972).}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-08}
+  \figcaption{7.8}{Real and imaginary parts of the dielectric constant $\epsilon(\omega)/\epsilon_0$ in the neighborhood of two resonances. The region of anomalous dispersion is also the frequency interval where absorption occurs.}
+\end{figure}
+
+The attenuation of a plane wave is most directly expressed in terms of the real and imaginary parts of the wave number $k$. If the wave number is written as
+\begin{equation}
+k=\beta+i\,\frac{\alpha}{2}
+\tag{7.53}
+\end{equation}
+then the parameter $\alpha$ is known as the attenuation constant or absorption coefficient. The \emph{intensity} of the wave falls off as $e^{-\alpha z}$. Equation (7.5) yields the connection between $(\alpha,\beta)$ and $(\Real\,\epsilon,\Imag\,\epsilon)$:
+\begin{equation}
+\begin{aligned}
+\beta^2-\frac{\alpha^2}{4}&=\frac{\omega^2}{c^2}\,\Real\,\epsilon/\epsilon_0\\
+\beta\alpha&=\frac{\omega^2}{c^2}\,\Imag\,\epsilon/\epsilon_0
+\end{aligned}
+\tag{7.54}
+\end{equation}
+% Source PDF 336
+\origpage{311}%
+If $\alpha\ll\beta$, as occurs unless the absorption is very strong or $\Real\,\epsilon$ is negative, the attenuation constant $\alpha$ can be written approximately as
+\begin{equation}
+\alpha\simeq\frac{\Imag\,\epsilon(\omega)}{\Real\,\epsilon(\omega)}\,\beta
+\tag{7.55}
+\end{equation}
+where $\beta=\sqrt{\Real(\epsilon/\epsilon_0)}\;\omega/c$. The fractional decrease in intensity per wavelength divided by $2\pi$ is thus given by the ratio, $\Imag\,\epsilon/{\Real\,\epsilon}$.
+
+\subsection*{C. Low-Frequency Behavior, Electric Conductivity}
+
+In the limit $\omega\to 0$ there is a qualitative difference in the response of the medium depending on whether the lowest resonant frequency is zero or nonzero. For insulators the lowest resonant frequency is different from zero. Then at $\omega=0$ the molecular polarizability is given by (4.73), corresponding to the limit $\omega=0$ in (7.51). The elementary aspects of dielectrics in the static limit have been discussed in Section 4.6.
+
+If some fraction $f_0$ of the electrons per molecule are ``free'' in the sense of having $\omega_0=0$, the dielectric constant is singular at $\omega=0$. If the contribution of the free electrons is exhibited separately, (7.51) times $\epsilon_0$ becomes
+\begin{equation}
+\epsilon(\omega)=\epsilon_b(\omega)+i\,\frac{Ne^2f_0}{m\omega(\gamma_0-i\omega)}
+\tag{7.56}
+\end{equation}
+% Source PDF 337
+\origpage{312}%
+where $\epsilon_b(\omega)$ is the contribution of all the other dipoles. The singular behavior can be understood if we examine the Maxwell--Amp\`ere equation
+\[
+\del\times\vect{H}=\vect{J}+\od{\vect{D}}{t}
+\]
+and assume that the medium obeys Ohm's law, $\vect{J}=\sigma\vect{E}$ and has a ``normal'' dielectric constant $\epsilon_b$. With harmonic time dependence the equation becomes
+\begin{equation}
+\del\times\vect{H}=-i\omega\left(\epsilon_b+i\,\frac{\sigma}{\omega}\right)\vect{E}
+\tag{7.57}
+\end{equation}
+If, on the other hand, we did not insert Ohm's law explicitly but attributed instead all the properties of the medium to the dielectric constant, we would identify the quantity in brackets on the right-hand side of (7.57) with $\epsilon(\omega)$. Comparison with (7.56) yields an expression for the conductivity:
+\begin{equation}
+\sigma=\frac{f_0Ne^2}{m(\gamma_0-i\omega)}
+\tag{7.58}
+\end{equation}
+This is essentially the model of Drude (1900) for the electrical conductivity, with $f_0N$ being the number of free electrons per unit volume in the medium. The damping constant $\gamma_0/f_0$ can be determined empirically from experimental data on the conductivity. For copper, $N\simeq 8\times10^{28}$ atoms/m$^3$ and at normal temperatures the low-frequency conductivity is $\sigma\simeq 5.9\times10^{7}\ (\Omega\cdot\text{m})^{-1}$. This gives $\gamma_0/f_0\simeq 4\times10^{13}\ \text{s}^{-1}$. Assuming that $f_0\sim 1$, this shows that up to frequencies well beyond the microwave region ($\omega\lesssim 10^{11}\ \text{s}^{-1}$) conductivities of metals are essentially real (i.e., current in phase with the field) and independent of frequency. At higher frequencies (in the infrared and beyond) the conductivity is complex and varies with frequency in a way described qualitatively by the simple result (7.58). The problem of electrical conductivity is really a quantum-mechanical one in which the Pauli principle plays an important role. The free electrons are actually valence electrons of the isolated atoms that become quasi-free and move relatively unimpeded through the lattice (provided their energies lie in certain intervals or bands) when the atoms are brought together to form a solid. The damping effects come from collisions involving appreciable momentum transfer between the electrons and lattice vibrations, lattice imperfections, and impurities.\fn{See R. G. Chambers, \emph{Electrons in Metals and Semiconductors}, Chapman \& Hall, New York (1990), or G. Lehmann and P. Ziesche, \emph{Electronic Properties of Metals}, Elsevier, New York (1990).}
+
+The foregoing considerations show that the distinction between dielectrics and conductors is an artificial one, at least away from $\omega=0$. If the medium possesses free electrons it is a conductor at low frequencies; otherwise, an insulator.\fn{In terms of the quantum-mechanical band structure of the solid, the conductor has some electrons in a partially filled band, while the insulator has its bands filled to the full extent permitted by the Pauli principle. A ``free'' electron must have nearby energy-conserving quantum states to which it can move. In a partially filled band there are such states, but a filled band has, by definition, no such states available.} But at nonzero frequencies the ``conductivity'' contribution to $\epsilon(\omega)$ (7.51) merely appears as a resonant amplitude like the rest. The dispersive properties of the medium can be attributed as well to a complex dielectric constant as to a frequency-dependent conductivity \emph{and} a dielectric constant.
+
+% Source PDF 338
+\origpage{313}%
+\subsection*{D. High-Frequency Limit, Plasma Frequency}
+
+At frequencies far above the highest resonant frequency the dielectric constant (7.51) takes on the simple form
+\begin{equation}
+\frac{\epsilon(\omega)}{\epsilon_0}\simeq 1-\frac{\omega_p^2}{\omega^2}
+\tag{7.59}
+\end{equation}
+where
+\begin{equation}
+\omega_p^2=\frac{NZe^2}{\epsilon_0 m}
+\tag{7.60}
+\end{equation}
+The frequency $\omega_p$, which depends only on the total number $NZ$ of electrons per unit volume, is called the \emph{plasma frequency} of the medium. The wave number is given in the limit by
+\begin{equation}
+ck=\sqrt{\omega^2-\omega_p^2}
+\tag{7.61}
+\end{equation}
+Sometimes (7.61) is expressed as $\omega^2=\omega_p^2+c^2k^2$, and is called a dispersion relation or equation for $\omega=\omega(k)$. In dielectric media, (7.59) applies only for $\omega^2\gg\omega_p^2$. The dielectric constant is then close to unity, although slightly less, and increases with frequency somewhat as the highest frequency part of the curve shown in Fig.~7.8. The wave number is real and varies with frequency as for a mode in a waveguide with cutoff frequency $\omega_p$. (See Fig.~8.4.)
+
+In certain situations, such as in the ionosphere or in a tenuous electronic plasma in the laboratory, the electrons are free and the damping is negligible. Then (7.59) holds over a wide range of frequencies, including $\omega<\omega_p$. For frequencies lower than the plasma frequency, the wave number (7.61) is purely imaginary. Such waves incident on a plasma are reflected and the fields inside fall off exponentially with distance from the surface. At $\omega=0$ the attenuation constant is
+\begin{equation}
+\alpha_{\text{plasma}}\simeq\frac{2\omega_p}{c}
+\tag{7.62}
+\end{equation}
+On the laboratory scale, plasma densities are of the order of $10^{18}-10^{22}$ electrons/m$^3$. This means $\omega_p\simeq 6\times10^{10}$--$6\times10^{12}\ \text{s}^{-1}$, so that typically attenuation lengths ($\alpha^{-1}$) are of the order of 0.2~cm to $2\times10^{-3}$~cm for static or low-frequency fields. The expulsion of fields from within a plasma is a well-known effect in controlled thermonuclear processes and is exploited in attempts at confinement of hot plasma.
+
+The reflectivity of metals at optical and higher frequencies is caused by essentially the same behavior as for the tenuous plasma. The dielectric constant of a metal is given by (7.56). At high frequencies ($\omega\gg\gamma_0$) this takes the approximate form,
+\[
+\epsilon(\omega)\simeq\epsilon_b(\omega)-\frac{\omega_p^2}{\omega^2}\,\epsilon_0
+\]
+where $\omega_p^2=ne^2/m^*\epsilon_0$ is the plasma frequency squared of the conduction electrons, given an effective mass $m^*$ to include partially the effects of binding. For $\omega\ll\omega_p$ the behavior of light incident on the metal is approximately the same
+% Source PDF 339
+\origpage{314}%
+as for the plasma described by (7.59). The light penetrates only a very short distance into the metal and is almost entirely reflected. But when the frequency is increased into the domain where $\epsilon(\omega)>0$, the metal suddenly can transmit light and its reflectivity changes drastically. This occurs typically in the ultraviolet and leads to the terminology ``ultraviolet transparency of metals.'' Determination of the critical frequency gives information on the density or the effective mass of the conduction electrons.\fn{See Chapter 4 of D. Pines, \emph{Elementary Excitations in Solids}, W. A. Benjamin, New York (1963), for a discussion of these and other dielectric properties of metals in the optical and ultraviolet region. More generally, see F. Wooten, \emph{Optical Properties of Solids}, Academic Press, New York (1972) and \emph{Handbook of Optical Constants of Solids}, ed. E. D. Palik, Academic Press, Boston (1991).}
+
+\subsection*{E. Index of Refraction and Absorption Coefficient of Liquid Water as a Function of Frequency}
+
+As an example of the overall frequency behavior of the real part of the index of refraction and the absorption coefficient of a real medium, we take the ubiquitous substance, water. Our intent is to give a broad view and to indicate the tremendous variations that are possible, rather than to discuss specific details. Accordingly, we show in Fig.~7.9, on a log-log plot with 20 decades in frequency and 11 decades in absorption, a compilation of the gross features of $n(\omega)=\Real\sqrt{\mu\epsilon/\mu_0\epsilon_0}$ and $\alpha(\omega)=2\,\Imag\sqrt{\mu\epsilon}\;\omega$ for liquid water at NTP. The upper part of the graph shows the interesting, but not spectacular, behavior of $n(\omega)$. At very low frequencies, $n(\omega)\simeq 9$, a value arising from the partial orientation of the permanent dipole moments of the water molecules. Above $10^{10}$~Hz the curve falls relatively smoothly to the structure in the infrared. In the visible region, shown by the vertical dashed lines, $n(\omega)\simeq 1.34$, with little variation. Then in the ultraviolet there is more structure. Above $6\times10^{15}$~Hz ($h\nu\simeq 25$~eV) there are no data on the real part of the index of refraction. The asymptotic approach to unity shown in the figure assumes (7.59).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-09}
+  \figcaption{7.9}{The index of refraction (top) and absorption coefficient (bottom) for liquid water as a function of linear frequency. Also shown as abscissas are an energy scale (arrows) and a wavelength scale (vertical lines). The visible region of the frequency spectrum is indicated by the vertical dashed lines. The absorption coefficient for seawater is indicated by the dashed diagonal line at the left. Note that the scales are logarithmic in both directions.}
+\end{figure}
+
+Much more dramatic is the behavior of the absorption coefficient $\alpha$. At frequencies below $10^{8}$~Hz the absorption coefficient is extremely small. The data seem unreliable (two different sets are shown), probably because of variations in sample purity. As the frequency increases toward $10^{11}$~Hz, the absorption coefficient increases rapidly to $\alpha\simeq 10^{4}\ \text{m}^{-1}$, corresponding to an attenuation length of 100~$\mu$m in liquid water. This is the well-known microwave absorption by water. It is the phenomenon (in moist air) that terminated the trend during World War II toward better and better resolution in radar by going to shorter and shorter wavelengths.
+
+In the infrared region absorption bands associated with vibrational modes of the molecule and possibly oscillations of a molecule in the field of its neighbors cause the absorption to reach peak values of $\alpha\simeq 10^{6}\ \text{m}^{-1}$. Then the absorption coefficient falls precipitously over $7\frac{1}{2}$ decades to a value of $\alpha<3\times10^{-1}\ \text{m}^{-1}$ in a narrow frequency range between $4\times10^{14}$~Hz and $8\times10^{14}$~Hz. It then rises again by more than 8 decades by $2\times10^{15}$~Hz. This is a dramatic absorption \emph{window} in what we call the \emph{visible region}. The extreme transparency of water here has its origins in the basic energy level structure of the atoms and molecules. The reader may meditate on the fundamental question of biological evolution on this water-soaked planet, of why animal eyes see the spectrum from red to
+% Source PDF 340
+\origpage{315}%
+violet and of why the grass is green. Mother Nature has certainly exploited her window! In the very far ultraviolet the absorption has a peak value of $\alpha\simeq 1.1\times10^{8}\ \text{m}^{-1}$ at $\nu\simeq 5\times10^{15}$~Hz (21~eV). This is exactly at the plasmon energy $\hbar\omega_p$, corresponding to a collective excitation of all the electrons in the molecule. The attenuation is given in order of magnitude by (7.62). At higher frequencies data
+% Source PDF 341
+\origpage{316}%
+are absent until the photoelectric effect, and then Compton scattering and other high-energy processes take over. There the nuclear physicists have studied the absorption in detail. The behavior is basically governed by the atomic properties and the density, not by the fact that the substance is water.
+
+At the low-frequency end of the graph in Fig.~7.9 we have indicated the absorption coefficient of \emph{seawater}. At low frequencies, seawater has an electrical conductivity $\sigma\simeq 4.4\ \Omega^{-1}\ \text{m}^{-1}$. From (7.57) we find that below about $10^{8}$~Hz $\alpha\simeq(2\mu_0\omega\sigma)^{1/2}$. The absorption coefficient is thus proportional to $\sqrt{\omega}$ and becomes very small at low frequencies. The line shown is $\alpha\ (\text{m}^{-1})=8.4\times10^{-3}\sqrt{\nu(\text{Hz})}$. At $10^2$~Hz, the attenuation length in seawater is $\alpha^{-1}\simeq 10$ meters. This means that 1\% of the intensity at the surface will survive at 50 meters below the surface. If one had a large fleet of submarines scattered throughout the oceans of the world and wished to be able to send messages from a land base to the submerged vessels, one would be led to consider extremely low-frequency (ELF) communications. The existence of prominent resonances of the earth-ionosphere cavity in the range from 8~Hz to a few hundred hertz (see Section 8.9) makes that region of the frequency spectrum specially attractive, as does the reduced attenuation. With wavelengths of the order of $5\times10^{3}$~km, very large antennas are needed (still small compared to a wavelength!).\fn{For detailed discussion of ELF communications, see the conference proceedings, \emph{ELF/VLF/LF Radio Propagation and Systems Aspects}, (AGARD-CP-529), Brussels, 28 September--2 October, 1992, AGARD, Neuilly sur Seine, France (1993).}
+
+\section{Simplified Model of Propagation in the Ionosphere and Magnetosphere}
+
+The propagation of electromagnetic waves in the ionosphere is described in zeroth approximation by the dielectric constant (7.59), but the presence of the earth's magnetic field modifies the behavior significantly. The influence of a static external magnetic field is also present for many laboratory plasmas. To illustrate the influence of an external magnetic field, we consider the simple problem of a tenuous electronic plasma of uniform density with a strong, static, uniform, magnetic induction $\vect{B}_0$ and transverse waves propagating parallel to the direction of $\vect{B}_0$. (The more general problem of an arbitrary direction of propagation is contained in Problem 7.17.) If the amplitude of electronic motion is small and collisions are neglected, the equation of motion is approximately
+\begin{equation}
+m\ddot{\vect{x}}-e\vect{B}_0\times\dot{\vect{x}}=-e\vect{E}e^{-i\omega t}
+\tag{7.63}
+\end{equation}
+where the influence of the $\vect{B}$ field of the transverse wave has been neglected compared to the static induction $\vect{B}_0$ and the electronic charge has been written as $-e$. It is convenient to consider the transverse waves as circularly polarized. Thus we write
+\begin{equation}
+\vect{E}=(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)E
+\tag{7.64}
+\end{equation}
+and a similar expression for $\vect{x}$. Since the direction of $\vect{B}_0$ is taken orthogonal to $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$, the cross product in (7.63) has components only in the direction $\bvec{\epsilon}_1$ and
+% Source PDF 342
+\origpage{317}%
+$\bvec{\epsilon}_2$ and the transverse components decouple. The steady-state solution of (7.63) is
+\begin{equation}
+\vect{x}=\frac{e}{m\omega(\omega\mp\omega_B)}\,\vect{E}
+\tag{7.65}
+\end{equation}
+where $\omega_B$ is the frequency of precession of a charged particle in a magnetic field,
+\begin{equation}
+\omega_B=\frac{eB_0}{m}
+\tag{7.66}
+\end{equation}
+The frequency dependence of (7.65) can be understood by the transformation of (7.63) to a coordinate system precessing with frequency $\omega_B$ about the direction of $\vect{B}_0$. The static magnetic field is eliminated; the rate of change of momentum there is caused by a rotating electric field of effective frequency $(\omega\pm\omega_B)$, depending on the sign of the circular polarization.
+
+The amplitude of oscillation (7.65) gives a dipole moment for each electron and yields, for a bulk sample, the dielectric constant
+\begin{equation}
+\epsilon_\mp/\epsilon_0=1-\frac{\omega_p^2}{\omega(\omega\mp\omega_B)}
+\tag{7.67}
+\end{equation}
+The upper sign corresponds to a positive helicity wave (left-handed circular polarization in the optics terminology), while the lower is for negative helicity. For propagation antiparallel to the magnetic field $\vect{B}_0$, the signs are reversed. This is the extension of (7.59) to include a static magnetic induction. It is not completely general, since it applies only to waves propagating along the static field direction. But even in this simple example we see the essential characteristic that waves of right-handed and left-handed circular polarizations propagate differently. The ionosphere is birefringent. For propagation in directions other than parallel to the static field $\vect{B}_0$ it is straightforward to show that, if terms of the order of $\omega_B^2$ are neglected compared to $\omega^2$ and $\omega\omega_B$, the dielectric constant is still given by (7.67). But the precession frequency (7.66) is now to be interpreted as that due to only the component of $B_0$ parallel to the direction of propagation. This means that $\omega_B$ in (7.67) is a function of angle---the medium is not only birefringent, but also anisotropic (see Problem 7.17).
+
+For the ionosphere a typical maximum density of free electrons is $10^{10}$--$10^{12}$ electrons/m$^3$, corresponding to a plasma frequency of the order of $\omega_p\simeq 6\times10^{6}$--$6\times10^{7}\ \text{s}^{-1}$. If we take a value of 30~$\mu$T as representative of the earth's magnetic field, the precession frequency is $\omega_B\simeq 6\times10^{6}\ \text{s}^{-1}$.
+
+Figure 7.10 shows $\epsilon_\pm/\epsilon_0$ as a function of frequency for two values of the ratio of $(\omega_p/\omega_B)$. In both examples there are wide intervals of frequency where one of $\epsilon_+$ or $\epsilon_-$ is positive while the other is negative. At such frequencies one state of circular polarization cannot propagate in the plasma. Consequently a wave of that polarization incident on the plasma will be totally reflected. The other state of polarization will be partially transmitted. Thus, when a linearly polarized wave is incident on a plasma, the reflected wave will be elliptically polarized, with its major axis generally rotated away from the direction of the polarization of the incident wave.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-10}
+  \figcaption{7.10}{Dielectric constants as functions of frequency for model of the ionosphere (tenuous electronic plasma in a static, uniform magnetic induction). $\epsilon_\pm(\omega)$ apply to the right and left circularly polarized waves propagating parallel to the magnetic field. $\omega_B$ is the gyration frequency; $\omega_p$ is the plasma frequency. The two sets of curves correspond to $\omega_p/\omega_B=2.0$, 0.5.}
+\end{figure}
+
+The behavior of radio waves reflected from the ionosphere is explicable in terms of these ideas, but the presence of several layers of plasma with densities
+% Source PDF 343
+\origpage{318}%
+and relative positions varying with height and time makes the problem considerably more complicated than our simple example. The electron densities at various heights can be inferred by studying the reflection of pulses of radiation transmitted vertically upwards. The number $n_0$ of free electrons per unit volume increases slowly with height in a given layer of the ionosphere, as shown in Fig.~7.11, reaches a maximum, and then falls with further increase in height. A pulse of a given frequency $\omega_1$ enters the layer without reflection because of the slow change in $n_0$. When the density $n_0$ is large enough, however, $\omega_p(h_1)\simeq\omega_1$. Then the dielectric constants (7.67) vanish and the pulse is reflected. The actual density $n_0$ where the reflection occurs is given by the roots of the right-hand side of (7.67). By observing the time interval between the initial transmission and reception of the reflected signal the height $h_1$ corresponding to that density can be found. By varying the frequency $\omega_1$ and studying the change in time intervals, the electron
+% Source PDF 344
+\origpage{319}%
+density as a function of height can be determined. If the frequency $\omega_1$ is too high, the index of refraction does not vanish and very little reflection occurs. The frequency above which reflections disappear determines the maximum electron density in a given layer. A somewhat more quantitative treatment using the Wentzel--Kramers--Brillouin (WKB) approximation is sketched in Problem 7.14.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-11}
+  \figcaption{7.11}{Electron density as a function of height in a layer of the ionosphere (schematic).}
+\end{figure}
+
+The behavior of $\epsilon_-(\omega)$ at low frequencies is responsible for a peculiar magnetospheric propagation phenomenon called ``whistlers.'' As $\omega\to 0$, $\epsilon_-(\omega)$ tends to positive infinity as $\epsilon_-/\epsilon_0\simeq\omega_p^2/\omega\omega_B$. Propagation occurs, but with a wave number (7.5),
+\[
+k_-\simeq\frac{\omega_p}{c}\sqrt{\frac{\omega}{\omega_B}}
+\]
+This corresponds to a highly dispersive medium. Energy transport is governed by the group velocity (7.86)---see Section 7.8---which is
+\[
+v_g(\omega)\simeq 2v_p(\omega)\simeq 2c\,\frac{\sqrt{\omega_B\omega}}{\omega_p}
+\]
+Pulses of radiation at different frequencies travel at different speeds: the lower the frequency, the slower the speed. A thunderstorm in one hemisphere generates a wide spectrum of radiation, some of which propagates more or less along the dipole field lines of the earth's magnetic field in a fashion described approximately by (7.67). The higher frequency components reach the antipodal point first, the lower frequency ones later. This gives rise at $10^5$~Hz and below to \emph{whistlers}, so named because the signal, as detected in an audio receiver, is a whistlelike sound beginning at high audio frequencies and falling rapidly through the audible range. With the estimates given above for $\omega_p$ and $\omega_B$ and distances of the order of $10^4$~km, the reader can verify that the time scale for the whistlers is measured in seconds. Further discussion on whistlers can be found in the reading suggestions at the end of the chapter and in the problems.
+
+\section{Magnetohydrodynamic Waves}
+
+In the preceding section we discussed in terms of a dielectric constant the propagation of waves in a dilute plasma in an external magnetic field with negligible collisions. In contrast, in conducting fluids or dense ionized gases, collisions are sufficiently rapid that Ohm's law holds for a wide range of frequencies. Under the action of applied fields the electrons and ions move in such a way that, apart from high-frequency jitter, there is no separation of charge, although there can be current flow. Electric fields arise from external charges, current flow, or time-varying magnetic fields. At low frequencies the Maxwell displacement current is usually neglected. The nonrelativistic mechanical motion is described in terms of a single conducting fluid with the usual hydrodynamic variables of density, velocity, and pressure, with electromagnetic and gravitational forces. The combined system of equations describes \emph{magnetohydrodynamics} (MHD).
+
+The electromagnetic equations are those of Section 5.18, with the Ohm's law
+% Source PDF 345
+\origpage{320}%
+in (5.159) generalized for a fluid in motion to $\vect{J}=\sigma(\vect{E}+\vect{v}\times\vect{B})$, in accord with the discussion of Section 5.15. The generalization of (5.160), but for the magnetic induction, is
+\begin{equation}
+\pd{\vect{B}}{t}=\del\times(\vect{v}\times\vect{B})+\frac{1}{\mu\sigma}\,\nabla^2\vect{B}
+\tag{7.68}
+\end{equation}
+where for simplicity we have assumed that the conductivity and permeability are independent of position.
+
+Consider the idealization of a compressible, nonviscous, ``perfectly conducting'' fluid in the absence of gravity, but in an external magnetic field. By perfectly conducting we mean that the conductivity is so large that the second term on the right-hand side of (7.68) can be neglected---the diffusion time (5.161) is very long compared to the time scale of interest. The hydrodynamic equations are
+\begin{equation}
+\begin{aligned}
+\pd{\rho}{t}+\del\cdot(\rho\vect{v})&=0\\
+\rho\,\pd{\vect{v}}{t}+\rho(\vect{v}\cdot\del)\vect{v}&=-\del p-\frac{1}{\mu}\,\vect{B}\times(\del\times\vect{B})
+\end{aligned}
+\tag{7.69}
+\end{equation}
+The first equation is conservation of matter; the second is the Newton equation of motion with the mechanical pressure force density and the magnetic force density, $\vect{J}\times\vect{B}$, in which $\vect{J}$ has been replaced by $\del\times\vect{H}$. The magnetic force can be written as
+\[
+-\frac{1}{\mu}\,\vect{B}\times(\del\times\vect{B})=-\del\left(\frac{1}{2\mu}\,\vect{B}^2\right)+\frac{1}{2}(\vect{B}\cdot\del)\vect{B}
+\]
+The first term represents the gradient of a magnetic pressure; the second is an additional tension.\ednote{In the display above, the factor of the last term is printed $\frac12$; it should be $\frac{1}{\mu}$, as the vector identity for $\del(\vect{B}\cdot\vect{B})$ shows.} Equation (7.69) must be supplemented by an equation of state.
+
+In the absence of a magnetic field, the mechanical equations can describe small-amplitude, longitudinal, compressional (sound) waves with a speed $s$, the square of which is equal to the derivative of the pressure $p$ with respect to the density $\rho$ at constant entropy. With the adiabatic gas law, $p=K\rho^\gamma$, where $\gamma$ is the ratio of specific heats, $s^2=\gamma p_0/\rho_0$. By analogy, we anticipate longitudinal MHD waves in a conducting fluid in an external field $B_0$, with a speed squared of the order of the magnetic pressure divided by the equilibrium density,
+\[
+\text{v}_{\text{MHD}}=O\sqrt{B_0^2/2\mu\rho_0}
+\]
+To exhibit these waves we consider the combined equations of motion (7.68) and (7.69), with the neglect of the $\nabla^2\vect{B}/\mu\sigma$ term in (7.68), with an unperturbed configuration consisting of a spatially uniform, time-independent magnetic induction $\vect{B}_0$ throughout a stationary fluid of constant equilibrium density $\rho_0$. We then allow for small-amplitude departures from equilibrium,
+\begin{equation}
+\begin{aligned}
+\vect{B}&=\vect{B}_0+\vect{B}_1(\vect{x},t)\\
+\rho&=\rho_0+\rho_1(\vect{x},t)\\
+\vect{v}&=\vect{v}_1(\vect{x},t)
+\end{aligned}
+\tag{7.70}
+\end{equation}
+% Source PDF 346
+\origpage{321}%
+If equations (7.69) and (7.68) are linearized in the small quantities, they become:
+\begin{equation}
+\begin{aligned}
+\pd{\rho_1}{t}+\rho_0\del\cdot\vect{v}_1&=0\\
+\rho_0\,\pd{\vect{v}_1}{t}+s^2\del\rho_1+\frac{\vect{B}_0}{\mu}\times(\del\times\vect{B}_1)&=0\\
+\pd{\vect{B}_1}{t}-\del\times(\vect{v}_1\times\vect{B}_0)&=0
+\end{aligned}
+\tag{7.71}
+\end{equation}
+where $s^2$ is the square of the sound velocity. These equations can be combined to yield an equation for $\vect{v}_1$ alone:
+\begin{equation}
+\pdd{\vect{v}_1}{t}-s^2\del(\del\cdot\vect{v}_1)+\vect{v}_A\times\del\times[\del\times(\vect{v}_1\times\vect{v}_A)]=0
+\tag{7.72}
+\end{equation}
+where we have introduced a vectorial \emph{Alfv\'en velocity}:
+\begin{equation}
+\vect{v}_A=\frac{\vect{B}_0}{\sqrt{\mu\rho_0}}
+\tag{7.73}
+\end{equation}
+
+The wave equation (7.72) for $\vect{v}_1$ is somewhat involved, but it allows simple solutions for waves propagating parallel or perpendicular to the magnetic field direction.\fn{The determination of the characteristics of the waves for arbitrary direction of propagation is left to Problem 7.18.} With $\vect{v}_1(\vect{x},t)$ a plane wave with wave vector $\vect{k}$ and frequency $\omega$:
+\begin{equation}
+\vect{v}_1(\vect{x},t)=\vect{v}_1e^{i\vect{k}\cdot\vect{x}-i\omega t}
+\tag{7.74}
+\end{equation}
+equation (7.72) becomes:
+\begin{equation}
+\begin{split}
+-\omega^2\vect{v}_1+(s^2+v_A^2)(\vect{k}\cdot\vect{v}_1)\vect{k}+\vect{v}_A\cdot\vect{k}[&(\vect{v}_A\cdot\vect{k})\vect{v}_1\\
+&-(\vect{v}_A\cdot\vect{v}_1)\vect{k}-(\vect{k}\cdot\vect{v}_1)\vect{v}_A]=0
+\end{split}
+\tag{7.75}
+\end{equation}
+If $\vect{k}$ \emph{is perpendicular} to $\vect{v}_A$ the last term vanishes. Then the solution for $\vect{v}_1$ is a \emph{longitudinal} magnetosonic wave with a phase velocity:
+\begin{equation}
+u_{\text{long}}=\sqrt{s^2+v_A^2}
+\tag{7.76}
+\end{equation}
+Note that this wave propagates with a velocity that depends on the sum of hydrostatic and magnetic pressures, apart from factors of the order of unity. If $\vect{k}$ \emph{is parallel} to $\vect{v}_A$, (7.75) reduces to
+\begin{equation}
+(k^2v_A^2-\omega^2)\vect{v}_1+\left(\frac{s^2}{v_A^2}-1\right)k^2(\vect{v}_A\cdot\vect{v}_1)\vect{v}_A=0
+\tag{7.77}
+\end{equation}
+There are two types of wave motion possible in this case. There is an ordinary longitudinal wave ($\vect{v}_1$ parallel to $\vect{k}$ and $\vect{v}_A$) with phase velocity equal to the sound velocity $s$. But there is also a \emph{transverse} wave ($\vect{v}_1\cdot\vect{v}_A=0$) with a phase velocity equal to the Alfv\'en velocity $v_A$. This Alfv\'en wave is a purely magnetohydrodynamic phenomenon, which depends only on the magnetic field (tension) and the density (inertia).
+
+For mercury at room temperature the Alfv\'en velocity is 7.67~$B_0$ (tesla)~m/s,
+% Source PDF 347
+\origpage{322}%
+compared with the sound speed of $1.45\times10^{3}$~m/s. At all laboratory field strengths the Alfv\'en velocity is much less than the speed of sound. In astrophysical problems, on the other hand, the Alfv\'en velocity can become very large because of the much smaller densities. In the sun's photosphere, for example, the density is of the order of $10^{-4}$~kg/m$^3$ (${\sim}6\times10^{22}$ hydrogen atoms/m$^3$) so that $v_A\simeq 10^{5}\ B(\text{T})$~m/s. Solar magnetic fields appear to be of the order of 1 or $2\times10^{-4}$~T at the surface, with much larger values around sunspots. For comparison, the velocity of sound is of the order of $10^4$~m/s in both the photosphere and the chromosphere.
+
+The magnetic fields of these different waves can be found from the third equation in (7.71):
+\begin{equation}
+\vect{B}_1=\left\{\begin{array}{@{}l@{\qquad}l}
+\dfrac{k}{\omega}\,v_1\vect{B}_0 & \text{for }\vect{k}\perp\vect{B}_0\\[2ex]
+0 & \text{for the longitudinal }\vect{k}\parallel\vect{B}_0\\[1ex]
+-\dfrac{k}{\omega}\,B_0\vect{v}_1 & \text{for the transverse }\vect{k}\parallel\vect{B}_0
+\end{array}\right.
+\tag{7.78}
+\end{equation}
+The magnetosonic wave moving perpendicular to $\vect{B}_0$ causes compressions and rarefactions in the lines of force without changing their direction, as indicated in Fig.~7.12\emph{a}. The Alfv\'en wave parallel to $\vect{B}_0$ causes the lines of force to oscillate back and forth laterally (Fig.~7.12\emph{b}). In either case the lines of force are ``frozen in'' and move with the fluid.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-12}
+  \figcaption{7.12}{Magnetohydrodynamic waves.}
+\end{figure}
+
+Inclusion of the effects of fluid viscosity, finite, not infinite, conductivity, and the displacement current add complexity to the analysis. Some of these elaborations are treated in the problems.
+
+\section{Superposition of Waves in One Dimension; Group Velocity}
+
+In the preceding sections plane wave solutions to the Maxwell equations were found and their properties discussed. Only monochromatic waves, those with a definite frequency and wave number, were treated. In actual circumstances such idealized solutions do not arise. Even in the most monochromatic light source or the most sharply tuned radio transmitter or receiver, one deals with a finite (although perhaps small) spread of frequencies or wavelengths. This spread may originate in the finite duration of a pulse, in inherent broadening in the source, or in many other ways. Since the basic equations are linear, it is in principle an
+% Source PDF 348
+\origpage{323}%
+elementary matter to make the appropriate linear superposition of solutions with different frequencies. In general, however, several new features arise.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=.4ex,parsep=0pt,topsep=.6ex]
+\item If the medium is dispersive (i.e., the dielectric constant is a function of the frequency of the fields), the phase velocity is not the same for each frequency component of the wave. Consequently different components of the wave travel with different speeds and tend to change phase with respect to one another.
+\item In a dispersive medium the velocity of energy flow may differ greatly from the phase velocity, or may even lack precise meaning.
+\item In a dissipative medium, a pulse of radiation will be attenuated as it travels with or without distortion, depending on whether the dissipative effects are or are not sensitive functions of frequency.
+\end{enumerate}
+
+The essentials of these dispersive and dissipative effects are implicit in the ideas of Fourier series and integrals (Section 2.8). For simplicity, we consider scalar waves in only one dimension. The scalar amplitude $u(x,t)$ can be thought of as one of the components of the electromagnetic field. The basic solution to the wave equation has been exhibited in (7.6). The relationship between frequency $\omega$ and wave number $k$ is given by (7.4) for the electromagnetic field. Either $\omega$ or $k$ can be viewed as the independent variable when one considers making a linear superposition. Initially we will find it most convenient to use $k$ as an independent variable. To allow for the possibility of dispersion we will consider $\omega$ as a general function of $k$:
+\begin{equation}
+\omega=\omega(k)
+\tag{7.79}
+\end{equation}
+Since the dispersive properties cannot depend on whether the wave travels to the left or to the right, $\omega$ must be an even function of $k$, $\omega(-k)=\omega(k)$. For most wavelengths $\omega$ is a smoothly varying function of $k$. But, as we have seen in Section 7.5, at certain frequencies there are regions of ``anomalous dispersion'' where $\omega$ varies rapidly over a narrow interval of wavelengths. With the general form (7.79), our subsequent discussion can apply equally well to electromagnetic waves, sound waves, de Broglie matter waves, etc. For the present we assume that $k$ and $\omega(k)$ are real, and so exclude dissipative effects.
+
+From the basic solutions (7.6) we can build up a general solution of the form
+\begin{equation}
+u(x,t)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}A(k)e^{ikx-i\omega(k)t}\,dk
+\tag{7.80}
+\end{equation}
+The factor $1/\sqrt{2\pi}$ has been inserted to conform with the Fourier integral notation of (2.44) and (2.45). The amplitude $A(k)$ describes the properties of the linear superposition of the different waves. It is given by the transform of the spatial amplitude $u(x,t)$, evaluated at $t=0$\fn{The following discussion slights somewhat the initial-value problem. For a second-order differential equation we must specify not only $u(x,0)$ but also $\partial u(x,0)/\partial t$. This omission is of no consequence for the rest of the material in this section. It is remedied in the following section.}:
+\begin{equation}
+A(k)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}u(x,0)e^{-ikx}\,dx
+\tag{7.81}
+\end{equation}
+If $u(x,0)$ represents a harmonic wave $e^{ik_0x}$ for all $x$, the orthogonality relation (2.46) shows that $A(k)=\sqrt{2\pi}\;\delta(k-k_0)$, corresponding to a monochromatic
+% Source PDF 349
+\origpage{324}%
+traveling wave $u(x,t)=e^{ik_0x-i\omega(k_0)t}$, as required. If, however, at $t=0$, $u(x,0)$ represents a finite wave train with a length of order $\Delta x$, as shown in Figure 7.13, then the amplitude $A(k)$ is not a delta function. Rather, it is a peaked function with a breadth of the order of $\Delta k$, centered around a wave number $k_0$, which is the dominant wave number in the modulated wave $u(x,0)$. If $\Delta x$ and $\Delta k$ are defined as the rms deviations from the average values of $x$ and $k$ [defined in terms of the \emph{intensities} $|u(x,0)|^2$ and $|A(k)|^2$], it is possible to draw the general conclusion:
+\begin{equation}
+\Delta x\,\Delta k\ge\tfrac{1}{2}
+\tag{7.82}
+\end{equation}
+The reader may readily verify that, for most reasonable pulses or wave packets that do not cut off too violently, $\Delta x$ times $\Delta k$ lies near the lower limiting value in (7.82). This means that short wave trains with only a few wavelengths present have a very wide distribution of wave numbers of monochromatic waves, and conversely that long sinusoidal wave trains are almost monochromatic. Relation (7.82) applies equally well to distributions in time and in frequency.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-13}
+  \figcaption{7.13}{A harmonic wave train of finite extent and its Fourier spectrum in wave number.}
+\end{figure}
+
+The next question is the behavior of a pulse or finite wave train in time. The pulse shown at $t=0$ in Fig.~7.13 begins to move as time goes on. The different frequency or wave-number components in it move at different phase velocities. Consequently there is a tendency for the original coherence to be lost and for the pulse to become distorted in shape. At the very least, we might expect it to propagate with a rather different velocity from, say, the average phase velocity of its component waves. The general case of a highly dispersive medium or a very sharp pulse with a great spread of wave numbers present is difficult to treat. But the propagation of a pulse which is not too broad in its wave-number spectrum, or a pulse in a medium for which the frequency depends weakly on wave number, can be handled in the following approximate way. The wave at time $t$ is given by (7.80). If the distribution $A(k)$ is fairly sharply peaked around some value $k_0$, then the frequency $\omega(k)$ can be expanded around that value of $k$:
+\begin{equation}
+\omega(k)=\omega_0+\left.\od{\omega}{k}\right|_0(k-k_0)+\cdots
+\tag{7.83}
+\end{equation}
+% Source PDF 350
+\origpage{325}%
+and the integral performed. Thus
+\begin{equation}
+u(x,t)\simeq\frac{e^{i[k_0(d\omega/dk)|_0-\omega_0]t}}{\sqrt{2\pi}}\int_{-\infty}^{\infty}A(k)e^{i[x-(d\omega/dk)|_0t]k}\,dk
+\tag{7.84}
+\end{equation}
+From (7.81) and its inverse it is apparent that the integral in (7.84) is just $u(x',0)$, where $x'=x-(d\omega/dk)|_0\,t$:
+\begin{equation}
+u(x,t)\simeq u\left(x-t\left.\od{\omega}{k}\right|_0,0\right)e^{i[k_0(d\omega/dk)|_0-\omega_0]t}
+\tag{7.85}
+\end{equation}
+This shows that, apart from an overall phase factor, the pulse travels along undistorted in shape with a velocity, called the \emph{group velocity}:
+\begin{equation}
+v_g=\left.\od{\omega}{k}\right|_0
+\tag{7.86}
+\end{equation}
+If an energy density is associated with the magnitude of the wave (or its absolute square), it is clear that in this approximation the transport of energy occurs with the group velocity, since that is the rate at which the pulse travels along.
+
+For light waves the relation between $\omega$ and $k$ is given by
+\begin{equation}
+\omega(k)=\frac{ck}{n(k)}
+\tag{7.87}
+\end{equation}
+where $c$ is the velocity of light in vacuum, and $n(k)$ is the index of refraction expressed as a function of $k$. The phase velocity is
+\begin{equation}
+v_p=\frac{\omega(k)}{k}=\frac{c}{n(k)}
+\tag{7.88}
+\end{equation}
+and is greater or smaller than $c$ depending on whether $n(k)$ is smaller or larger than unity. For most optical wavelengths $n(k)$ is greater than unity in almost all substances. The group velocity (7.86) is
+\begin{equation}
+v_g=\frac{c}{n(\omega)+\omega(dn/d\omega)}
+\tag{7.89}
+\end{equation}
+In this equation it is more convenient to think of $n$ as a function of $\omega$ than of $k$. For normal dispersion $(dn/d\omega)>0$, and also $n>1$; then the velocity of energy flow is less than the phase velocity and also less than $c$. In regions of anomalous dispersion, however, $dn/d\omega$ can become large and negative as can be inferred from Fig.~7.8. Then the group velocity differs greatly from the phase velocity, often becoming larger than $c$ or even negative. The behavior of group and phase velocities as a function of frequency in the neighborhood of a region of anomalous dispersion is shown in Fig.~7.14. There is no cause for alarm that our ideas of special relativity are violated; group velocity is \emph{generally} not a useful concept in regions of anomalous dispersion. In addition to the existence of significant absorption (see Fig.~7.8), a large $dn/d\omega$ is equivalent to a rapid variation of $\omega$ with $k$. Consequently the approximations made in (7.83) and following equations are no longer valid. Usually a pulse with its dominant frequency components in the neighborhood of a strong absorption line is absorbed and distorted as it travels. As shown by Garret and McCumber,\fn{C. G. B. Garrett and D. E. McCumber, \emph{Phys. Rev. A} \textbf{1}, 305 (1970).} however, there are circumstances
+% Source PDF 351
+\origpage{326}%
+in which ``group velocity'' can still have meaning, even with anomalous dispersion. Other authors\fn{S. Chu and S. Wong, \emph{Phys. Rev. Letters} \textbf{48}, 738 (1982); A. Katz and R. R. Alfano, \emph{Phys. Rev. Letters}, \textbf{49}, 1292 (1982); S. Chu, and S. Wong, \emph{ibid}, 1293. B. S\'egard and B. Macke, Phys. Lett. \textbf{109A}, 213 (1985).} subsequently verified experimentally what Garrett and McCumber showed theoretically: namely, if absorbers are not too thick, a Gaussian pulse with a central frequency near an absorption line and with support narrow compared to the width of the line (pulse wide in time compared to $1/\gamma$) propagates with appreciable absorption, but more or less retains its shape, the peak of which moves at the group velocity (7.89), even when that quantity is negative. Physically, what occurs is pulse reshaping---the leading edge of the pulse is less attenuated than the trailing edge. Conditions can be such that the \emph{peak} of the greatly attenuated pulse emerges from the absorber before the \emph{peak} of the incident pulse has entered it! (That is the meaning of negative group velocity.) Since a Gaussian pulse does not have a sharply defined front edge, there is no question of violation of causality.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-14}
+  \figcaption{7.14}{Index of refraction $n(\omega)$ as a function of frequency $\omega$ at a region of anomalous dispersion; phase velocity $v_p$ and group velocity $v_g$ as functions of $\omega$.}
+\end{figure}
+
+Some experiments are described as showing that photons travel faster than the speed of light through optical ``band-gap'' devices that reflect almost all of the incident flux over a restricted range of frequencies. While it is true that the centroid of the very small transmitted Gaussian pulse appears slightly in advance of the vacuum transit time, no signal or information travels faster than $c$. The main results are explicable in conventional classical terms. Some aspects are examined in Problems 7.9--7.11. A review of these and other experiments has been given by Chiao and Steinberg.\fn{R. Y. Chiao and A. M. Steinberg, in \emph{Progress in Optics}, Vol.~37, ed. E. Wolf, Elsevier, Amsterdam (1997), p.~347--406.}
+
+\section{Illustration of the Spreading of a Pulse as It Propagates in a Dispersive Medium}
+
+To illustrate the ideas of the preceding section and to show the validity of the concept of group velocity, we now consider a specific model for the dependence
+% Source PDF 352
+\origpage{327}%
+of frequency on wave number and calculate without approximations the propagation of a pulse in this model medium. Before specifying the particular model it is necessary to state the initial-value problem in more detail than was done in (7.80) and (7.81). As noted there, the proper specification of an initial-value problem for the wave equation demands the initial values of both function $u(x, 0)$ and time derivative $\partial u(x, 0)/\partial t$. If we agree to take the real part of (7.80) to obtain $u(x, t)$,
+\begin{equation}
+u(x, t) = \frac{1}{2}\,\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} A(k)e^{ikx-i\omega(k)t}\,dk + \text{c.c.}
+\tag{7.90}
+\end{equation}
+then it is easy to show that $A(k)$ is given in terms of the initial values by:
+\begin{equation}
+A(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx}\left[u(x, 0) + \frac{i}{\omega(k)}\,\pd{u}{t}\,(x, 0)\right]dx
+\tag{7.91}
+\end{equation}
+
+We take a Gaussian modulated oscillation
+\begin{equation}
+u(x, 0) = e^{-x^2/2L^2}\cos k_0x
+\tag{7.92}
+\end{equation}
+as the initial shape of the pulse. For simplicity, we will assume that
+\begin{equation}
+\pd{u}{t}\,(x, 0) = 0
+\tag{7.93}
+\end{equation}
+This means that at times immediately before $t = 0$ the wave consisted of two pulses, both moving toward the origin, such that at $t = 0$ they coalesced into the shape given by (7.92). Clearly at later times we expect each pulse to reemerge on the other side of the origin. Consequently the initial distribution (7.92) may be expected to split into two identical packets, one moving to the left and one to the right. The Fourier amplitude $A(k)$ for the pulse described by (7.92) and (7.93) is
+\begin{equation}
+\begin{aligned}
+A(k) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx}e^{-x^2/2L^2}\cos k_0x\,dx \\
+&= \frac{L}{2}\,\bigl[e^{-(L^2/2)(k-k_0)^2} + e^{-(L^2/2)(k+k_0)^2}\bigr]
+\end{aligned}
+\tag{7.94}
+\end{equation}
+The symmetry $A(-k) = A(k)$ is a reflection of the presence of two pulses traveling away from the origin, as is seen below.
+
+To calculate the waveform at later times, we must specify $\omega = \omega(k)$. As a model allowing exact calculation and showing the essential dispersive effects, we assume
+\begin{equation}
+\omega(k) = \nu\left(1 + \frac{a^2k^2}{2}\right)
+\tag{7.95}
+\end{equation}
+where $\nu$ is a constant frequency, and $a$ is a constant length that is a typical wavelength where dispersive effects become important. Equation (7.95) is an approximation to the dispersion equation of the tenuous plasma, (7.59) or (7.61). Since the pulse (7.92) is a modulated wave of wave number $k = k_0$, the approximate
+% Source PDF 353
+\origpage{328}%
+arguments of the preceding section imply that the two pulses will travel with the group velocity
+\begin{equation}
+v_g = \od{\omega}{k}\,(k_0) = \nu a^2k_0
+\tag{7.96}
+\end{equation}
+and will be essentially unaltered in shape provided the pulse is not too narrow in space.
+
+The exact behavior of the wave as a function of time is given by (7.90), with (7.94) for $A(k)$:
+\begin{equation}
+u(x, t) = \frac{L}{2\sqrt{2\pi}}\,\Real\int_{-\infty}^{\infty}\bigl[e^{-(L^2/2)(k-k_0)^2} + e^{-(L^2/2)(k+k_0)^2}\bigr]\,e^{ikx-i\nu t[1+(a^2k^2/2)]}\,dk
+\tag{7.97}
+\end{equation}
+The integrals can be performed by appropriately completing the squares in the exponents. The result is
+\begin{equation}
+\begin{aligned}
+&u(x, t) = \\
+&\tfrac{1}{2}\Real\left\{\frac{\exp\raisebox{-9pt}{$\displaystyle\left[\raisebox{9pt}{$\displaystyle -\dfrac{(x - \nu a^2k_0t)^2}{2L^2\left(1 + \dfrac{ia^2\nu t}{L^2}\right)}$}\right]$}}{\left(1 + \dfrac{ia^2\nu t}{L^2}\right)^{1/2}}\,\exp\left[ik_0x - i\nu\left(1 + \frac{a^2k_0^2}{2}\right)t\right] + (k_0 \to -k_0)\right\}
+\end{aligned}
+\tag{7.98}
+\end{equation}
+Equation (7.98) represents two pulses traveling in opposite directions. The peak amplitude of each pulse travels with the group velocity (7.96), while the modulation envelop remains Gaussian in shape. The width of the Gaussian is not constant, however, but increases with time. The width of the envelope is
+\begin{equation}
+L(t) = \left[L^2 + \left(\frac{a^2\nu t}{L}\right)^2\right]^{1/2}
+\tag{7.99}
+\end{equation}
+Thus the dispersive effects on the pulse are greater (for a given elapsed time), the sharper the envelope. The criterion for a small change in shape is that $L \gg a$. Of course, at long times the width of the Gaussian increases linearly with time
+\begin{equation}
+L(t) \to \frac{a^2\nu t}{L}
+\tag{7.100}
+\end{equation}
+but the time of attainment of this asymptotic form depends on the ratio $(L/a)$. A measure of how rapidly the pulse spreads is provided by a comparison of $L(t)$ given by (7.99), with $v_gt = \nu a^2k_0t$. Figure 7.15 shows two examples of curves of the position of peak amplitude $(v_gt)$ and the positions $v_gt \pm L(t)$, which indicate the spread of the pulse, as functions of time. On the left the pulse is not too narrow compared to the wavelength $k_0^{-1}$ and so does not spread too rapidly. The
+% Source PDF 354
+\origpage{329}%
+pulse on the right, however, is so narrow initially that it is very rapidly spread out and scarcely represents a pulse after a short time.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-15}
+  \figcaption{7.15}{Change in shape of a wave packet as it travels along. The broad packet, containing many wavelengths ($k_0L \gg 1$), is distorted comparatively little, while the narrow packet ($k_0L \lesssim 1$) broadens rapidly.}
+\end{figure}
+
+Although the results above have been derived for a special choice (7.92) of initial pulse shape and dispersion relation (7.95), their implications are of a more general nature. We saw in Section 7.8 that the average velocity of a pulse is the group velocity $v_g = d\omega/dk = \omega'$. The spreading of the pulse can be accounted for by noting that a pulse with an initial spatial width $\Delta x_0$ must have inherent in it a spread of wave numbers $\Delta k \sim (1/\Delta x_0)$. This means that the group velocity, when evaluated for various $k$ values within the pulse, has a spread in it of the order
+\begin{equation}
+\Delta v_g \sim \omega''\,\Delta k \sim \frac{\omega''}{\Delta x_0}
+\tag{7.101}
+\end{equation}
+At a time $t$ this implies a spread in position of the order of $\Delta v_gt$. If we combine the uncertainties in position by taking the square root of the sum of squares, we obtain the width $\Delta x(t)$ at time $t$:
+\begin{equation}
+\Delta x(t) \simeq \sqrt{(\Delta x_0)^2 + \left(\frac{\omega''t}{\Delta x_0}\right)^2}
+\tag{7.102}
+\end{equation}
+We note that (7.102) agrees exactly with (7.99) if we put $\Delta x_0 = L$. The expression (7.102) for $\Delta x(t)$ shows the general result that, if $\omega'' \neq 0$, a narrow pulse spreads rapidly because of its broad spectrum of wave numbers, and vice versa. All these ideas carry over immediately into wave mechanics. They form the basis of the Heisenberg uncertainty principle. In wave mechanics, the frequency is identified with energy divided by Planck's constant, while wave number is momentum divided by Planck's constant.
+
+The problem of wave packets in a dissipative, as well as dispersive, medium is rather complicated. Certain aspects can be discussed analytically, but the analytical expressions are not readily interpreted physically. Except in special circumstances, wave packets are attenuated and distorted appreciably as they propagate. The reader may refer to \emph{Stratton} (pp.~301--309) for a discussion of the problem, including numerical examples.
+
+% Source PDF 355
+\origpage{330}%
+\section{Causality in the Connection Between \texorpdfstring{$\vect{D}$}{D} and \texorpdfstring{$\vect{E}$}{E}; Kramers--Kronig Relations}
+
+\subsection*{A. Nonlocality in Time}
+
+Another consequence of the frequency dependence of $\epsilon(\omega)$ is a temporally nonlocal connection between the displacement $\vect{D}(\vect{x}, t)$ and the electric field $\vect{E}(\vect{x}, t)$. If the monochromatic components of frequency $\omega$ are related by
+\begin{equation}
+\vect{D}(\vect{x}, \omega) = \epsilon(\omega)\vect{E}(\vect{x}, \omega)
+\tag{7.103}
+\end{equation}
+the dependence on time can be constructed by Fourier superposition. Treating the spatial coordinate as a parameter, the Fourier integrals in time and frequency can be written
+\begin{equation}
+\begin{aligned}
+& & \vect{D}(\vect{x}, t) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\vect{D}(\vect{x}, \omega)e^{-i\omega t}\,d\omega \\
+&\text{and}\qquad & & \\
+& & \vect{D}(\vect{x}, \omega) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\vect{D}(\vect{x}, t')e^{i\omega t'}\,dt'
+\end{aligned}
+\tag{7.104}
+\end{equation}
+with corresponding equations for $\vect{E}$. The substitution of (7.103) for $\vect{D}(\vect{x}, \omega)$ gives
+\[
+\vect{D}(\vect{x}, t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\epsilon(\omega)\vect{E}(\vect{x}, \omega)e^{-i\omega t}\,d\omega
+\]
+We now insert the Fourier representation of $\vect{E}(\vect{x}, \omega)$ into the integral and obtain
+\[
+\vect{D}(\vect{x}, t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} d\omega\,\epsilon(\omega)e^{-i\omega t}\int_{-\infty}^{\infty} dt'\,e^{i\omega t'}\vect{E}(\vect{x}, t')
+\]
+With the assumption that the orders of integration can be interchanged, the last expression can be written as
+\begin{equation}
+\vect{D}(\vect{x}, t) = \epsilon_0\left\{\vect{E}(\vect{x}, t) + \int_{-\infty}^{\infty} G(\tau)\vect{E}(\vect{x}, t - \tau)\,d\tau\right\}
+\tag{7.105}
+\end{equation}
+where $G(\tau)$ is the Fourier transform of $\chi_e = \epsilon(\omega)/\epsilon_0 - 1$:
+\begin{equation}
+G(\tau) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\,[\epsilon(\omega)/\epsilon_0 - 1]e^{-i\omega\tau}\,d\omega
+\tag{7.106}
+\end{equation}
+Equations (7.105) and (7.106) give a nonlocal connection between $\vect{D}$ and $\vect{E}$, in which $\vect{D}$ at time $t$ depends on the electric field at times other than $t$.\fn{Equations (7.103) and (7.105) are recognizable as an example of the \emph{faltung} theorem of Fourier integrals: if $A(t)$, $B(t)$, $C(t)$ and $a(\omega)$, $b(\omega)$, $c(\omega)$ are two sets of functions related in pairs by the Fourier inversion formulas (7.104), and
+\[
+c(\omega) = a(\omega)b(\omega)
+\]
+then, under suitable restrictions concerning integrability,
+\[
+C(t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} A(t')B(t - t')\,dt'
+\]}
+If $\epsilon(\omega)$ is
+% Source PDF 356
+\origpage{331}%
+independent of $\omega$ for all $\omega$, (7.106) yields $G(\tau) \propto \delta(\tau)$ and the instantaneous connection is obtained, but if $\epsilon(\omega)$ varies with $\omega$, $G(\tau)$ is nonvanishing for some values of $\tau$ different from zero.
+
+\subsection*{B. Simple Model for \texorpdfstring{$\bm{G(\tau)}$}{G(tau)}, Limitations}
+
+To illustrate the character of the connection implied by (7.105) and (7.106) we consider a one-resonance version of the index of refraction (7.51):
+\begin{equation}
+\epsilon(\omega)/\epsilon_0 - 1 = \omega_p^2(\omega_0^2 - \omega^2 - i\gamma\omega)^{-1}
+\tag{7.107}
+\end{equation}
+The susceptibility kernel $G(\tau)$ for this model of $\epsilon(\omega)$ is
+\begin{equation}
+G(\tau) = \frac{\omega_p^2}{2\pi}\int_{-\infty}^{\infty}\frac{e^{-i\omega\tau}}{\omega_0^2 - \omega^2 - i\gamma\omega}\,d\omega
+\tag{7.108}
+\end{equation}
+The integral can be evaluated by contour integration. The integrand has poles in the lower half-$\omega$-plane at
+\begin{equation}
+\omega_{1,2} = -\frac{i\gamma}{2} \pm \nu_0, \qquad \text{where } \nu_0^2 = \omega_0^2 - \frac{\gamma^2}{4}
+\tag{7.109}
+\end{equation}
+For $\tau < 0$ the contour can be closed in the upper half-plane without affecting the value of the integral. Since the integrand is regular inside the closed contour, the integral vanishes. For $\tau > 0$, the contour is closed in the lower half-plane and the integral is given by $-2\pi i$ times the residues at the two poles. The kernel (7.108) is therefore
+\begin{equation}
+G(\tau) = \omega_p^2e^{-\gamma\tau/2}\,\frac{\sin\nu_0\tau}{\nu_0}\,\theta(\tau)
+\tag{7.110}
+\end{equation}
+where $\theta(\tau)$ is the step function [$\theta(\tau) = 0$ for $\tau < 0$; $\theta(\tau) = 1$ for $\tau > 0$]. For the dielectric constant (7.51) the kernel $G(\tau)$ is just a linear superposition of terms like (7.110). The kernel $G(\tau)$ is oscillatory with the characteristic frequency of the medium and damped in time with the damping constant of the electronic oscillators. The nonlocality in time of the connection between $\vect{D}$ and $\vect{E}$ is thus confined to times of the order of $\gamma^{-1}$. Since $\gamma$ is the width in frequency of spectral lines and these are typically $10^7$--$10^9$~s$^{-1}$, the departure from simultaneity is of the order of $10^{-7}$--$10^{-9}$~s. For frequencies above the microwave region many cycles of the electric field oscillations contribute an average weighed by $G(\tau)$ to the displacement $\vect{D}$ at a given instant of time.
+
+Equation (7.105) is nonlocal in time, but not in space. This approximation is valid provided the spatial variation of the applied fields has a scale that is large compared with the dimensions involved in the creation of the atomic or molecular polarization. For bound charges the latter scale is of the order of atomic dimensions or less, and so the concept of a dielectric constant that is a function only of $\omega$ can be expected to hold for frequencies well beyond the visible range. For conductors, however, the presence of free charges with macroscopic mean free paths makes the assumption of a simple $\epsilon(\omega)$ or $\sigma(\omega)$ break down at much lower frequencies. For a good conductor like copper we have seen that the damping constant (corresponding to a collision frequency) is of the order of $\gamma_0 \sim 3 \times 10^{13}$~s$^{-1}$ at room temperature. At liquid helium temperatures, the damping constant may be $10^{-3}$ times the room temperature value. Taking the Bohr velocity in
+% Source PDF 357
+\origpage{332}%
+hydrogen $(c/137)$ as typical of electron velocities in metals, we find mean free paths of the order $L \sim c/(137\gamma_0) \sim 10^{-4}$~m at liquid helium temperatures. On the other hand, the conventional skin depth $\delta$ (5.165) can be much smaller, of the order of $10^{-7}$ or $10^{-8}$~m at microwave frequencies. In such circumstances, Ohm's law must be replaced by a nonlocal expression. The conductivity becomes a tensorial quantity depending on wave number $\vect{k}$ and frequency $\omega$. The associated departures from the standard behavior are known collectively as the \emph{anomalous skin effect}. They can be utilized to map out the Fermi surfaces in metals.\fn{A. B. Pippard, in \emph{Reports on Progress in Physics} \textbf{23}, 176 (1960), and the article entitled ``The Dynamics of Conduction Electrons,'' by the same author in \emph{Low-Temperature Physics}, Les Houches Summer School (1961), eds.\ C. de Witt, B. Dreyfus, and P. G. de Gennes, Gordon and Breach, New York (1962). The latter article has been issued separately by the same publisher.} Similar nonlocal effects occur in superconductors where the electromagnetic properties involve a coherence length of the order of $10^{-6}$~m.\fn{See, for example, the article ``Superconductivity'' by M. Tinkham in \emph{Low Temperature Physics}, \emph{op.\ cit.}} With this brief mention of the limitations of (7.105) and the areas where generalizations have been fruitful we return to the discussion of the physical content of (7.105).
+
+\subsection*{C. Causality and Analyticity Domain of \texorpdfstring{$\bm{\epsilon(\omega)}$}{epsilon(omega)}}
+
+The most obvious and fundamental feature of the kernel (7.110) is that it vanishes for $\tau < 0$. This means that at time $t$ only values of the electric field \emph{prior} to that time enter in determining the displacement, in accord with our fundamental ideas of causality in physical phenomena. Equation (7.105) can thus be written
+\begin{equation}
+\vect{D}(\vect{x}, t) = \epsilon_0\left\{\vect{E}(\vect{x}, t) + \int_0^{\infty} G(\tau)\vect{E}(\vect{x}, t - \tau)\,d\tau\right\}
+\tag{7.111}
+\end{equation}
+This is, in fact, the most general spatially local, linear, and causal relation that can be written between $\vect{D}$ and $\vect{E}$ in a uniform isotropic medium. Its validity transcends any specific model of $\epsilon(\omega)$. From (7.106) the dielectric constant can be expressed in terms of $G(\tau)$ as
+\begin{equation}
+\epsilon(\omega)/\epsilon_0 = 1 + \int_0^{\infty} G(\tau)e^{i\omega\tau}\,d\tau
+\tag{7.112}
+\end{equation}
+This relation has several interesting consequences. From the reality of $\vect{D}$, $\vect{E}$, and therefore $G(\tau)$ in (7.111) we can deduce from (7.112) that for complex $\omega$,
+\begin{equation}
+\epsilon(-\omega)/\epsilon_0 = \epsilon^*(\omega^*)/\epsilon_0
+\tag{7.113}
+\end{equation}
+Furthermore, if (7.112) is viewed as a representation of $\epsilon(\omega)/\epsilon_0$ in the complex $\omega$ plane, it shows that $\epsilon(\omega)/\epsilon_0$ \emph{is an analytic function of $\omega$ in the upper half-plane}, provided $G(\tau)$ is finite for all $\tau$. On the real axis it is necessary to invoke the ``physically reasonable'' requirement that $G(\tau) \to 0$ as $\tau \to \infty$ to assure that $\epsilon(\omega)/\epsilon_0$ is also analytic there. This is true for dielectrics, but not for conductors, where $G(\tau) \to \sigma/\epsilon_0$ as $\tau \to \infty$ and $\epsilon(\omega)/\epsilon_0$ has a simple pole at $\omega = 0$ ($\epsilon \to i\sigma/\omega$ as $\omega \to 0$). Apart, then, from a possible pole at $\omega = 0$, the dielectric constant $\epsilon(\omega)/\epsilon_0$ is analytic in $\omega$ for $\Imag\omega \geq 0$ as a direct result of the causal relation (7.111)
+% Source PDF 358
+\origpage{333}%
+between $\vect{D}$ and $\vect{E}$. These properties can be verified, of course, for the models discussed in Sections 7.5.A and 7.5.C.
+
+The behavior of $\epsilon(\omega)/\epsilon_0 - 1$ for large $\omega$ can be related to the behavior of $G(\tau)$ at small times. Integration by parts in (7.112) leads to the asymptotic series,
+\[
+\epsilon(\omega)/\epsilon_0 - 1 \simeq \frac{iG(0)}{\omega} - \frac{G'(0)}{\omega^2} + \cdots
+\]
+where the argument of $G$ and its derivatives is $\tau = 0^+$. It is unphysical to have $G(0^-) = 0$, but $G(0^+) \neq 0$. Thus the first term in the series is absent, and $\epsilon(\omega)/\epsilon_0 - 1$ falls off at high frequencies as $\omega^{-2}$, just as was found in (7.59) for the oscillator model. The asymptotic series shows, in fact, that the real and imaginary parts of $\epsilon(\omega)/\epsilon_0 - 1$ behave for large real $\omega$ as
+\begin{equation}
+\Real[\epsilon(\omega)/\epsilon_0 - 1] = O\left(\frac{1}{\omega^2}\right), \qquad \Imag\epsilon(\omega)/\epsilon_0 = O\left(\frac{1}{\omega^3}\right)
+\tag{7.114}
+\end{equation}
+These asymptotic forms depend only upon the existence of the derivatives of $G(\tau)$ around $\tau = 0^+$.
+
+\subsection*{D. Kramers--Kronig Relations}
+
+The analyticity of $\epsilon(\omega)/\epsilon_0$ in the upper half-$\omega$-plane permits the use of Cauchy's theorem to relate the real and imaginary part of $\epsilon(\omega)/\epsilon_0$ on the real axis. For any point $z$ inside a closed contour $C$ in the upper half-$\omega$-plane, Cauchy's theorem gives
+\[
+\epsilon(z)/\epsilon_0 = 1 + \frac{1}{2\pi i}\oint_C\frac{[\epsilon(\omega')/\epsilon_0 - 1]}{\omega' - z}\,d\omega'
+\]
+The contour $C$ is now chosen to consist of the real $\omega$ axis and a great semicircle at infinity in the upper half-plane. From the asymptotic expansion just discussed or the specific results of Section 7.5.D, we see that $\epsilon/\epsilon_0 - 1$ vanishes sufficiently rapidly at infinity so that there is no contribution to the integral from the great semicircle. Thus the Cauchy integral can be written
+\begin{equation}
+\epsilon(z)/\epsilon_0 = 1 + \frac{1}{2\pi i}\int_{-\infty}^{\infty}\frac{[\epsilon(\omega')/\epsilon_0 - 1]}{\omega' - z}\,d\omega'
+\tag{7.115}
+\end{equation}
+where $z$ is now any point in the upper half-plane and the integral is taken along the real axis. Taking the limit as the complex frequency approaches the real axis from above, we write $z = \omega + i\delta$ in (7.115):
+\begin{equation}
+\epsilon(\omega)/\epsilon_0 = 1 + \frac{1}{2\pi i}\int_{-\infty}^{\infty}\frac{[\epsilon(\omega')/\epsilon_0 - 1]}{\omega' - \omega - i\delta}\,d\omega'
+\tag{7.116}
+\end{equation}
+For real $\omega$ the presence of the $i\delta$ in the denominator is a mnemonic for the distortion of the contour along the real axis by giving it an infinitesimal semicircular detour \emph{below} the point $\omega' = \omega$. The denominator can be written formally as
+\begin{equation}
+\frac{1}{\omega' - \omega - i\delta} = P\left(\frac{1}{\omega' - \omega}\right) + \pi i\delta(\omega' - \omega)
+\tag{7.117}
+\end{equation}
+% Source PDF 359
+\origpage{334}%
+where $P$ means principal part. The delta function serves to pick up the contribution from the small semicircle going in a positive sense halfway around the pole at $\omega' = \omega$. Use of (7.117) and a simple rearrangement turns (7.116) into
+\begin{equation}
+\epsilon(\omega)/\epsilon_0 = 1 + \frac{1}{\pi i}\,P\int_{-\infty}^{\infty}\frac{[\epsilon(\omega')/\epsilon_0 - 1]}{\omega' - \omega}\,d\omega'
+\tag{7.118}
+\end{equation}
+The real and imaginary parts of this equation are
+\begin{equation}
+\begin{aligned}
+\Real\epsilon(\omega)/\epsilon_0 &= 1 + \frac{1}{\pi}\,P\int_{-\infty}^{\infty}\frac{\Imag\epsilon(\omega')/\epsilon_0}{\omega' - \omega}\,d\omega' \\
+\Imag\epsilon(\omega)/\epsilon_0 &= -\frac{1}{\pi}\,P\int_{-\infty}^{\infty}\frac{[\Real\epsilon(\omega')/\epsilon_0 - 1]}{\omega' - \omega}\,d\omega'
+\end{aligned}
+\tag{7.119}
+\end{equation}
+These relations, or the ones recorded immediately below, are called \emph{Kramers--Kronig relations} or \emph{dispersion relations}. They were first derived by H. A. Kramers (1927) and R. de L. Kronig (1926) independently. The symmetry property (7.113) shows that $\Real\epsilon(\omega)$ is even in $\omega$, while $\Imag\epsilon(\omega)$ is odd. The integrals in (7.119) can thus be transformed to span only positive frequencies:
+\begin{equation}
+\begin{aligned}
+\Real\epsilon(\omega)/\epsilon_0 &= 1 + \frac{2}{\pi}\,P\int_0^{\infty}\frac{\omega'\Imag\epsilon(\omega')/\epsilon_0}{\omega'^2 - \omega^2}\,d\omega' \\
+\Imag\epsilon(\omega)/\epsilon_0 &= -\frac{2\omega}{\pi}\,P\int_0^{\infty}\frac{[\Real\epsilon(\omega')/\epsilon_0 - 1]}{\omega'^2 - \omega^2}\,d\omega'
+\end{aligned}
+\tag{7.120}
+\end{equation}
+In writing (7.119) and (7.120) we have tacitly assumed that $\epsilon(\omega)/\epsilon_0$ was regular at $\omega = 0$. For conductors the simple pole at $\omega = 0$ can be exhibited separately with little further complication.
+
+The Kramers--Kronig relations are of very general validity, following from little more than the assumption of the causal connection (7.111) between the polarization and the electric field. Empirical knowledge of $\Imag\epsilon(\omega)$ from absorption studies allows the calculation of $\Real\epsilon(\omega)$ from the first equation in (7.120). The connection between absorption and anomalous dispersion, shown in Fig.~7.8, is contained in the relations. The presence of a very narrow absorption line or band at $\omega = \omega_0$ can be approximated by taking
+\[
+\Imag\epsilon(\omega') \simeq \frac{\pi K}{2\omega_0}\,\delta(\omega' - \omega_0) + \cdots
+\]
+where $K$ is a constant and the dots indicate the other (smoothly varying) contributions to $\Imag\epsilon$. The first equation in (7.120) then yields
+\begin{equation}
+\Real\epsilon(\omega) \simeq \bar{\epsilon} + \frac{K}{\omega_0^2 - \omega^2}
+\tag{7.121}
+\end{equation}
+for the behavior of $\Real\epsilon(\omega)$ near, but not exactly at, $\omega = \omega_0$. The term $\bar{\epsilon}$ represents the slowly varying part of $\Real\epsilon$ resulting from the more remote contributions to $\Imag\epsilon$. The approximation (7.121) exhibits the rapid variation of $\Real\epsilon(\omega)$ in the neighborhood of an absorption line, shown in Fig.~7.8 for lines of finite width. A more realistic description for $\Imag\epsilon$ would lead to an expression for $\Real\epsilon$ in complete accord with the behavior shown in Fig.~7.8. The demonstration of this is left to the problems at the end of the chapter.
+
+% Source PDF 360
+\origpage{335}%
+Relations of the general type (7.119) or (7.120) connecting the dispersive and absorptive aspects of a process are extremely useful in all areas of physics. Their widespread application stems from the very small number of physically well-founded assumptions necessary for their derivation. References to their application in particle physics, as well as solid-state physics, are given at the end of the chapter. We end with mention of two \emph{sum rules} obtainable from (7.120). It was shown in Section 7.5.D, within the context of a specific model, that the dielectric constant is given at high frequencies by (7.59). The form of (7.59) is, in fact, quite general, as shown above (Section 7.10.C). The plasma frequency can therefore be \emph{defined} by means of (7.59) as
+\[
+\omega_p^2 = \lim_{\omega\to\infty}\{\omega^2[1 - \epsilon(\omega)/\epsilon_0]\}
+\]
+Provided the falloff of $\Imag\epsilon(\omega)$ at high frequencies is given by (7.114), the first Kramers--Kronig relation yields a \emph{sum rule for} $\omega_p^2$:
+\begin{equation}
+\omega_p^2 = \frac{2}{\pi}\int_0^{\infty}\omega\Imag\epsilon(\omega)/\epsilon_0\,d\omega
+\tag{7.122}
+\end{equation}
+This relation is sometimes known as the sum rule for oscillator strengths. It can be shown to be equivalent to (7.52) for the dielectric constant (7.51), but is obviously more general.
+
+The second sum rule concerns the integral over the real part of $\epsilon(\omega)$ and follows from the second relation (7.120). With the assumption that $[\Real\epsilon(\omega')/\epsilon_0 - 1] = -\omega_p^2/\omega'^2 + O(1/\omega'^4)$ for all $\omega' > N$, it is straightforward to show that for $\omega > N$
+\[
+\Imag\epsilon(\omega)/\epsilon_0 = \frac{2}{\pi\omega}\left\{-\frac{\omega_p^2}{N} + \int_0^N\,[\Real\epsilon(\omega')/\epsilon_0 - 1]\,d\omega'\right\} + O\left(\frac{1}{\omega^3}\right)
+\]
+It was shown in Section 7.10.C that, excluding conductors and barring the unphysical happening that $G(0^+) \neq 0$, $\Imag\epsilon(\omega)$ behaves at large frequencies as $\omega^{-3}$. It therefore follows that the expression in curly brackets must vanish. We are thus led to a \emph{second sum rule},
+\begin{equation}
+\frac{1}{N}\int_0^N\Real\epsilon(\omega)/\epsilon_0\,d\omega = 1 + \frac{\omega_p^2}{N^2}
+\tag{7.123}
+\end{equation}
+which, for $N \to \infty$, states that the average value of $\Real\epsilon(\omega)/\epsilon_0$ over all frequencies is equal to unity. For conductors, the plasma frequency sum rule (7.122) still holds, but the second sum rule (sometimes called a \emph{superconvergence relation}) has an added term $-\pi\sigma/2\epsilon_0N$, on the right hand side (see Problem 7.23). These optical sum rules and several others are discussed by Altarelli et al.\fn{M. Altarelli, D. L. Dexter, H. M. Nussenzveig, and D. Y. Smith, \emph{Phys.\ Rev.}\ \textbf{B6}, 4502 (1972).}
+
+\section{Arrival of a Signal After Propagation Through a Dispersive Medium}
+
+Some of the effects of dispersion have been considered in the preceding sections. There remains one important aspect, the actual arrival at a remote point of a
+% Source PDF 361
+\origpage{336}%
+wave train that initially has a well-defined beginning. How does the signal build up? If the phase velocity or group velocity is greater than the velocity of light in vacuum for important frequency components, does the signal propagate faster than allowed by causality and relativity? Can the arrival time of the disturbance be given an unambiguous definition? These questions were examined authoritatively by Sommerfeld and Brillouin in papers published in \emph{Annalen der Physik} in 1914.\fn{A Sommerfeld, \emph{Ann.\ Phys (Leipzig)} \textbf{44}, 177 (1914). L. Brillouin, \emph{Ann.\ Phys.\ (Leipzig)} \textbf{44}, 203 (1914).} The original papers, plus subsequent work by Brillouin, are contained in English translation in the book, \emph{Wave Propagation and Group Velocity}, by Brillouin. A briefer account is given in Sommerfeld's \emph{Optics}, Chapter III. A complete discussion is lengthy and technically complicated.\fn{An exhaustive treatment is given in K. E. Oughstun and G. C. Sherman, \emph{Electromagnetic Pulse Propagation in Causal Dielectrics}, Springer-Verlag, Berlin (1994).} We treat only the qualitative features. The reader can obtain more detail in the cited literature or the second edition of this book, from which the present account is abbreviated.
+
+For definiteness we consider a plane wave train normally incident from vacuum on a semi-infinite uniform medium of index of refraction $n(\omega)$ filling the region $x > 0$. From the Fresnel equations (7.42) and Problem 7.20, the amplitude of the electric field of the wave for $x > 0$ is given by
+\begin{equation}
+u(x, t) = \int_{-\infty}^{\infty}\left[\frac{2}{1 + n(\omega)}\right]A(\omega)e^{ik(\omega)x-i\omega t}\,d\omega
+\tag{7.124}
+\end{equation}
+where
+\begin{equation}
+A(\omega) = \frac{1}{2\pi}\int_{-\infty}^{\infty} u_i(0, t)e^{i\omega t}\,dt
+\tag{7.125}
+\end{equation}
+is the Fourier transform of the real incident electric field $u_i(x, t)$ evaluated just outside the medium, at $x = 0^-$. The wave number $k(\omega)$ is
+\begin{equation}
+k(\omega) = \frac{\omega}{c}\,n(\omega)
+\tag{7.126}
+\end{equation}
+and is generally complex, with positive imaginary part corresponding to absorption of energy during propagation. Many media are sufficiently transparent that the wave number can be treated as real for most purposes, but there is always some damping present. [Parenthetically we observe that in (7.124) frequency, not wave number, is used as the independent variable. The change from the practice of Sections 7.8 and 7.9 is dictated by the present emphasis on the \emph{time} development of the wave at a fixed point in space.]
+
+We suppose that the incident wave has a well-defined front edge that reaches $x = 0$ not before $t = 0$. Thus $u(0, t) = 0$ for $t < 0$. With additional physically reasonable mathematical requirements, this condition on $u(0, t)$ assures that $A(\omega)$ is analytic in the upper half-$\omega$-plane [just as condition (7.112) assured the analyticity of $\epsilon(\omega)$ there]. Generally, $A(\omega)$ will have singularities in the lower half-$\omega$-plane determined by the exact form of $u(x, t)$. We assume that $A(\omega)$ is bounded for $|\omega| \to \infty$.
+
+The index of refraction $n(\omega)$ is crucial in determining the detailed nature of the propagation of the wave in the medium. Some general features follow, how%
+% Source PDF 362
+\origpage{337}%
+ever, from the global properties of $n(\omega)$. Just as $\epsilon(\omega)$ is analytic in the upper half-$\omega$-plane, so is $n(\omega)$. Furthermore, (7.59) shows that for $|\omega| \to \infty$, $n(\omega) \to 1 - \omega_p^2/2\omega^2$. A simple one-resonance model of $n(\omega)$ based on (7.51), with resonant frequency $\omega_0$ and damping constant $\gamma$, leads to the singularity structure shown in Fig.~7.16. The poles of $\epsilon(\omega)$ become branch cuts in $n(\omega)$. A multiresonance expression for $\epsilon$ leads to a much more complex cut structure, but the upper plane analyticity and the asymptotic behavior for large $|\omega|$ remain.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig7-16}
+  \figcaption{7.16}{Branch cuts defining the singularities of a simple one-resonance model for the index of refraction $n(\omega)$. For transparent media the branch cuts lie much closer to (but still below) the real axis than shown here. More realistic models for $n(\omega)$ have more complicated cut structures, all in the lower half-$\omega$-plane. The crosses mark the possible locations of singularities of $A(\omega)$.}
+\end{figure}
+
+The proof that no signal can propagate faster than the speed of light in vacuum, whatever the detailed properties of the medium, is now straightforward. We consider evaluating the amplitude (7.124) by contour integration in the complex $\omega$ plane. Since $n(\omega) \to 1$ for $|\omega| \to \infty$, the argument of the exponential in (7.124) becomes
+\[
+i\phi(\omega) = i[k(\omega)x - \omega t] \to \frac{i\omega(x - ct)}{c}
+\]
+for large $|\omega|$. Evidently, we obtain a vanishing contribution to the integral by closing the contour with a great semicircle at infinity in the upper half-plane for $x > ct$ and in the lower half-plane for $x < ct$. With $n(\omega)$ and $A(\omega)$ both analytic in the upper half-$\omega$-plane, the whole integrand is analytic there. Cauchy's theorem tells us that if the contour is closed in the upper half-plane ($x > ct$), the integral vanishes. We have therefore established that
+\begin{equation}
+u(x, t) = 0 \qquad \text{for } (x - ct) > 0
+\tag{7.127}
+\end{equation}
+provided only that $A(\omega)$ and $n(\omega)$ are analytic for $\Imag\omega > 0$ and $n(\omega) \to 1$ for $|\omega| \to \infty$. Since the specific form of $n(\omega)$ does not enter, we have a general proof that no signal propagates with a velocity greater than $c$, whatever the medium.
+
+For $ct > x$, the contour is to be closed in the lower half-plane, enveloping the singularities. The integral is dominated by different singularities at different
+% Source PDF 363
+\origpage{338}%
+times. Brillouin and Sommerfeld used the method of steepest descent\fn{See \emph{Jeffreys and Jeffreys} (Section 17.04) or \emph{Born and Wolf} (Appendix III) for a discussion of this method, originally developed by P. Debye.} to evaluate (7.124) in various regimes. We sketch the chief aspects using the concepts of the less rigorous method of stationary phase. The method of stationary phase is based on the idea that the phase $\phi(\omega)$ in an integral such as (7.124) is generally large and rapidly varying. The rapid oscillations of $e^{i\phi}$ over most of the range of integration mean that the integrand averages almost to zero. Exceptions to the cancellation occur only when $\phi(\omega)$ is ``stationary,'' that is, when $\phi(\omega)$ has an extremum. The integral can therefore be estimated by approximating the integral at each of the points of stationary phase by a Taylor series expansion of $\phi(\omega)$ and summing these contributions.
+
+We use the idea of stationary phase to discuss the qualitative aspects of the arrival of the signal without explicit use of the integration formulas. With $\phi(\omega) = k(\omega)x - \omega t$ and $k(\omega)$ given by (7.126), the stationary phase condition $\partial\phi/\partial\omega = 0$ becomes
+\begin{equation}
+c\,\od{k}{\omega} = n(\omega) + \omega\,\od{n}{\omega} = \frac{t}{t_0} \qquad \text{for } t > t_0 = x/c
+\tag{7.128}
+\end{equation}
+The earliest part of the wave occurs when $t/t_0$ is infinitesimally larger than unity. From the global properties of $n(\omega)$ we see that the point of stationary phase is at $|\omega| \to \infty$, where $n \to 1$. Explicitly, we have
+\[
+c\,\od{k}{\omega} \approx 1 + \frac{\omega_p^2}{2\omega^2} = \frac{t}{t_0}, \qquad \text{for } t \gtrsim t_0
+\]
+showing that the frequency of stationary phase $\omega_s \approx \omega_p/\sqrt{2(t/t_0 - 1)}$ depends only on $t/t_0$ and $\omega_p^2$, a global property of the index of refraction. The incident wave's $A(\omega_s)$ is presumably very small. The earliest part of the signal is therefore extremely small and of very high frequency, bearing no resemblance to the incident wave. This part of the signal is called the \emph{first or Sommerfeld precursor}. At somewhat later times, the frequency $\omega_s$ slowly decreases; the signal grows very slowly in amplitude, and its structure is complex.
+
+Only when $t/t_0$ in (7.128) reaches $n(0)$ is there a qualitative change in the amplitude. Because $\omega = 0$ is now a point of stationary phase, the high frequency of oscillation is replaced by much lower frequencies. More important is the fact that $d^2k(\omega)/d\omega^2 = 0$ at $\omega = 0$. In such circumstances the stationary phase approximation fails, giving an infinite result. One must improve the approximation to include cubic terms in the Taylor series expansion of $\phi(\omega)$ around $\omega = \omega_s$. The amplitude is expressible in terms of Airy integrals (of rainbow fame). The wave becomes relatively large in amplitude and of long period for times $t \gtrsim n(0)t_0$. This phase of development is called the \emph{second or Brillouin precursor}.
+
+At still later times, there are several points of stationary phase. The wave depends in detail on the exact form of $n(\omega)$. Eventually, the behavior of $A(\omega)$ begins to dominate the integral. By then the main part of the wave has arrived at the point $x$. The amplitude behaves in time as if it were the initial wave propagating with the appropriate phase velocity and attenuation.
+
+The sequence of arrival of the tiny, high-frequency Sommerfeld precursor, the larger and slower oscillating Brillouin precursor, and then the main signal,
+% Source PDF 364
+\origpage{339}%
+and indeed their detailed appearance, can differ greatly depending upon the specifics of $n(\omega)$, $A(\omega)$, and the position $x$ of observation. A textbook example can be found in \emph{Oughstun and Sherman (op.\ cit.}, Fig.~9.10, p.~383).
+
+\readings
+
+The whole subject of optics as an electromagnetic phenomenon is treated authoritatively by
+\begin{reflist}
+\item Born and Wolf.
+\end{reflist}
+\noindent
+Their first chapter covers plane waves, polarization, and reflection and refraction, among other topics. Stokes parameters are covered there and also by
+\begin{reflist}
+\item Stone.
+\end{reflist}
+
+A very complete discussion of plane waves incident on boundaries of dielectrics and conductors is given by
+\begin{reflist}
+\item Stratton, Chapter IX.
+\end{reflist}
+\noindent
+Another good treatment of electromagnetic waves in both isotropic and anisotropic media is that of
+\begin{reflist}
+\item Landau and Lifshitz, \emph{Electrodynamics of Continuous Media}, Chapters X and XI.
+\end{reflist}
+\noindent
+A more elementary, but clear and thorough, approach to plane waves and their properties appears in
+\begin{reflist}
+\item Adler, Chu, and Fano, Chapters 7 and 8.
+\end{reflist}
+
+The unique optical properties of water (Fig.~7.9) and the use of Kramers--Kronig relations are discussed by
+\begin{reflist}
+\item M. W. Williams and E. T. Arakawa, Optical and dielectric properties of materials relevant for biological research, in \emph{Handbook on Synchrotron Radiation}, Vol.~4, eds.\ S. Ebashi, M. Koch, and E. Rubenstein, North-Holland, New York (1991), pp.~95--145.
+\end{reflist}
+\noindent
+See also Vol.~1 (1972) of
+\begin{reflist}
+\item Franks, Felix, ed., \emph{Water: A Comprehensive Treatise} in 7 volumes, Plenum Press, New York (1972--82).
+\end{reflist}
+
+Propagation of waves in the ionosphere has, because of its practical importance, an extensive literature. The physical and mathematical aspects are covered in
+\begin{reflist}
+\item Budden
+\item Wait
+\end{reflist}
+\noindent
+The special topic of whistlers is discussed in detail in
+\begin{reflist}
+\item R. A. Helliwell, \emph{Whistlers and Related Ionospheric Phenomena}, Stanford University Press, Stanford, CA (1965).
+\end{reflist}
+
+The topic of magnetohydrodynamic and plasma waves has a very large literature. The American Journal of Physics Resource Letters,
+\begin{reflist}
+\item G. Bekefi and S. C. Brown, Plasma Physics: Waves and radiation processes in plasma, \emph{Am.\ J. Phys.}\ \textbf{34}, 1001 (1966)
+\item C. L. Grabbe, Plasma waves and instabilities, \emph{Am.\ J. Phys.}\ \textbf{52}, 970 (1984)
+\end{reflist}
+\noindent
+will lead the reader to appropriate references for further study. For discussion of MHD in the context of astrophysics, see
+\begin{reflist}
+\item Alfv\'en and F\"althammar
+\item Cowling
+\item L. F. Burlaga, \emph{Interplanetary Magnetohydrodynamics}, Oxford University Press, New York (1995).
+\end{reflist}
+
+A survey of the basic physics involved in the interaction of light with matter can be found in the semipopular article by
+\begin{reflist}
+\item V. F. Weisskopf, \emph{Sci.\ Am.}\ \textbf{219}, 3, 60 (September 1968).
+\end{reflist}
+
+% Source PDF 365
+\origpage{340}%
+The propagation of waves in dispersive media is discussed in detail in the book by
+\begin{reflist}
+\item Brillouin.
+\end{reflist}
+\noindent
+The distortion and attenuation of pulses in dissipative materials are covered by
+\begin{reflist}
+\item Stratton, pp.~301--309.
+\end{reflist}
+
+The generalization of dispersion to nonlocality in space as well as time via $\epsilon(\omega, \vect{k})$ is an important concept for inelastic electromagnetic interactions. Problem 7.26 introduces some of the ideas. The uses of $\epsilon(\omega, \vect{k})$ are discussed in
+\begin{reflist}
+\item Platzman, P. M., and P. A. Wolff, \emph{Waves and Interactions in Solid State Plasmas}, Academic Press, New York (1972).
+\item Schnatterly, S. E., Inelastic electron scattering spectroscopy, in \emph{Solid State Physics}, Vol.~34, eds.\ H. Ehrenreich, F. Seitz, and D. Turnbull, Academic Press, New York (1979), pp.~275--358.
+\end{reflist}
+
+Kramers--Kronig dispersion relations and their generalizations find application in many areas of physics. Examples in high-energy physics can be found in
+\begin{reflist}
+\item S. Gasiorowicz, \emph{Elementary Particle Physics}, Wiley, New York (1965).
+\item G. Kallen, \emph{Elementary Particle Physics}, Addison-Wesley, Reading, MA (1964).
+\item G. R. Screaton, ed., \emph{Dispersion Relations} (Scottish Universities' Summer School 1960), Oliver and Boyd, Edinburgh and London (1961).
+\end{reflist}
+\noindent
+Some uses in solid-state physics are discussed in the article by
+\begin{reflist}
+\item F. Stern, in \emph{Solid State Physics}, Vol.~15, eds.\ F. Seitz and D. Turnbull, Academic Press, New York (1963), pp.~299--408.
+\end{reflist}
+
+\problems
+\begin{problemlist}
+
+\problem{7.1} For each set of Stokes parameters given below deduce the amplitude of the electric field, up to an overall phase, in both linear polarization and circular polarization bases and make an accurate drawing similar to Fig.~7.4 showing the lengths of the axes of one of the ellipses and its orientation.
+\begin{parts}
+\item $s_0=3,\qquad s_1=-1,\qquad s_2=2,\qquad s_3=-2;$
+\item $s_0=25,\qquad s_1=0,\qquad s_2=24,\qquad s_3=7.$
+\end{parts}
+
+\problem{7.2} A plane wave is incident on a layered interface as shown in the figure. The indices of refraction of the three nonpermeable media are $n_1$, $n_2$, $n_3$. The thickness of the intermediate layer is $d$. Each of the other media is semi-infinite.
+\begin{parts}
+\item Calculate the transmission and reflection coefficients (ratios of transmitted and reflected Poynting's flux to the incident flux), and sketch their behavior as a function of frequency for $n_1=1$, $n_2=2$, $n_3=3$; $n_1=3$, $n_2=2$, $n_3=1$; and $n_1=2$, $n_2=4$, $n_3=1$.
+\end{parts}
+\probfig{figp7-02}{7.2}
+\begin{parts}[resume]
+\item The medium $n_1$ is part of an optical system (e.g., a lens); medium $n_3$ is air ($n_3=1$). It is desired to put an optical coating (medium $n_2$) on the surface so
+% Source PDF 366
+\origpage{341}%
+that there is no reflected wave for a frequency $\omega_0$. What thickness $d$ and index of refraction $n_2$ are necessary?
+\end{parts}
+
+\problem{7.3} Two plane semi-infinite slabs of the same uniform, isotropic, nonpermeable, lossless dielectric with index of refraction $n$ are parallel and separated by an air gap ($n=1$) of width $d$. A plane electromagnetic wave of frequency $\omega$ is incident on the gap from one of the slabs with angle of incidence $i$. For linear polarization \emph{both} parallel to \emph{and} perpendicular to the plane of incidence,
+\begin{parts}
+\item calculate the ratio of power transmitted into the second slab to the incident power and the ratio of reflected to incident power;
+\item for $i$ greater than the critical angle for total internal reflection, sketch the ratio of transmitted power to incident power as a function of $d$ measured in units of wavelength in the gap.
+\end{parts}
+
+\problem{7.4} A plane-polarized electromagnetic wave of frequency $\omega$ in free space is incident normally on the flat surface of a nonpermeable medium of conductivity $\sigma$ and dielectric constant~$\epsilon$.
+\begin{parts}
+\item Calculate the amplitude and phase of the reflected wave relative to the incident wave for arbitrary $\sigma$ and $\epsilon$.
+\item Discuss the limiting cases of a very poor and a very good conductor, and show that for a good conductor the reflection coefficient (ratio of reflected to incident intensity) is approximately
+\[
+R\simeq 1-2\,\frac{\omega}{c}\,\delta
+\]
+where $\delta$ is the skin depth.
+\end{parts}
+
+\problem{7.5} A plane polarized electromagnetic wave $\vect{E}=\vect{E}_i e^{i\vect{k}\cdot\vect{x}-i\omega t}$ is incident normally on a flat uniform sheet of an \emph{excellent} conductor ($\sigma\gg\omega\epsilon_0$) having a thickness $D$. Assuming that in space and in the conducting sheet $\mu/\mu_0=\epsilon/\epsilon_0=1$, discuss the reflection and transmission of the incident wave.
+\begin{parts}
+\item Show that the amplitudes of the reflected and transmitted waves, correct to the first order in $(\epsilon_0\omega/\sigma)^{1/2}$, are:
+\begin{align*}
+\frac{E_r}{E_i}&=\frac{-(1-e^{-2\lambda})}{(1-e^{-2\lambda})+\gamma(1+e^{-2\lambda})}\\
+\frac{E_t}{E_i}&=\frac{2\gamma e^{-\lambda}}{(1-e^{-2\lambda})+\gamma(1+e^{-2\lambda})}
+\end{align*}
+where
+\begin{align*}
+\gamma&=\sqrt{\frac{2\epsilon_0\omega}{\sigma}}\,(1-i)=\frac{\omega\delta}{c}\,(1-i)\\
+\lambda&=(1-i)D/\delta
+\end{align*}
+and $\delta=\sqrt{2/\omega\mu\sigma}$ is the penetration depth.
+\item Verify that for zero thickness and infinite thickness you obtain the proper limiting results.
+\item Show that, except for sheets of very small thickness, the transmission coefficient is
+\[
+T=\frac{8(\Real\gamma)^2e^{-2D/\delta}}{1-2e^{-2D/\delta}\cos(2D/\delta)+e^{-4D/\delta}}
+\]
+Sketch $\log T$ as a function of $(D/\delta)$, assuming $\Real\gamma=10^{-2}$.\\
+Define ``very small thickness.''
+\end{parts}
+
+\problem{7.6}%
+% Source PDF 367
+\origpage{342}%
+A plane wave of frequency $\omega$ is incident normally from vacuum on a semi-infinite slab of material with a \emph{complex} index of refraction $n(\omega)$ $[n^2(\omega)=\epsilon(\omega)/\epsilon_0]$.
+\begin{parts}
+\item Show that the ratio of reflected power to incident power is
+\[
+R=\left|\frac{1-n(\omega)}{1+n(\omega)}\right|^2
+\]
+while the ratio of power transmitted into the medium to the incident power is
+\[
+T=\frac{4\Real n(\omega)}{|1+n(\omega)|^2}
+\]
+\item Evaluate $\Real[i\omega(\vect{E}\cdot\vect{D}^*-\vect{B}\cdot\vect{H}^*)/2]$ as a function of $(x,y,z)$. Show that this rate of change of energy per unit volume accounts for the relative transmitted power $T$.
+\item For a conductor, with $n^2=1+i(\sigma/\omega\epsilon_0)$, $\sigma$ real, write out the results of parts a and b in the limit $\epsilon_0\omega\ll\sigma$. Express your answer in terms of $\delta$ as much as possible. Calculate $\tfrac12\Real(\vect{J}^*\cdot\vect{E})$ and compare with the result of part b. Do both enter the complex form of Poynting's theorem?
+\end{parts}
+
+\problem{7.7} A ribbon beam of plane-polarized radiation of wavelength $\lambda$ is totally reflected internally at a plane boundary between two nonpermeable media with indices of refraction $n$ and $n'$ ($n'<n$). As discussed in Section 7.4, the ratio of the reflected to incident amplitudes is a complex number of modulus unity, $E_0''/E_0=\exp[i\phi(i,i_0)]$ for the angle of incidence $i>i_0$, where $\sin i_0=n'/n$.
+\begin{parts}
+\item Show that for a ``monochromatic'' ribbon beam of radiation in the $z$ direction with an electric field amplitude, $E(x)e^{(ikz-i\omega t)}$, where $E(x)$ is smooth and finite in transverse extent (but many wavelengths broad), the lowest order approximation in terms of plane waves is
+\[
+\vect{E}(x,z,t)=\bvec{\epsilon}\int d\kappa\,A(\kappa)e^{i\kappa x+ikz-i\omega t}
+\]
+where $\bvec{\epsilon}$ is a polarization vector, and $A(\kappa)$ is the Fourier transform of $E(x)$, with support in $\kappa$ around $\kappa=0$ small compared to $k$. The finite beam consists of plane waves with a small range of angles of incidence, centered around the geometrical optics value.
+\item Consider the reflected beam and show that for $i>i_0$ the electric field can be expressed approximately as
+\[
+\vect{E}''(x,z,t)=\bvec{\epsilon}''E(x''-\delta x)\exp[i\vect{k}''\cdot\vect{x}-i\omega t+i\phi(i,i_0)]
+\]
+where $\bvec{\epsilon}''$ is a polarization vector, $x''$ is the $x$ coordinate perpendicular to $\vect{k}''$, the reflected wave vector, and $\delta x=-(1/k)[d\phi(i,i_0)/di]$.
+\item With the Fresnel expressions of Section 7.3 for the phases $\phi(i,i_0)$ for the two states of plane polarization, show that the lateral displacements of reflected beams with respect to the geometric optics position are
+\[
+D_\perp=\frac{\lambda}{\pi}\,\frac{\sin i}{(\sin^2 i-\sin^2 i_0)^{1/2}}
+\qquad\text{and}\qquad
+D_\parallel=D_\perp\cdot\frac{\sin^2 i_0}{[\sin^2 i-\cos^2 i\cdot\sin^2 i_0]}
+\]
+The displacement is known as the \emph{Goos--H\"anchen effect} (\emph{op.\ cit.}).
+\end{parts}
+
+\problem{7.8} A monochromatic plane wave of frequency $\omega$ is incident normally on a stack of layers of various thicknesses $t_j$ and lossless indices of refraction $n_j$. Inside the stack, the wave has both forward and backward moving components. The change in the
+% Source PDF 368
+\origpage{343}%
+wave through any interface and also from one side of a layer to the other can be described by means of $2\times2$ transfer matrices. If the electric field is written as
+\[
+E=E_+e^{ikx}+E_-e^{-ikx}
+\]
+in each layer, the transfer matrix equation $E'=TE$ is explicitly
+\[
+\begin{pmatrix}E_+'\\[.6ex] E_-'\end{pmatrix}
+=\begin{pmatrix}t_{11}&t_{12}\\[.6ex] t_{21}&t_{22}\end{pmatrix}
+\begin{pmatrix}E_+\\[.6ex] E_-\end{pmatrix}
+\]
+\begin{parts}
+\item Show that the transfer matrix for propagation inside, but across, a layer of index of refraction $n_j$ and thickness $t_j$ is
+\[
+T_{\text{layer}}(n_j,t_j)=\begin{pmatrix}e^{ik_jt_j}&0\\[.6ex] 0&e^{-ik_jt_j}\end{pmatrix}=I\cos(k_jt_j)+i\sigma_3\sin(k_jt_j)
+\]
+where $k_j=n_j\omega/c$, $I$ is the unit matrix, and $\sigma_k$ are the Pauli spin matrices of quantum mechanics. Show that the inverse matrix is $T^*$.
+\item Show that the transfer matrix to cross an interface from $n_1$ ($x<x_0$) to $n_2$ ($x>x_0$) is
+\[
+T_{\text{interface}}(2,1)=\frac12\begin{pmatrix}n+1&-(n-1)\\[.6ex] -(n-1)&n+1\end{pmatrix}=I\,\frac{(n+1)}{2}-\sigma_1\,\frac{(n-1)}{2}
+\]
+where $n=n_1/n_2$.
+\item Show that for a complete stack, the incident, reflected, and transmitted waves are related by
+\[
+E_{\text{trans}}=\frac{\det(T)}{t_{22}}\,E_{\text{inc}},\qquad E_{\text{refl}}=-\frac{t_{21}}{t_{22}}\,E_{\text{inc}}
+\]
+where $t_{ij}$ are the elements of $T$, the product of the forward-going transfer matrices, including from the material filling space on the incident side into the first layer and from the last layer into the medium filling the space on the transmitted side.
+\end{parts}
+
+\problem{7.9} A stack of optical elements consists of $N$ layers with index of refraction $n$ and thickness $t_1$, separated by air gaps ($n_2=1$) of thickness $t_2$. A monochromatic plane wave is incident normally. With appropriate thicknesses, a modest number of layers can cause almost total reflection of a given range of frequencies, even for normal $n$ values (e.g., $1.3<n<1.8$).
+\begin{parts}
+\item Show the transfer matrix for the stack is $T_{\text{stack}}=T^N\,(I\cos\alpha_2-i\sigma_3\sin\alpha_2)$, where $\alpha_2=\omega t_2/c$, and the single air gap plus foil transfer matrix is
+\begin{align*}
+T=(1/4n)\{[(n+1)^2&\cos(\alpha_1+\alpha_2)-(n-1)^2\cos(\alpha_1-\alpha_2)]I\\
+&+i\sigma_3[(n+1)^2\sin(\alpha_1+\alpha_2)+(n-1)^2\sin(\alpha_1-\alpha_2)]\\
+&+2\sigma_1(n^2-1)\sin\alpha_1\sin\alpha_2\\
+&-2\sigma_2(n^2-1)\sin\alpha_1\cos\alpha_2\}
+\end{align*}
+with $\alpha_1=n\omega t_1/c$.
+\item If all the layers (both air gaps and foils) have optical thicknesses of a quarter-wavelength of the incident wave, show that
+\[
+T=-\exp(-\lambda\sigma_1),\qquad\text{where } \lambda=\ln(n)
+\]
+is (roughly) the amplitude ``decay constant'' per layer. Show that the fractional transmitted intensity is
+\[
+\frac{|E_{\text{trans}}|^2}{|E_{\text{inc}}|^2}=\operatorname{sech}^2[N\ln(n)]=\frac{4n^{2N}}{(n^{2N}+1)^2}\to4\exp[-N\ln(n^2)]
+\]
+The asymptotic form holds for $n^{2N}\gg1$.
+\end{parts}
+
+\problem{7.10}%
+% Source PDF 369
+\origpage{344}%
+An arbitrary optical element of length $L$ is placed in a uniform nonabsorbing medium with index of refraction $n(\omega)$ with its front face at $x=0$ and its back face at $x=L$. If a monochromatic plane wave of frequency $\omega$ with amplitude $\psi_{\text{inc}}(\omega,x,t)=\exp[ik(\omega)x-i\omega t]$ is incident on the front face of the element, the transmitted wave amplitude is $\psi_{\text{trans}}(\omega,x,t)=T(\omega)\exp[ik(\omega)(x-L)-i\omega t]$, where the relative transmission amplitude $T(\omega)=\tau(\omega)\exp[i\phi(\omega)]$ is a complex quantity of magnitude $\tau(\omega)$ and phase $\phi(\omega)$.
+
+A plane wave of radiation $\psi_{\text{inc}}(x,t)$, consisting of a coherent superposition of different frequencies centered around $\omega=\omega_0$, with support $A(\omega)$ narrow on the scale of variation of $\tau(\omega)$, $\phi(\omega)$ and $k(\omega)$, is incident on the optical element. Show that the transmitted wave for $x>L$ is approximately
+\[
+\psi_{\text{trans}}(x,t)\approx\tau(\omega_0)e^{i\beta}\psi_{\text{inc}}(x',t')
+\]
+where $\beta$ is a constant phase and $x'=x-L$, $t'=t-T$. The transit or group delay time (sometimes attributed in another context to E. P. Wigner) is $T=[d\phi(\omega)/d\omega]_{\omega=\omega_0}$. If $cT<L$, some authors speak of superluminal propagation through the element. Discuss.
+
+\problem{7.11} A simple example of the transit time of the preceding problem is afforded by a slab of lossless dielectric of thickness $d$ and index of refraction $n$ in vacuum.
+\begin{parts}
+\item For a plane wave incident normally, show that the magnitude of the transmitted amplitude is
+\[
+|\tau(\omega)|=\frac{4n}{\sqrt{[(n+1)^2-(n-1)^2\cos(2z)]^2+[(n-1)^2\sin(2z)]^2}}
+\]
+while its phase is
+\[
+\phi(\omega)=z+\arctan\left[\frac{(n-1)^2\sin(2z)}{(n+1)^2-(n-1)^2\cos(2z)}\right]
+\]
+where $z=n\omega d/c$.
+\item Neglecting dispersion, show that for $z\to0$ and $z=\pi$, $|\tau|=1.0$ and $cT/d=(n^2+1)/2$, while for $z=\pi/2$ (quarter-wave plate), $|\tau|=2n/(n^2+1)$ and $cT/d=2n^2/(n^2+1)$. Show also that $cT/d$, averaged over any integer number of quarter-wavelength optical paths, is $\avg{cT/d}=n$. Does this result tell you anything about what you might expect for the observed transit time of a long wave train ($\Delta\omega/\omega\ll1$) through a piece of window glass? Explain.
+\item Calculate numerically and plot the results as functions of $z$ for the magnitude of the transmission amplitude, its phase, and the transit time in units of $d/c$ for $n=1.5$ and $n=2.0$.
+\end{parts}
+
+\problem{7.12} The time dependence of electrical disturbances in good conductors is governed by the frequency-dependent conductivity (7.58). Consider longitudinal electric fields in a conductor, using Ohm's law, the continuity equation, and the differential form of Coulomb's law.
+\begin{parts}
+\item Show that the time-Fourier-transformed charge density satisfies the equation
+\[
+[\sigma(\omega)-i\omega\epsilon_0]\rho(\vect{x},\omega)=0
+\]
+\item Using the representation $\sigma(\omega)=\sigma_0/(1-i\omega\tau)$, where $\sigma_0=\epsilon_0\omega_p^2\tau$ and $\tau$ is a damping time, show that in the approximation $\omega_p\tau\gg1$ any initial disturbance will oscillate with the plasma frequency and decay in amplitude with a decay constant $\lambda=1/2\tau$. Note that if you use $\sigma(\omega)\simeq\sigma(0)=\sigma_0$ in part a, you will
+% Source PDF 370
+\origpage{345}%
+find no oscillations and extremely rapid damping with the (wrong) decay constant $\lambda_w=\sigma_0/\epsilon_0$.
+\end{parts}
+\medskip\noindent
+\emph{Reference:} W. M. Saslow and G. Wilkinson, \emph{Am.\ J. Phys.}\ \textbf{39}, 1244 (1971).
+
+\problem{7.13} A stylized model of the ionosphere is a medium described by the dielectric constant (7.59). Consider the earth with such a medium beginning suddenly at a height $h$ and extending to infinity. For waves with polarization both perpendicular to the plane of incidence (from a horizontal antenna) and in the plane of incidence (from a vertical antenna),
+\begin{parts}
+\item show from Fresnel's equations for reflection and refraction that for $\omega>\omega_p$ there is a range of angles of incidence for which reflection is not total, but for larger angles there is total reflection back toward the earth.
+\item A radio amateur operating at a wavelength of 21 meters in the early evening finds that she can receive distant stations located more than 1000~km away, but none closer. Assuming that the signals are being reflected from the $F$ layer of the ionosphere at an effective height of 300~km, calculate the electron density. Compare with the known maximum and minimum $F$ layer densities of $\sim2\times10^{12}~\text{m}^{-3}$ in the daytime and $\sim(\text{2-4})\times10^{11}~\text{m}^{-3}$ at night.
+\end{parts}
+
+\problem{7.14} A simple model of propagation of radio waves in the earth's atmosphere or ionosphere consists of a flat earth at $z=0$ and a nonuniform medium with $\epsilon=\epsilon(z)$ for $z>0$. Consider the Maxwell equations under the assumption that the fields are independent of $y$ and can be written as functions of $z$ times $e^{i(kx-\omega t)}$.
+\begin{parts}
+\item Show that the wave equation governing the propagation for $z>0$ is
+\[
+\odd{F}{z}+q^2(z)F=0
+\]
+where
+\[
+q^2(z)=\omega^2\mu_0\epsilon(z)-k^2
+\]
+and $F=E_y$ for \emph{horizontal} polarization, and
+\[
+q^2(z)=\omega^2\mu_0\epsilon(z)+\frac{1}{2\epsilon}\odd{\epsilon}{z}-\frac{3}{4\epsilon^2}\left(\od{\epsilon}{z}\right)^2-k^2
+\]
+with $F=\sqrt{\epsilon/\epsilon_0}\,E_z$ for \emph{vertical} polarization.
+\item Use the WKB approximation to treat the propagation of waves directed vertically into the ionosphere ($k=0$), assuming that the dielectric constant is given by (7.59) with a plasma frequency $\omega_p(z)$ governed by an electron density like that shown in Fig.~7.11. Verify that the qualitative arguments in Section 7.6 hold, with departures in detail only for $\omega\sim\omega_{p,\text{max}}$.
+\item Using the WKB results of part b and the concepts of the propagation of a pulse from Section 7.8, define an effective height of the ionosphere $h'(\omega)$ by calculating the time $T$ for a pulse of dominant frequency $\omega$ to travel up and be reflected back ($h'\equiv cT/2$). [The WKB approximation is discussed in most books on quantum mechanics.]
+\end{parts}
+
+\problem{7.15} The partially ionized interstellar medium (mostly hydrogen) responds to optical frequencies as an electronic plasma in a weak magnetic field. The broad-spectrum pulses from a pulsar allow determination of some average properties of the interstellar medium (e.g., mean electron density and mean magnetic field). The treatment of an electronic plasma in a magnetic field of Section 7.6 is pertinent.
+\begin{parts}
+\item
+% Source PDF 371
+\origpage{346}%
+Ignoring the weak magnetic field and assuming that $\max(\omega_p)\ll\omega$, show that $c$ times the transit time of a pulse of mean frequency $\omega$ from a pulsar a distance $R$ away is
+\[
+ct(\omega)\approx R+\frac{e^2}{2\epsilon_0m_{\text{e}}\omega^2}\int n_{\text{e}}(z)\,dz
+\]
+where $n_{\text{e}}(z)$ is the electron density along the path of the light.
+\item The presence of the magnetic field causes a rotation of the plane of linear polarization (Faraday effect). Show that to lowest order in the magnetic field, the polarized light from the pulsar has its polarization rotated through an angle $\delta\theta(\omega)$:
+\[
+\delta\theta(\omega)\approx-\frac{e^3}{2\epsilon_0cm_{\text{e}}^2\omega^2}\int n_{\text{e}}(z)B_\parallel(z)\,dz
+\]
+where $B_\parallel(z)$ is the component of $\vect{B}$ parallel to the path of the light.
+\item Assuming you had an independent measure of the pulsar distance $R$, what observations would you make in order to infer $\avg{n_{\text{e}}}$ and $\avg{B_\parallel}$? What assumptions, if any, about the polarization are necessary?
+\end{parts}
+
+\problem{7.16} Plane waves propagate in a homogeneous, nonpermeable, but \emph{anisotropic} dielectric. The dielectric is characterized by a tensor $\epsilon_{ij}$, but if coordinate axes are chosen as the principle axes, the components of displacement along these axes are related to the electric-field components by $D_i=\epsilon_iE_i$ ($i=1,2,3$), where $\epsilon_i$ are the eigenvalues of the matrix $\epsilon_{ij}$.
+\begin{parts}
+\item Show that plane waves with frequency $\omega$ and wave vector $\vect{k}$ must satisfy
+\[
+\vect{k}\times(\vect{k}\times\vect{E})+\mu_0\omega^2\vect{D}=0
+\]
+\item Show that for a given wave vector $\vect{k}=k\vect{n}$ there are two distinct modes of propagation with different phase velocities $v=\omega/k$ that satisfy the Fresnel equation
+\[
+\sum_{i=1}^{3}\frac{n_i^2}{v^2-v_i^2}=0
+\]
+where $v_i=1/\sqrt{\mu_0\epsilon_i}$ is called a principal velocity, and $n_i$ is the component of $\vect{n}$ along the $i$th principal axis.
+\item Show that $\vect{D}_a\cdot\vect{D}_b=0$, where $\vect{D}_a$, $\vect{D}_b$ are the displacements associated with the two modes of propagation.
+\end{parts}
+
+\problem{7.17} Consider the problem of dispersion and waves in an electronic plasma when a uniform external magnetic induction $\vect{B}_0$ is present, as in Section 7.6.
+\begin{parts}
+\item Show that in general the susceptibility tensor $\chi_{jk}(\omega)$ defined through $D_j=\Sigma_k\epsilon_{jk}E_k$, and $\epsilon_{jk}=\epsilon_0(\delta_{jk}+\chi_{jk})$, is
+\[
+\chi_{jk}=-\frac{\omega_p^2}{\omega^2(\omega^2-\omega_B^2)}\,[\omega^2\delta_{jk}-\omega_B^2b_jb_k-i\omega\omega_B\epsilon_{jkl}b_l]
+\]
+where $\vect{b}$ is a unit vector in the direction of $\vect{B}_0$.
+\item By straightforward diagonalization of the dielectric tensor $\epsilon_{jk}$ or by an airtight argument based on the approach and results of Section 7.6, find the eigenvalues $\epsilon_j$, $j=1,2,3$.
+\item
+% Source PDF 372
+\origpage{347}%
+A plane wave ($\omega$, $\vect{k}=k\vect{n}$) must satisfy the vector equation of Problem 7.16a. Show that in terms of $\chi_{jk}$ the electric field and wave number must satisfy the three homogeneous equations,
+\[
+(1-\xi)E_j+\xi n_j(\vect{n}\cdot\vect{E})+\sum_k\chi_{jk}E_k=0,\qquad j=1,2,3
+\]
+where $\xi=(ck/\omega)^2$. Keeping only first-order terms in an expansion of $\chi_{jk}$ in powers of $\omega_B/\omega$, show that the effective dielectric constant for propagation of the plane wave is
+\[
+\epsilon_\pm/\epsilon_0\approx1-\frac{\omega_p^2}{\omega^2}\mp\frac{\omega_p^2\omega_B\vect{b}\cdot\vect{n}}{\omega^3}
+\]
+for positive and negative helicity waves.
+\end{parts}
+
+\problem{7.18} Magnetohydrodynamic waves can occur in a compressible, nonviscous, perfectly conducting fluid in a uniform static magnetic induction $\vect{B}_0$. If the propagation direction is not parallel or perpendicular to $\vect{B}_0$, the waves are not separated into purely longitudinal (magnetosonic) or transverse (Alfv\'en) waves. Let the angle between the propagation direction $\vect{k}$ and the field $\vect{B}_0$ be $\theta$.
+\begin{parts}
+\item Show that there are three different waves with phase velocities given by
+\begin{align*}
+u_1^2&=(v_A\cos\theta)^2\\
+u_{2,3}^2&=\tfrac12(s^2+v_A^2)\pm\tfrac12[(s^2+v_A^2)^2-4s^2v_A^2\cos^2\theta]^{1/2}
+\end{align*}
+where $s$ is the sound velocity in the fluid, and $v_A=(B_0^2/\mu\rho_0)^{1/2}$ is the Alfv\'en velocity.
+\item Find the velocity eigenvectors for the three different waves, and prove that the first (Alfv\'en) wave is always transverse, while the other two are neither longitudinal nor transverse.
+\item Evaluate the phase velocities and eigenvectors of the mixed waves in the approximation that $v_A\gg s$. Show that for one wave the only appreciable component of velocity is parallel to the magnetic field, while for the other the only component is perpendicular to the field and in the plane containing $\vect{k}$ and $\vect{B}_0$.
+\end{parts}
+
+\problem{7.19} An approximately monochromatic plane wave packet in one dimension has the instantaneous form, $u(x,0)=f(x)\,e^{ik_0x}$, with $f(x)$ the modulation envelope. For each of the forms $f(x)$ below, calculate the wave-number spectrum $|A(k)|^2$ of the packet, sketch $|u(x,0)|^2$ and $|A(k)|^2$, evaluate explicitly the rms deviations from the means $\Delta x$ and $\Delta k$ (defined in terms of the intensities $|u(x,0)|^2$ and $|A(k)|^2$), and test inequality (7.82).
+\begin{parts}
+\item $f(x)=Ne^{-\alpha|x|/2}$
+\item $f(x)=Ne^{-\alpha^2x^2/4}$
+\item $f(x)=\begin{cases}N(1-\alpha\,|x|)&\quad\text{for }\alpha\,|x|<1\\0&\quad\text{for }\alpha\,|x|>1\end{cases}$
+\item $f(x)=\begin{cases}N\phantom{(1-\alpha\,|x|)}&\quad\text{for }|x|<a\\0&\quad\text{for }|x|>a\end{cases}$
+\end{parts}
+
+\problem{7.20} A homogeneous, isotropic, nonpermeable dielectric is characterized by an index of refraction $n(\omega)$, which is in general complex in order to describe absorptive processes.
+\begin{parts}
+\item
+% Source PDF 373
+\origpage{348}%
+Show that the general solution for plane waves in one dimension can be written
+\[
+u(x,t)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}d\omega\,e^{-i\omega t}[A(\omega)e^{i(\omega/c)n(\omega)x}+B(\omega)e^{-i(\omega/c)n(\omega)x}]
+\]
+where $u(x,t)$ is a component of $\vect{E}$ or $\vect{B}$.
+\item If $u(x,t)$ is real, show that $n(-\omega)=n^*(\omega)$.
+\item Show that, if $u(0,t)$ and $\partial u(0,t)/\partial x$ are the boundary values of $u$ and its derivative at $x=0$, the coefficients $A(\omega)$ and $B(\omega)$ are
+\[
+\begin{Bmatrix}A(\omega)\\B(\omega)\end{Bmatrix}=\frac12\,\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}dt\,e^{i\omega t}\left[u(0,t)\mp\frac{ic}{\omega n(\omega)}\pd{u}{x}(0,t)\right]
+\]
+\end{parts}
+
+\problem{7.21} Consider the nonlocal (in time) connection between $\vect{D}$ and $\vect{E}$,
+\[
+\vect{D}(\vect{x},t)=\epsilon_0\left\{\vect{E}(\vect{x},t)+\int d\tau\,G(\tau)\vect{E}(\vect{x},t-\tau)\right\}
+\]
+with the $G(\tau)$ appropriate for the single-resonance model,
+\[
+\epsilon(\omega)/\epsilon_0=1+\omega_p^2(\omega_0^2-\omega^2-i\gamma\omega)^{-1}
+\]
+\begin{parts}
+\item Convert the nonlocal connection between $\vect{D}$ and $\vect{E}$ into an instantaneous relation involving derivatives of $\vect{E}$ with respect to time by expanding the electric field in the integral in a Taylor series in $\tau$. Evaluate the integrals over $G(\tau)$ explicitly up to at least $\partial^2\vect{E}/\partial t^2$.
+\item Show that the series obtained in part a can be obtained formally by converting the frequency-representation relation, $\vect{D}(\vect{x},\omega)=\epsilon(\omega)\vect{E}(\vect{x},\omega)$ into a space-time relation,
+\[
+\vect{D}(\vect{x},t)=\epsilon\left(i\,\pd{}{t}\right)\vect{E}(\vect{x},t)
+\]
+where the variable $\omega$ in $\epsilon(\omega)$ is replaced by $\omega\to i(\partial/\partial t)$.
+\end{parts}
+
+\problem{7.22} Use the Kramers--Kronig relation (7.120) to calculate the real part of $\epsilon(\omega)$, given the imaginary part of $\epsilon(\omega)$ for positive $\omega$ as
+\begin{parts}
+\item $\Imag\epsilon/\epsilon_0=\lambda[\theta(\omega-\omega_1)-\theta(\omega-\omega_2)],\qquad\omega_2>\omega_1>0$
+\item \rule{0pt}{4.2ex}$\displaystyle\Imag\epsilon/\epsilon_0=\frac{\lambda\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$
+\par\smallskip\noindent
+In each case sketch the behavior of $\Imag\epsilon(\omega)$ and the result for $\Real\epsilon(\omega)$ as functions of $\omega$. Comment on the reasons for similarities or differences of your results as compared with the curves in Fig.~7.8. The step function is $\theta(x)=0$, $x<0$ and $\theta(x)=1$, $x>0$.
+\end{parts}
+
+\problem{7.23} Discuss the extension of the Kramers--Kronig relations (7.120) for a medium with a static electrical conductivity $\sigma$. Show that the first equation in (7.120) is unchanged, but that the second is changed into
+\[
+\Imag\epsilon(\omega)=\frac{\sigma}{\omega}-\frac{2\omega}{\pi}\,P\int_0^\infty\frac{[\Real\epsilon(\omega')-\epsilon_0]}{\omega'^2-\omega^2}\,d\omega'
+\]
+[\emph{Hint:} Consider $\epsilon(\omega)-i\sigma/\omega$ as analytic for $\Imag\omega\ge0$.]
+
+\problem{7.24}
+\begin{parts}
+\item Use the relation (7.113) and the analyticity of $\epsilon(\omega)/\epsilon_0$ for $\Imag\omega\ge0$ to prove that on the positive imaginary axis $\epsilon(\omega)/\epsilon_0$ is real and monotonically decreasing
+% Source PDF 374
+\origpage{349}%
+away from the origin toward unity as $\omega\to i\infty$, provided $\Imag\epsilon\ge0$ for real positive frequencies. Assume that (7.114) holds for real $\omega$.
+\item With the assumption that $\Imag\epsilon$ vanishes for finite real $\omega$ only at $\omega=0$, show that $\epsilon(\omega)$ has no zeros in the upper half-$\omega$-plane.
+\item Write down a Kramers--Kronig relation for $\epsilon_0/\epsilon(\omega)$ and deduce a sum rule similar to (7.122), but as an integral over $\Imag[\epsilon_0/\epsilon(\omega)]$.
+\item With the one-resonance model (7.107) for $\epsilon(\omega)$ determine $\Imag\epsilon(\omega)$ and $\Imag[1/\epsilon(\omega)]$ and verify explicitly that the sum rules (7.122) and part c are satisfied.
+\end{parts}
+
+\problem{7.25} Equation (7.67) is an expression for the square of the index of refraction for waves propagating along field lines through a plasma in a uniform external magnetic field. Using this as a model for propagation in the magnetosphere, consider the arrival of a whistler signal (actually the Brillouin precursor and subsequently of Section 7.11).
+\begin{parts}
+\item Make a reasonably careful sketch of $c\,dk/d\omega$, where $k=\omega n(\omega)/c$, for the positive helicity wave, assuming $\omega_p/\omega_B\ge1$. Indicate the interval where $c\,dk/d\omega$ is imaginary, but do not try to sketch it there!
+\item Show that on the interval, $0<\omega<\omega_B$, the minimum of $c\,dk/d\omega$ occurs at $\omega/\omega_B\simeq\tfrac14$, provided $\omega_p/\omega_B\ge1$. Find approximate expressions for $c\,dk/d\omega$ for $\omega$ near zero and for $\omega$ near $\omega_B$.
+\item By means of the method of stationary phase and the general structure of the solution to Problem 7.20a, show that the arrival of a whistler is signaled by a rising and falling frequency as a function of time, the falling frequency component being the source of the name.
+\item (Optional) Consider the form of the signal in the Brillouin precursor. Show that it consists of a modulated waveform of frequency $\omega_0=\omega_B/4$ whose envelope is the Airy integral. This then evolves into a signal beating with the two frequencies of part c.
+\end{parts}
+
+\problem{7.26} A charged particle (charge $Ze$) moves at constant velocity $\vect{v}$ through a medium described by a dielectric function $\epsilon(\vect{q},\omega)/\epsilon_0$ or, equivalently, by a conductivity function $\sigma(\vect{q},\omega)=i\omega[\epsilon_0-\epsilon(\vect{q},\omega)]$. It is desired to calculate the energy loss per unit time by the moving particle in terms of the dielectric function $\epsilon(\vect{q},\omega)$ in the approximation that the electric field is the negative gradient of the potential and current flow obeys Ohm's law, $\vect{J}(\vect{q},\omega)=\sigma(\vect{q},\omega)\vect{E}(\vect{q},\omega)$.
+\begin{parts}
+\item Show that with suitable normalization, the Fourier transform of the particle's charge density is
+\[
+\rho(\vect{q},\omega)=\frac{Ze}{(2\pi)^3}\,\delta(\omega-\vect{q}\cdot\vect{v})
+\]
+\item Show that the Fourier components of the scalar potential are
+\[
+\phi(\vect{q},\omega)=\frac{\rho(\vect{q},\omega)}{q^2\,\epsilon(\vect{q},\omega)}
+\]
+\item Starting from $dW/dt=\int\vect{J}\cdot\vect{E}\,d^3x$ show that the energy loss per unit time can be written as
+\[
+-\od{W}{t}=\frac{Z^2e^2}{4\pi^3}\int\frac{d^3q}{q^2}\int_0^\infty d\omega\,\omega\Imag\left[\frac{1}{\epsilon(\vect{q},\omega)}\right]\delta(\omega-\vect{q}\cdot\vect{v})
+\]
+[This shows that $\Imag[\epsilon(\vect{q},\omega)]^{-1}$ is related to energy loss and provides, by studying characteristic energy losses in thin foils, information on $\epsilon(\vect{q},\omega)$ for solids.]
+\end{parts}
+
+\problem{7.27}%
+% Source PDF 375
+\origpage{350}%
+The angular momentum of a distribution of electromagnetic fields in vacuum is given by
+\[
+\vect{L}=\frac{1}{\mu_0c^2}\int d^3x\,\vect{x}\times(\vect{E}\times\vect{B})
+\]
+where the integration is over all space.
+\begin{parts}
+\item For fields produced a finite time in the past (and so localized to a finite region of space) show that, provided the magnetic field is eliminated in favor of the vector potential $\vect{A}$, the angular momentum can be written in the form
+\[
+\vect{L}=\frac{1}{\mu_0c^2}\int d^3x\left[\vect{E}\times\vect{A}+\sum_{j=1}^{3}E_j(\vect{x}\times\del)A_j\right]
+\]
+The first term is sometimes identified with the ``spin'' of the photon and the second with its ``orbital'' angular momentum because of the presence of the angular momentum operator $\vect{L}_{\text{op}}=-i(\vect{x}\times\del)$.
+\item Consider an expansion of the vector potential in the radiation gauge in terms of plane waves:
+\[
+\vect{A}(\vect{x},t)=\sum_\lambda\int\frac{d^3k}{(2\pi)^3}\,[\bvec{\epsilon}_\lambda(\vect{k})a_\lambda(\vect{k})e^{i\vect{k}\cdot\vect{x}-i\omega t}+\text{c.c.}]
+\]
+The polarization vectors $\bvec{\epsilon}_\lambda(\vect{k})$ are conveniently chosen as the positive and negative helicity vectors $\bvec{\epsilon}_\pm=(1/\sqrt2)(\bvec{\epsilon}_1\pm i\bvec{\epsilon}_2)$ where $\bvec{\epsilon}_1$ and $\bvec{\epsilon}_2$ are real orthogonal vectors in the plane whose positive normal is in the direction of $\vect{k}$.
+\par\hspace*{1.5em}Show that the time average of the first (spin) term of $\vect{L}$ can be written as
+\[
+\vect{L}_{\text{spin}}=\frac{2}{\mu_0c}\int\frac{d^3k}{(2\pi)^3}\,\vect{k}[|a_+(\vect{k})|^2-|a_-(\vect{k})|^2]
+\]
+Can the term ``spin'' angular momentum be justified from this expression? Calculate the energy of the field in terms of the plane wave expansion of $\vect{A}$ and compare.
+\end{parts}
+
+\problem{7.28} A circularly polarized plane wave moving in the $z$ direction has a finite extent in the $x$ and $y$ directions. Assuming that the amplitude modulation is slowly varying (the wave is many wavelengths broad), show that the electric and magnetic fields are given approximately by
+\begin{align*}
+\vect{E}(x,y,z,t)&\simeq\left[E_0(x,y)(\vect{e}_1\pm i\vect{e}_2)+\frac{i}{k}\left(\pd{E_0}{x}\pm i\,\pd{E_0}{y}\right)\vect{e}_3\right]e^{ikz-i\omega t}\\
+\vect{B}&\simeq\mp i\sqrt{\mu\epsilon}\,\vect{E}
+\end{align*}
+where $\vect{e}_1$, $\vect{e}_2$, $\vect{e}_3$ are unit vectors in the $x$, $y$, $z$ directions.
+
+\problem{7.29} For the circularly polarized wave of Problem 7.28 with $E_0(x,y)$ a real function of $x$ and $y$, calculate the time-averaged component of angular momentum parallel to the direction of propagation. Show that the ratio of this component of angular momentum to the energy of the wave in vacuum is
+\[
+\frac{L_3}{U}=\pm\omega^{-1}
+\]
+Interpret this result in terms of quanta of radiation (photons). Show that for a cylindrically symmetric, finite plane wave, the transverse components of angular momentum vanish.
+
+\problem{7.30}%
+% Source PDF 376
+\origpage{351}%
+Starting with the expression for the total energy of an arbitrary superposition of plane electromagnetic waves (7.8, 7.11) in otherwise empty space, show that the total number of photons (defined for each plane wave of wave vector $\vect{k}$ and polarization $\bvec{\epsilon}$ as its energy divided by $\hbar ck$) is given by the double integral
+\[
+N=\frac{\epsilon_0}{4\pi^2\hbar c}\int d^3x\int d^3x'\left[\frac{\vect{E}(\vect{x},t)\cdot\vect{E}(\vect{x}',t)+c^2\,\vect{B}(\vect{x},t)\cdot\vect{B}(\vect{x}',t)}{|\vect{x}-\vect{x}'|^2}\right]
+\]
+
+\end{problemlist}

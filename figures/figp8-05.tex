@@ -1,0 +1,13 @@
+% Problem 8.5: guide of right-triangular cross section, walls of uniform thickness \t.
+% Outer legs \L; the inner legs are then \L - (2+sqrt 2)\t = a.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,line width=.8pt,
+  tip/.style={-{Straight Barb[length=1.6mm,width=1.5mm]}}]
+  \def\t{9}\def\L{88.3}
+  \pgfmathsetmacro{\a}{\L-(2+sqrt(2))*\t}
+  \draw[fill=Shade,even odd rule,miter limit=20] (0,0)--(-\L,0)--(0,\L)--cycle
+    (-\t,\t)--(-\t-\a,\t)--(-\t,\t+\a)--cycle;
+  \draw[line width=.6pt,dash pattern=on 6.5pt off 2.6pt] (-\t,\t)--(9.8,\t) (-\t,\t+\a)--(9.8,\t+\a);
+  \draw[line width=.6pt,tip] (6.4,{\t+\a/2+5})--(6.4,\t+\a);
+  \draw[line width=.6pt,tip] (6.4,{\t+\a/2-5})--(6.4,\t);
+  \node at (6.4,\t+\a/2) {$a$};
+\end{tikzpicture}%

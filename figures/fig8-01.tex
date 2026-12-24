@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line join=round,line cap=round]
+  % (a) fields at the surface
+  \fill[shaded region] (69.4,73.8) ellipse[x radius=58.7,y radius=26];
+  \draw[thin] (47.4,13)--(47.4,61.4)--(129,61.4);
+  \draw[thin] (47.4,61.4)--(17.3,92);
+  \draw[vector] (47.4,61.4)--(47.4,37.5);
+  \draw[vector] (68.4,71.5)--(68.4,30);
+  \draw[vector] (68.4,71.5)--(109.5,71.5);
+  \draw[vector] (68.4,71.5)--(50.2,90);
+  \node[left=1pt] at (47.4,35.5) {$\vect{n}$};
+  \node[above=0pt] at (68.4,30) {$\vect{E}$};
+  \node[right=0pt] at (109.5,71.5) {$\vect{K}$};
+  \node at (46.8,93.6) {$\vect{H}$};
+  \node at (70,123) {\textit{(a)}};
+  % (b) field components against the normal coordinate
+  \begin{scope}[xshift=189pt]
+    \draw[thin] (20.5,10)--(20.5,98.5)--(130.5,98.5);
+    \draw[thin] (95.2,10)--(95.2,98.5);
+    \draw[axis] (14.7,24.5)--(14.7,10);
+    \node[inner sep=1pt] at (14,29.8) {$E,$};
+    \node[inner sep=1pt] at (13.6,38) {$H$};
+    \draw[profile] (24.2,48.1) .. controls (47.9,42.5) and (71.5,35.3) .. (95.2,26.3);
+    \draw[profile] (25.7,37.7) .. controls (49.5,37.4) and (72.5,40.4) .. (95.2,49.4);
+    \draw[profile] (27.8,84.2)--(95.2,98.3);
+    \draw[profile] (25.7,89.6)--(95.2,98.3);
+    \draw[axis] (43.7,77.2) .. controls (36.5,77.6) and (32.2,83.5) .. (27.9,89.4);
+    \node[right=0pt] at (43.2,77.6) {$H_\perp$};
+    \node at (68.5,86) {$E_\parallel$};
+    \node at (37,29.4) {$H_\parallel$};
+    \node at (74.5,25.5) {$E_\perp$};
+    \node at (95.2,104.6) {$\xi=0$};
+    \node (xi) at (113.5,107) {$\xi$};
+    \draw[axis] (116.8,107)--(130.5,107);
+    \node at (58,123) {\textit{(b)}};
+  \end{scope}
+\end{tikzpicture}%

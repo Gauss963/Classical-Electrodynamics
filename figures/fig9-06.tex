@@ -1,0 +1,52 @@
+% Figure 9.6: linear, center-fed antenna; below, the current I(z) along it.
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt,font=\small,line cap=butt,
+  thinline/.style={line width=.5pt},dashes/.style={line width=.5pt,dash pattern=on 5.5pt off 3pt},
+  ar/.style={line width=.55pt,-{Stealth[length=1.6mm,width=1.1mm]}}]
+  % feed line inside its shield
+  \fill[Shade!80!black] (64.8,89) -- (62.6,89) arc[start angle=180,end angle=90,x radius=2.2,y radius=3] -- (85.6,92) -- (85.6,89) -- cycle;
+  \draw[line width=.8pt] (85.6,86) -- (64.8,86) arc[start angle=-90,end angle=-270,x radius=2.2,y radius=3] -- (85.6,92);
+  \filldraw[line width=.8pt,fill=white] (85.6,89) ellipse[x radius=2.2,y radius=3];
+  \draw[line width=.6pt,dash pattern=on 4.5pt off 2.2pt] (64.2,89) -- (85.6,89);
+  \draw[line width=.7pt] (85.6,89) -- (103.5,89) (85.6,92) -- (103.5,92);
+  % axes and the direction n
+  \draw[thinline] (105.2,90.5) -- (61,126.5);
+  \draw[dashes] (105.2,90.5) -- (158.00,124.00) -- (158.00,68.50);
+  \draw[thinline] (105.2,135.3) -- (105.2,152);
+  \fill[white] (102.80,47) -- (102.80,88) arc[start angle=180,end angle=0,x radius=2.4,y radius=1.3] -- (107.60,47) -- cycle;
+  \fill[Shade!80!black] (105.2,47) -- (105.2,89.3) arc[start angle=90,end angle=0,x radius=2.4,y radius=1.3] -- (107.60,47) -- cycle;
+  \draw[line width=.8pt] (102.80,47) -- (102.80,88) arc[start angle=180,end angle=0,x radius=2.4,y radius=1.3] -- (107.60,47);
+  \filldraw[line width=.8pt,fill=white] (105.2,47) ellipse[x radius=2.4,y radius=1.3];
+  \fill[white] (102.80,92.2) -- (102.80,134) arc[start angle=180,end angle=0,x radius=2.4,y radius=1.3] -- (107.60,92.2) -- cycle;
+  \fill[Shade!80!black] (105.2,92.2) -- (105.2,135.3) arc[start angle=90,end angle=0,x radius=2.4,y radius=1.3] -- (107.60,92.2) -- cycle;
+  \draw[line width=.8pt] (102.80,92.2) -- (102.80,134) arc[start angle=180,end angle=0,x radius=2.4,y radius=1.3] -- (107.60,92.2);
+  \filldraw[line width=.8pt,fill=white] (105.2,92.2) ellipse[x radius=2.4,y radius=1.3];
+  \draw[thinline] (105.2,47) -- (105.2,16);
+  \draw[thinline] (105.2,90.5) -- (198,90.5);
+  \draw[line width=1pt,-{Stealth[length=2.4mm,width=1.6mm]}] (105.2,90.5) -- (158.00,68.50);
+  \draw[ar] (105.20,68.00) -- (105.91,68.46) -- (106.61,68.94) -- (107.32,69.45) -- (108.02,69.97) -- (108.72,70.52) -- (109.41,71.09) -- (110.10,71.68) -- (110.79,72.29) -- (111.47,72.92) -- (112.14,73.56) -- (112.81,74.23) -- (113.47,74.91) -- (114.12,75.60) -- (114.76,76.32) -- (115.39,77.04) -- (116.01,77.78) -- (116.62,78.54) -- (117.21,79.31) -- (117.80,80.08) -- (118.37,80.87) -- (118.93,81.67) -- (119.47,82.48) -- (120.00,83.30) -- (120.51,84.12);
+  \draw[ar] (94.00,99.62) -- (94.96,100.19) -- (95.94,100.71) -- (96.94,101.19) -- (97.97,101.62) -- (99.02,102.00) -- (100.08,102.33) -- (101.16,102.61) -- (102.25,102.83) -- (103.35,103.01) -- (104.45,103.13) -- (105.56,103.20) -- (106.68,103.22) -- (107.79,103.19) -- (108.90,103.10) -- (110.00,102.96) -- (111.10,102.77) -- (112.18,102.53) -- (113.26,102.23) -- (114.32,101.89) -- (115.36,101.50) -- (116.38,101.05) -- (117.38,100.56) -- (118.35,100.03) -- (119.30,99.45);
+  \draw[dashes] (75,47) -- (102.4,47) (75,134) -- (102.4,134);
+  \node[anchor=south,inner sep=2pt] at (105.2,16) {$z$};
+  \node[anchor=west,inner sep=2pt] at (198,90.5) {$y$};
+  \node[anchor=east,inner sep=2pt] at (61.5,125) {$x$};
+  \node[anchor=south west,inner sep=1.5pt] at (158,69) {$\vect{n}$};
+  \node at (117.5,70) {$\theta$};
+  \node at (112.5,108) {$\phi$};
+  \node[anchor=east,inner sep=2pt] at (75,47) {$z=\dfrac{d}{2}$};
+  \node[anchor=east,inner sep=2pt] at (75,134) {$z=-\dfrac{d}{2}$};
+  % the antenna with its current distribution
+  \fill[Shade!80!black] (59,188) rectangle (103,190) (105.4,188) rectangle (149.4,190);
+  \draw[line width=.8pt] (103,211) -- (103,186) -- (59,186) -- (59,190) -- (103,190)
+    (105.4,211) -- (105.4,186) -- (149.4,186) -- (149.4,190) -- (105.4,190);
+  \draw[thinline] (21,188) -- (59,188) (149.4,188) -- (188,188) node[anchor=west,inner sep=2pt] {$z$};
+  \draw[line width=.6pt] plot[smooth,tension=.6] coordinates {(104.20,184.90) (102.20,181.00) (99.70,177.70) (96.10,176.50) (92.70,178.30) (89.70,182.60) (86.50,188.00) (83.20,192.00) (78.20,195.60) (71.20,197.10) (65.20,195.60) (61.20,192.70) (59.00,190.00)};
+  \draw[line width=.6pt] plot[smooth,tension=.6] coordinates {(104.20,184.90) (106.20,181.00) (108.70,177.70) (112.30,176.50) (115.70,178.30) (118.70,182.60) (121.90,188.00) (125.20,192.00) (130.20,195.60) (137.20,197.10) (143.20,195.60) (147.20,192.70) (149.40,190.00)};
+  \draw[line width=.55pt,dash pattern=on 5.5pt off 2.5pt,-{Stealth[length=1.6mm,width=1.1mm]}] (104.2,166.5) -- (104.2,184.9);
+  \draw[ar] (81,182.6) -- (66.5,182.6);
+  \draw[ar] (92.8,182.6) -- (100.4,182.6);
+  \draw[ar] (108.4,182.6) -- (116,182.6);
+  \draw[ar] (143,182.6) -- (128.5,182.6);
+  \draw[ar] (99.6,196) -- (99.6,206);
+  \draw[ar] (108.8,206) -- (108.8,196);
+  \node at (124.5,173.5) {$I(z)$};
+\end{tikzpicture}

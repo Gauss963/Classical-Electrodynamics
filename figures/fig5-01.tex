@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line cap=round,line join=round]
+  \coordinate (P) at (123.10,88.00);
+  \draw[semithick] (153.80,6.30)
+    .. controls (149.86,6.82) and (145.92,7.34) .. (142.00,8.00) .. controls (137.98,8.68) and (133.98,9.49) .. (130.00,10.40)
+    .. controls (123.26,11.93) and (116.58,13.71) .. (110.00,15.80) .. controls (104.59,17.52) and (99.25,19.45) .. (94.00,21.60)
+    .. controls (89.27,23.54) and (84.61,25.67) .. (80.00,27.90) .. controls (76.12,29.78) and (72.28,31.72) .. (68.50,33.80)
+    .. controls (64.94,35.76) and (61.44,37.83) .. (58.00,40.00) .. controls (54.61,42.14) and (51.27,44.37) .. (48.00,46.70)
+    .. controls (44.59,49.13) and (41.25,51.66) .. (38.00,54.30) .. controls (34.77,56.92) and (31.63,59.65) .. (28.50,62.40)
+    .. controls (25.61,64.94) and (22.73,67.50) .. (20.00,70.20) .. controls (16.14,74.01) and (12.57,78.11) .. (9.00,82.20);
+  \draw[semithick,-{Latex[length=2mm]}] (94.61,21.35) -- (93.50,21.80);
+  \draw[semithick,-{Latex[length=2mm]}] (29.40,61.61) -- (28.50,62.40);
+  \draw[semithick] (49.03,45.65) ellipse[x radius=1.90,y radius=2.90,rotate=32.23];
+  \draw[semithick] (47.49,43.20) -- (65.42,31.89) .. controls (66.31,31.33) and (67.72,31.98) .. (68.57,33.33)
+    .. controls (69.43,34.69) and (69.40,36.24) .. (68.51,36.80) -- (50.58,48.11);
+  \draw[semithick,-{Latex[length=2.2mm]},shorten >=2pt] (58.00,40.00) -- (P);
+  \draw[line width=1.5pt,-{Latex[length=3mm,width=2mm]}] (P) -- (123.1,40);
+  \fill (P) circle[radius=1.6pt];
+  \node[right=0pt,inner sep=2pt] at (124.5,89) {$P$};
+  \node at (102.5,12.6) {$I$};
+  \node at (51.5,34) {$d\vect{l}$};
+  \node at (84.5,66.5) {$\vect{x}$};
+  \node[above=0pt] at (123.1,39.5) {$d\vect{B}$};
+\end{tikzpicture}%

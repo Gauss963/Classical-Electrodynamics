@@ -1,0 +1,24 @@
+% Figure 6.1: test function f(x). Units pt, origin at 0 on the r axis, y up; the curve is even in r:
+% flat to 33, then 53.7 cos^2(90 u^1.22) with u = (r-33)/79 (fitted to the printed curve).
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,
+  gauge/.style={thin,-{Straight Barb[length=1.5mm,width=1.4mm]}}]
+  \draw[semithick] (-124,0) -- (126,0) node[right=1pt] {$r$};
+  \draw[semithick] (0,0) node[below=2pt] {$0$} -- (0,95) node[above] {$f$};
+  \foreach \x in {-79.3,-35.5,35.5,79.3}
+    \draw[thin,dash pattern=on 5pt off 2.5pt] (\x,0) -- (\x,76);
+  \foreach \s in {-1,1}
+    \draw[line width=1.3pt] (0,53.7) -- (\s*36,53.7)
+      plot[smooth,variable=\u,domain=0.02:1,samples=30] ({\s*(33+79*\u)},{53.7*cos(90*\u^1.22)^2});
+  % L >> a
+  \draw[gauge] (9.5,69.5) -- (-35.5,69.5);
+  \node[inner sep=1pt] (L) at (19.5,69.5) {$L\gg a$};
+  \draw[gauge] (L.east) -- (35.5,69.5);
+  % Delta L >> a
+  \node[inner sep=1pt] (D) at (57.4,69.5) {$\Delta L\gg a$};
+  \draw[gauge] (D.west) -- (35.5,69.5);
+  \draw[gauge] (D.east) -- (79.3,69.5);
+  % molecular dimension a
+  \draw[thin] (55.9,31) -- (55.9,60) (58.5,31) -- (58.5,60);
+  \draw[gauge] (46.6,37.4) node[left=0pt,inner sep=1.5pt] {$a$} -- (55.9,37.4);
+  \draw[gauge] (66.3,37.4) -- (58.5,37.4);
+\end{tikzpicture}%

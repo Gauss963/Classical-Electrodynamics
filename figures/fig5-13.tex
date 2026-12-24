@@ -1,0 +1,21 @@
+% Figure 5.13: spherical shell, inner radius a = 20.5, outer radius b = 27.6, in a uniform field.
+\begin{tikzpicture}[font=\small,x=1.4pt,y=1.4pt,line/.style={line width=.6pt},
+  ar/.style={line width=.6pt,-{Latex[length=2mm,width=1.3mm]}}]
+  \fill[Shade,even odd rule] (0,0) circle[radius=27.6] (0,0) circle[radius=20.5];
+  \draw[line width=.8pt] (0,0) circle[radius=27.6] (0,0) circle[radius=20.5];
+  \foreach \y in {47.2,-47.2} {
+    \draw[line] (-80.5,\y) -- (80.5,\y);
+    \draw[ar] (-46,\y) -- (-37.5,\y);
+    \draw[ar] (32.5,\y) -- (41,\y);}
+  \foreach \y/\s/\t in {23.6/33.5/57.3,0/41.4/61.3,-23.6/33.5/57.3} {
+    \draw[line] (-80.5,\y) -- (-\s,\y);
+    \draw[ar] (-\t-5,\y) -- (-\t+1.8,\y);
+    \draw[line] (\s,\y) -- (80.5,\y);
+    \draw[ar] (\t-6,\y) -- (\t+1,\y);}
+  \draw[ar] (0,0) -- (204.8:20.5);
+  \draw[ar] (0,0) -- (253.3:27.6);
+  \fill (0,0) circle[radius=1.5];
+  \node at (-9.8,.2) {$a$};
+  \node at (1,-12.8) {$b$};
+  \node at (-77.5,36) {$\vect{B}_0$};
+\end{tikzpicture}%

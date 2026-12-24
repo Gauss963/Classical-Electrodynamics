@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1.2pt,y=1.2pt,font=\small,line join=round,line cap=round]
+  \draw[semithick] (0,0) circle[radius=52.2];
+  \coordinate (one) at (26.6:52.2);
+  \coordinate (two) at (206.6:52.2);
+  \draw[semithick] (two)--(one);
+  \draw[vector] (0,0)--(86,0) node[right=0pt] {$(\vect{v}_0)_{\perp}$};
+  \draw[vector] (one)--+(116.6:48.5);
+  \draw[vector] (two)--+(-63.4:48.5);
+  \draw[thin,-{Latex[length=1.8mm]}] (0:31) arc[start angle=0,end angle=26.6,radius=31];
+  \fill (0,0) circle[radius=1.5] (one) circle[radius=1.5] (two) circle[radius=1.5];
+  \node[right=2pt] at (one) {$1$};
+  \node[left=2pt] at (two) {$2$};
+  \node at (38.3,7.8) {$\Omega t$};
+  \node at (-24,-5.2) {$R$};
+  \node at (24.5,72.5) {$\vect{u}_1$};
+  \node at (-24,-71.5) {$\vect{u}_2$};
+\end{tikzpicture}%

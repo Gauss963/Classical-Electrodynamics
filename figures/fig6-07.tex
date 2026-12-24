@@ -1,0 +1,25 @@
+% Figure 6.7: charge e at the origin, monopole g at R, field point P. Units pt, z up.
+\begin{tikzpicture}[x=1.2pt,y=1.2pt,font=\small,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (G) at (18.2,49.5);
+  \coordinate (P) at (106,61);
+  \draw[semithick] (0,96.5) -- (0,0) -- (94,0);
+  \draw[semithick] (0,0) -- (-55.5,-28.5);
+  \draw[semithick] (O) -- (P) -- (G);
+  \draw[vector,line width=1.4pt] (O) -- ($(O)!.175!(P)$);
+  \draw[vector,line width=1.4pt] (G) -- ($(G)!.2!(P)$);
+  \draw[vector,line width=1.4pt,shorten >=1.8pt] (O) -- (G);
+  \fill (O) circle[radius=2.1pt];
+  \fill (G) circle[radius=2.1pt];
+  \node[above=1pt] at (0,96.5) {$z$};
+  \node[right=1pt] at (94,0) {$y$};
+  \node[left=1pt] at (-55.5,-28.5) {$x$};
+  \node[above left=0pt and 4pt] at (O) {$e$};
+  \node[above left=-3pt and 3pt] at (G) {$g$};
+  \node[right=0pt] at (P) {$P$};
+  \node[right=1.5pt] at ($(O)!.52!(G)$) {$\vect{R}$};
+  \node[below right=0pt and -2.5pt] at ($(O)!.165!(P)$) {$\vect{n}$};
+  \node[above=2pt] at ($(G)!.13!(P)$) {$\vect{n}'$};
+  \node[above=0pt] at ($(G)!.6!(P)$) {$r'$};
+  \node[below right=-1.5pt and -1pt] at ($(O)!.53!(P)$) {$r$};
+\end{tikzpicture}

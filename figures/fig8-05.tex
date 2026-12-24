@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line join=miter,line cap=butt]
+  \fill[shaded region,even odd rule] (16.3,27.4) rectangle (118.8,97.5) (23.8,35.9) rectangle (111.2,89);
+  \draw[semithick] (16.3,27.4) rectangle (118.8,97.5);
+  \draw[semithick] (23.8,35.9) rectangle (111.2,89);
+  \draw[thin] (23.8,15)--(23.8,35.9);
+  \draw[thin] (111.2,89)--(134.5,89);
+  \draw[thin,dash pattern=on 6pt off 2.5pt] (7.5,35.9)--(23.8,35.9) (7.5,89)--(23.8,89);
+  \draw[thin,dash pattern=on 6.7pt off 2.5pt] (23.8,107)--(23.8,89) (111.2,107)--(111.2,89);
+  \draw[thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (10.5,35.9)--(10.5,89) node[midway,fill=white,inner sep=2.5pt] {$b$};
+  \draw[thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (23.8,103.7)--(111.2,103.7) node[midway,fill=white,inner sep=2.5pt] {$a$};
+  \node[above=0pt] at (23.8,15) {$y$};
+  \node[right=0pt] at (134.5,89) {$x$};
+  \node at (67.5,62.4) {$\mu\epsilon$};
+\end{tikzpicture}%

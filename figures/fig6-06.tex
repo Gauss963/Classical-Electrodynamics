@@ -1,0 +1,28 @@
+% Figure 6.6: monopole g at O, charge e at (vt,b); B is drawn along r. Units pt, x axis up.
+\begin{tikzpicture}[x=1.2pt,y=1.2pt,font=\small,line cap=round]
+  \coordinate (O) at (0,0);
+  \coordinate (E) at (84.5,83);
+  \coordinate (B) at ($(O)!1.352!(E)$);
+  \draw[semithick] (0,152) -- (0,0) -- (142,0);
+  \draw[construction,dash pattern=on 6pt off 2.5pt] (-41,83) -- (E);
+  \draw[thin] (0,78.5) -| (4.5,83);
+  \draw[construction] (E) -- (E |- B) -- (B) -- (B |- E);
+  \draw[thin] (E |- B) -- +(0,4.5);
+  \draw[vector,line width=1.3pt,shorten >=1.8pt] (O) -- (E);
+  \draw[vector,line width=1.3pt] (E) -- (B);
+  \draw[vector,line width=1.3pt] (E) -- (132,83);
+  \fill (O) circle[radius=2pt];
+  \fill (E) circle[radius=2pt];
+  \node[above=1pt] at (0,152) {$x$};
+  \node[right=1pt] at (142,0) {$z$};
+  \node[above left=0pt and 1.5pt] at (O) {$g$};
+  \node[below left=0pt and 1pt] at (O) {$O$};
+  \node[left=2pt] at (0,50) {$b$};
+  \node[above=-.5pt] at (43.5,83) {$vt$};
+  \node[below right=-1pt and .5pt] at ($(O)!.655!(E)$) {$\vect{r}$};
+  \node[below right=1.5pt and -2pt] at (E) {$e,m$};
+  \node[below=1.5pt] at (B |- E) {$B_z$};
+  \node[left=1pt] at (E |- B) {$B_x$};
+  \node[above right=-2pt and 0pt] at (B) {$\vect{B}$};
+  \node[right=0pt] at (132,83) {$\vect{v}$};
+\end{tikzpicture}

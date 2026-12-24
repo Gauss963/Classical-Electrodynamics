@@ -1,0 +1,14 @@
+% Problem 8.2: coaxial line, radii a and b.
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,
+  tip/.style={-{Straight Barb[length=1.6mm,width=1.5mm]}}]
+  \def\a{15.6}\def\b{37.9}\def\c{46.6}
+  \draw[line width=.8pt,fill=Shade,even odd rule] (0,0) circle[radius=\c] (0,0) circle[radius=\b];
+  \draw[line width=.8pt,fill=Shade] (0,0) circle[radius=\a];
+  \draw[line width=.6pt,dash pattern=on 6.5pt off 2.8pt] (0,-54)--(0,0) (\b,-54)--(\b,0) (\a,-26)--(\a,0);
+  \draw[line width=.6pt,tip] (15.2,-51.8)--(0,-51.8);
+  \draw[line width=.6pt,tip] (23.4,-51.8)--(\b,-51.8);
+  \node at (19.4,-51.8) {$b$};
+  \draw[line width=.6pt,tip] (-11.3,-21.5)--(0,-21.5);
+  \draw[line width=.6pt,tip] (26.6,-21.5)--(\a,-21.5);
+  \node at (7.8,-21.5) {$a$};
+\end{tikzpicture}%

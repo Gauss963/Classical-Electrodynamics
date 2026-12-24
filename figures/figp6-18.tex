@@ -1,0 +1,24 @@
+% Problem 6.18: monopole g at the origin, string L along the negative z axis, loop of radius R sin(theta).
+% Loop: ellipse with centre (0,\h) and semi-axes \rx, \ry; R runs to its right end.
+\begin{tikzpicture}[x=1.2pt,y=1.2pt,font=\small]
+  \def\h{52.4}\def\rx{36}\def\ry{9.8}\def\ra{22.7}
+  \coordinate (O) at (0,0);
+  \pgfmathsetmacro{\al}{atan2(\h,\rx)}
+  \draw[line width=.7pt] (O)--(0,93) node[above,inner sep=3pt] {$z$};
+  \draw[line width=.7pt] (O)--(77,0) node[right,inner sep=3pt] {$y$};
+  \draw[line width=.7pt] (O)--(-39,-28.6) node[left,inner sep=3pt] {$x$};
+  \draw[line width=.7pt,dash pattern=on 6.7pt off 3.3pt] (O)--(0,-63.9) node[below,inner sep=3pt] {$L$};
+  % loop: thin at the back, heavy in front, circulation from x towards y
+  \draw[line width=.7pt] (-\rx,\h) arc[start angle=180,end angle=0,x radius=\rx,y radius=\ry];
+  \draw[line width=.7pt,fill=black] (-\rx,\h) arc[start angle=180,end angle=360,x radius=\rx,y radius=\ry-.4]
+    arc[start angle=360,end angle=180,x radius=\rx,y radius=\ry+.4]--cycle;
+  \draw[line width=1.2pt,-{Latex[length=2.8mm]}] ($(0,\h)+(262:{\rx} and {\ry})$) arc[start angle=262,end angle=290,x radius=\rx,y radius=\ry];
+  \draw[line width=.7pt,dash pattern=on 6pt off 3pt] (0,\h)--(\rx,\h);
+  \draw[line width=.7pt] (O)--(\rx,\h);
+  \node[right,inner sep=3.5pt] at ($(O)!.5!(\rx,\h)$) {$R$};
+  \draw[angle arc,-{Latex[length=1.6mm]}] (90:\ra) arc[start angle=90,end angle=\al,radius=\ra];
+  \node at (73:27.8) {$\theta$};
+  \fill (O) circle[radius=2pt];
+  \node[above left,inner sep=2.5pt] at (O) {$O$};
+  \node[below right,inner sep=2.5pt] at (O) {$g$};
+\end{tikzpicture}

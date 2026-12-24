@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line cap=round,line join=round]
+  % medium 1 (grey) and medium 2 (hatched)
+  \fill[shaded region] (9,6.3)--(48.18,6.3)--plot[smooth,tension=.55] coordinates {%
+    (48.18,6.3) (58.34,15) (69.06,25) (80.82,37) (89.86,47) (99.58,58.5) (108.69,70) (116.2,80) (123.38,90) (128.89,98) (135.51,108) (142.76,119.5) (149.02,130) (154.64,140) (159.9,150) (164.79,160) (171.14,174.5)}--(9,174.5)--cycle;
+  \begin{scope}
+    \clip (214.5,6.3)--(48.18,6.3)--plot[smooth,tension=.55] coordinates {%
+    (48.18,6.3) (58.34,15) (69.06,25) (80.82,37) (89.86,47) (99.58,58.5) (108.69,70) (116.2,80) (123.38,90) (128.89,98) (135.51,108) (142.76,119.5) (149.02,130) (154.64,140) (159.9,150) (164.79,160) (171.14,174.5)}--(214.5,174.5)--cycle;
+    \foreach \k in {0,...,82} \draw[line width=.35pt,line cap=butt] ({54+4.08*\k-6.3},6.3)--++(-170,170);
+  \end{scope}
+  % pillbox V: axis along the normal, both ends equal ellipses
+  \begin{scope}[shift={(89.8,46.75)},rotate=-47.5]% x along the surface, y towards medium 1
+    \begin{scope}
+      \clip (-20,0) rectangle (20,-14);
+      \fill[white] (-14,0) rectangle (14,-6.8);
+      \fill[white] (0,-6.8) ellipse[x radius=14,y radius=4.3];
+    \end{scope}
+    \draw[line width=.8pt] (14,6.8)--(14,-6.8) (-14,6.8)--(-14,-6.8);
+    \draw[line width=.8pt] (0,-6.8) ellipse[x radius=14,y radius=4.3];
+    \draw[line width=.8pt] (-14,6.8) arc[start angle=180,end angle=0,x radius=14,y radius=4.3];
+    \draw[line width=.5pt,dash pattern=on 5pt off 3.4pt,dash phase=1pt] (-14,6.8) arc[start angle=180,end angle=360,x radius=14,y radius=4.3];
+    \coordinate (n0) at (0,-6.8); \coordinate (n1) at (0,-29);
+  \end{scope}
+  % contour C: its plane is perpendicular to the surface
+  \begin{scope}[shift={(135.85,108.5)},rotate=-57.3]
+    \fill[white] (-13.25,0) rectangle (13.25,-5.2);
+    \draw[line width=.8pt] (-13.25,-5.2) rectangle (13.25,5.2);
+    \draw[line width=.8pt,-{Latex[length=1.9mm]}] (-13.25,5.2)--(-2.2,5.2);
+    \draw[line width=.8pt,-{Latex[length=1.9mm]}] (13.25,-5.2)--(-2.2,-5.2);
+  \end{scope}
+  \draw[line width=1.1pt,line cap=butt] plot[smooth,tension=.55] coordinates {%
+    (48.18,6.3) (58.34,15) (69.06,25) (80.82,37) (89.86,47) (99.58,58.5) (108.69,70) (116.2,80) (123.38,90) (128.89,98) (135.51,108) (142.76,119.5) (149.02,130) (154.64,140) (159.9,150) (164.79,160) (171.14,174.5)};
+  \draw[vector] (n0)--(n1);
+  \draw[vector] (135.85,108.5)--(130.2,131.8);
+  % labels
+  \node[fill=white,inner sep=1.5pt] at (79,17.2) {$V$};
+  \draw[thin,-{Latex[length=1.6mm]}] (83,19.5) .. controls (86.5,24) and (87.9,30) .. (89.4,39);
+  \node[fill=white,inner sep=1.5pt] at (115.2,22.3) {$\vect{n}$};
+  \node at (95.5,85) {$\sigma,\,\vect{K}$};
+  \draw[thin,-{Latex[length=1.6mm]}] (104.2,84.8) .. controls (108,84) and (112,82) .. (115.8,80.2);
+  \node[fill=white,inner sep=1.5pt] at (147.3,102.6) {$C$};
+  \node at (128.7,136.5) {$\vect{t}$};
+  \node[align=center] at (62,125) {$\vect{E}_1,\,\vect{B}_1$\\$\vect{D}_1,\,\vect{H}_1$};
+  \node[align=center,fill=white,inner sep=2pt] at (163,54.5) {$\vect{E}_2,\,\vect{B}_2$\\$\vect{D}_2,\,\vect{H}_2$};
+  \draw[thin,fill=white] (146.7,164.7) circle[radius=6] node {1};
+  \draw[thin,fill=white] (183.2,160.7) circle[radius=6] node {2};
+\end{tikzpicture}

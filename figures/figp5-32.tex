@@ -1,0 +1,19 @@
+% Problem 5.32: wire loop of mean radius a (in perspective) and wire radius b.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small]
+  \def\Ao{92.6}\def\Bo{42.6}\def\Ai{69.3}\def\Bi{25.5}\def\Am{80.95}\def\b{11.65}
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (\Am,0);
+  \draw[line width=.6pt] (O) ellipse[x radius=\Ao,y radius=\Bo] (O) ellipse[x radius=\Ai,y radius=\Bi];
+  \draw[line width=.6pt] (C) circle[radius=\b] (-\Am,0) circle[radius=\b];
+  \draw[line width=.6pt] (0,68.2)--(0,0)--(109.2,0);
+  \draw[vector] (O)--(45.6,30.9);
+  \draw[vector] (C)--+(35.2:38.7) coordinate (P);
+  \draw[line width=.95pt,-{Latex[length=1.8mm]}] (C)--+(59.2:\b);
+  \node at (19.3,18.2) {$a$};
+  \node[below,inner sep=4pt] at (O) {$O$};
+  \node at (-58.8,38.8) {$I$};
+  \node at (78.6,4.9) {$b$};
+  \node at (99,17.8) {$\rho$};
+  \node at (99.4,5.8) {$\phi$};
+  \node[anchor=west,inner sep=2.5pt] at (P) {$P$};
+\end{tikzpicture}

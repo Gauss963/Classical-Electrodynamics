@@ -1,0 +1,11 @@
+% Figure 10.11: slot and strip are the same rectangle. Units pt, y downwards.
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,
+  field/.style={line width=1.1pt,-{Straight Barb[length=2mm,width=1.7mm]}}]
+  \fill[Shade] (24,10.9) rectangle (109.2,63);
+  \filldraw[fill=white,semithick] (36.8,31.4) rectangle (96.2,42);
+  \draw[field] (51,36.8)--(85,36.8);
+  \node at (66.5,26.5) {$B$};
+  \filldraw[fill=Shade,semithick] (36.4,85.3) rectangle (95.8,95.9);
+  \draw[field] (50.5,90.7)--(84.5,90.7);
+  \node at (66.5,80.4) {$E$};
+\end{tikzpicture}%

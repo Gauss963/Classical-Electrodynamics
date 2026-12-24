@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line cap=round,line join=round]
+  \coordinate (O) at (60.70,88.70); \coordinate (P) at (21.00,22.80);
+  \draw[semithick] (O) ellipse[x radius=33,y radius=11.4];
+  \draw[semithick] (O) -- (60.7,13.7) node[above=0pt] {$z$};
+  \draw[semithick] (O) -- (140.5,88.7) node[right=0pt] {$y$};
+  \draw[semithick] (O) -- (12.50,130.20) node[below left=-3pt] {$x$};
+  \draw[semithick,dash pattern=on 6pt off 3pt] (P) -- (21.00,122.88);
+  \draw[line width=1.5pt,-{Latex[length=3mm,width=2mm]}] (O) -- (P);
+  \node[above left=0pt,inner sep=1.5pt] at (P) {$P$};
+  \draw[thin,{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] ([shift={(-121.07:28)}]O) arc[start angle=-121.07,end angle=-90,radius=28];
+  \draw[semithick] (58.10,100.06) ellipse[x radius=1.60,y radius=2.20,rotate=2.15];
+  \draw[semithick] (58.02,97.87) -- (70.22,97.41) .. controls (71.10,97.38) and (71.85,98.33) .. (71.90,99.55)
+    .. controls (71.94,100.76) and (71.27,101.77) .. (70.38,101.81) -- (58.18,102.26);
+  \draw[thin] (O) -- (63.21,97.67);
+  \draw[thin,-{Latex[length=1.6mm]}] plot[domain=111.86:84.47,samples=31] ({60.70+18.810*cos(\x)},{88.70+6.498*sin(\x)});
+  \draw[line width=1.2pt,-{Latex[length=2.4mm]}] plot[domain=70.16:45.08,samples=31] ({60.70+33.000*cos(\x)},{88.70+11.400*sin(\x)});
+  \draw[thin,dash pattern=on 5pt off 3pt] (93.7,51.5) -- (93.7,88.7);
+  \draw[thin,<->,>={Latex[length=1.8mm]}] (60.7,56.8) -- node[fill=white,inner sep=2.5pt] {$a$} (93.7,56.8);
+  \node at (36.6,56.4) {$r$};
+  \node at (51.2,54.7) {$\theta$};
+  \node at (49.4,92.4) {$\phi'$};
+\end{tikzpicture}%

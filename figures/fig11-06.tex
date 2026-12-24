@@ -1,0 +1,42 @@
+% Figure 11.6: collision of identical particles for theta' = 30 degrees, beta^2 = 1/3.
+% Units pt of the scan, y downwards. In K' every velocity has the length v = 41.5; in K,
+%   relativistic (11.41), (11.42):  u_a = 1.5 v,  u_c = (1.4480, 0.3168) v,  u_d = (0.1883, -0.5739) v
+%   Galilean:                       u_a = 2 v,    u_c = (1.8660, 0.5) v,     u_d = (0.1340, -0.5) v
+\begin{tikzpicture}[x=1.22pt,y=-1.22pt,font=\small,
+  small tip/.style={semithick,-{Straight Barb[length=1.4mm,width=1.5mm]}},
+  galilean/.style={semithick,dash pattern=on 5pt off 2pt,-{Straight Barb[length=1.6mm,width=1.7mm]}}]
+  % ---------- frame K ----------
+  \draw[semithick] (109,16.5)--(109,59.5)--(151.5,59.5);
+  \node[above=1pt] at (109,16.5) {$x$};
+  \node[right=1pt] at (151.5,59.5) {$z$};
+  \fill (108.5,115.8) circle[radius=1.8pt];
+  \node at (108.5,109) {$b$};
+  \draw[galilean] (17,117.8)--++(83,0);
+  \draw[vector] (37.75,115.6)--++(62.25,0);
+  \draw[galilean] (117,113.5)--++(77.44,-20.75);
+  \draw[vector] (126,112.1)--++(60.09,-13.15);
+  \draw[galilean] (109.4,121)--++(5.56,20.75);
+  \draw[vector] (110.7,120.5)--++(7.81,23.82);
+  \node at (60,109.5) {$\vect{u}_a$};
+  \node at (155,96.5) {$\vect{u}_c$};
+  \node at (121.5,129) {$\vect{u}_d$};
+  \node at (109,168.5) {$K$};
+  % ---------- frame K' ----------
+  \draw[semithick] (277,16.5)--(277,59.5)--(320,59.5);
+  \node[above=1pt] at (277,16.5) {$x'$};
+  \node[right=1pt] at (320,59.5) {$z'$};
+  \begin{scope}[shift={(278.3,115.6)}] % the lines of all four velocities pass through this point
+    \draw[vector] (-50,0)--(-8.5,0);
+    \draw[vector] (50,0)--(8.5,0);
+    \draw[vector] (-30:8.2)--(-30:49.7);
+    \draw[vector] (150:8.2)--(150:49.7);
+    \draw[small tip] (0:27) arc[start angle=0,end angle=-30,radius=27];
+    \draw[small tip] (180:27) arc[start angle=180,end angle=150,radius=27];
+    \node at (-38.5,-6.3) {$\vect{u}_a'$};
+    \node at (39,6.5) {$\vect{u}_b'$};
+    \node at (25.5,-23.5) {$\vect{u}_c'$};
+    \node at (-24.5,23.5) {$\vect{u}_d'$};
+    \node at (32,-8) {$\theta'$};
+  \end{scope}
+  \node at (277,168.5) {$K'$};
+\end{tikzpicture}%

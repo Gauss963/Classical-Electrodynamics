@@ -1,0 +1,46 @@
+% Figure 7.15: spreading of a wave packet, in oblique view. Coordinates in pt of the scan, y downwards.
+% One time step is one row: 23 down and 16.8 to the left along the v_g t axis, the peak moving 48 along x.
+\begin{tikzpicture}[x=1.33pt,y=-1.33pt,font=\small]
+  \tikzset{pulse/.style={line width=1.3pt,line cap=round,line join=round}}
+  % ----- left: k_0 L >> 1, Gaussians of rms width 10.2 and height 17.5
+  \draw[thin] (0,-80.5) -- (0,0);
+  \draw[thin] (-42,0) -- (97.5,0);
+  \draw[thin] (-16.8,23) -- (69,23);
+  \draw[thin] (-33.6,46) -- (95.5,46);
+  \draw[thin] (0,0) -- (-39.1,53.5);
+  \draw[thin] (0,0) -- (72.6,53.5);
+  \draw[construction] plot[smooth] coordinates {(-15.2,0) (15.1,23) (43.9,46) (51.5,52.2)};
+  \draw[construction] plot[smooth] coordinates {(15.2,0) (47.3,23) (80.9,46) (90,52.2)};
+  \foreach \cx/\cy in {0/0,31.2/23,62.4/46}
+    \draw[pulse] plot[domain=-30:30,samples=61,smooth] ({\cx+\x},{\cy-17.5*exp(-\x*\x/(2*10.2*10.2))});
+  \node at (38.5,-63.5) {$k_0L \gg 1$};
+  \node[inner sep=1pt,anchor=base east] at (-14.5,6.7) {$-L$};
+  \node[inner sep=1pt,anchor=base] at (13,6.7) {$L$};
+  \node[inner sep=1pt] at (70,-4.5) {$x$};
+  \draw[axis] (75.5,-4.5) -- (93,-4.5);
+  \node[inner sep=1pt] at (-30.5,26) {$v_gt$};
+  \draw[axis] (-33.2,33.5) -- (-42.7,46.5);
+  % ----- right: k_0 L <~ 1
+  \begin{scope}[shift={(137,0)}]
+    \draw[thin] (0,-80.5) -- (0,0);
+    \draw[thin] (-19,0) -- (134,0);
+    \draw[thin] (-16.8,23) -- (113,23);
+    \draw[thin] (-33.6,46) -- (138.5,46);
+    \draw[thin] (0,0) -- (-39.1,53.5);
+    \draw[thin] (0,0) -- (76,56);
+    \draw[construction] plot[smooth] coordinates {(-4.6,0) (3,7) (8.2,18) (10.6,32) (10.2,43) (8.2,52)};
+    \draw[construction] plot[smooth] coordinates {(4.6,0) (14,5.5) (26,12.3) (53,22.5) (85,33.5) (113,45) (122,49)};
+    \draw[pulse] plot[smooth,tension=.6] coordinates {(-10,-.1) (-8.3,-.7) (-6.5,-2.6) (-5.2,-5.4) (-4.7,-9)
+      (-4.3,-20) (-3.9,-33) (-3.5,-46) (-3,-58) (-2.4,-66.5) (-1.4,-72) (0,-74.3)
+      (1.4,-72) (2.4,-66.5) (3,-58) (3.5,-46) (3.9,-33) (4.3,-20) (4.7,-9) (5.2,-5.4) (6.5,-2.6) (8.3,-.7) (10,-.1)};
+    \draw[pulse] plot[domain=-38.5:38.5,samples=61,smooth] ({31.2+\x},{23-13.2*exp(-\x*\x/(2*13.8*13.8))});
+    \draw[pulse] plot[domain=-68:68,samples=61,smooth] ({62.4+\x},{46-5.6*exp(-\x*\x/(2*29*29))});
+    \node at (46.5,-63.5) {$k_0L \lesssim 1$};
+    \node[inner sep=1pt,anchor=base east] at (-6.3,6.7) {$-L$};
+    \node[inner sep=1pt,anchor=base] at (20.3,6.7) {$L$};
+    \node[inner sep=1pt] at (104.5,-4.5) {$x$};
+    \draw[axis] (109.5,-4.5) -- (127,-4.5);
+    \node[inner sep=1pt] at (-29.5,26) {$v_gt$};
+    \draw[axis] (-31.5,33) -- (-39,43.5);
+  \end{scope}
+\end{tikzpicture}%

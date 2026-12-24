@@ -1,0 +1,25 @@
+% Problem 8.19: coaxial probe of length h at the distance X from the side wall.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small,
+  tip/.style={line width=.7pt,-{Straight Barb[length=1.8mm,width=1.7mm]}},ext/.style={line width=.6pt}]
+  \def\a{107}\def\b{53.8}\def\X{70.7}\def\h{34}\def\r{1.6}\def\g{4.3}
+  % guide with the outer conductor of the coaxial line
+  \draw[line width=1.2pt,line join=round] (\X-\g,-21.5)--(\X-\g,0)--(0,0)--(0,\b)--(\a,\b)--(\a,0)--(\X+\g,0)--(\X+\g,-21.5);
+  % center conductor
+  \begin{scope}
+    \clip (\X-\r,-21)--(\X-\r,\h-\r) arc[start angle=180,end angle=0,radius=\r]--(\X+\r,-21)--cycle;
+    \foreach \k in {0,...,30} \draw[line width=.7pt] (\X-2,-24+2*\k)--++(4,3);
+  \end{scope}
+  \draw[line width=1.1pt] (\X-\r,-21)--(\X-\r,\h-\r) arc[start angle=180,end angle=0,radius=\r]--(\X+\r,-21);
+  % dimensions
+  \draw[ext] (0,\b+2)--(0,\b+14) (\a,\b+2)--(\a,\b+14);
+  \draw[tip] (47.5,\b+11)--(0,\b+11); \draw[tip] (60.5,\b+11)--(\a,\b+11);
+  \node at (54,\b+11) {$a$};
+  \draw[ext] (\a+2,\b)--(\a+15,\b) (\a+2,0)--(\a+15,0);
+  \draw[tip] (\a+11.5,33)--(\a+11.5,\b); \draw[tip] (\a+11.5,21.5)--(\a+11.5,0);
+  \node at (\a+11.5,27.2) {$b$};
+  \draw[ext] (\X+3.3,\h)--(\X+19,\h);
+  \draw[tip] (\X+15.5,22.5)--(\X+15.5,\h); \draw[tip] (\X+15.5,11.5)--(\X+15.5,0);
+  \node at (\X+15.5,17) {$h$};
+  \draw[tip] (31.5,16)--(0,16); \draw[tip] (43.5,16)--(\X-\r,16);
+  \node at (37.5,16) {$X$};
+\end{tikzpicture}%

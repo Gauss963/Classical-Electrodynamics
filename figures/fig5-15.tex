@@ -1,0 +1,15 @@
+% Figure 5.15: conducting plane z = 0 with a circular hole, drawn as an ellipse 33.6 x 9.7.
+\begin{tikzpicture}[font=\small,x=1.3pt,y=1.3pt]
+  \fill[Shade] (-46.5,23.3) -- (109.5,23.3) -- (41.5,-33.7) -- (-114.5,-33.7) -- cycle;
+  \fill[white] (0,0) ellipse[x radius=33.6,y radius=9.7];
+  \draw[line width=.9pt] (0,0) ellipse[x radius=33.6,y radius=9.7];
+  \draw[line width=.7pt] (0,0) -- (0,71.5) node[above] {$z$};
+  \draw[line width=.7pt] (0,0) -- (81.7,0) node[right=2pt] {$y$};
+  \draw[line width=.7pt] (0,0) -- (-36.5,-33.7) node[below left=0pt and -3pt] {$x$};
+  \draw[line width=.7pt,-{Latex[length=1.8mm]}] (0,0) -- (-33.6,0);
+  \node[above,inner sep=1.5pt] at (-14.5,0) {$a$};
+  \draw[vector,line width=1.2pt] (-62.5,52.5) -- (-33,52.5);
+  \node[below=2pt] at (-47.75,52.5) {$\vect{H}_0$};
+  \draw[vector,line width=1.2pt] (49.7,52.5) -- (79.2,52.5);
+  \node[below=2pt] at (64.45,52.5) {$\vect{H}_0$};
+\end{tikzpicture}%

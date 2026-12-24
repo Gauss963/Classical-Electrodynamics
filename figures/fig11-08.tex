@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line join=round,line cap=round]
+  \coordinate (O) at (56.3,109);
+  \coordinate (P) at (56.3,62.5);
+  \coordinate (Q) at (134,105.7);
+  \pgfmathsetmacro{\Psia}{180-atan((105.7-62.5)/(134-56.3))}% angle between n and v
+  % frame K
+  \draw[thin] (O)--(56.3,27) node[above=1pt] {$x_2$};
+  \draw[thin] (O)--(220,109) node[below right=-3pt and 1pt] {$x_1$};
+  \draw[thin] (O)--(27,132.7) node[below left=-2pt] {$x_3$};
+  % frame K'
+  \draw[thin] (Q)--(134,27) node[above=1pt] {$x_2'$};
+  \draw[thin] (Q)--(232.5,105.7) node[right=1pt] {$x_1'$};
+  \draw[thin] (Q)--(116,135.5) node[below=1pt] {$x_3'$};
+  % radius vector, unit vector n, velocity, angle
+  \draw[thin] (P)--(Q);
+  \draw[vector] (Q)--($(Q)!37.8pt!(P)$);
+  \draw[vector] (Q)--(165,105.7);
+  \draw[angle arc,-{Straight Barb[length=1.4mm,width=1.4mm]}] ($(Q)+(12.8,0)$) arc[start angle=0,end angle=-\Psia,radius=12.8];
+  \fill (P) circle[radius=2.2pt] (Q) circle[radius=2.2pt];
+  \node[left=1.5pt] at (55.8,61) {$P$};
+  \node[left=1.5pt] at (55.8,88.5) {$b$};
+  \node[above right=-1pt] at (85.5,79) {$r$};
+  \node[above=2pt] at (114.5,92) {$\vect{n}$};
+  \node at (141.5,87.5) {$\psi$};
+  \node[above=2pt] at (162,105) {$\vect{v}$};
+  \node[below=1.5pt] at (90,109) {$vt$};
+  \node[below=1.5pt] at (136.5,109) {$q$};
+\end{tikzpicture}%

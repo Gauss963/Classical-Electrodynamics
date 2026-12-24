@@ -1,0 +1,54 @@
+% Figure 6.4: two-terminal systems. Units pt, y downwards. The surface S is an ellipse with
+% semi-axes 76.4 and 44.1, centred at (0,0); the lower system is the same picture moved down by 112.3.
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,
+  surface/.style={semithick,dash pattern=on 6pt off 2.5pt},
+  wire/.style={line width=1.3pt},
+  barb/.style={-{Straight Barb[length=1.8mm,width=1.6mm]}},
+  pics/box/.style={code={
+    \draw[semithick,fill=white] (-32.2,-22.7) rectangle (32.2,22.7);
+    \node at (0,0) {$Z$};
+    \node at (20.5,-31.5) {$V$};
+    % current-carrying leads
+    \draw[wire] (-75.57,-6.5) -- (-32.2,-6.5);
+    \draw[wire] (-75.9,5) -- (-32.2,5);
+    \draw[wire,barb] (-60,-6.5) -- (-50.5,-6.5);
+    % S and the outward normal at the point with parameter 42.2 degrees
+    \draw[thin,barb] (71.5,-34.5) node[right,inner sep=1.5pt] {$S$} to[bend right=25] ({76.4*cos(39)},{-44.1*sin(39)});
+    \draw[line width=1.1pt,barb] ({76.4*cos(42.2)},{44.1*sin(42.2)}) -- ++({atan2(sin(42.2)/44.1,cos(42.2)/76.4)}:14.3)
+      node[below right=-1pt and -1pt] {$\vect{n}$};
+  }}]
+  % ---------- upper diagram ----------
+  \fill[Shade] (0,0) ellipse[x radius=76.4,y radius=44.1];
+  \draw[surface] (0,0) ellipse[x radius=76.4,y radius=44.1];
+  \pic at (0,0) {box};
+  \fill (-75.57,-6.5) circle[radius=1.6] (-75.9,5) circle[radius=1.6];
+  \draw[thin,{Straight Barb[length=1.4mm,width=1.3mm]}-{Straight Barb[length=1.4mm,width=1.3mm]}]
+    (-77.4,-5.4) to[bend left=-55] (-77.7,4);
+  \node at (-87.5,-1) {$V_i$};
+  \node at (-79.5,-13.5) {$I_i$};
+  % ---------- lower diagram: coaxial-line input, cross section S_i centred at (-75.9,5) ----------
+  \begin{scope}[shift={(0,112.3)}]
+    % ellipse from the inner terminal round to 123.7 degrees, then to the lower rim of the coaxial line
+    \fill[Shade] (-75.9,-6.5) arc[start angle=188.5,end angle=483.7,x radius=76.4,y radius=44.1]
+      .. controls +(-14,-5.4) and +(6,6.5) .. (-75.9,16.5) -- cycle;
+    \draw[surface] (-75.57,-6.5) arc[start angle=188.5,end angle=483.7,x radius=76.4,y radius=44.1]
+      .. controls +(-14,-5.4) and +(6,6.5) .. (-75.9,16.5);
+    \draw[semithick] (-75.9,5) ellipse[x radius=3.4,y radius=11.5];
+    % generators of the outer conductor, ending on the left half of the rim
+    \foreach \h in {-11.5,-10.4,-8.6,-4.2,4.2,8.6,10.4,11.5}
+      \draw[semithick] (-116,{5+\h}) -- ({-75.9-3.4*sqrt(1-(\h/11.5)^2)},{5+\h});
+    \foreach \y in {-6.5,16.5}
+      \draw[semithick,dash pattern=on 6pt off 3pt] (-118,\y) -- (-130,\y);
+    \draw[semithick,dash pattern=on 6pt off 3pt] (-75.9,5) -- (-130,5);
+    \pic at (0,0) {box};
+    \fill (-75.57,-6.5) circle[radius=1.6] (-75.9,5) circle[radius=1.6];
+    \draw[thin,{Straight Barb[length=1.2mm,width=1.2mm]}-{Straight Barb[length=1.2mm,width=1.2mm]}]
+      (-75.7,-4.7) -- (-75.8,3.2);
+    \node (Vi) at (-96.5,-16) {$V_i$};
+    \draw[thin] (-92.8,-11.3) .. controls (-88,-4) and (-84,-1) .. (-75.8,-0.6);
+    \node at (-79,-14) {$I_i$};
+    \node at (-80.5,23.3) {$S_i$};
+    \draw[thin] (-75.5,23.3) -- (-68.7,23.3);
+    \draw[thin,barb] (-68.7,23.3) arc[start angle=90,end angle=-90,radius=6.15] -- (-75,11);
+  \end{scope}
+\end{tikzpicture}%

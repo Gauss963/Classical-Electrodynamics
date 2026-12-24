@@ -1,0 +1,27 @@
+% Figure 14.17: scattering geometry, k_0 along z, n at (theta, phi), eps_1 in the plane of n and k_0.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small,line join=round,line cap=round,
+  small tip/.style={thin,-{Straight Barb[length=1.5mm,width=1.4mm]}}]
+  \coordinate (O) at (0,0);
+  \coordinate (n) at (38.8,74.5);
+  \coordinate (F) at (38.8,-23.5);% foot of n in the x-y plane
+  \draw[thin] (O)--(0,115.5);
+  \draw[thin] (O)--(127,0);
+  \draw[thin] (O)--(-50.5,-32.5);
+  \draw[thin,dash pattern=on 6pt off 3pt] (n)--(F);
+  \draw[thin,dash pattern=on 4.5pt off 2.5pt] (O)--(F);
+  \draw[vector,line width=1.2pt] (O)--(0,95.5);
+  \draw[vector,line width=1.2pt] (O)--(n);
+  \draw[vector,line width=1.2pt] (O)--(30.8,8.5);
+  \draw[vector,line width=1.2pt] (O)--(17.5,-24.5);
+  % theta from k_0 to n, phi from the x axis to the foot line, theta from the foot line to eps_1
+  \draw[small tip] (0,48.5) .. controls (6.5,47.3) and (13.5,42) .. ($(O)!.46!(n)$);
+  \draw[small tip] ($(O)!.19!(-50.5,-32.5)$) .. controls (-4,-8.9) and (5,-9.3) .. ($(O)!.29!(F)$);
+  \draw[small tip] ($(O)!.41!(F)$) .. controls (14.7,-12) and (13.6,-14.8) .. ($(O)!.7!(17.5,-24.5)$);
+  \node at (11.8,49.5) {$\theta$};
+  \node at (-2,-14.6) {$\phi$};
+  \node at (18.8,-16.2) {$\theta$};
+  \node[left=2pt] at (0,87.5) {$\vect{k}_0$};
+  \node at (30,72.5) {$\vect{n}$};
+  \node at (27,15.2) {$\bvec{\epsilon}_2$};
+  \node at (19.5,-31) {$\bvec{\epsilon}_1$};
+\end{tikzpicture}%

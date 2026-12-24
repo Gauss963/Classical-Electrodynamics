@@ -1,0 +1,35 @@
+% Dipole and quadrupole radiation patterns: r = 49 |X_lm|^2/(5/16pi), all five to one scale (Table 9.1).
+\begin{tikzpicture}[x=1.05pt,y=-1.05pt,font=\small,line join=round,
+  declare function={ca(\t)=cos(\t)*cos(\t); sa(\t)=sin(\t)*sin(\t);}]
+% l = 2, m = +-2:  1 - cos^4
+\begin{scope}[shift={(64,109.6)}]
+  \draw[thin] (0,-51) -- (0,51) (-10,0) -- (10,0);
+  \draw[profile] plot[variable=\t,domain=0:360,samples=241] ({49*(1-ca(\t)*ca(\t))*sin(\t)},{49*(1-ca(\t)*ca(\t))*cos(\t)}) -- cycle;
+  \node at (-1.5,58.5) {$l=2,\,m=\pm2$};
+\end{scope}
+% l = 2, m = +-1:  1 - 3 cos^2 + 4 cos^4
+\begin{scope}[shift={(179.3,109.8)}]
+  \draw[thin] (0,-70) -- (0,70) (-10,0) -- (10,0);
+  \draw[profile] plot[variable=\t,domain=0:360,samples=241] ({49*(1-3*ca(\t)+4*ca(\t)*ca(\t))*sin(\t)},{49*(1-3*ca(\t)+4*ca(\t)*ca(\t))*cos(\t)}) -- cycle;
+  \node at (45.5,68) {$l=2,$};
+  \node at (45.5,80) {$m=\pm1$};
+\end{scope}
+% l = 2, m = 0:  6 sin^2 cos^2
+\begin{scope}[shift={(114.5,269.5)}]
+  \draw[thin] (0,-67.3) -- (0,67.8) (-10,0) -- (10,0);
+  \draw[profile] plot[variable=\t,domain=0:360,samples=361] ({49*6*sa(\t)*ca(\t)*sin(\t)},{49*6*sa(\t)*ca(\t)*cos(\t)}) -- cycle;
+  \node at (-1,75) {$l=2,\,m=0$};
+\end{scope}
+% l = 1, m = 0:  (6/5) sin^2
+\begin{scope}[shift={(61.7,391.2)}]
+  \draw[thin] (0,-39.7) -- (0,39.7) (-10,0) -- (10,0);
+  \draw[profile] plot[variable=\t,domain=0:360,samples=241] ({49*1.2*sa(\t)*sin(\t)},{49*1.2*sa(\t)*cos(\t)}) -- cycle;
+  \node at (-1,47) {$l=1,\,m=0$};
+\end{scope}
+% l = 1, m = +-1:  (3/5)(1 + cos^2)
+\begin{scope}[shift={(177.5,391.2)}]
+  \draw[thin] (0,-66) -- (0,65.5) (-10,0) -- (10,0);
+  \draw[profile] plot[variable=\t,domain=0:360,samples=241] ({49*.6*(1+ca(\t))*sin(\t)},{49*.6*(1+ca(\t))*cos(\t)}) -- cycle;
+  \node at (-1,73) {$l=1,\,m=\pm1$};
+\end{scope}
+\end{tikzpicture}

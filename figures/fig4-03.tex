@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,
+  dim/.style={thin,-{Straight Barb[length=3pt,width=4pt]}}]
+  \fill[black!5] (7.7,8.6) rectangle (34,90);
+  \fill[black!24] (34,8.6) rectangle (125.4,90);
+  \draw[semithick] (34,15)--(34,90);
+  \node at (34,11.7) {$x$};
+  \draw[semithick] (34,54.5)--(119,54.5) node[right=-1pt] {$z$};
+  \fill (79,54.5) circle[radius=1.6];
+  \node at (79,47.5) {$q$};
+  \node at (79,27.8) {$\epsilon_1$};
+  \node at (21.5,48.3) {$\epsilon_2$};
+  \draw[thin] (79,57.8)--(79,63) (79,65)--(79,70.2);
+  \draw[dim] (53.5,66.5)--(34.2,66.5);
+  \draw[dim] (60.5,66.5)--(79,66.5);
+  \node at (57,66.2) {$d$};
+\end{tikzpicture}%

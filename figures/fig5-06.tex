@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line cap=round,line join=round]
+  \fill[Shade] (44,36) ellipse[x radius=31.6,y radius=27.5,rotate=-45];
+  \coordinate (O) at (51.2,47.3); \coordinate (P) at (180,11.7); \coordinate (S) at (33.8,20.5);
+  \draw[line width=1.2pt,-{Latex[length=2.6mm]},shorten >=2pt] (O) -- (P);
+  \draw[line width=1.2pt,-{Latex[length=2.6mm]},shorten >=2pt] (O) -- (S);
+  \foreach \p in {O,P,S} \fill (\p) circle[radius=2pt];
+  \node[right=2pt,inner sep=2pt] at (P) {$P$};
+  \node[below=3pt] at (O) {$O$};
+  \node[above=0pt] at (121.5,26.6) {$\vect{x}$};
+  \node[right=0pt] at (44,32) {$\vect{x}'$};
+  \node[left=0pt] at (45.2,40.6) {$\vect{J}(\vect{x}')$};
+\end{tikzpicture}%

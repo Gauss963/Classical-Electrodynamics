@@ -1,0 +1,56 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Formula pages inside the front cover (source PDF 2--3), set together on one A4 page
+\begingroup
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}\setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+\setlength{\jot}{3pt}%
+% Source PDF 2
+\noindent{\LARGE\bfseries Vector Formulas\par}\vspace{-.6\baselineskip}
+\nopagebreak
+\begin{align*}
+  \vect{a}\cdot(\vect{b}\times\vect{c}) &= \vect{b}\cdot(\vect{c}\times\vect{a}) = \vect{c}\cdot(\vect{a}\times\vect{b}) \\
+  \vect{a}\times(\vect{b}\times\vect{c}) &= (\vect{a}\cdot\vect{c})\vect{b} - (\vect{a}\cdot\vect{b})\vect{c} \\
+  (\vect{a}\times\vect{b})\cdot(\vect{c}\times\vect{d}) &= (\vect{a}\cdot\vect{c})(\vect{b}\cdot\vect{d}) - (\vect{a}\cdot\vect{d})(\vect{b}\cdot\vect{c}) \\
+  \del\times\del\psi &= 0 \\
+  \del\cdot(\del\times\vect{a}) &= 0 \\
+  \del\times(\del\times\vect{a}) &= \del(\del\cdot\vect{a}) - \nabla^2\vect{a} \\
+  \del\cdot(\psi\vect{a}) &= \vect{a}\cdot\del\psi + \psi\del\cdot\vect{a} \\
+  \del\times(\psi\vect{a}) &= \del\psi\times\vect{a} + \psi\del\times\vect{a} \\
+  \del(\vect{a}\cdot\vect{b}) &= (\vect{a}\cdot\del)\vect{b} + (\vect{b}\cdot\del)\vect{a} + \vect{a}\times(\del\times\vect{b}) + \vect{b}\times(\del\times\vect{a}) \\
+  \del\cdot(\vect{a}\times\vect{b}) &= \vect{b}\cdot(\del\times\vect{a}) - \vect{a}\cdot(\del\times\vect{b}) \\
+  \del\times(\vect{a}\times\vect{b}) &= \vect{a}(\del\cdot\vect{b}) - \vect{b}(\del\cdot\vect{a}) + (\vect{b}\cdot\del)\vect{a} - (\vect{a}\cdot\del)\vect{b}
+\end{align*}
+\indent If $\vect{x}$ is the coordinate of a point with respect to some origin, with magnitude
+$r = |\vect{x}|$, $\vect{n} = \vect{x}/r$ is a unit radial vector, and $f(r)$ is a well-behaved
+function of $r$, then
+\begin{gather*}
+  \begin{aligned}
+    \del\cdot\vect{x} &= 3 & \qquad \del\times\vect{x} &= 0 \\
+    \del\cdot[\vect{n}f(r)] &= \frac{2}{r}\,f + \pd{f}{r} & \qquad \del\times[\vect{n}f(r)] &= 0
+  \end{aligned} \\
+  (\vect{a}\cdot\del)\vect{n}f(r) = \frac{f(r)}{r}\,[\vect{a} - \vect{n}(\vect{a}\cdot\vect{n})] + \vect{n}(\vect{a}\cdot\vect{n})\,\pd{f}{r} \\
+  \del(\vect{x}\cdot\vect{a}) = \vect{a} + \vect{x}(\del\cdot\vect{a}) + i(\vect{L}\times\vect{a}) \\
+  \text{where } \vect{L} = \frac{1}{i}\,(\vect{x}\times\del) \text{ is the angular-momentum operator.}
+\end{gather*}
+% Source PDF 3
+\par\medskip
+\noindent{\LARGE\bfseries Theorems from Vector Calculus\par}
+\nopagebreak\medskip
+\noindent In the following $\phi$, $\psi$, and $\vect{A}$ are well-behaved scalar or vector functions,
+$V$ is a three-dimensional volume with volume element $d^3x$, $S$ is a closed two-dimensional surface
+bounding $V$, with area element $da$ and unit outward normal $\vect{n}$ at $da$.
+\begin{align*}
+  \int_V \del\cdot\vect{A}\,d^3x &= \int_S \vect{A}\cdot\vect{n}\,da \tag*{(Divergence theorem)} \\
+  \int_V \del\psi\,d^3x &= \int_S \psi\vect{n}\,da \\
+  \int_V \del\times\vect{A}\,d^3x &= \int_S \vect{n}\times\vect{A}\,da \\
+  \int_V (\phi\nabla^2\psi + \del\phi\cdot\del\psi)\,d^3x &= \int_S \phi\vect{n}\cdot\del\psi\,da \tag*{(Green's first identity)} \\
+  \int_V (\phi\nabla^2\psi - \psi\nabla^2\phi)\,d^3x &= \int_S (\phi\del\psi - \psi\del\phi)\cdot\vect{n}\,da \tag*{(Green's theorem)}
+\end{align*}
+\noindent In the following $S$ is an open surface and $C$ is the contour bounding it, with line element
+$d\vect{l}$. The normal $\vect{n}$ to $S$ is defined by the right-hand-screw rule in relation to the
+sense of the line integral around $C$.
+\begin{align*}
+  \int_S (\del\times\vect{A})\cdot\vect{n}\,da &= \oint_C \vect{A}\cdot d\vect{l} \tag*{(Stokes's theorem)} \\
+  \int_S \vect{n}\times\del\psi\,da &= \oint_C \psi\,d\vect{l}
+\end{align*}
+\endgroup

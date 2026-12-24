@@ -1,0 +1,39 @@
+% Figure 10.17: plane wave incident normally on a slab of dielectric of thickness d.
+% Axis at y=0, slab from z=0 to 35, volume element at (22.8,51.5), observation point O at (194.5,0).
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small]
+  \pgfmathsetmacro{\ang}{atan2(-51.5,194.5-22.8)}
+  \coordinate (Q) at (22.8,51.5);
+  \coordinate (Z) at (194.5,0);
+  % slab
+  \fill[Shade] (0,-96) rectangle (35,95);
+  \foreach \x in {0,35} {
+    \draw[thin] (\x,-74.5) -- (\x,74);
+    \draw[thin,dash pattern=on 6.5pt off 2.5pt] (\x,74) -- (\x,95) (\x,-74.5) -- (\x,-96);
+  }
+  % incident plane wave
+  \foreach \x in {-66.6,-51.3,-36} \draw[thin] (\x,-65) -- (\x,65);
+  \foreach \y in {-41.6,0,41.6} \draw[thin,-{Latex[length=2mm]}] (-74.5,\y) -- (-25.5,\y);
+  \node at (-51.3,-71) {$\vect{E}_i,\,\vect{B}_i$};
+  % axis and construction lines
+  \draw[thin] (0,0) -- (211.5,0);
+  \draw[thin] (22.8,0) -- (Q);
+  \draw[thin] (Q) -- (Z);
+  \fill (Z) circle[radius=1.6];
+  % volume element and vectors
+  \draw[thin,fill=white] ($(Q)-(1.9,1.9)$) rectangle ($(Q)+(1.9,1.9)$);
+  \draw[vector] (0,0) -- (Q);
+  \draw[vector] (Q) -- +(47,0) node[right=1pt] {$\vect{k}_0$};
+  \draw[vector] (Q) -- +(\ang:46) coordinate (K);
+  \draw[thin,-{Latex[length=1.6mm]}] ($(Q)+(\ang:29.5)$) arc[start angle=\ang,end angle=0,radius=29.5];
+  \node at ($(Q)+(33.5,-4.9)$) {$\theta$};
+  \node[below=1.5pt] at ($(K)+(-7,0)$) {$\vect{k}$};
+  \node at (15.5,58.5) {$d^3x$};
+  \node at (7.3,28.5) {$\vect{x}$};
+  \node at (26.8,25) {$\rho$};
+  \node[above=1pt] at ($(Q)!.6!(Z)$) {$R$};
+  \node[left=1.5pt] at (0,-1) {$0$};
+  \node[below=1pt] at (11.4,0) {$z$};
+  \node[below right=1pt] at (35,0) {$d$};
+  \node[above=2pt] at ($(Z)+(1.5,0)$) {$O$};
+  \node[below=2pt] at ($(Z)+(0,0)$) {$z_0$};
+\end{tikzpicture}%

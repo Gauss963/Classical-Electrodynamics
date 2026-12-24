@@ -1,0 +1,22 @@
+% Problem 5.3: section of a solenoid; angles theta_1, theta_2 at a point of the axis.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small]
+  \def\Xa{-76.6}\def\Xb{36}\def\R{15.9}
+  \pgfmathsetmacro\Ta{atan(\R/76.6)}\pgfmathsetmacro\Tb{atan(\R/36)}
+  \pgfmathsetmacro\st{(\Xb-\Xa-3.5)/31}
+  % windings
+  \foreach \k in {0,...,31}
+    \draw[line width=.6pt] ({\Xa+1.75+\k*\st},\R+1.95) circle[radius=1.75] ({\Xa+1.75+\k*\st},-\R-1.95) circle[radius=1.75];
+  \draw[line width=1.1pt] (\Xa,\R)--(\Xb,\R) (\Xa,-\R)--(\Xb,-\R);
+  \draw[line width=.7pt,dash pattern=on 6pt off 2.8pt] (\Xa,\R)--(\Xa,-\R);
+  \draw[line width=.7pt,dash pattern=on 6pt off 2.8pt] (\Xb,\R)--(\Xb,-\R);
+  % axis
+  \draw[line width=.5pt] (-102.5,0)--(-87,0) (-84.9,0)--(-61.3,0) (-59.1,0)--(-40.6,0) (-37.8,0)--(-13,0)
+    (-7.7,0)--(14.3,0) (16.7,0)--(34,0) (36,0)--(52.2,0) (55.2,0)--(73.7,0);
+  % lines to the ends of the winding
+  \draw[profile] (\Xa,\R)--(0,0)--(\Xb,\R);
+  \fill (0,0) circle[radius=1.6];
+  \draw[thin,-{Latex[length=1.8mm]}] (180:57.5) arc[start angle=180,end angle={180-\Ta},radius=57.5];
+  \draw[thin,-{Latex[length=1.8mm]}] (0:18.8) arc[start angle=0,end angle=\Tb,radius=18.8];
+  \node at (-63.3,5.2) {$\theta_1$};
+  \node at (25,4.5) {$\theta_2$};
+\end{tikzpicture}

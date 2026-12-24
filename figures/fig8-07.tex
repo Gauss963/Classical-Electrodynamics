@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1.25pt,y=1.25pt,font=\small,line join=round,line cap=round,
+  small tip/.style={thin,-{Straight Barb[length=1.4mm,width=1.4mm]}},
+  both tips/.style={thin,{Straight Barb[length=1.4mm,width=1.4mm]}-{Straight Barb[length=1.4mm,width=1.4mm]}}]
+  % cylinder of radius R and length d; both ends are the same ellipse
+  \pgfmathsetmacro{\R}{33.2}\pgfmathsetmacro{\S}{11.4}\pgfmathsetmacro{\D}{54.6}
+  \draw[profile] (0,\D) ellipse[x radius=\R,y radius=\S];
+  \draw[profile] (-\R,\D)--(-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=\S]--(\R,\D);
+  \draw[line width=.6pt,line cap=butt,dash pattern=on 6.4pt off 3.6pt] (\R,0) arc[start angle=0,end angle=180,x radius=\R,y radius=\S];
+  \draw[thin] (0,83.3)--(0,0)--(79.5,0);
+  \draw[thin] (0,0)--(-38.7,-34.5);
+  \draw[both tips] (0,\D)--(\R,\D);
+  \draw[thin,line cap=butt,dash pattern=on 6.3pt off 3pt] (\R+2,\D)--(60.5,\D);
+  \draw[small tip] (51.3,34.8)--(51.3,\D);
+  \draw[small tip] (51.3,23.6)--(51.3,0);
+  \node at (51.3,29.2) {$d$};
+  \node[anchor=south,inner sep=0pt] at (14.5,\D+1.6) {$R$};
+  \node[above=0pt] at (0,83.3) {$z$};
+  \node[right=0pt] at (79.5,0) {$y$};
+  \node at (-42,-37.5) {$x$};
+\end{tikzpicture}%

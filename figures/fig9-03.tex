@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line cap=round,line join=round,
+  rod/.style={line width=.6pt},ang/.style={thin,-{Straight Barb[length=1.5mm,width=1.4mm]}}]
+  \coordinate (O) at (75,80.3);
+  % coaxial feed
+  \fill[Shade] (57.5,73.3)--(33.3,73.3) arc[start angle=270,end angle=90,x radius=3.3,y radius=4.85]--(57.5,83)--cycle;
+  \fill[white] (32.7,74.9)--(56,74.9)--(56,76.5)--(31.4,76.5)--cycle;
+  \draw[rod] (57.5,73.3)--(33.3,73.3) arc[start angle=270,end angle=90,x radius=3.3,y radius=4.85]--(57.5,83);
+  \draw[rod,fill=white] (57.5,78.15) ellipse[x radius=3.3,y radius=4.85];
+  \draw[rod] (55.4,78.15)--(75,78.15);
+  \draw[rod] (57.5,83)--(75,83);
+  \draw[thin] (75,128)--(75,152);
+  \fill[white] (72.65,32.8)--(72.65,76.9) arc[start angle=180,end angle=0,x radius=2.35,y radius=1.25]--(77.35,32.8)--cycle;
+  \fill[Shade] (74.765,32.8)--(74.765,78.025) -- (76.058,77.838)--(77.35,76.9)--(77.35,32.8)--cycle;
+  \draw[rod] (72.65,32.8)--(72.65,76.9) arc[start angle=180,end angle=0,x radius=2.35,y radius=1.25]--(77.35,32.8);
+  \draw[rod,fill=white] (75,32.8) ellipse[x radius=2.35,y radius=1.25];
+  \fill[white] (72.65,84.25)--(72.65,128) arc[start angle=180,end angle=0,x radius=2.35,y radius=1.25]--(77.35,84.25)--cycle;
+  \fill[Shade] (74.765,84.25)--(74.765,129.125) -- (76.058,128.938)--(77.35,128)--(77.35,84.25)--cycle;
+  \draw[rod] (72.65,84.25)--(72.65,128) arc[start angle=180,end angle=0,x radius=2.35,y radius=1.25]--(77.35,84.25);
+  \draw[rod,fill=white] (75,84.25) ellipse[x radius=2.35,y radius=1.25];
+  \draw[thin] (75,7)--(75,32.8);
+  \node[left=0pt] at (75,8.5) {$z$};
+  \draw[thin] (O)--(157.5,80.3) node[right=0pt] {$y$};
+  \draw[thin] (O)--(29,118.3) node[below left=-2.5pt] {$x$};
+  \draw[vector] (O)--(133,56.3) node[above right=-3pt] {$\vect{n}$};
+  \draw[construction] (O)--(133,128.3)--(133,59);
+  \draw[construction] (43.5,32.8)--(72,32.8);
+  \draw[construction] (43.5,128.3)--(72,128.3);
+  \node[left=0pt] at (43,32.8) {$\dfrac{d}{2}$};
+  \node[left=0pt] at (43,128.8) {$-\dfrac{d}{2}$};
+  \node[align=center,font=\footnotesize] at (28,63.5) {Coaxial\\[-1pt] feed};
+  \draw[ang] (75,55.3) .. controls (81.5,57.2) and (88,64) .. (92,73.27);
+  \node at (88.5,58.5) {$\theta$};
+  \draw[ang] (59,93.52) .. controls (68,97.3) and (82,97.3) .. (91,93.54);
+  \node at (84,101.3) {$\phi$};
+\end{tikzpicture}%

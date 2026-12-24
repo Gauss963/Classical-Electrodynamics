@@ -1,0 +1,18 @@
+% Figure 10.15: polarization of the reflected wave relative to the incident polarization.
+\begin{tikzpicture}[x=1.25pt,y=1.25pt,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-54,32.5);
+  \coordinate (B) at (54,32.5);
+  \fill[Shade] (-84.5,0) rectangle (84.5,-9);
+  \draw[line width=.7pt] (-84.5,0) -- (84.5,0);
+  \draw[construction] (A) -- (B);
+  \draw[construction] (A) -- (A |- O);
+  \draw[construction] (B) -- (B |- O);
+  \draw[thin] (O) -- (0,76.5);
+  \draw[vector,line width=1.1pt] (O) -- (0,62);
+  \draw[vector,line width=1.1pt] (O) -- (A);
+  \draw[vector,line width=1.1pt] (O) -- (B);
+  \node[right=3pt] at (0,57) {$\vect{n}_r$};
+  \node[left=1.5pt] at (-54,33.5) {$\bvec{\epsilon}_0$};
+  \node[right=1.5pt] at (54,33.5) {$\bvec{\epsilon}_r$};
+\end{tikzpicture}%

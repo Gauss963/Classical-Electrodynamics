@@ -1,0 +1,2065 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 6: Maxwell Equations, Macroscopic Electromagnetism, Conservation Laws (book pages 237--294, source PDF 262--319)
+% Source PDF 262
+\chapter{Maxwell Equations, Macroscopic Electromagnetism, Conservation Laws}
+\origpage{237}%
+In the preceding chapters we dealt mostly with steady-state problems in electricity and in magnetism. Similar mathematical techniques were employed, but electric and magnetic phenomena were treated as independent. The only link between them was that the currents that produce magnetic fields are basically electrical in character, being charges in motion. The almost independent nature of electric and magnetic phenomena disappears when we consider time-dependent problems. Faraday's discovery of induction (Section 5.15) destroyed the independence. Time-varying magnetic fields give rise to electric fields and vice versa. We then must speak of \emph{electromagnetic fields}, rather than electric or magnetic fields. The full import of the interconnection between electric and magnetic fields and their essential sameness becomes clear only within the framework of special relativity (Chapter 11). For the present we content ourselves with examining the basic phenomena and deducing the set of equations known as the \emph{Maxwell equations}, which describe the behavior of electromagnetic fields. Vector and scalar potentials, gauge transformations, and Green functions for the wave equation are next discussed, including retarded solutions for the fields, as well as the potentials. There follows a derivation of the macroscopic equations of electromagnetism. Conservation laws for energy and momentum and transformation properties of electromagnetic quantities are treated, as well as the interesting topic of magnetic monopoles.
+
+\section{Maxwell's Displacement Current; Maxwell Equations}
+
+The basic laws of electricity and magnetism we have discussed so far can be summarized in differential form by these four (not yet Maxwell) equations:
+\begin{equation}
+\begin{array}{@{}l@{\qquad\quad}r@{\;}l@{}}
+\text{\textsc{Coulomb's law}} & \del\cdot\vect{D}&=\rho\\[1.2ex]
+\text{\textsc{Amp\`ere's law} }(\del\cdot\vect{J}=0) & \del\times\vect{H}&=\vect{J}\\[1.2ex]
+\text{\textsc{Faraday's law}} & \del\times\vect{E}+\dfrac{\partial\vect{B}}{\partial t}&=0\\[2.2ex]
+\text{\textsc{Absence of free magnetic poles}} & \del\cdot\vect{B}&=0
+\end{array}
+\tag{6.1}
+\end{equation}
+Let us recall that all but Faraday's law were derived from steady-state observations. Consequently, from a logical point of view there is no a priori reason to
+% Source PDF 263
+\origpage{238}%
+expect that the static equations will hold unchanged for time-dependent fields. In fact, the equations in set (6.1) are inconsistent as they stand.
+
+It required the genius of J. C. Maxwell, spurred on by Faraday's observations, to see the inconsistency in equations (6.1) and to modify them into a consistent set that implied new physical phenomena, at the time unknown but subsequently verified in all details by experiment. For this brilliant stroke in 1865, the modified set of equations is justly known as the \emph{Maxwell equations}.
+
+The faulty equation is Amp\`ere's law. It was derived for steady-state current phenomena with $\del\cdot\vect{J}=0$. This requirement on the divergence of $\vect{J}$ is contained right in Amp\`ere's law, as can be seen by taking the divergence of both sides:
+\begin{equation}
+\del\cdot\vect{J}=\del\cdot(\del\times\vect{H})\equiv 0
+\tag{6.2}
+\end{equation}
+While $\del\cdot\vect{J}=0$ is valid for steady-state problems, the general relation is given by the continuity equation for charge and current:
+\begin{equation}
+\del\cdot\vect{J}+\pd{\rho}{t}=0
+\tag{6.3}
+\end{equation}
+What Maxwell saw was that the continuity equation could be converted into a vanishing divergence by using Coulomb's law (6.1). Thus
+\begin{equation}
+\del\cdot\vect{J}+\pd{\rho}{t}=\del\cdot\left(\vect{J}+\pd{\vect{D}}{t}\right)=0
+\tag{6.4}
+\end{equation}
+Then Maxwell replaced $\vect{J}$ in Amp\`ere's law by its generalization
+\[
+\vect{J}\to\vect{J}+\pd{\vect{D}}{t}
+\]
+for time-dependent fields. Thus Amp\`ere's law became
+\begin{equation}
+\del\times\vect{H}=\vect{J}+\pd{\vect{D}}{t}
+\tag{6.5}
+\end{equation}
+still the same, experimentally verified, law for steady-state phenomena, but now mathematically consistent with the continuity equation (6.3) for time-dependent fields. Maxwell called the added term in (6.5) the \emph{displacement current}. Its presence means that a changing \emph{electric} field causes a magnetic field, even without a current---the converse of Faraday's law. This necessary addition to Amp\`ere's law is of crucial importance for rapidly fluctuating fields. Without it there would be no electromagnetic radiation, and the greatest part of the remainder of this book would have to be omitted. It was Maxwell's prediction that light was an electromagnetic wave phenomenon, and that electromagnetic waves of all frequencies could be produced, that drew the attention of all physicists and stimulated so much theoretical and experimental research into electromagnetism during the last part of the nineteenth century.
+
+The set of four equations,
+\begin{equation}
+\begin{alignedat}{2}
+\del\cdot\vect{D}&=\rho&\qquad &\del\times\vect{H}=\vect{J}+\pd{\vect{D}}{t}\\[.6ex]
+\del\cdot\vect{B}&=0&\qquad &\del\times\vect{E}+\pd{\vect{B}}{t}=0
+\end{alignedat}
+\tag{6.6}
+\end{equation}
+% Source PDF 264
+\origpage{239}%
+known as the \emph{Maxwell equations}, forms the basis of all classical electromagnetic phenomena. When combined with the Lorentz force equation and Newton's second law of motion, these equations provide a complete description of the classical dynamics of interacting charged particles and electromagnetic fields (see Section 6.7 and Chapters 12 and 16). The range of validity of the Maxwell equations is discussed in the Introduction, as are questions of boundary conditions for the normal and tangential components of fields at interfaces between different media. Constitutive relations connecting $\vect{E}$ and $\vect{B}$ with $\vect{D}$ and $\vect{H}$ were touched on in the Introduction and treated for static phenomena in Chapters 4 and 5. More is said later in this chapter and in Chapter 7.
+
+The units employed in writing the Maxwell equations (6.6) are those of the preceding chapters, namely, SI. For the reader more at home in other units, such as Gaussian, Table 2 of the Appendix summarizes essential equations in the commoner systems. Table 3 of the Appendix allows the conversion of any equation from Gaussian to SI units or vice versa, while Table 4 gives the corresponding conversions for given amounts of any variable.
+
+\section{Vector and Scalar Potentials}
+
+The Maxwell equations consist of a set of coupled first-order partial differential equations relating the various components of electric and magnetic fields. They can be solved as they stand in simple situations. But it is often convenient to introduce potentials, obtaining a smaller number of second-order equations, while satisfying some of the Maxwell equations identically. We are already familiar with this concept in electrostatics and magnetostatics, where we used the scalar potential $\Phi$ and the vector potential $\vect{A}$.
+
+Since $\del\cdot\vect{B}=0$ still holds, we can define $\vect{B}$ in terms of a vector potential:
+\begin{equation}
+\vect{B}=\del\times\vect{A}
+\tag{6.7}
+\end{equation}
+Then the other homogeneous equation in (6.6), Faraday's law, can be written
+\begin{equation}
+\del\times\left(\vect{E}+\pd{\vect{A}}{t}\right)=0
+\tag{6.8}
+\end{equation}
+This means that the quantity with vanishing curl in (6.8) can be written as the gradient of some scalar function, namely, a scalar potential $\Phi$:
+\begin{flalign}
+&&\vect{E}+\pd{\vect{A}}{t}&=-\del\Phi&&\notag\\
+&\text{or}&&&&\tag{6.9}\\
+&&\vect{E}&=-\del\Phi-\pd{\vect{A}}{t}&&\notag
+\end{flalign}
+The definition of $\vect{B}$ and $\vect{E}$ in terms of the potentials $\vect{A}$ and $\Phi$ according to (6.7) and (6.9) satisfies identically the two homogeneous Maxwell equations. The dynamic behavior of $\vect{A}$ and $\Phi$ will be determined by the two inhomogeneous equations in (6.6).
+
+At this stage it is convenient to restrict our considerations to the vacuum
+% Source PDF 265
+\origpage{240}%
+form of the Maxwell equations. Then the inhomogeneous equations in (6.6) can be written in terms of the potentials as
+\begin{align}
+\nabla^2\Phi+\pd{}{t}(\del\cdot\vect{A})&=-\rho/\epsilon_0
+\tag{6.10}\\
+\nabla^2\vect{A}-\frac{1}{c^2}\pdd{\vect{A}}{t}-\del\left(\del\cdot\vect{A}+\frac{1}{c^2}\pd{\Phi}{t}\right)&=-\mu_0\vect{J}
+\tag{6.11}
+\end{align}
+We have now reduced the set of four Maxwell equations to two equations. But they are still coupled equations. The uncoupling can be accomplished by exploiting the arbitrariness involved in the definition of the potentials. Since $\vect{B}$ is defined through (6.7) in terms of $\vect{A}$, the vector potential is arbitrary to the extent that the gradient of some scalar function $\Lambda$ can be added. Thus $\vect{B}$ is left unchanged by the transformation,
+\begin{equation}
+\vect{A}\to\vect{A}'=\vect{A}+\del\Lambda
+\tag{6.12}
+\end{equation}
+For the electric field (6.9) to be unchanged as well, the scalar potential must be simultaneously transformed,
+\begin{equation}
+\Phi\to\Phi'=\Phi-\pd{\Lambda}{t}
+\tag{6.13}
+\end{equation}
+The freedom implied by (6.12) and (6.13) means that we can choose a set of potentials $(\vect{A},\Phi)$ to satisfy the \emph{Lorenz condition} (1867),\fn{L. V. Lorenz, Phil.\ Mag.\ Ser.~3, \textbf{34}, 287 (1867). \emph{See also} p.~294.}
+\begin{equation}
+\del\cdot\vect{A}+\frac{1}{c^2}\pd{\Phi}{t}=0
+\tag{6.14}
+\end{equation}
+This will uncouple the pair of equations (6.10) and (6.11) and leave two inhomogeneous wave equations, one for $\Phi$ and one for $\vect{A}$:
+\begin{align}
+\nabla^2\Phi-\frac{1}{c^2}\pdd{\Phi}{t}&=-\rho/\epsilon_0
+\tag{6.15}\\
+\nabla^2\vect{A}-\frac{1}{c^2}\pdd{\vect{A}}{t}&=-\mu_0\vect{J}
+\tag{6.16}
+\end{align}
+Equations (6.15) and (6.16), plus (6.14), form a set of equations equivalent in all respects to the Maxwell equations in vacuum, as observed by Lorenz and others.
+
+\section{Gauge Transformations, Lorenz Gauge, Coulomb Gauge}
+
+The transformation (6.12) and (6.13) is called a \emph{gauge transformation}, and the invariance of the fields under such transformations is called \emph{gauge invariance}. To see that potentials can always be found to satisfy the Lorenz condition, suppose that the potentials $\vect{A}$, $\Phi$ that satisfy (6.10) and (6.11) do not satisfy (6.14). Then let us make a gauge transformation to potentials $\vect{A}'$, $\Phi'$ and demand that $\vect{A}'$, $\Phi'$ satisfy the Lorenz condition:
+\begin{equation}
+\del\cdot\vect{A}'+\frac{1}{c^2}\pd{\Phi'}{t}=0=\del\cdot\vect{A}+\frac{1}{c^2}\pd{\Phi}{t}+\nabla^2\Lambda-\frac{1}{c^2}\pdd{\Lambda}{t}
+\tag{6.17}
+\end{equation}
+% Source PDF 266
+\origpage{241}%
+Thus, provided a gauge function $\Lambda$ can be found to satisfy
+\begin{equation}
+\nabla^2\Lambda-\frac{1}{c^2}\pdd{\Lambda}{t}=-\left(\del\cdot\vect{A}+\frac{1}{c^2}\pd{\Phi}{t}\right)
+\tag{6.18}
+\end{equation}
+the new potentials $\vect{A}'$, $\Phi'$ will satisfy the Lorenz condition and the wave equations (6.15) and (6.16).
+
+Even for potentials that satisfy the Lorenz condition (6.14) there is arbitrariness. Evidently the \emph{restricted gauge transformation},
+\begin{equation}
+\begin{aligned}
+\vect{A}&\to\vect{A}+\del\Lambda\\
+\Phi&\to\Phi-\pd{\Lambda}{t}
+\end{aligned}
+\tag{6.19}
+\end{equation}
+where
+\begin{equation}
+\nabla^2\Lambda-\frac{1}{c^2}\pdd{\Lambda}{t}=0
+\tag{6.20}
+\end{equation}
+preserves the Lorenz condition, provided $\vect{A}$, $\Phi$ satisfy it initially. All potentials in this restricted class are said to belong to the \emph{Lorenz gauge}. The Lorenz gauge is commonly used, first because it leads to the wave equations (6.15) and (6.16), which treat $\Phi$ and $\vect{A}$ on equivalent footings, and second because it is a concept independent of the coordinate system chosen and so fits naturally into the considerations of special relativity (see Section 11.9).
+
+Another useful gauge for the potentials is the so-called \emph{Coulomb}, \emph{radiation}, or \emph{transverse gauge}. This is the gauge in which
+\begin{equation}
+\del\cdot\vect{A}=0
+\tag{6.21}
+\end{equation}
+From (6.10) we see that the scalar potential satisfies the Poisson equation,
+\begin{equation}
+\nabla^2\Phi=-\rho/\epsilon_0
+\tag{6.22}
+\end{equation}
+with solution,
+\begin{equation}
+\Phi(\vect{x},t)=\frac{1}{4\pi\epsilon_0}\int\frac{\rho(\vect{x}',t)}{|\vect{x}-\vect{x}'|}\,d^3x'
+\tag{6.23}
+\end{equation}
+The scalar potential is just the \emph{instantaneous} Coulomb potential due to the charge density $\rho(\vect{x},t)$. This is the origin of the name ``Coulomb gauge.''
+
+The vector potential satisfies the inhomogeneous wave equation,
+\begin{equation}
+\nabla^2\vect{A}-\frac{1}{c^2}\pdd{\vect{A}}{t}=-\mu_0\vect{J}+\frac{1}{c^2}\,\del\,\pd{\Phi}{t}
+\tag{6.24}
+\end{equation}
+The term involving the scalar potential can, in principle, be calculated from (6.23). Since it involves the gradient operator, it is a term that is \emph{irrotational}, that is, has vanishing curl. This suggests that it may cancel a corresponding piece of the current density. The current density (or any vector field) can be written as the sum of two terms,
+\begin{equation}
+\vect{J}=\vect{J}_l+\vect{J}_t
+\tag{6.25}
+\end{equation}
+% Source PDF 267
+\origpage{242}%
+where $\vect{J}_l$ is called the \emph{longitudinal} or \emph{irrotational} current and has $\del\times\vect{J}_l=0$, while $\vect{J}_t$ is called the \emph{transverse} or \emph{solenoidal} current and has $\del\cdot\vect{J}_t=0$. Starting from the vector identity,
+\begin{equation}
+\del\times(\del\times\vect{J})=\del(\del\cdot\vect{J})-\nabla^2\vect{J}
+\tag{6.26}
+\end{equation}
+together with $\nabla^2(1/|\vect{x}-\vect{x}'|)=-4\pi\delta(\vect{x}-\vect{x}')$, it can be shown that $\vect{J}_l$ and $\vect{J}_t$ can be constructed explicitly from $\vect{J}$ as follows:
+\begin{align}
+\vect{J}_l&=-\frac{1}{4\pi}\,\del\int\frac{\del'\cdot\vect{J}}{|\vect{x}-\vect{x}'|}\,d^3x'
+\tag{6.27}\\
+\vect{J}_t&=\frac{1}{4\pi}\,\del\times\del\times\int\frac{\vect{J}}{|\vect{x}-\vect{x}'|}\,d^3x'
+\tag{6.28}
+\end{align}
+With the help of the continuity equation and (6.23) it is seen that
+\begin{equation}
+\frac{1}{c^2}\,\del\,\pd{\Phi}{t}=\mu_0\vect{J}_l
+\tag{6.29}
+\end{equation}
+Therefore the source for the wave equation for $\vect{A}$ can be expressed entirely in terms of the \emph{transverse} current (6.28):
+\begin{equation}
+\nabla^2\vect{A}-\frac{1}{c^2}\pdd{\vect{A}}{t}=-\mu_0\vect{J}_t
+\tag{6.30}
+\end{equation}
+This, of course, is the origin of the name ``transverse gauge.'' The name ``radiation gauge'' stems from the fact that transverse radiation fields are given by the vector potential alone, the instantaneous Coulomb potential contributing only to the near fields. This gauge is particularly useful in quantum electrodynamics. A quantum-mechanical description of photons necessitates quantization of only the vector potential.
+
+The Coulomb or transverse gauge is often used when no sources are present. Then $\Phi=0$, and $\vect{A}$ satisfies the homogeneous wave equation. The fields are given by
+\begin{equation}
+\begin{aligned}
+\vect{E}&=-\pd{\vect{A}}{t}\\
+\vect{B}&=\del\times\vect{A}
+\end{aligned}
+\tag{6.31}
+\end{equation}
+
+In passing we note a peculiarity of the Coulomb gauge. It is well known that electromagnetic disturbances propagate with finite speed. Yet (6.23) indicates that the scalar potential ``propagates'' instantaneously everywhere in space. The vector potential, on the other hand, satisfies the wave equation (6.30), with its implied finite speed of propagation $c$. At first glance it is puzzling to see how obviously unphysical behavior is avoided. A preliminary remark is that it is the fields, not the potentials, that concern us. A further observation is that the \emph{transverse} current (6.28) extends over all space, even if $\vect{J}$ is localized.\fn{See O. L. Brill and B. Goodman, \emph{Am.\ J. Phys.}\ \textbf{35}, 832 (1967) for a detailed discussion of causality in the Coulomb gauge. See also Problem 6.20.}
+
+% Source PDF 268
+\origpage{243}%
+\section{Green Functions for the Wave Equation}
+
+The wave equations (6.15), (6.16), and (6.30) all have the basic structure
+\begin{equation}
+\nabla^2\Psi-\frac{1}{c^2}\pdd{\Psi}{t}=-4\pi f(\vect{x},t)
+\tag{6.32}
+\end{equation}
+where $f(\vect{x},t)$ is a known source distribution. The factor $c$ is the velocity of propagation in the medium, assumed here to be without dispersion.
+
+To solve (6.32) it is useful to find a Green function, just as in electrostatics. We consider the simple situation of no boundary surfaces and proceed to remove the explicit time dependence by introducing a Fourier transform with respect to frequency. We suppose that $\Psi(\vect{x},t)$ and $f(\vect{x},t)$ have the Fourier integral representations,
+\begin{equation}
+\left.\begin{aligned}
+\Psi(\vect{x},t)&=\frac{1}{2\pi}\int_{-\infty}^{\infty}\Psi(\vect{x},\omega)e^{-i\omega t}\,d\omega\\
+f(\vect{x},t)&=\frac{1}{2\pi}\int_{-\infty}^{\infty}f(\vect{x},\omega)e^{-i\omega t}\,d\omega
+\end{aligned}\right\}
+\tag{6.33}
+\end{equation}
+with the inverse transformations,
+\begin{equation}
+\left.\begin{aligned}
+\Psi(\vect{x},\omega)&=\int_{-\infty}^{\infty}\Psi(\vect{x},t)e^{i\omega t}\,dt\\
+f(\vect{x},\omega)&=\int_{-\infty}^{\infty}f(\vect{x},t)e^{i\omega t}\,dt
+\end{aligned}\right\}
+\tag{6.34}
+\end{equation}
+When the representations (6.33) are inserted into (6.32) it is found that the Fourier transform $\Psi(\vect{x},\omega)$ satisfies the \emph{inhomogeneous Helmholtz wave equation}
+\begin{equation}
+(\nabla^2+k^2)\Psi(\vect{x},\omega)=-4\pi f(\vect{x},\omega)
+\tag{6.35}
+\end{equation}
+for each value of $\omega$. Here $k=\omega/c$ is the wave number associated with frequency $\omega$. In this form, the restriction of no dispersion is unnecessary. A priori, any connection between $k$ and $\omega$ is allowed, although causality imposes some restrictions (see Section 7.10).
+
+Equation (6.35) is an elliptic partial differential equation similar to the Poisson equation to which it reduces for $k=0$. The Green function $G(\vect{x},\vect{x}')$ appropriate to (6.35) satisfies the inhomogeneous equation
+\begin{equation}
+(\nabla^2+k^2)G_k(\vect{x},\vect{x}')=-4\pi\delta(\vect{x}-\vect{x}')
+\tag{6.36}
+\end{equation}
+If there are no boundary surfaces, the Green function can depend only on $\vect{R}=\vect{x}-\vect{x}'$, and must in fact be spherically symmetric, that is, depend only on $R=|\vect{R}|$. From the form of the Laplacian operator in spherical coordinates [see (3.1)], it is evident that $G_k(R)$ satisfies
+\begin{equation}
+\frac{1}{R}\frac{d^2}{dR^2}(RG_k)+k^2G_k=-4\pi\delta(\vect{R})
+\tag{6.37}
+\end{equation}
+% Source PDF 269
+\origpage{244}%
+Everywhere except $R=0$, $RG_k(R)$ satisfies the homogeneous equation
+\[
+\frac{d^2}{dR^2}(RG_k)+k^2(RG_k)=0
+\]
+with solution,
+\[
+RG_k(R)=Ae^{ikR}+Be^{-ikR}
+\]
+Furthermore, the delta function in (6.37) has influence only at $R\to0$. In that limit the equation reduces to the Poisson equation, since $kR\ll1$. We therefore know from electrostatics that the correct normalization is
+\begin{equation}
+\lim_{kR\to0}G_k(R)=\frac{1}{R}
+\tag{6.38}
+\end{equation}
+The general solution for the Green function is thus
+\begin{equation}
+G_k(R)=AG_k^{(+)}(R)+BG_k^{(-)}(R)
+\tag{6.39}
+\end{equation}
+where
+\begin{equation}
+G_k^{(\pm)}(R)=\frac{e^{\pm ikR}}{R}
+\tag{6.40}
+\end{equation}
+with $A+B=1$. With the convention of (6.33) for the time dependence, the first term in (6.39) represents a diverging spherical wave propagating from the origin, while the second represents a converging spherical wave.
+
+The choice of $A$ and $B$ in (6.39) depends on the \emph{boundary conditions in time} that specify the physical problem. It is intuitively obvious that, if a source is quiescent until some time $t=0$ and then begins to function, the appropriate Green function is the first term in (6.39), corresponding to waves radiated outward from the source after it begins to work. Such a description is certainly correct and also convenient, but is not unique or necessary. By suitable specification of the wave amplitude at boundary times, it is possible to employ the second term in (6.39), not the first, to describe the action of the source.
+
+To understand the different time behaviors associated with $G_k^{(+)}$ and $G_k^{(-)}$ we need to construct the corresponding time-dependent Green functions that satisfy
+\begin{equation}
+\left(\nabla_x^2-\frac{1}{c^2}\pdd{}{t}\right)G^{(\pm)}(\vect{x},t;\vect{x}',t')=-4\pi\delta(\vect{x}-\vect{x}')\delta(t-t')
+\tag{6.41}
+\end{equation}
+Using (6.34) we see that the source term for (6.35) is
+\[
+-4\pi\delta(\vect{x}-\vect{x}')e^{i\omega t'}
+\]
+The solutions are therefore $G_k^{(\pm)}(R)e^{i\omega t'}$. From (6.33) the time-dependent Green functions are
+\begin{equation}
+G^{(\pm)}(R,\tau)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{e^{\pm ikR}}{R}\cdot e^{-i\omega\tau}\,d\omega
+\tag{6.42}
+\end{equation}
+where $\tau=t-t'$ is the relative time appearing in (6.41). The infinite-space Green function is thus a function of only the relative distance $R$ and the relative time
+% Source PDF 270
+\origpage{245}%
+$\tau$ between source and observation point. For a nondispersive medium where $k=\omega/c$, the integral in (6.42) is a delta function. The Green functions are
+\begin{equation}
+G^{(\pm)}(R,\tau)=\frac{1}{R}\,\delta\!\left(\tau\mp\frac{R}{c}\right)
+\tag{6.43}
+\end{equation}
+or, more explicitly,
+\begin{equation}
+G^{(\pm)}(\vect{x},t;\vect{x}',t')=\frac{\delta\!\left(t'-\left[t\mp\dfrac{|\vect{x}-\vect{x}'|}{c}\right]\right)}{|\vect{x}-\vect{x}'|}
+\tag{6.44}
+\end{equation}
+The Green function $G^{(+)}$ is called the \emph{retarded Green function} because it exhibits the causal behavior associated with a wave disturbance. The argument of the delta function shows that an effect observed at the point $\vect{x}$ at time $t$ is caused by the action of a source a distance $R$ away at an earlier or retarded time, $t'=t-R/c$. The time difference $R/c$ is just the time of propagation of the disturbance from one point to the other. Similarly, $G^{(-)}$ is called the \emph{advanced Green function}.
+
+Particular integrals of the inhomogeneous wave equation (6.32) are
+\[
+\Psi^{(\pm)}(\vect{x},t)=\int\!\!\int G^{(\pm)}(\vect{x},t;\vect{x}',t')f(\vect{x}',t')\,d^3x'\,dt'
+\]
+To specify a definite physical problem, solutions of the homogeneous equation may be added to either of these. We consider a source distribution $f(\vect{x}',t')$ that is localized in time and space. It is different from zero only for a finite interval of time around $t'=0$. Two limiting situations are envisioned. In the first it is assumed that at time $t\to-\infty$ there exists a wave $\Psi_{\text{in}}(\vect{x},t)$ that satisfies the homogeneous wave equation. This wave propagates in time and space; the source turns on and generates waves of its own. The complete solution for this situation at all times is evidently
+\begin{equation}
+\Psi(\vect{x},t)=\Psi_{\text{in}}(\vect{x},t)+\int\!\!\int G^{(+)}(\vect{x},t;\vect{x}',t')f(\vect{x}',t')\,d^3x'\,dt'
+\tag{6.45}
+\end{equation}
+The presence of $G^{(+)}$ guarantees that at remotely early times, $t$, before the source has been activated, there is no contribution from the integral. Only the specified wave $\Psi_{\text{in}}$ exists. The second situation is that at remotely late times $(t\to+\infty)$ the wave is given as $\Psi_{\text{out}}(\vect{x},t)$, a known solution of the homogeneous wave equation. Then the complete solution for all times is
+\begin{equation}
+\Psi(\vect{x},t)=\Psi_{\text{out}}(\vect{x},t)+\int\!\!\int G^{(-)}(\vect{x},t;\vect{x}',t')f(\vect{x}',t')\,d^3x'\,dt'
+\tag{6.46}
+\end{equation}
+Now the advanced Green function assures that no signal from the source shall exist explicitly after the source shuts off (all such signals are by assumption included in $\Psi_{\text{out}}$).
+
+The commonest physical situation is described by (6.45) with $\Psi_{\text{in}}=0$. It is sometimes written with the Green function (6.44) inserted explicitly:
+\begin{equation}
+\Psi(\vect{x},t)=\int\frac{[f(\vect{x}',t')]_{\text{ret}}}{|\vect{x}-\vect{x}'|}\,d^3x'
+\tag{6.47}
+\end{equation}
+% Source PDF 271
+\origpage{246}%
+The square bracket $[\quad]_{\text{ret}}$ means that the time $t'$ is to be evaluated at the retarded time, $t'=t-|\vect{x}-\vect{x}'|/c$.
+
+The initial or final value problem at \emph{finite} times has been extensively studied in one, two, and three dimensions. The reader may refer to \emph{Morse and Feshbach} (pp.~843--847) and also to the more mathematical treatment of \emph{Hadamard}.
+
+% the running head is shortened as in the book
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Retarded Solutions for the Fields}}
+\section{Retarded Solutions for the Fields: Jefimenko's Generalizations of the Coulomb and Biot--Savart Laws; Heaviside--Feynman Expressions for Fields of Point Charge}
+\let\sectionmark\fullsectionmark
+
+Use of the retarded solution (6.47) for the wave equations (6.15) and (6.16) yields
+\begin{equation}
+\begin{aligned}
+\Phi(\vect{x},t)&=\frac{1}{4\pi\epsilon_0}\int d^3x'\,\frac{1}{R}\,[\rho(\vect{x}',t')]_{\text{ret}}\\
+\vect{A}(\vect{x},t)&=\frac{\mu_0}{4\pi}\int d^3x'\,\frac{1}{R}\,[\vect{J}(\vect{x}',t')]_{\text{ret}}
+\end{aligned}
+\tag{6.48}
+\end{equation}
+where we have defined $\vect{R}=\vect{x}-\vect{x}'$, with $R=|\vect{x}-\vect{x}'|$ and (below) $\uvec{R}=\vect{R}/R$. These solutions were first given by Lorenz (op.\ cit.). In principle, from these two equations the electric and magnetic fields can be computed, but it is often useful to have retarded integral solutions for the fields in terms of the sources.
+
+Either directly from the Maxwell equations or by use of the wave equations for $\Phi$ and $\vect{A}$, (6.15) and (6.16), and the definitions of the fields in terms of the potentials, (6.7) and (6.9), we can arrive at wave equations for the fields in free space with given charge and current densities,
+\begin{equation}
+\nabla^2\vect{E}-\frac{1}{c^2}\pdd{\vect{E}}{t}=-\frac{1}{\epsilon_0}\left(-\del\rho-\frac{1}{c^2}\pd{\vect{J}}{t}\right)
+\tag{6.49}
+\end{equation}
+and
+\begin{equation}
+\nabla^2\vect{B}-\frac{1}{c^2}\pdd{\vect{B}}{t}=-\mu_0\del\times\vect{J}
+\tag{6.50}
+\end{equation}
+The wave equation for each of the Cartesian field components is in the form (6.32). The retarded solutions (6.47) for the fields can immediately be written in the preliminary forms
+\begin{equation}
+\vect{E}(\vect{x},t)=\frac{1}{4\pi\epsilon_0}\int d^3x'\,\frac{1}{R}\left[-\del'\rho-\frac{1}{c^2}\pd{\vect{J}}{t'}\right]_{\text{ret}}
+\tag{6.51}
+\end{equation}
+and
+\begin{equation}
+\vect{B}(\vect{x},t)=\frac{\mu_0}{4\pi}\int d^3x'\,\frac{1}{R}\,[\del'\times\vect{J}]_{\text{ret}}
+\tag{6.52}
+\end{equation}
+These preliminary expressions can be cast into forms showing explicitly the static limits and the corrections to them by extracting the spatial partial derivatives from the retarded integrands. There is a subtlety here because $\nabla'[f]_{\text{ret}}\ne[\nabla'f]_{\text{ret}}$. The meaning of $\nabla'$ under the retarded bracket is a spatial gradient in $x'$, with $t'$ fixed; the meaning outside the retarded bracket is a spatial gradient with respect
+% Source PDF 272
+\origpage{247}%
+to $\vect{x}'$, with $\vect{x}$ and $t$ fixed. Since $[f(\vect{x}',t')]_{\text{ret}}=f(\vect{x}',t-R/c)$, it is necessary to correct for the $\vect{x}'$ dependence introduced through $R$ when the gradient operator is taken outside. Explicitly, we have
+\begin{equation}
+[\del'\rho]_{\text{ret}}=\del'[\rho]_{\text{ret}}-\left[\pd{\rho}{t'}\right]_{\text{ret}}\del'(t-R/c)=\del'[\rho]_{\text{ret}}-\frac{\uvec{R}}{c}\left[\pd{\rho}{t'}\right]_{\text{ret}}
+\tag{6.53}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+{[\del'\times\vect{J}]_{\text{ret}}}&=\del'\times[\vect{J}]_{\text{ret}}+\left[\pd{\vect{J}}{t'}\right]_{\text{ret}}\times\del'(t-R/c)\\
+&=\del'\times[\vect{J}]_{\text{ret}}+\frac{1}{c}\left[\pd{\vect{J}}{t'}\right]_{\text{ret}}\times\uvec{R}
+\end{aligned}
+\tag{6.54}
+\end{equation}
+If these expressions are substituted into the preliminary forms of the solutions and an integration by parts is performed on the first (gradient or curl) term in each case, we arrive at
+\begin{equation}
+\begin{aligned}
+\vect{E}(\vect{x},t)=\frac{1}{4\pi\epsilon_0}\int d^3x'\,&\left\{\frac{\uvec{R}}{R^2}\,[\rho(\vect{x}',t')]_{\text{ret}}+\frac{\uvec{R}}{cR}\left[\pd{\rho(\vect{x}',t')}{t'}\right]_{\text{ret}}\right.\\
+&\qquad\left.{}-\frac{1}{c^2R}\left[\pd{\vect{J}(\vect{x}',t')}{t'}\right]_{\text{ret}}\right\}
+\end{aligned}
+\tag{6.55}
+\end{equation}
+and
+\begin{equation}
+\vect{B}(\vect{x},t)=\frac{\mu_0}{4\pi}\int d^3x'\left\{[\vect{J}(\vect{x}',t')]_{\text{ret}}\times\frac{\uvec{R}}{R^2}+\left[\pd{\vect{J}(\vect{x}',t')}{t'}\right]_{\text{ret}}\times\frac{\uvec{R}}{cR}\right\}
+\tag{6.56}
+\end{equation}
+If the charge and current densities are time independent, the expressions reduce to the familiar static expressions (1.5) and (5.14). The terms involving the time derivatives \emph{and} the retardation provide the generalizations to time-dependent sources. These two results, sometimes known as Jefimenko's generalizations of the Coulomb and Biot--Savart laws, were popularized in this author's text, (\emph{Jefimenko}).
+
+In passing, we note that because the integrands are to be viewed as functions of $\vect{x}$, $\vect{x}'$, and $t$, with $t'=t-|\vect{x}-\vect{x}'|/c$, the time derivatives in the integrands have the property
+\begin{equation}
+\left[\pd{f(\vect{x}',t')}{t'}\right]_{\text{ret}}=\pd{}{t}[f(\vect{x}',t')]_{\text{ret}}
+\tag{6.57}
+\end{equation}
+This relation facilitates the specialization of the Jefimenko formulas to the Heaviside--Feynman expressions for the fields of a point charge. With $\rho(\vect{x}',t')=q\delta[\vect{x}'-\vect{r}_0(t')]$ and $\vect{J}(\vect{x}',t')=\rho\vect{v}(t')$, (6.55) and (6.56) specialize to
+\begin{equation}
+\vect{E}=\frac{q}{4\pi\epsilon_0}\left\{\left[\frac{\uvec{R}}{\kappa R^2}\right]_{\text{ret}}+\frac{\partial}{c\partial t}\left[\frac{\uvec{R}}{\kappa R}\right]_{\text{ret}}-\frac{\partial}{c^2\partial t}\left[\frac{\vect{v}}{\kappa R}\right]_{\text{ret}}\right\}
+\tag{6.58}
+\end{equation}
+and
+\begin{equation}
+\vect{B}=\frac{\mu_0q}{4\pi}\left\{\left[\frac{\vect{v}\times\uvec{R}}{\kappa R^2}\right]_{\text{ret}}+\frac{\partial}{c\partial t}\left[\frac{\vect{v}\times\uvec{R}}{\kappa R}\right]_{\text{ret}}\right\}
+\tag{6.59}
+\end{equation}
+% Source PDF 273
+\origpage{248}%
+Here $R$ is the distance from the position of the charge to the observation point; $\uvec{R}$ is a unit vector from the charge toward the observation point; $\vect{v}$ is the charge's velocity; $\kappa=1-\vect{v}\cdot\uvec{R}/c$ is a retardation factor. [See Problem 6.2.] It is important to note that now there is a difference between $\partial[\cdots]_{\text{ret}}/\partial t$ and $[\partial\cdots/\partial t]_{\text{ret}}$ because $\vect{x}'\to\vect{r}_0(t')$, where $\vect{r}_0$ is the position of the charge. The fields are functions of $\vect{x}$ and $t$, with $t'=t-|\vect{x}-\vect{r}_0(t')|/c$. Feynman's expression for the electric field is
+\begin{equation}
+\vect{E}=\frac{q}{4\pi\epsilon_0}\left\{\left[\frac{\uvec{R}}{R^2}\right]_{\text{ret}}+\frac{[R]_{\text{ret}}}{c}\pd{}{t}\left[\frac{\uvec{R}}{R^2}\right]_{\text{ret}}+\frac{\partial^2}{c^2\partial t^2}\,[\uvec{R}]_{\text{ret}}\right\}
+\tag{6.60}
+\end{equation}
+while Heaviside's expression for the magnetic field is
+\begin{equation}
+\vect{B}=\frac{\mu_0q}{4\pi}\left\{\left[\frac{\vect{v}\times\uvec{R}}{\kappa^2R^2}\right]_{\text{ret}}+\frac{1}{c[R]_{\text{ret}}}\pd{}{t}\left[\frac{\vect{v}\times\uvec{R}}{\kappa}\right]_{\text{ret}}\right\}
+\tag{6.61}
+\end{equation}
+The equivalence of the two sets of expressions for the fields follows from some careful algebra.
+
+\section{Derivation of the Equations of Macroscopic Electromagnetism}
+
+The discussion of electromagnetism in the preceding chapters has been based on the \emph{macroscopic} Maxwell equations,
+\begin{equation}
+\begin{aligned}
+\del\cdot\vect{B}&=0 &\qquad \del\times\vect{E}+\pd{\vect{B}}{t}&=0\\[1ex]
+\del\cdot\vect{D}&=\rho &\qquad \del\times\vect{H}-\pd{\vect{D}}{t}&=\vect{J}
+\end{aligned}
+\tag{6.62}
+\end{equation}
+where $\vect{E}$ and $\vect{B}$ are the macroscopic electric and magnetic field quantities, $\vect{D}$ and $\vect{H}$ are corresponding derived fields, related to $\vect{E}$ and $\vect{B}$ through the polarization $\vect{P}$ and the magnetization $\vect{M}$ of the material medium by
+\begin{equation}
+\vect{D}=\epsilon_0\vect{E}+\vect{P},\qquad \vect{H}=\frac{1}{\mu_0}\,\vect{B}-\vect{M}
+\tag{6.63}
+\end{equation}
+Similarly, $\rho$ and $\vect{J}$ are the macroscopic (free) charge density and current density, respectively. Although these equations are familiar and totally acceptable, we have yet to present a serious derivation of them from a microscopic starting point. This deficiency is remedied in the present section. The derivation remains within a classical framework even though atoms must be described quantum mechanically. The excuse for this apparent inadequacy is that the quantum-mechanical discussion closely parallels the classical one, with quantum-mechanical expectation values replacing the classical quantities in the formulas given below. The reader can examine the statistical mechanical treatments in the literature cited at the end of the chapter.
+
+We consider a microscopic world made up of electrons and nuclei. For dimensions large compared to $10^{-14}$~m, the nuclei can be treated as point systems, as can the electrons. We assume that the equations governing electromagnetic phenomena for these point charges are the \emph{microscopic} Maxwell equations,
+\begin{equation}
+\begin{aligned}
+\del\cdot\vect{b}&=0, &\qquad \del\times\vect{e}+\pd{\vect{b}}{t}&=0\\[1ex]
+\del\cdot\vect{e}&=\eta/\epsilon_0, &\qquad \del\times\vect{b}-\frac{1}{c^2}\pd{\vect{e}}{t}&=\mu_0\vect{j}
+\end{aligned}
+\tag{6.64}
+\end{equation}
+% Source PDF 274
+\origpage{249}%
+where $\vect{e}$ and $\vect{b}$ are the microscopic electric and magnetic fields and $\eta$ and $\vect{j}$ are the microscopic charge and current densities. There are no corresponding fields $\vect{d}$ and $\vect{h}$ because all the charges are included in $\eta$ and $\vect{j}$. A macroscopic amount of matter at rest contains of the order of $10^{23\pm5}$ electrons and nuclei, all in incessant motion because of thermal agitation, zero point vibration, or orbital motion. The microscopic electromagnetic fields produced by these charges vary extremely rapidly in space and in time. The spatial variations occur over distances of the order of $10^{-10}$~m or less, and the temporal fluctuations occur with periods ranging from $10^{-13}$~s for nuclear vibrations to $10^{-17}$~s for electronic orbital motion. Macroscopic measuring devices generally average over intervals in space and time much larger than these. All the microscopic fluctuations are therefore averaged out, giving relatively smooth and slowly varying macroscopic quantities, such as appear in the macroscopic Maxwell equations.
+
+The question of what type of averaging is appropriate must be examined with some care. At first glance one might think that averages over both space and time are necessary. But this is not true. Only a spatial averaging is necessary. (Parenthetically, we note that a time averaging alone would certainly not be sufficient, as can be seen by considering an ionic crystal whose ions have small zero point vibrations around well-defined and separated lattice sites.) To delimit the domain where we expect a macroscopic description of electromagnetic phenomena to work, we observe that the reflection and refraction of visible light are adequately described by the Maxwell equations with a continuous dielectric constant, whereas x-ray diffraction clearly exposes the atomistic nature of matter. It is plausible therefore to take the length $L_0=10^{-8}\text{ m}=10^2$~\AA\ as the absolute lower limit to the macroscopic domain. The period of oscillation associated with light of this wavelength is $L_0/c\simeq3\times10^{-17}$~s. In a volume of $L_0^3=10^{-24}\text{ m}^3$ there are, in ordinary matter, still of the order of $10^6$ nuclei and electrons. Thus in any region of macroscopic interest with $L\gg L_0$ there are so many nuclei and electrons that the fluctuations will be completely washed out by a spatial averaging. On the other hand, because the time scale associated with $L$ is actually in the range of atomic and molecular motions, a time-averaging would not be appropriate. There is, nevertheless, no evidence after the spatial averaging of the microscopic time fluctuations of the medium. This is so because, in the absence of special preparation and the establishment of ordering over macroscopic distances, the time variations of the microscopic fields are uncorrelated over distances of order $L$. All that survive are the frequency components corresponding to oscillators driven at the external, applied frequencies.
+
+The spatial average of a function $F(\vect{x},t)$ with respect to a test function $f(\vect{x})$ is defined as
+\begin{equation}
+\avg{F(\vect{x},t)}=\int d^3x'\,f(\vect{x}')F(\vect{x}-\vect{x}',t)
+\tag{6.65}
+\end{equation}
+where $f(\vect{x})$ is real, nonzero in some neighborhood of $\vect{x}=0$, and normalized to unity over all space. It is simplest, though not necessary, to imagine $f(\vect{x})$ to be nonnegative. To preserve without bias directional characteristics of averaged physical properties, we make $f(\vect{x})$ isotropic in space. Two examples are
+\begin{equation}
+\begin{aligned}
+f(\vect{x})&=\begin{cases}
+\dfrac{3}{4\pi R^3}, & r<R\\[2ex]
+0, & r>R
+\end{cases}\\[1ex]
+f(\vect{x})&=(\pi R^2)^{-3/2}e^{-r^2/R^2}
+\end{aligned}
+\tag{6.66}
+\end{equation}
+% Source PDF 275
+\origpage{250}%
+The first example, a spherical averaging volume of radius $R$, is a common one in the literature. It has the advantage of conceptual simplicity, but the disadvantage of an abrupt discontinuity at $r=R$. This leads to a fine-scale jitter on the averaged quantities as a single molecule or group of molecules moves in or out of the averaging volume. A smooth test function, exemplified by the Gaussian, eliminates such difficulties provided its scale is large compared to atomic dimensions. Fortunately, the test function $f(\vect{x})$ does not need to be specified in detail; all that are needed are general continuity and smoothness properties that permit a rapidly converging Taylor series expansion of $f(\vect{x})$ over distances of atomic dimensions, as indicated schematically in Fig.~6.1. This is a great virtue.\fn{We are here following the development of G. Russakoff, \emph{Am.\ J. Physics} \textbf{38}, 1188 (1970).}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-01}
+  \figcaption{6.1}{Schematic diagram of test function $f(\vect{x})$ used in the spatial averaging procedure. The extent $L$ of the plateau region, and also the extent $\Delta L$ of the region where $f$ falls to zero, are both large compared to the molecular dimension $a$.}
+\end{figure}
+
+Since space and time derivatives enter the Maxwell equations, we must consider these operations with respect to averaging according to (6.65). Evidently, we have
+\begin{gather*}
+\pd{}{x_i}\avg{F(\vect{x},t)}=\int d^3x'\,f(\vect{x}')\,\pd{F}{x_i}(\vect{x}-\vect{x}',t)=\left\langle\pd{F}{x_i}\right\rangle\\
+\intertext{and\hfill(6.67)}
+\pd{}{t}\avg{F(\vect{x},t)}=\left\langle\pd{F}{t}\right\rangle
+\end{gather*}
+The operations of space and time differentiation thus commute with the averaging operation.
+
+We can now consider the averaging of the microscopic Maxwell equations (6.64). The \emph{macroscopic} electric and magnetic field quantities $\vect{E}$ and $\vect{B}$ are defined as the averages of the microscopic fields $\vect{e}$ and $\vect{b}$:
+\begin{equation}
+\begin{aligned}
+\vect{E}(\vect{x},t)&=\avg{\vect{e}(\vect{x},t)}\\
+\vect{B}(\vect{x},t)&=\avg{\vect{b}(\vect{x},t)}
+\end{aligned}
+\tag{6.68}
+\end{equation}
+Then the averages of the two homogeneous equations in (6.64) become the corresponding macroscopic equations,
+\begin{equation}
+\begin{gathered}
+\avg{\del\cdot\vect{b}}=0\to\del\cdot\vect{B}=0\\
+\left\langle\del\times\vect{e}+\pd{\vect{b}}{t}\right\rangle=0\to\del\times\vect{E}+\pd{\vect{B}}{t}=0
+\end{gathered}
+\tag{6.69}
+\end{equation}
+% Source PDF 276
+\origpage{251}%
+The averaged \emph{in}homogeneous equations from (6.64) become
+\begin{equation}
+\begin{aligned}
+\epsilon_0\del\cdot\vect{E}&=\avg{\eta(\vect{x},t)}\\
+\frac{1}{\mu_0}\,\del\times\vect{B}-\epsilon_0\pd{\vect{E}}{t}&=\avg{\vect{j}(\vect{x},t)}
+\end{aligned}
+\tag{6.70}
+\end{equation}
+Comparison with the inhomogeneous pair of macroscopic equations in (6.62) indicates the already known fact that the derived fields $\vect{D}$ and $\vect{H}$ are introduced by the extraction from $\avg{\eta}$ and $\avg{\vect{j}}$ of certain contributions that can be identified with the bulk properties of the medium. The examination of $\avg{\eta}$ and $\avg{\vect{j}}$ is therefore the next task.
+
+We consider a medium made up of molecules composed of nuclei and electrons and, in addition, ``free'' charges that are not localized around any particular molecule. The microscopic charge density can be written as
+\begin{equation}
+\eta(\vect{x},t)=\sum_j q_j\delta[\vect{x}-\vect{x}_j(t)]
+\tag{6.71}
+\end{equation}
+where $\vect{x}_j(t)$ is the position of the point charge $q_j$. To distinguish the bound charges from the free ones, we decompose $\eta$ as
+\begin{equation}
+\eta=\eta_{\text{free}}+\eta_{\text{bound}}
+\tag{6.72}
+\end{equation}
+and write
+\begin{align*}
+\eta_{\text{free}}&=\sum_{j(\text{free})}q_j\,\delta(\vect{x}-\vect{x}_j)\\
+\eta_{\text{bound}}&=\sum_{\substack{n\\ \text{(molecules)}}}\eta_n(\vect{x},t)
+\end{align*}
+where $\eta_n$ is the charge density of the $n$th molecule,
+\begin{equation}
+\eta_n(\vect{x},t)=\sum_{j(n)}q_j\,\delta(\vect{x}-\vect{x}_j)
+\tag{6.73}
+\end{equation}
+In these and subsequent equations we suppress the explicit time dependence, since the averaging is done at one instant of time. We proceed by averaging the charge density of the $n$th molecule and then summing up the contributions of all molecules. It is appropriate to express the coordinates of the charges in the $n$th molecule with respect to an origin at rest in the molecule. Let the coordinate of that fixed point in the molecule (usually chosen as the center of mass) be $\vect{x}_n(t)$, and the coordinate of the $j$th charge in the molecule be $\vect{x}_{jn}(t)$ relative to that origin, as indicated in Fig.~6.2. The average of the charge density of the $n$th molecule is
+\begin{equation}
+\begin{aligned}
+\avg{\eta_n(\vect{x},t)}&=\int d^3x'\,f(\vect{x}')\,\eta_n(\vect{x}-\vect{x}',t)\\
+&=\sum_{j(n)}q_j\int d^3x'\,f(\vect{x}')\,\delta(\vect{x}-\vect{x}'-\vect{x}_{jn}-\vect{x}_n)\\
+&=\sum_{j(n)}q_j\,f(\vect{x}-\vect{x}_n-\vect{x}_{jn})
+\end{aligned}
+\tag{6.74}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-02}
+  \figcaption{6.2}{Coordinates for the $n$th molecule. The origin $O'$ is fixed in the molecule (usually it is chosen at the center of mass). The $j$th charge has coordinate $\vect{x}_{jn}$ relative to $O'$, while the molecule is located relative to the fixed (laboratory) axes by the coordinate $\vect{x}_n$.}
+\end{figure}
+
+\noindent
+Since $\vect{x}_{jn}$ is of order atomic dimensions, the terms in the sum have arguments differing only slightly from $(\vect{x}-\vect{x}_n)$ on the scale over which $f(\vect{x})$ changes appre%
+% Source PDF 277
+\origpage{252}%
+ciably. It is therefore appropriate to make a Taylor series expansion around $(\vect{x}-\vect{x}_n)$ for each term. This gives
+\begin{align*}
+\avg{\eta_n(\vect{x},t)}=\sum_{j(n)}q_j\biggl[\,&f(\vect{x}-\vect{x}_n)-\vect{x}_{jn}\cdot\del f(\vect{x}-\vect{x}_n)\\
+&+\frac{1}{2}\sum_{\alpha\beta}(\vect{x}_{jn})_\alpha(\vect{x}_{jn})_\beta\,\frac{\partial^2}{\partial x_\alpha\,\partial x_\beta}\,f(\vect{x}-\vect{x}_n)+\cdots\biggr]
+\end{align*}
+The various sums over the charges in the molecule are just \emph{molecular multipole moments}:
+
+\Needspace{5\baselineskip}\medskip
+\noindent\textsc{Molecular charge}
+\begin{equation}
+q_n=\sum_{j(n)}q_j
+\tag{6.75}
+\end{equation}
+\Needspace{5\baselineskip}%
+\noindent\textsc{Molecular dipole moment}
+\begin{equation}
+\vect{p}_n=\sum_{j(n)}q_j\,\vect{x}_{jn}
+\tag{6.76}
+\end{equation}
+\Needspace{5\baselineskip}%
+\noindent\textsc{Molecular quadrupole moment}
+\begin{equation}
+(Q_n')_{\alpha\beta}=3\sum_{j(n)}q_j(\vect{x}_{jn})_\alpha(\vect{x}_{jn})_\beta
+\tag{6.77}
+\end{equation}
+% Source PDF 278
+\origpage{253}%
+In terms of these multipole moments the averaged charge density of the $n$th molecule is
+\begin{equation}
+\begin{aligned}
+\avg{\eta_n(\vect{x},t)}&=q_nf(\vect{x}-\vect{x}_n)-\vect{p}_n\cdot\del f(\vect{x}-\vect{x}_n)\\
+&\quad+\frac{1}{6}\sum_{\alpha\beta}(Q_n')_{\alpha\beta}\,\frac{\partial^2f(\vect{x}-\vect{x}_n)}{\partial x_\alpha\,\partial x_\beta}+\cdots
+\end{aligned}
+\tag{6.78}
+\end{equation}
+If we attempt to view this equation as the direct result of the definition (6.65) of the spatial averaging, we see that the first term can be thought of as the averaging of a point charge density at $\vect{x}=\vect{x}_n$, the second as the divergence of the average of a point dipole density at $\vect{x}=\vect{x}_n$, and so on. Explicitly,
+\begin{equation}
+\begin{aligned}
+\avg{\eta_n(\vect{x},t)}&=\avg{q_n\delta(\vect{x}-\vect{x}_n)}-\del\cdot\avg{\vect{p}_n\delta(\vect{x}-\vect{x}_n)}\\
+&\quad+\frac{1}{6}\sum_{\alpha\beta}\frac{\partial^2}{\partial x_\alpha\,\partial x_\beta}\,\avg{(Q_n')_{\alpha\beta}\delta(\vect{x}-\vect{x}_n)}+\cdots
+\end{aligned}
+\tag{6.79}
+\end{equation}
+We thus find that, as far as the result of the averaging process is concerned, \emph{we can view the molecule as a collection of point multipoles} located at one fixed point in the molecule. The detailed extent of the molecular charge distribution is important at the microscopic level, of course, but is replaced in its effect by a sum of multipoles for macroscopic phenomena.
+
+An alternative approach to the spatial averaging of (6.65) via Fourier transforms gives a valuable different perspective. With the spatial Fourier transforms defined by
+\begin{equation}
+g(\vect{x},t)=\frac{1}{(2\pi)^3}\int d^3k\,\tilde{g}(\vect{k},t)e^{i\vect{k}\cdot\vect{x}}\qquad\text{and}\qquad
+\tilde{g}(\vect{k},t)=\int d^3x\,g(\vect{x},t)e^{-i\vect{k}\cdot\vect{x}}
+\tag{6.80}
+\end{equation}
+straightforward substitution into (6.65) leads to the expression for the average of $F(\vect{x},t)$,
+\begin{equation}
+\avg{F(\vect{x},t)}=\frac{1}{(2\pi)^3}\int d^3k\,\tilde{f}(\vect{k},t)\tilde{F}(\vect{k},t)e^{i\vect{k}\cdot\vect{x}}
+\tag{6.81}
+\end{equation}
+an illustration of the ``faltung theorem'' of Fourier transforms. The convolution of (6.65) has a Fourier transform that is the product of the transforms of the separate functions in the convolution. Thus
+\begin{equation}
+\text{FT }\avg{F(\vect{x},t)}=\tilde{f}(\vect{k})\tilde{F}(\vect{k},t)
+\tag{6.82}
+\end{equation}
+The notation FT is introduced to stand for the kernel multiplying the exponential in the first integral above [FT $g(\vect{x},t)\equiv\tilde{g}(\vect{k},t)$] to avoid a clumsy and confusing use of the tilde.
+
+A crucial aspect of $\tilde{f}(\vect{k})$ is that $\tilde{f}(0)=1$, as can be seen from its definition and from the fact that $f(\vect{x})$ is normalized to unity. For the Gaussian test function, the Fourier transform is
+\begin{equation}
+\text{FT }f(\vect{x})=\tilde{f}(\vect{k})=e^{-k^2R^2/4}
+\tag{6.83}
+\end{equation}
+Evidently the Fourier transform (6.82) of the averaged quantity contains only low wave numbers, up to but not significantly beyond $k_{\text{max}}=O(1/R)$, the inverse of the length scale of the averaging volume. But because $\tilde{f}(\vect{k})\to1$ for wave
+% Source PDF 279
+\origpage{254}%
+numbers small compared to the cutoff, the FT $\avg{F(\vect{x},t)}$ gives a true representation of the long-wavelength aspects of $F(\vect{x},t)$. Only the small-scale (large wave number) aspects are removed, as expected for the averaging.
+
+Consider the averaging of the charge density of the $n$th molecule shown in Fig.~6.2. The Fourier transform of the averaged quantity is
+\begin{equation}
+\text{FT }\avg{\eta_n(\vect{x},t)}=\tilde{f}(\vect{k})\tilde{\eta}_n(\vect{k},t)
+\tag{6.84}
+\end{equation}
+where
+\[
+\tilde{\eta}_n(\vect{k},t)=\int d^3x'\,\eta_n(\vect{x}',t)e^{-i\vect{k}\cdot(\vect{x}'-\vect{x}_n)}
+\]
+Here we have taken the spatial Fourier transform relative to $\vect{x}_n$. The qualitative behaviors of the two factors in (6.84) are sketched in Fig.~6.3. Since the support for the product is confined to comparatively small wave numbers, it is appropriate to make a Taylor series expansion of the Fourier transform $\tilde{\eta}_n(\vect{k},t)$ for small $|\vect{k}|$,
+\[
+\tilde{\eta}_n(\vect{k},t)\approx\tilde{\eta}_n(0,t)+\vect{k}\cdot\del_k\tilde{\eta}_n(0,t)+\cdots
+\]
+Explicitly, we have
+\[
+\tilde{\eta}_n(\vect{k},t)=\int d^3x'\,\eta_n(\vect{x}',t)[1-i\vect{k}\cdot(\vect{x}-\vect{x}_n)+\cdots]
+\]
+or\ednote{In the preceding integral $(\vect{x}-\vect{x}_n)$ is printed without a prime; read $(\vect{x}'-\vect{x}_n)$, as in the definition of $\tilde{\eta}_n(\vect{k},t)$ above.}
+\begin{equation}
+\tilde{\eta}_n(\vect{k},t)\approx q_n-i\vect{k}\cdot\vect{p}_n+\text{quadrupole and higher}
+\tag{6.85}
+\end{equation}
+in terms of the molecule's multipole moments. The averaged molecular charge density can therefore be written as
+\begin{equation}
+\begin{aligned}
+\avg{\eta_n(\vect{x},t)}&=\frac{1}{(2\pi)^3}\int d^3k\,e^{i\vect{k}\cdot(\vect{x}-\vect{x}_n)}\tilde{f}(\vect{k})[q_n-i\vect{k}\cdot\vect{p}_n+\cdots]\\
+&=q_nf(\vect{x}-\vect{x}_n)-\vect{p}_n\cdot\del f(\vect{x}-\vect{x}_n)+\cdots
+\end{aligned}
+\tag{6.86}
+\end{equation}
+We have arrived at (6.78) by a different and perhaps longer route, but one with the advantage of giving a complementary view of the averaging as a cutoff in wave number space, a point of view stressed by \emph{Robinson}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-03}
+  \figcaption{6.3}{Qualitative behavior of the Fourier transforms in (6.84) for the transform of the averaged molecular charge density $\avg{\eta_n(\vect{x},t)}$.}
+\end{figure}
+
+The total microscopic charge density (6.72) consists of the free and bound
+% Source PDF 280
+\origpage{255}%
+charges. Summing up over all the molecules (which may be of different species) and combining with the free charges, we find the \emph{averaged} microscopic charge density to be
+\begin{equation}
+\avg{\eta(\vect{x},t)}=\rho(\vect{x},t)-\del\cdot\vect{P}(\vect{x},t)+\sum_{\alpha\beta}\frac{\partial^2}{\partial x_\alpha\,\partial x_\beta}\,Q_{\alpha\beta}'(\vect{x},t)+\cdots
+\tag{6.87}
+\end{equation}
+where $\rho$ is the \emph{macroscopic charge density},
+\begin{equation}
+\rho(\vect{x},t)=\Biggl\langle\sum_{j(\text{free})}q_j\delta(\vect{x}-\vect{x}_j)+\sum_{\substack{n\\ \text{(molecules)}}}q_n\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\tag{6.88}
+\end{equation}
+$\vect{P}$ is the \emph{macroscopic polarization},
+\begin{equation}
+\vect{P}(\vect{x},t)=\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}\vect{p}_n\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\tag{6.89}
+\end{equation}
+and $Q_{\alpha\beta}'$ is the \emph{macroscopic quadrupole density},
+\begin{equation}
+Q_{\alpha\beta}'(\vect{x},t)=\frac{1}{6}\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}(Q_n')_{\alpha\beta}\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\tag{6.90}
+\end{equation}
+When (6.87) is inserted in the first equation of (6.70), it gives
+\begin{equation}
+\sum_\alpha\pd{}{x_\alpha}\biggl[\epsilon_0E_\alpha+P_\alpha-\sum_\beta\pd{}{x_\beta}\,Q_{\alpha\beta}'+\cdots\biggr]=\rho
+\tag{6.91}
+\end{equation}
+From (6.62) this means that the \emph{macroscopic displacement vector} $\vect{D}$ is defined to have components,
+\begin{equation}
+D_\alpha=\epsilon_0E_\alpha+P_\alpha-\sum_\beta\pd{Q_{\alpha\beta}'}{x_\beta}+\cdots
+\tag{6.92}
+\end{equation}
+The first two terms are the familiar result (6.63). The third and higher terms are present in principle, but are almost invariably negligible.
+
+To complete the discussion we must consider $\avg{\vect{j}}$. Because of its vector nature and the presence of velocities the derivation is considerably more complicated than the earlier treatment of $\avg{\eta}$, even though no new principles are involved. We present only the results, leaving the gory details to a problem for those readers who enjoy such challenges. We begin with the microscopic current density,
+\begin{equation}
+\vect{j}(\vect{x},t)=\sum_j q_j\vect{v}_j\delta(\vect{x}-\vect{x}_j(t))
+\tag{6.93}
+\end{equation}
+where $\vect{v}_j=d\vect{x}_j/dt$ is the velocity of the $j$th charge. Again the sum is divided into one over the free charges and one over the molecules. The current density of the $n$th molecule can be averaged just as in (6.74) to give
+\begin{equation}
+\avg{\vect{j}_n(\vect{x},t)}=\sum_{j(n)}q_j(\vect{v}_{jn}+\vect{v}_n)f(\vect{x}-\vect{x}_n-\vect{x}_{jn})
+\tag{6.94}
+\end{equation}
+Here we have assumed nonrelativistic motion by writing the velocity of the $j$th charge as the sum of an internal relative velocity $\vect{v}_{jn}$ and the velocity $\vect{v}_n=d\vect{x}_n/dt$ of the origin $O'$ in the molecule. From this point on the development entails
+% Source PDF 281
+\origpage{256}%
+Taylor series expansions and vector manipulations. A portion of the current involves the \emph{molecular magnetic moment},
+\begin{equation}
+\vect{m}_n=\sum_{j(n)}\frac{q_j}{2}\,(\vect{x}_{jn}\times\vect{v}_{jn})
+\tag{6.95}
+\end{equation}
+The final result for a component of the \emph{averaged} microscopic current density is
+\begin{equation}
+\begin{aligned}
+&\avg{j_\alpha(\vect{x},t)}=J_\alpha(\vect{x},t)+\pd{}{t}\,[D_\alpha(\vect{x},t)-\epsilon_0E_\alpha(\vect{x},t)]+\sum_{\beta\gamma}\epsilon_{\alpha\beta\gamma}\,\pd{}{x_\beta}\,M_\gamma(\vect{x},t)\\
+&\qquad+\sum_\beta\pd{}{x_\beta}\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}[(\vect{p}_n)_\alpha(\vect{v}_n)_\beta-(\vect{p}_n)_\beta(\vect{v}_n)_\alpha]\delta(\vect{x}-\vect{x}_n)\Biggr\rangle\\
+&\qquad-\frac{1}{6}\sum_{\beta\gamma}\frac{\partial^2}{\partial x_\beta\,\partial x_\gamma}\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}[(Q_n')_{\alpha\beta}(\vect{v}_n)_\gamma-(Q_n')_{\gamma\beta}(\vect{v}_n)_\alpha]\delta(\vect{x}-\vect{x}_n)\Biggr\rangle+\cdots
+\end{aligned}
+\tag{6.96}
+\end{equation}
+The so-far undefined quantities in this rather formidable equation are the \emph{macroscopic current density}
+\begin{equation}
+\vect{J}(\vect{x},t)=\Biggl\langle\sum_{\substack{j\\ \text{(free)}}}q_j\vect{v}_j\delta(\vect{x}-\vect{x}_j)+\sum_{\substack{n\\ \text{(molecules)}}}q_n\vect{v}_n\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\tag{6.97}
+\end{equation}
+and the \emph{macroscopic magnetization}
+\begin{equation}
+\vect{M}(\vect{x},t)=\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}\vect{m}_n\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\tag{6.98}
+\end{equation}
+If the free ``charges'' also possess intrinsic magnetic moments, these can be included in the definition of $\vect{M}$ in an obvious way. The last terms in (6.96) involve the electric molecular moments and molecular velocities and cannot be given an easy interpretation, except in special cases (see below).
+
+When $\avg{\vect{j}}$ is inserted in the second equation of (6.70), there results the macroscopic Amp\`ere--Maxwell equation of (6.62) with the derived magnetic field quantity $\vect{H}$ given in terms of $\vect{B}$ and the properties of the medium as
+\begin{equation}
+\begin{aligned}
+\left(\frac{1}{\mu_0}\,\vect{B}-\vect{H}\right)_{\!\alpha}&=M_\alpha+\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}(\vect{p}_n\times\vect{v}_n)_\alpha\,\delta(\vect{x}-\vect{x}_n)\Biggr\rangle\\
+&\quad-\frac{1}{6}\sum_{\beta\gamma\delta}\epsilon_{\alpha\beta\gamma}\,\pd{}{x_\delta}\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}(Q_n')_{\delta\beta}(\vect{v}_n)_\gamma\delta(\vect{x}-\vect{x}_n)\Biggr\rangle+\cdots
+\end{aligned}
+\tag{6.99}
+\end{equation}
+The first term of the right-hand side of (6.99) is the familiar result, (6.63). The other terms are generally extremely small; first, because the molecular velocities $\vect{v}_n$ are small, typically thermal velocities in a gas or lattice vibrational velocities in a solid and, second, because the velocities fluctuate and tend to average to zero macroscopically. An exception occurs when the medium undergoes bulk motion. For simplicity, suppose that the medium as a whole has a translational
+% Source PDF 282
+\origpage{257}%
+velocity $\vect{v}$. Neglecting any other motion of the molecules, we put $\vect{v}_n=\vect{v}$ for all $n$. Then (6.99) becomes, after a little manipulation,
+\begin{equation}
+\frac{1}{\mu_0}\,\vect{B}-\vect{H}=\vect{M}+(\vect{D}-\epsilon_0\vect{E})\times\vect{v}
+\tag{6.100}
+\end{equation}
+where $\vect{D}$ is given by (6.92). This shows that for a medium in motion the electric polarization $\vect{P}$ (and quadrupole density $Q_{\alpha\beta}$) enter the effective magnetization. Equation (6.100) is the nonrelativistic limit of one of the equations of Minkowski's electrodynamics of moving media (see \emph{Pauli}, p.~105).
+
+The reader may consult the book by \emph{de Groot} for a discussion of the relativistic corrections, as well as for a statistical-mechanical treatment of the averaging. From the standpoint of logic and consistency there remains one loose end. In defining the molecular quadrupole moment $(Q_n')_{\alpha\beta}$ by (6.77) we departed from our convention of Chapter 4, Eq.~(4.9), and left $(Q_n')_{\alpha\beta}$ with a nonvanishing trace. Since we made a point in Chapter 4 of relating the \emph{five} independent components of the traceless quadrupole moment tensor to the $(2l+1)$ spherical harmonics for $l=2$, we need to explain why \emph{six} components enter the macroscopic Maxwell equations. If we define a \emph{traceless} molecular quadrupole moment $(Q_n)_{\alpha\beta}$ by means of (4.9), then we have
+\begin{equation}
+(Q_n')_{\alpha\beta}=(Q_n)_{\alpha\beta}+\sum_{j(n)}q_j(\vect{x}_{jn})^2\delta_{\alpha\beta}
+\tag{6.101}
+\end{equation}
+Introducing a mean square charge radius $r_n^2$ of the molecular charge distribution by
+\[
+er_n^2=\sum_{j(n)}q_j(\vect{x}_{jn})^2
+\]
+where $e$ is some convenient unit of charge, for example, that of a proton, we can write (6.101) as
+\[
+(Q_n')_{\alpha\beta}=(Q_n)_{\alpha\beta}+er_n^2\delta_{\alpha\beta}
+\]
+The macroscopic quadrupole density (6.90) thus becomes
+\[
+Q_{\alpha\beta}'=Q_{\alpha\beta}+\frac{1}{6}\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}er_n^2\delta_{\alpha\beta}\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\]
+where $Q_{\alpha\beta}$ is defined in terms of $(Q_n)_{\alpha\beta}$ just as in (6.90). The net result is that in the averaged microscopic charge density (6.87) the traceless quadrupole density $Q_{\alpha\beta}$ replaces the density $Q_{\alpha\beta}'$ and the charge density $\rho$ is augmented by an additional term,
+\begin{equation}
+\rho\to\rho_{\text{free}}+\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}q_n\delta(\vect{x}-\vect{x}_n)\Biggr\rangle+\tfrac{1}{6}\nabla^2\Biggl\langle\sum_{\substack{n\\ \text{(molecules)}}}er_n^2\delta(\vect{x}-\vect{x}_n)\Biggr\rangle
+\tag{6.102}
+\end{equation}
+The trace of the tensor $Q_{\alpha\beta}'$ is exhibited with the charge density because it is an $l=0$ contribution in terms of the multipole expansion. The molecular charge and mean square radius terms together actually represent the first two terms in an expansion of the $l=0$ molecular multipole as we go beyond the static limit. In the Fourier-transformed wave number space, they correspond to the first two
+% Source PDF 283
+\origpage{258}%
+terms in the expansion of the charge form factor in powers of $k^2$. This can be seen from the definition of the form factor $F(k^2)$ for a charge density $\rho(\vect{x})$:
+\begin{align*}
+F(k^2)&=\int d^3x\,\rho(\vect{x})\avg{e^{i\vect{k}\cdot\vect{x}}}_{l=0\text{ part}}\\
+&=\int d^3x\,\rho(\vect{x})\,\frac{\sin kr}{kr}\\
+&\simeq\int\rho d^3x-\tfrac{1}{6}k^2\int r^2\rho\,d^3x+\cdots
+\end{align*}
+With the correspondence $\vect{k}\leftrightarrow-i\del$, the general equivalence of the form factor expansion and (6.102) is established.
+
+In an interesting monograph alluded to above, \emph{Robinson} gives a discussion of the connection between the microscopic equations and the macroscopic equations similar to ours. However, he makes a distinction between the spatial averaging (6.65) with the test function $f(\vect{x})$, called ``truncation'' (of the wave number spectrum) by him, and the statistical-mechanical averaging over various sorts of ensembles. Robinson holds that each macroscopic problem has its own appropriate lower limit of relevant lengths and that this sets the size of the test function to be used, before any considerations of statistical averaging are made.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Poynting's Theorem and Conservation of Energy and Momentum}}
+\section{Poynting's Theorem and Conservation of Energy and Momentum for a System of Charged Particles and Electromagnetic Fields}
+\let\sectionmark\fullsectionmark
+
+The forms of the laws of conservation of energy and momentum are important results to establish for the electromagnetic field. We begin by considering conservation of energy, often called \emph{Poynting's theorem} (1884). For a single charge $q$ the rate of doing work by external electromagnetic fields $\vect{E}$ and $\vect{B}$ is $q\vect{v}\cdot\vect{E}$, where $\vect{v}$ is the velocity of the charge. The magnetic field does no work, since the magnetic force is perpendicular to the velocity. If there exists a continuous distribution of charge and current, the total rate of doing work by the fields in a finite volume $V$ is
+\begin{equation}
+\int_V\vect{J}\cdot\vect{E}\,d^3x
+\tag{6.103}
+\end{equation}
+This power represents a conversion of electromagnetic energy into mechanical or thermal energy. It must be balanced by a corresponding rate of decrease of energy in the electromagnetic field within the volume $V$. To exhibit this conservation law explicitly, we use the Maxwell equations to express (6.103) in other terms. Thus we use the Amp\`ere--Maxwell law to eliminate $\vect{J}$:
+\begin{equation}
+\int_V\vect{J}\cdot\vect{E}\,d^3x=\int_V\left[\vect{E}\cdot(\del\times\vect{H})-\vect{E}\cdot\pd{\vect{D}}{t}\right]d^3x
+\tag{6.104}
+\end{equation}
+If we now employ the vector identity,
+\[
+\del\cdot(\vect{E}\times\vect{H})=\vect{H}\cdot(\del\times\vect{E})-\vect{E}\cdot(\del\times\vect{H})
+\]
+% Source PDF 284
+\origpage{259}%
+and use Faraday's law, the right-hand side of (6.104) becomes
+\begin{equation}
+\int_V\vect{J}\cdot\vect{E}\,d^3x=-\int_V\left[\del\cdot(\vect{E}\times\vect{H})+\vect{E}\cdot\pd{\vect{D}}{t}+\vect{H}\cdot\pd{\vect{B}}{t}\right]d^3x
+\tag{6.105}
+\end{equation}
+To proceed further we make two assumptions: (1) the macroscopic medium is linear in its electric and magnetic properties, with negligible dispersion or losses, and (2) the sum of (4.89) and (5.148) represents the total electromagnetic energy density, even for time-varying fields. With these two assumptions and the total energy density denoted by
+\begin{equation}
+u=\frac{1}{2}\,(\vect{E}\cdot\vect{D}+\vect{B}\cdot\vect{H})
+\tag{6.106}
+\end{equation}
+(6.105) can be written
+\begin{equation}
+-\int_V\vect{J}\cdot\vect{E}\,d^3x=\int_V\left[\pd{u}{t}+\del\cdot(\vect{E}\times\vect{H})\right]d^3x
+\tag{6.107}
+\end{equation}
+Since the volume $V$ is arbitrary, this can be cast into the form of a differential continuity equation or conservation law,
+\begin{equation}
+\pd{u}{t}+\del\cdot\vect{S}=-\vect{J}\cdot\vect{E}
+\tag{6.108}
+\end{equation}
+The vector $\vect{S}$, representing energy flow, is called the \emph{Poynting vector}. It is given by
+\begin{equation}
+\vect{S}=\vect{E}\times\vect{H}
+\tag{6.109}
+\end{equation}
+and has the dimensions of (energy/area $\times$ time). Since only its divergence appears in the conservation law, the Poynting vector seems arbitrary to the extent that the curl of any vector field can be added to it. Such an added term can, however, have no physical consequences. Relativistic considerations (Section 12.10) show that (6.109) is unique.
+
+The physical meaning of the integral or differential form (6.107) or (6.108) is that the time rate of change of electromagnetic energy within a certain volume, plus the energy flowing out through the boundary surfaces of the volume per unit time, is equal to the negative of the total work done by the fields on the sources within the volume. This is the statement of conservation of energy. The assumptions that follow (6.105) really restrict the applicability of the simple version of Poynting's theorem to vacuum macroscopic or microscopic fields. Even for linear media, there is always dispersion (with accompanying losses). Then the right-hand side of (6.105) does not have the simple interpretation exhibited in (6.107). The more realistic situation of linear dispersive media is discussed in the next section.
+
+The emphasis so far has been on the energy of the electromagnetic fields. The work done per unit time per unit volume by the fields $(\vect{J}\cdot\vect{E})$ is a conversion of electromagnetic energy into mechanical or heat energy. Since matter is ultimately composed of charged particles (electrons and atomic nuclei), we can think of this rate of conversion as a rate of increase of energy of the charged particles per unit volume. Then we can interpret Poynting's theorem for the \emph{microscopic} fields $(\vect{E},\vect{B})$ as a statement of conservation of energy of the combined system of
+% Source PDF 285
+\origpage{260}%
+particles and fields. If we denote the total energy of the particles within the volume $V$ as $E_{\text{mech}}$ and assume that no particles move out of the volume, we have
+\begin{equation}
+\od{E_{\text{mech}}}{t}=\int_V\vect{J}\cdot\vect{E}\,d^3x
+\tag{6.110}
+\end{equation}
+Then Poynting's theorem expresses the conservation of energy for the combined system as
+\begin{equation}
+\od{E}{t}=\od{}{t}\,(E_{\text{mech}}+E_{\text{field}})=-\oint_S\vect{n}\cdot\vect{S}\,da
+\tag{6.111}
+\end{equation}
+where the total field energy within $V$ is
+\begin{equation}
+E_{\text{field}}=\int_Vu\,d^3x=\frac{\epsilon_0}{2}\int_V(\vect{E}^2+c^2\vect{B}^2)\,d^3x
+\tag{6.112}
+\end{equation}
+
+The conservation of linear momentum can be similarly considered. The total electromagnetic force on a charged particle is
+\begin{equation}
+\vect{F}=q(\vect{E}+\vect{v}\times\vect{B})
+\tag{6.113}
+\end{equation}
+If the sum of all the momenta of all the particles in the volume $V$ is denoted by $\vect{P}_{\text{mech}}$, we can write, from Newton's second law,
+\begin{equation}
+\od{\vect{P}_{\text{mech}}}{t}=\int_V(\rho\vect{E}+\vect{J}\times\vect{B})\,d^3x
+\tag{6.114}
+\end{equation}
+where we have converted the sum over particles to an integral over charge and current densities for convenience in manipulation. In the same manner as for Poynting's theorem, we use the Maxwell equations to eliminate $\rho$ and $\vect{J}$ from (6.114):
+\begin{equation}
+\rho=\epsilon_0\del\cdot\vect{E},\qquad \vect{J}=\frac{1}{\mu_0}\,\del\times\vect{B}-\epsilon_0\pd{\vect{E}}{t}
+\tag{6.115}
+\end{equation}
+With (6.115) substituted into (6.114) the integrand becomes
+\[
+\rho\vect{E}+\vect{J}\times\vect{B}=\epsilon_0\left[\vect{E}(\del\cdot\vect{E})+\vect{B}\times\pd{\vect{E}}{t}-c^2\vect{B}\times(\del\times\vect{B})\right]
+\]
+Then writing
+\[
+\vect{B}\times\pd{\vect{E}}{t}=-\pd{}{t}\,(\vect{E}\times\vect{B})+\vect{E}\times\pd{\vect{B}}{t}
+\]
+and adding $c^2\vect{B}(\del\cdot\vect{B})=0$ to the square bracket, we obtain
+\begin{align*}
+\rho\vect{E}+\vect{J}\times\vect{B}&=\epsilon_0[\vect{E}(\del\cdot\vect{E})+c^2\vect{B}(\del\cdot\vect{B})\\
+&\quad-\vect{E}\times(\del\times\vect{E})-c^2\vect{B}\times(\del\times\vect{B})]-\epsilon_0\pd{}{t}\,(\vect{E}\times\vect{B})
+\end{align*}
+The rate of change of mechanical momentum (6.114) can now be written
+\begin{equation}
+\begin{aligned}
+&\od{\vect{P}_{\text{mech}}}{t}+\od{}{t}\int_V\epsilon_0(\vect{E}\times\vect{B})\,d^3x\\
+&\qquad=\epsilon_0\int_V[\vect{E}(\del\cdot\vect{E})-\vect{E}\times(\del\times\vect{E})+c^2\vect{B}(\del\cdot\vect{B})-c^2\vect{B}\times(\del\times\vect{B})]\,d^3x
+\end{aligned}
+\tag{6.116}
+\end{equation}
+% Source PDF 286
+\origpage{261}%
+We may tentatively identify the volume integral on the left as the total electromagnetic momentum $\vect{P}_{\text{field}}$ in the volume $V$:
+\begin{equation}
+\vect{P}_{\text{field}}=\epsilon_0\int_V\vect{E}\times\vect{B}\,d^3x=\mu_0\epsilon_0\int_V\vect{E}\times\vect{H}\,d^3x
+\tag{6.117}
+\end{equation}
+The integrand can be interpreted as a density of electromagnetic momentum. We note that this momentum density is proportional to the energy-flux density $\vect{S}$, with proportionality constant $c^{-2}$.
+
+To complete the identification of the volume integral of
+\begin{equation}
+\vect{g}=\frac{1}{c^2}\,(\vect{E}\times\vect{H})
+\tag{6.118}
+\end{equation}
+as electromagnetic momentum, and to establish (6.116) as the conservation law for momentum, we must convert the volume integral on the right into a surface integral of the normal component of something that can be identified as momentum flow. Let the Cartesian coordinates be denoted by $x_\alpha$, $\alpha=1,2,3$. The $\alpha=1$ component of the electric part of the integrand in (6.116) is given explicitly by
+\begin{align*}
+&[\vect{E}(\del\cdot\vect{E})-\vect{E}\times(\del\times\vect{E})]_1\\
+&\qquad=E_1\left(\pd{E_1}{x_1}+\pd{E_2}{x_2}+\pd{E_3}{x_3}\right)-E_2\left(\pd{E_2}{x_1}-\pd{E_1}{x_2}\right)+E_3\left(\pd{E_1}{x_3}-\pd{E_3}{x_1}\right)\\
+&\qquad=\pd{}{x_1}\,(E_1^2)+\pd{}{x_2}\,(E_1E_2)+\pd{}{x_3}\,(E_1E_3)-\frac{1}{2}\pd{}{x_1}\,(E_1^2+E_2^2+E_3^2)
+\end{align*}
+This means that we can write the $\alpha$th component as
+\begin{equation}
+[\vect{E}(\del\cdot\vect{E})-\vect{E}\times(\del\times\vect{E})]_\alpha=\sum_\beta\pd{}{x_\beta}\,(E_\alpha E_\beta-\tfrac{1}{2}\vect{E}\cdot\vect{E}\delta_{\alpha\beta})
+\tag{6.119}
+\end{equation}
+and have the form of a divergence of a second rank tensor on the right-hand side. With the definition of the \emph{Maxwell stress tensor} $T_{\alpha\beta}$ as
+\begin{equation}
+T_{\alpha\beta}=\epsilon_0[E_\alpha E_\beta+c^2B_\alpha B_\beta-\tfrac{1}{2}(\vect{E}\cdot\vect{E}+c^2\vect{B}\cdot\vect{B})\delta_{\alpha\beta}]
+\tag{6.120}
+\end{equation}
+we can therefore write (6.116) in component form as
+\begin{equation}
+\od{}{t}\,(\vect{P}_{\text{mech}}+\vect{P}_{\text{field}})_\alpha=\sum_\beta\int_V\pd{}{x_\beta}\,T_{\alpha\beta}\,d^3x
+\tag{6.121}
+\end{equation}
+Application of the divergence theorem to the volume integral gives
+\begin{equation}
+\od{}{t}\,(\vect{P}_{\text{mech}}+\vect{P}_{\text{field}})_\alpha=\oint_S\sum_\beta T_{\alpha\beta}n_\beta\,da
+\tag{6.122}
+\end{equation}
+where $\vect{n}$ is the outward normal to the closed surface $S$. Evidently, if (6.122) represents a statement of conservation of momentum, $\sum_\beta T_{\alpha\beta}n_\beta$ is the $\alpha$th component of the flow per unit area of momentum across the surface $S$ into the volume $V$. In other words, it is the force per unit area transmitted across the surface $S$ and acting on the combined system of particles and fields inside $V$. Equation (6.122) can therefore be used to calculate the forces acting on material objects in electromagnetic fields by enclosing the objects with a boundary surface $S$ and adding up the total electromagnetic force according to the right-hand side of (6.122).
+
+% Source PDF 287
+\origpage{262}%
+The conservation of angular momentum of the combined system of particles and fields can be treated in the same way as we have handled energy and linear momentum. This is left as a problem for the student (see Problem 6.10).
+
+The discussion of electromagnetic momentum and the stress tensor in fluids and solids entails analysis of interplay of mechanical, thermodynamic, and electromagnetic properties (e.g., $\partial\epsilon/\partial T$ and $\partial\epsilon/\partial\rho$). We refer the reader to \emph{Landau and Lifshitz, Electrodynamics of Continuous Media} (Sections 10, 15, 16, 31, 35), \emph{Stratton} (Chapter 2), and, for a statistical mechanical approach, to \emph{de Groot} (Section 13). We note only that, although a treatment using the \emph{macroscopic} Maxwell equations leads to an apparent electromagnetic momentum, $\vect{g}=\vect{D}\times\vect{B}$ (Minkowski, 1908), the generally accepted expression for a medium at rest is
+\begin{equation}
+\vect{g}=\frac{1}{c^2}\,\vect{E}\times\vect{H}=\mu_0\epsilon_0\vect{E}\times\vect{H}=\frac{1}{c^2}\,\vect{S}
+\tag{6.123}
+\end{equation}
+We note that $\vect{g}$ is the electromagnetic momentum associated with the fields. There is an additional co-traveling momentum within the medium from the mechanical momentum of the electrons in the molecular dipoles in response to the incident traveling wave.\fn{See R. E. Peierls, \emph{Proc.\ R. Soc.\ London} \textbf{347}, 475 (1976) for a very accessible discussion, of which Problem 6.25 is a simplified version. See also R. Loudon, L. Allen, and D. F. Nelson, \emph{Phys.\ Rev.\ E} \textbf{55}, 1071 (1997).} The Minkowski momentum of a plane wave is the ``pseudomomentum'' of the wave vector ($k=n\omega/c$ or $\hbar k=n(\hbar\omega)/c$ for a photon).
+
+\section{Poynting's Theorem in Linear Dispersive Media with Losses}
+
+In the preceding section Poynting's theorem (6.108) was derived with the restriction to linear media with no dispersion or losses (i.e., $\vect{D}=\epsilon\vect{E}$ and $\vect{B}=\mu\vect{H}$), with $\epsilon$ and $\mu$ real and frequency independent. Actual materials exhibit dispersion and losses. To discuss dispersion it is necessary to make a Fourier decomposition in time of both $\vect{E}$ and $\vect{D}$ (and $\vect{B}$ and $\vect{H}$). Thus, with
+\begin{align*}
+\vect{E}(\vect{x},t)&=\int_{-\infty}^{\infty}d\omega\,\vect{E}(\vect{x},\omega)e^{-i\omega t}\\
+\vect{D}(\vect{x},t)&=\int_{-\infty}^{\infty}d\omega\,\vect{D}(\vect{x},\omega)e^{-i\omega t}
+\end{align*}
+the assumption of linearity (and, for simplicity, isotropy) implies that $\vect{D}(\vect{x},\omega)=\epsilon(\omega)\vect{E}(\vect{x},\omega)$, where $\epsilon(\omega)$ is the complex and frequency-dependent susceptibility. Similarly, $\vect{B}(\vect{x},\omega)=\mu(\omega)\vect{H}(\vect{x},\omega)$. The reality of the fields implies that $\vect{E}(\vect{x},-\omega)=\vect{E}^*(\vect{x},\omega)$, $\vect{D}(\vect{x},-\omega)=\vect{D}^*(\vect{x},\omega)$, and $\epsilon(-\omega)=\epsilon^*(\omega)$. The presence of dispersion carries with it a temporally nonlocal connection between $\vect{D}(\vect{x},t)$ and $\vect{E}(\vect{x},t)$, discussed in detail in Section 7.10. As a consequence, the term $\vect{E}\cdot(\partial\vect{D}/\partial t)$ in (6.105) is not simply the time derivative of $(\vect{E}\cdot\vect{D}/2)$.
+
+We write out $\vect{E}\cdot(\partial\vect{D}/\partial t)$ in terms of the Fourier integrals, with the spatial dependence implicit,
+\[
+\vect{E}\cdot\pd{\vect{D}}{t}=\int d\omega\int d\omega'\vect{E}^*(\omega')[-i\omega\epsilon(\omega)]\cdot\vect{E}(\omega)e^{-i(\omega-\omega')t}
+\]
+% Source PDF 288
+\origpage{263}%
+Split the integrand into two equal parts and in one make the substitutions, $\omega\to-\omega'$, $\omega'\to-\omega$, and use the reality constraints to obtain
+\begin{equation}
+\vect{E}\cdot\pd{\vect{D}}{t}=\frac{1}{2}\int d\omega\int d\omega'\vect{E}^*(\omega')[-i\omega\epsilon(\omega)+i\omega'\epsilon^*(\omega')]\cdot\vect{E}(\omega)e^{-i(\omega-\omega')t}
+\tag{6.124}
+\end{equation}
+We now suppose that the electric field is dominated by frequency components in a relatively narrow range compared to the characteristic frequency interval over which $\epsilon(\omega)$ changes appreciably. We may then expand the factor $i\omega'\epsilon^*(\omega')$ in the square brackets around $\omega'=\omega$ to get
+\[
+[\cdots]=2\omega\Imag\epsilon(\omega)-i(\omega-\omega')\,\od{}{\omega}\,(\omega\epsilon^*(\omega))+\cdots
+\]
+Insertion of this approximation into (6.124) leads to
+\begin{equation}
+\begin{aligned}
+\vect{E}\cdot\pd{\vect{D}}{t}&=\int d\omega\int d\omega'\,\vect{E}^*(\omega')\cdot\vect{E}(\omega)\omega\Imag\epsilon(\omega)e^{-i(\omega-\omega')t}\\
+&\quad+\pd{}{t}\,\frac{1}{2}\int d\omega\int d\omega'\,\vect{E}^*(\omega')\cdot\vect{E}(\omega)\,\od{}{\omega}\,[\omega\epsilon^*(\omega)]e^{-i(\omega-\omega')t}
+\end{aligned}
+\tag{6.125}
+\end{equation}
+There is a corresponding expression for $\vect{H}\cdot\partial\vect{B}/\partial t$ with $\vect{E}\to\vect{H}$ and $\epsilon\to\mu$ on the right-hand side.
+
+First of all note that if $\epsilon$ and $\mu$ are real and frequency independent we recover the simple connection between the time derivative terms in (6.105) and $\partial u/\partial t$, with $u$ given by (6.106). Second, the first term in (6.125) evidently represents the conversion of electrical energy into heat (or more generally into different forms of radiation\fn{For example, if the dominant frequencies are near an atomic resonance of the medium where absorption is important ($\Imag\epsilon\ne0$), the re-emission of the radiation absorbed at $\omega$ may be at $\omega'$, where $\omega'\le\omega$.}), while the second term must be an effective energy density. A more transparent expression, consistent with our assumption of the dominance of $\vect{E}$ and $\vect{H}$ by a relatively narrow range of frequencies can be obtained by supposing that $\vect{E}=\tilde{\vect{E}}(t)\cos(\omega_0t+\alpha)$, $\vect{H}=\tilde{\vect{H}}(t)\cos(\omega_0t+\beta)$, where $\tilde{\vect{E}}(t)$ and $\tilde{\vect{H}}(t)$ are slowly varying relative to both $1/\omega_0$ and the inverse of the frequency range over which $\epsilon(\omega)$ changes appreciably. If we substitute for the Fourier transforms $\vect{E}(\omega)$ and $\vect{H}(\omega)$ and average both sides of the sum of (6.125) and its magnetic counterpart over a period of the ``carrier'' frequency $\omega_0$, we find (after some straightforward manipulation),
+\begin{equation}
+\begin{aligned}
+\left\langle\vect{E}\cdot\pd{\vect{D}}{t}+\vect{H}\cdot\pd{\vect{B}}{t}\right\rangle&=\omega_0\Imag\epsilon(\omega_0)\avg{\vect{E}(\vect{x},t)\cdot\vect{E}(\vect{x},t)}\\
+&\quad+\omega_0\Imag\mu(\omega_0)\avg{\vect{H}(\vect{x},t)\cdot\vect{H}(\vect{x},t)}+\pd{u_{\text{eff}}}{t}
+\end{aligned}
+\tag{6.126a}
+\end{equation}
+where the effective electromagnetic energy density is
+\begin{equation}
+\begin{aligned}
+u_{\text{eff}}&=\tfrac{1}{2}\Real\left[\od{(\omega\epsilon)}{\omega}\,(\omega_0)\right]\avg{\vect{E}(\vect{x},t)\cdot\vect{E}(\vect{x},t)}\\
+&\quad+\tfrac{1}{2}\Real\left[\od{(\omega\mu)}{\omega}\,(\omega_0)\right]\avg{\vect{H}(\vect{x},t)\cdot\vect{H}(\vect{x},t)}
+\end{aligned}
+\tag{6.126b}
+\end{equation}
+% Source PDF 289
+\origpage{264}%
+The presence of the factors $d(\omega\epsilon)/d\omega$ and $d(\omega\mu)/d\omega$ was first noted by Brillouin (see \emph{Brillouin}, pp.~88--93). Our treatment is similar to \emph{Landau and Lifshitz, Electrodynamics of Continuous Media} (Section 80).
+
+Poynting's theorem in these circumstances reads
+\begin{equation}
+\begin{aligned}
+\pd{u_{\text{eff}}}{t}+\del\cdot\vect{S}&=-\vect{J}\cdot\vect{E}-\omega_0\Imag\epsilon(\omega_0)\avg{\vect{E}(\vect{x},t)\cdot\vect{E}(\vect{x},t)}\\
+&\quad-\omega_0\Imag\mu(\omega_0)\avg{\vect{H}(\vect{x},t)\cdot\vect{H}(\vect{x},t)}
+\end{aligned}
+\tag{6.127}
+\end{equation}
+The first term on the right describes the explicit ohmic losses, if any, while the next terms represent the absorptive dissipation in the medium, not counting conduction loss. If the conduction current contribution is viewed as part of the dielectric response (see Section 7.5), the $-\vect{J}\cdot\vect{E}$ term is absent. Equation (6.127) exhibits the local conservation of electromagnetic energy in realistic situations where, as well as energy flow out of the locality $(\del\cdot\vect{S}\ne0)$, there may be losses from heating of the medium $(\Imag\epsilon\ne0$, $\Imag\mu\ne0)$, leading to a (presumed) slow decay of the energy in the fields.
+
+% Short running head as printed.
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Field Definitions of Impedance and Admittance}}
+\section[Poynting's Theorem for Harmonic Fields; Field Definitions of Impedance and Admittance]{Poynting's Theorem for Harmonic Fields; Field Definitions of Impedance and Admittance\fn{The treatment of this section parallels that of \emph{Fano, Chu, and Adler} (Sections 8.2 and 8.3). The reader can find in this book considerable further discussion of the connection between lumped circuit and field concepts, examples of stray capacitances in inductors, etc. See also the first two chapters of \emph{Adler, Chu, and Fano}.}}
+\let\sectionmark\fullsectionmark
+
+Lumped circuit concepts such as the resistance and reactance of a two-terminal linear network occur in many applications, even in circumstances where the size of the system is comparable to the free-space wavelength, for example, for a resonant antenna. It is useful therefore to have a general definition based on field concepts. This follows from consideration of Poynting's theorem for harmonic time variation of the fields. We assume that all fields and sources have a time dependence $e^{-i\omega t}$, so that we write
+\begin{equation}
+\vect{E}(\vect{x},t)=\Real[\vect{E}(\vect{x})e^{-i\omega t}]\equiv\tfrac{1}{2}[\vect{E}(\vect{x})e^{-i\omega t}+\vect{E}^*(\vect{x})e^{i\omega t}]
+\tag{6.128}
+\end{equation}
+The field $\vect{E}(\vect{x})$ is in general complex, with a magnitude and phase that change with position. For product forms, such as $\vect{J}(\vect{x},t)\cdot\vect{E}(\vect{x},t)$, we have
+\begin{equation}
+\begin{aligned}
+\vect{J}(\vect{x},t)\cdot\vect{E}(\vect{x},t)&=\tfrac{1}{4}[\vect{J}(\vect{x})e^{-i\omega t}+\vect{J}^*(\vect{x})e^{i\omega t}]\cdot[\vect{E}(\vect{x})e^{-i\omega t}+\vect{E}^*(\vect{x})e^{i\omega t}]\\
+&=\tfrac{1}{2}\Real[\vect{J}^*(\vect{x})\cdot\vect{E}(\vect{x})+\vect{J}(\vect{x})\cdot\vect{E}(\vect{x})e^{-2i\omega t}]
+\end{aligned}
+\tag{6.129}
+\end{equation}
+For time averages of products, the convention is therefore to take one-half of the real part of the product of one complex quantity with the complex conjugate of the other.
+
+For harmonic fields the Maxwell equations become
+\begin{equation}
+\begin{aligned}
+\del\cdot\vect{B}&=0, &\qquad \del\times\vect{E}-i\omega\vect{B}&=0\\
+\del\cdot\vect{D}&=\rho, &\qquad \del\times\vect{H}+i\omega\vect{D}&=\vect{J}
+\end{aligned}
+\tag{6.130}
+\end{equation}
+% Source PDF 290
+\origpage{265}%
+where all the quantities are complex functions of $\vect{x}$, according to the right-hand side of (6.128). Instead of (6.103) we consider the volume integral
+\[
+\frac{1}{2}\int_V\vect{J}^*\cdot\vect{E}\,d^3x
+\]
+whose real part gives the time-averaged rate of work done by the fields in the volume $V$. In a development strictly paralleling the steps from (6.103) to (6.107), we have
+\begin{equation}
+\begin{aligned}
+\frac{1}{2}\int_V\vect{J}^*\cdot\vect{E}\,d^3x&=\frac{1}{2}\int_V\vect{E}\cdot[\del\times\vect{H}^*-i\omega\vect{D}^*]\,d^3x\\
+&=\frac{1}{2}\int_V[-\del\cdot(\vect{E}\times\vect{H}^*)-i\omega(\vect{E}\cdot\vect{D}^*-\vect{B}\cdot\vect{H}^*)]\,d^3x
+\end{aligned}
+\tag{6.131}
+\end{equation}
+We now define the complex Poynting vector
+\begin{equation}
+\vect{S}=\tfrac{1}{2}(\vect{E}\times\vect{H}^*)
+\tag{6.132}
+\end{equation}
+and the harmonic electric magnetic energy densities,
+\begin{equation}
+w_e=\tfrac{1}{4}(\vect{E}\cdot\vect{D}^*),\qquad w_m=\tfrac{1}{4}(\vect{B}\cdot\vect{H}^*)
+\tag{6.133}
+\end{equation}
+Then (6.131) can be written as
+\begin{equation}
+\frac{1}{2}\int_V\vect{J}^*\cdot\vect{E}\,d^3x+2i\omega\int_V(w_e-w_m)\,d^3x+\oint_S\vect{S}\cdot\vect{n}\,da=0
+\tag{6.134}
+\end{equation}
+This is the analog of (6.107) for harmonic fields. It is a complex equation whose real part gives the conservation of energy for the time-averaged quantities and whose imaginary part relates to the reactive or stored energy and its alternating flow. If the energy densities $w_e$ and $w_m$ have real volume integrals, as occurs for systems with lossless dielectrics and perfect conductors, the real part of (6.134) is
+\[
+\int_V\tfrac{1}{2}\Real(\vect{J}^*\cdot\vect{E})\,d^3x+\oint_S\Real(\vect{S}\cdot\vect{n})\,da=0
+\]
+showing that the steady-state, time-averaged rate of doing work on the sources in $V$ by the fields is equal to the average flow of power \emph{into} the volume $V$ through the boundary surface $S$, as calculated from the normal component of $\Real\vect{S}$. This is just what would be calculated from the earlier form of Poynting's theorem (6.107) if we assume that the energy density $u$ has a steady part and a harmonically fluctuating part. With losses in the components of the system, the second term in (6.134) has a real part that accounts for this dissipation.
+
+The complex Poynting theorem (6.134) can be used to define the input impedance of a general, two-terminal, linear, passive electromagnetic system. We imagine the system in the volume $V$ surrounded by the boundary surface $S$, with only its input terminals protruding, as shown in Fig.~6.4. If the complex harmonic input current and voltage are $I_i$ and $V_i$, the complex power input is $\frac{1}{2}I_i^*V_i$. This
+% Source PDF 291
+\origpage{266}%
+can be written in terms of the Poynting vector by using (6.134) applied to all of space on the \emph{outside} of $S$ as
+\begin{equation}
+\tfrac{1}{2}I_i^*V_i=-\oint_{S_i}\vect{S}\cdot\vect{n}\,da
+\tag{6.135}
+\end{equation}
+where the unit normal $\vect{n}$ is outwardly directed, as shown in Fig.~6.4, and we have assumed that the input power flow is confined to the area $S_i$ (the cross section of the coaxial line in the lower diagram of Fig.~6.4). By now considering (6.134) for the volume $V$ surrounded by the closed surface $S$, the right-hand side of (6.135) can be written in terms of integrals over the fields inside the volume $V$:
+\begin{equation}
+\tfrac{1}{2}I_i^*V_i=\frac{1}{2}\int_V\vect{J}^*\cdot\vect{E}\,d^3x+2i\omega\int_V(w_e-w_m)\,d^3x+\oint_{S-S_i}\vect{S}\cdot\vect{n}\,da
+\tag{6.136}
+\end{equation}
+The surface integral here represents power flow out of the volume $V$ through the surface $S$, except for the input surface $S_i$. If the surface $(S-S_i)$ is taken to infinity, this integral is real and represents escaping radiation (see Chapter 9). At low frequencies it is generally negligible. Then no distinction need be made between $S_i$ and $S$; the upper diagram in Fig.~6.4 applies.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-04}
+  \figcaption{6.4}{Schematic diagrams of arbitrary, two-terminal, linear, passive electromagnetic systems. The surface $S$ completely surrounds the system; only the input terminals protrude. At these terminals, the harmonic input current and voltage are $I_i$ and $V_i$, with the input impedance $Z$ defined by $V_i=ZI_i$. The upper diagram applies at low frequencies where radiation losses are negligible, while the lower one with its coaxial-line input permits discussion of radiation resistance.}
+\end{figure}
+
+The input impedance $Z=R-iX$ (electrical engineers please read as $Z=R+jX$!)\ follows from (6.136) with its definition, $V_i=ZI_i$. Its real and imaginary parts are
+\begin{align}
+R&=\frac{1}{|I_i|^2}\left\{\Real\int_V\vect{J}^*\cdot\vect{E}\,d^3x+2\oint_{S-S_i}\vect{S}\cdot\vect{n}\,da+4\omega\Imag\int_V(w_m-w_e)\,d^3x\right\}
+\tag{6.137}\\
+% Source PDF 292
+\origpage{267}%
+X&=\frac{1}{|I_i|^2}\left\{4\omega\Real\int_V(w_m-w_e)\,d^3x-\Imag\int_V\vect{J}^*\cdot\vect{E}\,d^3x\right\}
+\tag{6.138}
+\end{align}
+In writing (6.137) and (6.138) we have assumed that the power flow out through $S$ is real. The second term in (6.137) is thus the ``radiation resistance,'' important at high frequencies. At low frequencies, in systems where ohmic losses are the only appreciable source of dissipation, these expressions simplify to
+\begin{align}
+R&\simeq\frac{1}{|I_i|^2}\int_V\sigma\,|\vect{E}|^2\,d^3x
+\tag{6.139}\\
+X&\simeq\frac{4\omega}{|I_i|^2}\int_V(w_m-w_e)\,d^3x
+\tag{6.140}
+\end{align}
+Here $\sigma$ is the real conductivity, and the energy densities $w_m$ and $w_e$ (6.133) are also real over essentially the whole volume. The resistance is clearly the value expected from consideration of ohmic heat loss in the circuit. Similarly, the reactance has a plausible form: if magnetic stored energy dominates, as for a lumped inductance, the reactance is positive, etc. The different frequency dependences of the low-frequency reactance for inductances $(X=\omega L)$ and capacitances $(X=-1/\omega C)$ can be traced to the definition of $L$ in terms of current and voltage $(V=L\,dI/dt)$ on the one hand, and of $C$ in terms of charge and voltage $(V=Q/C)$ on the other. The treatment of some simple examples is left to the problems at the end of the chapter, as is the derivation of results equivalent to (6.139) and (6.140) for the conductance and susceptance of the complex admittance $Y$.
+
+% the book's running head has a shortened title
+\let\bookssectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\markright{Sect.\ \thesection\quad Transformation Properties of Electromagnetic Fields and Sources}}
+\section{Transformation Properties of Electromagnetic Fields and Sources Under Rotations, Spatial Reflections, and Time Reversal}
+\let\sectionmark\bookssectionmark
+
+The fact that related physical quantities have compatible transformation properties under certain types of coordinate transformation is so taken for granted that the significance of such requirements and the limitations that can be thereby placed on the form of the relations is sometimes overlooked. It is useful therefore to discuss explicitly the relatively obvious properties of electromagnetic quantities under rotations, spatial inversions, and time reversal. The notions have direct application for limiting phenomenological constitutive relations, and are applied in the next section where the question of magnetic monopoles is discussed.
+
+It is assumed that the idea of space and time coordinate transformations and their relation to the general conservation laws is familiar to the reader from classical mechanics (see, e.g., \emph{Goldstein}). Only a summary of the main results is given here.
+
+\subsection*{A. Rotations}
+
+A rotation in three dimensions is a linear transformation of the coordinates of a point such that the sum of the squares of the coordinates remains invariant.
+% Source PDF 293
+\origpage{268}%
+Such a transformation is called an orthogonal transformation. The transformed coordinates $x'_\alpha$ are given in terms of the original coordinates $x_\beta$ by
+\begin{equation}
+x'_\alpha=\sum_\beta a_{\alpha\beta}x_\beta
+\tag{6.141}
+\end{equation}
+The requirement to have $(\vect{x}')^2=(\vect{x})^2$ restricts the real transformation coefficients $a_{\alpha\beta}$ to be orthogonal,
+\begin{equation}
+\sum_\alpha a_{\alpha\beta}a_{\alpha\gamma}=\delta_{\beta\gamma}
+\tag{6.142}
+\end{equation}
+The inverse transformation has $(a^{-1})_{\alpha\beta}=a_{\beta\alpha}$ and the square of the determinant of the matrix $(a)$ is equal to unity. The value $\det(a)=+1$ corresponds to a proper rotation, obtainable from the original configuration by a sequence of infinitesimal steps, whereas $\det(a)=-1$ represents an improper rotation, a reflection plus a rotation.
+
+Physical quantities are classed as rotational tensors of various ranks depending on how they transform under rotations. Coordinates $\vect{x}_i$, velocities $\vect{v}_i$, momenta $\vect{p}_i$ have components that transform according to the basic transformation law (6.141) and are tensors of rank one, or \emph{vectors}. Scalar products of vectors, such as $\vect{x}_1\cdot\vect{x}_2$ or $\vect{v}_1\cdot\vect{p}_2$, are invariant under rotations and so are tensors of rank zero, or \emph{scalars}. Groups of quantities that transform according to
+\begin{equation}
+B'_{\alpha\beta}=\sum_{\gamma,\delta}a_{\alpha\gamma}a_{\beta\delta}B_{\gamma\delta}
+\tag{6.143}
+\end{equation}
+are called second-rank tensors or, commonly, \emph{tensors}. The Maxwell stress tensor is one such group of quantities. Higher rank tensor transformations follow obviously.
+
+In considering electromagnetic fields and other physical quantities, we deal with one or more functions of coordinates and perhaps other kinematic variables. There then arises the choice of an ``active'' or a ``passive'' view of the rotation. We adopt the active view---the coordinate axes are considered fixed and the physical system is imagined to undergo a rotation. Thus, for example, two charged particles with initial coordinates $\vect{x}_1$ and $\vect{x}_2$ form a system that under a rotation is transformed so that the coordinates of the particles are now $\vect{x}'_1$ and $\vect{x}'_2$, as shown in Fig.~6.5. The components of each coordinate vector transform according to (6.141), but electrostatic potential is unchanged because it is a function only of the distance between the two points, $R=|\vect{x}_1-\vect{x}_2|$, and $R^2$ is a sum of scalar products of vectors and so is invariant under the rotation. The electrostatic potential is one example of a scalar under rotations. In general, if a physical quantity $\phi$, which is a function of various coordinates denoted collectively by $\vect{x}_i$ (possibly including coordinates such as velocities and momenta), is such that when the physical system is rotated with $\vect{x}_i\to\vect{x}'_i$, the quantity remains unchanged,
+\begin{equation}
+\phi'(\vect{x}'_i)=\phi(\vect{x}_i)
+\tag{6.144}
+\end{equation}
+then $\phi$ is a scalar function under rotations. Similarly, if a set of three physical quantities $V_\alpha(\vect{x}_i)$ $(\alpha=1,2,3)$ transform under rotation of the system according to
+\begin{equation}
+V'_\alpha(\vect{x}'_i)=\sum_\beta a_{\alpha\beta}V_\beta(\vect{x}_i)
+\tag{6.145}
+\end{equation}
+then the $V_\alpha$ form the components of a vector, and so on for higher rank tensors.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-05}
+  \figcaption{6.5}{Active rotation of a system of two charges.}
+\end{figure}
+
+% Source PDF 294
+\origpage{269}%
+Differential vector operations have definite transformation properties under rotations. For example, the gradient of a scalar, $\del\phi$, transforms as a vector, the divergence of a vector, $\del\cdot\vect{V}$, is a scalar, and the Laplacian operator $\nabla^2$ is a scalar operator in the sense that its application to a function or set of functions does not alter their rotational transformation properties.
+
+Special mention must be made of the cross product of two vectors:
+\begin{equation}
+\vect{A}=\vect{B}\times\vect{C}
+\tag{6.146}
+\end{equation}
+In component form this vector shorthand reads
+\[
+A_\alpha=\sum_{\beta\gamma}\epsilon_{\alpha\beta\gamma}\,B_\beta\,C_\gamma
+\]
+where $\epsilon_{\alpha\beta\gamma}=+1$ for $\alpha=1$, $\beta=2$, $\gamma=3$ and cyclic permutations, $\epsilon_{\alpha\beta\gamma}=-1$ for other permutations, and vanishes for two or more indices equal. Because of the presence of two vectors on the right-hand side, the cross product has some attributes of a traceless antisymmetric second-rank tensor. Since such a tensor has only three independent components, we treat it as a vector. This practice is justified, of course, only insofar as it transforms under rotations according to (6.141). In actual fact, the transformation law for the cross product (6.146) is
+\begin{equation}
+A'_\alpha=\det(a)\sum_\beta a_{\alpha\beta}A_\beta
+\tag{6.147}
+\end{equation}
+For proper rotations, the only kind we have considered so far, $\det(a)=+1$; thus (6.147) is in agreement with the basic coordinate transformation (6.141). Under \emph{proper} rotations, the cross product transforms as a vector.
+
+\subsection*{B. Spatial Reflection or Inversion}
+
+Spatial reflection in a plane corresponds to changing the signs of the normal components of the coordinate vectors of all points and to leaving the components parallel to the plane unchanged. Thus, for reflection in the $x$-$y$ plane, $\vect{x}_i={}$%
+% Source PDF 295
+\origpage{270}%
+$(x_i,y_i,z_i)\to\vect{x}'_i=(x_i,y_i,-z_i)$. Space inversion corresponds to reflection of all three components of every coordinate vector through the origin, $\vect{x}_i\to\vect{x}'_i=-\vect{x}_i$. Spatial inversion or reflection is a discrete transformation that, for more than two coordinates, cannot in general be accomplished by proper rotations. It corresponds to $\det(a)=-1$, and for the straightforward inversion operation is given by (6.141) with $a_{\alpha\beta}=-\delta_{\alpha\beta}$. It follows that vectors change sign under spatial inversion, but cross products, which behave according to (6.147), do not. We are thus forced to distinguish two kinds of vectors (under general rotations):
+
+\medskip\noindent
+\emph{Polar vectors} (or just vectors) that transform according to (6.145) and for $\vect{x}_i\to\vect{x}'_i=-\vect{x}_i$ behave as
+\[
+\vect{V}\to\vect{V}'=-\vect{V}
+\]
+\emph{Axial or pseudovectors} that transform according to (6.147) and for $\vect{x}_i\to\vect{x}'_i=-\vect{x}_i$ behave as
+\[
+\vect{A}\to\vect{A}'=\vect{A}
+\]
+Similar distinctions must be made for scalars under rotations. We speak of \emph{scalars} or \emph{pseudoscalars}, depending on whether the quantities do not or do change sign under spatial inversion. The triple scalar product $\vect{a}\cdot(\vect{b}\times\vect{c})$ is an example of a pseudoscalar quantity, provided $\vect{a}$, $\vect{b}$, $\vect{c}$ are all polar vectors. (We see here in passing a dangerous aspect of our usual notation. The writing of a vector as $\vect{a}$ does not tell us whether it is a polar or an axial vector.) The transformation properties of higher rank tensors under spatial inversion can be deduced directly if they are built up by taking products of components of polar or axial vectors. If a tensor of rank $N$ transforms under spatial inversion with a factor $(-1)^N$, we call it a true tensor or just a \emph{tensor}, while if the factor is $(-1)^{N+1}$ we call it a \emph{pseudotensor} of rank $N$.
+
+\subsection*{C. Time Reversal}
+
+The basic laws of physics are invariant (at least at the classical level) to the sense of direction of time. This does not mean that the equations are even in $t$, but that, under the time reversal transformation $t\to t'=-t$, the related physical quantities transform in a consistent fashion so that the \emph{form} of the equation is the same as before. Thus, for a particle of momentum $\vect{p}$ and position $\vect{x}$ moving in an external potential $U(\vect{x})$, Newton's equation of motion,
+\[
+\od{\vect{p}}{t}=-\del U(\vect{x})
+\]
+is invariant under time reversal provided $\vect{x}\to\vect{x}'=\vect{x}$ and $\vect{p}\to\vect{p}'=-\vect{p}$. The sign change for the momentum is, of course, intuitively obvious from its relation to the velocity, $\vect{v}=d\vect{x}/dt$. The consequence of the invariance of Newton's laws under time reversal is that, if a certain initial configuration of a system of particles evolves under the action of various forces into some final configuration, a possible state of motion of the system is that the time-reversed final configuration (all positions the same, but all velocities reversed) will evolve over the reversed path to the time-reversed initial configuration.
+
+The transformation properties of various mechanical quantities under
+% Source PDF 296
+\origpage{271}%
+rotations, spatial inversion, and time reversal are summarized in the first part of Table~6.1.
+
+\begin{table}[htb]
+  \tabcaption{6.1}{Transformation Properties of Various Physical Quantities under Rotations, Spatial Inversion and Time Reversal\textsuperscript{a}}
+  \small\centering
+  \begin{tabular*}{\textwidth}{@{}r@{\enspace}l@{\extracolsep{\fill}}cclc@{}}
+    \toprule
+    & & & \textbf{Rotation} & & \\
+    & & & \textbf{(rank of} & \multicolumn{1}{c}{\textbf{Space Inversion}} & \textbf{Time}\\
+    \multicolumn{2}{@{}l}{\textbf{Physical Quantity}} & & \textbf{tensor)} & \multicolumn{1}{c}{\textbf{(name)}} & \textbf{Reversal}\\
+    \midrule
+    I. & \emph{Mechanical}\\
+    & Coordinate & $\vect{x}$ & 1 & Odd (vector) & Even\\
+    & Velocity & $\vect{v}$ & 1 & Odd (vector) & Odd\\
+    & Momentum & $\vect{p}$ & 1 & Odd (vector) & Odd\\
+    & Angular momentum & $\vect{L}=\vect{x}\times\vect{p}$ & 1 & Even (pseudovector) & Odd\\
+    & Force & $\vect{F}$ & 1 & Odd (vector) & Even\\
+    & Torque & $\vect{N}=\vect{x}\times\vect{F}$ & 1 & Even (pseudovector) & Even\\
+    & Kinetic energy & $p^2/2m$ & 0 & Even (scalar) & Even\\
+    & Potential energy & $U(\vect{x})$ & 0 & Even (scalar) & Even\\
+    \addlinespace[1ex]
+    II. & \emph{Electromagnetic}\\
+    & Charge density & $\rho$ & 0 & Even (scalar) & Even\\
+    & Current density & $\vect{J}$ & 1 & Odd (vector) & Odd\\[.3ex]
+    & \begin{tabular}[c]{@{}l@{}}Electric field\\Polarization\\Displacement\end{tabular}
+      & $\left.\begin{tabular}{@{}c@{}}$\vect{E}$\\$\vect{P}$\\$\vect{D}$\end{tabular}\right\}$ & 1 & Odd (vector) & Even\\ \addlinespace[.6ex]
+    & \begin{tabular}[c]{@{}l@{}}Magnetic induction\\Magnetization\\Magnetic field\end{tabular}
+      & $\left.\begin{tabular}{@{}c@{}}$\vect{B}$\\$\vect{M}$\\$\vect{H}$\end{tabular}\right\}$ & 1 & Even (pseudovector) & Odd\\ \addlinespace[.3ex]
+    & Poynting vector & $\vect{S}=\vect{E}\times\vect{H}$ & 1 & Odd (vector) & Odd\\
+    & Maxwell stress tensor & $T_{\alpha\beta}$ & 2 & Even (tensor) & Even\\
+    \bottomrule
+  \end{tabular*}
+
+  \smallskip
+  \parbox{\textwidth}{\footnotesize\textsuperscript{a}For quantities that are functions of $\vect{x}$ and $t$, it is necessary to be very clear what is meant by evenness or oddness under space inversion or time reversal. For example, the magnetic induction is such that under space inversion, $\vect{B}(\vect{x},t)\to\vect{B}_l(\vect{x},t)=+\vect{B}(-\vect{x},t)$, while under time reversal, $\vect{B}(\vect{x},t)\to\vect{B}_{\text{T}}(\vect{x},t)=-\vect{B}(\vect{x},-t)$.}
+\end{table}
+
+\subsection*{D. Electromagnetic Quantities}
+
+Just as with the laws of mechanics, it is true (i.e., consistent with all known experimental facts) that the forms of the equations governing electromagnetic phenomena are invariant under rotations, space inversion, and time reversal. This implies that the different electromagnetic quantities have well-defined transformation properties under these operations. It is an experimental fact that electric charge is invariant under Galilean and Lorentz transformations and is a scalar under rotations. It is natural, convenient, and permissible to assume that charge is also a scalar under spatial inversion and even under time reversal. The point here is that physically measurable quantities like force involve the product of charge and field. The transformation properties attributed to fields like $\vect{E}$ and $\vect{B}$ thus depend on the convention chosen for the charge.
+
+With charge a true scalar under all three transformations, \emph{charge density $\rho$} is also a \emph{true scalar}. From the fact that the \emph{electric field} is force per unit charge, we see that $\vect{E}$ is a \emph{polar vector, even under time reversal}. This also follows from the
+% Source PDF 297
+\origpage{272}%
+Maxwell equation, $\del\cdot\vect{E}=\rho/\epsilon_0$, since both sides must transform in the same manner under the transformations.
+
+The first term in the Maxwell equation representing Faraday's law,
+\[
+\del\times\vect{E}+\pd{\vect{B}}{t}=0
+\]
+transforms as a pseudovector under rotations and spatial inversion, and is even under time reversal. To preserve the invariance of form it is therefore necessary that the \emph{magnetic induction} $\vect{B}$ \emph{be a pseudovector, odd under time reversal}. The left-hand side of the Amp\`ere--Maxwell equation,
+\[
+\frac{1}{\mu_0}\,\del\times\vect{B}-\epsilon_0\pd{\vect{E}}{t}=\vect{J}
+\]
+can be seen to transform as a polar vector, odd under time reversal. This implies that the \emph{current density} $\vect{J}$ is a \emph{polar vector, odd under time reversal}, as expected from its definition in terms of charge times velocity.
+
+We have just seen that the microscopic fields and sources have well-defined transformation properties under rotations, spatial inversion, and time reversal. From the derivation of the macroscopic Maxwell equations in Section~6.6 and the definitions of $\vect{P}$, $\vect{M}$, etc., it can be seen that $\vect{E}$, $\vect{P}$, $\vect{D}$ all transform in the same way, as do $\vect{B}$, $\vect{M}$, $\vect{H}$. The various transformation properties for electromagnetic quantities are summarized in the second part of Table~6.1.
+
+To illustrate the usefulness of arguments on the symmetry properties listed in Table~6.1, we consider the phenomenological structure of a spatially local constitutive relation specifying the polarization $\vect{P}$ for an isotropic, linear, nondissipative medium in a uniform, constant, external magnetic induction $\vect{B}_0$. The relation is first order in the electric field $\vect{E}$, by assumption, but we require an expansion in powers of $\vect{B}_0$ up to second order. Since $\vect{P}$ is a polar vector, and even under time reversal, the various terms to be multiplied by scalar coefficients must transform in the same way. To zeroth order in $\vect{B}_0$, only $\vect{E}$ is available. To first order in $\vect{B}_0$, possible terms involving $\vect{E}$ linearly are
+\[
+\vect{E}\times\vect{B}_0,\qquad\pd{\vect{E}}{t}\times\vect{B}_0,\qquad\pdd{\vect{E}}{t}\times\vect{B}_0,\cdots
+\]
+All these are permitted by rotational and spatial inversion grounds, but only those involving odd time derivatives transform properly under time reversal. For the second order in $\vect{B}_0$, the possibilities are
+\[
+(\vect{B}_0\cdot\vect{B}_0)\vect{E},\qquad(\vect{E}\cdot\vect{B}_0)\vect{B}_0,\qquad(\vect{B}_0\cdot\vect{B}_0)\,\pd{\vect{E}}{t},\cdots
+\]
+Here only the terms with zero or even time derivatives of $\vect{E}$ satisfy all the requirements. The most general spatially local expression for the polarization, correct to second order in the constant magnetic field $B_0$, is thus
+\begin{equation}
+\frac{1}{\epsilon_0}\vect{P}=\chi_0\vect{E}+\chi_1\pd{\vect{E}}{t}\times\vect{B}_0+\chi_2(\vect{B}_0\cdot\vect{B}_0)\vect{E}+\chi_3(\vect{E}\cdot\vect{B}_0)\vect{B}_0+\cdots
+\tag{6.148}
+\end{equation}
+where the $\chi_i$ are real scalar coefficients and higher time derivatives of $\vect{E}$ can occur, odd for the terms linear in $\vect{B}_0$ and even for the zeroth and second powers of $\vect{B}_0$. At low frequencies, the response of essentially all material systems is via electric
+% Source PDF 298
+\origpage{273}%
+forces. This means that at zero frequency there should be no dependence of $\vect{P}$ on $\vect{B}_0$, and a more realistic form is
+\begin{equation}
+\frac{1}{\epsilon_0}\vect{P}=\chi_0\vect{E}+\chi_1\pd{\vect{E}}{t}\times\vect{B}_0+\chi'_2(\vect{B}_0\cdot\vect{B}_0)\pdd{\vect{E}}{t}+\chi'_3\left(\pdd{\vect{E}}{t}\cdot\vect{B}_0\right)\vect{B}_0
+\tag{6.149}
+\end{equation}
+where we have exhibited only the lowest order time derivatives for each power of $\vect{B}_0$. At optical frequencies this equation permits an understanding of the gyrotropic behavior of waves in an isotropic medium in a constant magnetic field.\fn{See Landau and Lifshitz, \emph{Electrodynamics of Continuous Media}, p.~334, Problem~3, p.~337.}
+
+Another example, the Hall effect, is left to the problems. It, as well as thermogalvanomagnetic effects and the existence of magnetic structure in solids, are discussed in \emph{Landau and Lifshitz} (\emph{op. cit.}).
+
+In certain circumstances the constraints of space-time symmetries must be relaxed in constitutive relations. For example, the optical rotatory power of chiral molecules is described phenomenologically by the constitutive relations, $\vect{P}=\epsilon_0\chi_0\vect{E}+\xi\partial\vect{B}/\partial t$ and $\mu_0\vect{M}=\chi'_0\vect{B}+\xi'\partial\vect{E}/\partial t$. The added terms involve pseudoscalar quantities $\xi$ and $\xi'$ that reflect the underlying lack of parity symmetry for chiral substances. (Quantum mechanically, nonvanishing $\xi$ or $\xi'$ requires both electric and magnetic dipole operators to have nonvanishing matrix elements between the same pair of states, something that cannot occur for states of definite parity.)
+
+\section{On the Question of Magnetic Monopoles}
+
+At the present time (1998) there is no experimental evidence for the existence of magnetic charges or monopoles. But chiefly because of an early, brilliant theoretical argument of Dirac,\fn{P. A. M. Dirac, \emph{Proc.\ R.\ Soc.\ London} \textbf{A133}, 60 (1931); \emph{Phys.\ Rev.}\ \textbf{74}, 817 (1948).} the search for monopoles is renewed whenever a new energy region is opened up in high-energy physics or a new source of matter, such as rocks from the moon, becomes available. Dirac's argument, outlined below, is that the mere existence of one magnetic monopole in the universe would offer an explanation of the discrete nature of electric charge. Since the quantization of charge is one of the most profound mysteries of the physical world, Dirac's idea has great appeal. The history of the theoretical ideas and experimental searches up to 1990 are described in the resource letter of Goldhaber and Trower.\fn{A. S. Goldhaber and W. P. Trower, Resource Letter MM-1: Magnetic Monopoles, \emph{Am.\ J. Phys.}\ \textbf{58}, 429--439 (1990).} Some other references appear at the end of the chapter.
+
+There are some necessary preliminaries before examining Dirac's argument. One question that arises is whether it is possible to tell that particles have magnetic as well as electric charge. Let us suppose that there exist magnetic charge and current densities, $\rho_m$ and $\vect{J}_m$, in addition to the electric densities, $\rho_e$ and $\vect{J}_e$. The Maxwell equations would then be
+\begin{equation}
+\begin{aligned}
+\del\cdot\vect{D}&=\rho_e,&\qquad\del\times\vect{H}&=\pd{\vect{D}}{t}+\vect{J}_e\\
+\del\cdot\vect{B}&=\rho_m,&\qquad-\del\times\vect{E}&=\pd{\vect{B}}{t}+\vect{J}_m
+\end{aligned}
+\tag{6.150}
+\end{equation}
+% Source PDF 299
+\origpage{274}%
+The magnetic densities are assumed to satisfy the same form of the continuity equation as the electric densities. It appears from these equations that the existence of magnetic charge and current would have observable electromagnetic consequences. Consider, however, the following \emph{duality transformation}\fn{The presence of the ``impedance of free space,'' $Z_0=\sqrt{\mu_0/\epsilon_0}$, in the transformation is a consequence of the presence of the dimensionful parameters $\epsilon_0$ and $\mu_0$ in the SI system. Magnetic charge density differs in dimensions from electric charge density in SI units. For users of Gaussian units, put $Z_0\to1$.}:
+\begin{equation}
+\begin{aligned}
+\vect{E}&=\vect{E}'\cos\xi+Z_0\vect{H}'\sin\xi,&\qquad Z_0\vect{D}&=Z_0\vect{D}'\cos\xi+\vect{B}'\sin\xi\\
+Z_0\vect{H}&=-\vect{E}'\sin\xi+Z_0\vect{H}'\cos\xi,&\qquad\vect{B}&=-Z_0\vect{D}'\sin\xi+\vect{B}'\cos\xi
+\end{aligned}
+\tag{6.151}
+\end{equation}
+For a real (pseudoscalar) angle $\xi$, such a transformation leaves quadratic forms such as $\vect{E}\times\vect{H}$, $(\vect{E}\cdot\vect{D}+\vect{B}\cdot\vect{H})$, and the components of the Maxwell stress tensor $T_{\alpha\beta}$ invariant. If the sources are transformed in the same way,
+\begin{equation}
+\begin{aligned}
+Z_0\rho_e&=Z_0\rho'_e\cos\xi+\rho'_m\sin\xi,&\qquad Z_0\vect{J}_e&=Z_0\vect{J}'_e\cos\xi+\vect{J}'_m\sin\xi\\
+\rho_m&=-Z_0\rho'_e\sin\xi+\rho'_m\cos\xi,&\qquad\vect{J}_m&=-Z_0\vect{J}'_e\sin\xi+\vect{J}'_m\cos\xi
+\end{aligned}
+\tag{6.152}
+\end{equation}
+then it is straightforward algebra to show that the generalized Maxwell equations (6.150) are invariant, that is, the equations for the primed fields $(\vect{E}',\vect{D}',\vect{B}',\vect{H}')$ are the same as (6.150) with the primed sources present.
+
+The invariance of the equations of electrodynamics under duality transformations shows that it is a matter of convention to speak of a particle possessing an electric charge, but not magnetic charge. The only meaningful question is whether \emph{all} particles have the same ratio of magnetic to electric charge. If they do, then we can make a duality transformation, choosing the angle $\xi$ so that $\rho_m=0$, $\vect{J}_m=0$. We then have the Maxwell equations as they are usually known.
+
+If, by convention, we choose the electric and magnetic charges of an electron to be $q_e=-e$, $q_m=0$, then it is known that for a proton, $q_e=+e$ (with the present limits of error being $|q_e(\text{electron})+q_e(\text{proton})|/e\sim10^{-20}$) and $|q_m(\text{nucleon})|<2\times10^{-24}\,Z_0e$.
+
+This extremely small limit on the magnetic charge of a proton or neutron follows directly from knowing that the average magnetic field at the surface of the earth is not more than $10^{-4}$~T. The conclusion, to a very high degree of precision, is that the particles of ordinary matter possess only electric charge or, equivalently, they all have the same ratio of magnetic to electric charge. For other, unstable, particles the question of magnetic charge is more open, but no positive evidence exists.
+
+The transformation properties of $\rho_m$ and $\vect{J}_m$ under rotations, spatial inversion, and time reversal are important. From the known behavior of $\vect{E}$ and $\vect{B}$ in the usual formulation we deduce from the second line in (6.150) that
+\begin{itemize}[label={},leftmargin=0pt,topsep=1ex,itemsep=.2ex,parsep=0pt]
+\item $\rho_m$ \emph{is a pseudoscalar density, odd under time reversal}, and
+\item $\vect{J}_m$ \emph{is a pseudovector density, even under time reversal.}
+\end{itemize}
+Since the symmetries of $\rho_m$ under both spatial inversion and time reversal are opposite to those of $\rho_e$, it is a necessary consequence of the existence of a particle with both electric and magnetic charges that space inversion and time reversal are no longer valid symmetries of the laws of physics. It is a fact, of course, that
+% Source PDF 300
+\origpage{275}%
+these symmetry principles are not exactly valid in the realm of elementary particle physics, but present evidence is that their violation is extremely small and associated somehow with the weak interactions. Future developments linking electromagnetic, weak, and perhaps strong, interactions may utilize particles carrying magnetic charge as the vehicle for violation of space inversion and time reversal symmetries. With no evidence for monopoles, this remains speculation.
+
+In spite of the negative evidence for the existence of magnetic monopoles, let us turn to Dirac's ingenious proposal. By considering the quantum mechanics of an electron in the presence of a magnetic monopole, he showed that consistency required the quantization condition,
+\begin{equation}
+\frac{eg}{4\pi\hbar}=\frac{\alpha g}{Z_0e}=\frac{n}{2}\qquad(n=0,\pm1,\pm2,\ldots)
+\tag{6.153}
+\end{equation}
+where $e$ is the electronic charge, $\alpha=e^2/4\pi\epsilon_0\hbar c$ is the fine structure constant $(\alpha\approx1/137)$, and $g$ is the magnetic charge of the monopole. The discrete nature of electric charge thus follows from the existence of a monopole. The magnitude of $e$ is not determined, except in terms of the magnetic charge $g$. The argument can be reversed. With the known value of the fine structure constant, we infer the existence of magnetic monopoles with charges $g$ whose \emph{magnetic ``fine structure''} constant is
+\[
+\frac{g^2}{4\pi\mu_0\hbar c}=\frac{n^2}{4}\left(\frac{4\pi\epsilon_0\hbar c}{e^2}\right)\simeq\frac{137}{4}\,n^2
+\]
+Such monopoles are known as \emph{Dirac monopoles}. Their coupling strength is enormous, making their extraction from matter with dc magnetic fields and their subsequent detection very simple in principle. For instance, the energy loss in matter by a relativistic Dirac monopole is approximately the same as that of a relativistic heavy nucleus with $Z=137n/2$. It can presumably be distinguished from such a nucleus if it is brought to rest because it will not show an increase in ionization at the end of its range (see Problem~13.11).
+
+\section{Discussion of the Dirac Quantization Condition}
+
+Semiclassical considerations can illuminate the Dirac quantization condition (6.153). First, we consider the deflection at large impact parameters of a particle of charge $e$ and mass $m$ by the field of a stationary magnetic monopole of magnetic charge $g$. At sufficiently large impact parameter, the change in the state of motion of the charged particle can be determined by computing the impulse of the force, assuming the particle is undeflected. The geometry is shown in Fig.~6.6. The particle is incident parallel to the $z$ axis with an impact parameter $b$ and a speed $v$ and is acted on by the radially directed magnetic field of the monopole, $\vect{B}=g\vect{r}/4\pi r^3$, according to the Lorentz force (6.113). In the approximation that the particle is undeflected, the only force acting throughout the collision is a $y$ component,
+\begin{equation}
+F_y=evB_x=\frac{eg}{4\pi}\,\frac{vb}{(b^2+v^2t^2)^{3/2}}
+\tag{6.154}
+\end{equation}
+
+% Source PDF 301
+\origpage{276}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-06}
+  \figcaption{6.6}{Charged particle passing a magnetic monopole at large impact parameter.}
+\end{figure}
+
+\noindent
+The impulse transmitted by this force is
+\begin{equation}
+\Delta p_y=\frac{egvb}{4\pi}\int_{-\infty}^{\infty}\frac{dt}{(b^2+v^2t^2)^{3/2}}=\frac{eg}{2\pi b}
+\tag{6.155}
+\end{equation}
+Since the impulse is in the $y$ direction, the particle is deflected out of the plane of Fig.~6.6, that is, in the azimuthal direction. Evidently the particle's angular momentum is changed by the collision, a result that is not surprising in the light of the noncentral nature of the force. The magnitude of the change in angular momentum \emph{is} somewhat surprising, however. There is no $z$ component of $\vect{L}$ initially, but there is finally. The change in $L_z$ is
+\begin{equation}
+\Delta L_z=b\,\Delta p_y=\frac{eg}{2\pi}
+\tag{6.156}
+\end{equation}
+The change in the $z$ component of angular momentum of the particle is independent of the impact parameter $b$ and the speed $v$ of the charged particle. It depends only on the product $eg$ and is a universal value for a charged particle passing a stationary monopole, no matter how far away. If we assume that any change of angular momentum must occur in integral multiples of $\hbar$, we are led immediately to the Dirac quantization condition (6.153).\fn{This argument is essentially due to A. S. Goldhaber, \emph{Phys.\ Rev.}\ \textbf{140}, B1407 (1965).}
+
+The peculiarly universal character of the change in the angular momentum (6.156) of a charged particle in passing a magnetic monopole can be understood by considering the angular momentum contained in the fields of a point electric charge in the presence of a point magnetic monopole. If the monopole $g$ is at $\vect{x}=\vect{R}$ and the charge $e$ is at $\vect{x}=0$, as indicated in Fig.~6.7, the magnetic and electric fields in all of space are
+\begin{equation}
+\vect{H}=-\frac{g}{4\pi\mu_0}\del\left(\frac{1}{r'}\right)=\frac{g}{4\pi\mu_0}\frac{\vect{n}'}{r'^2},\qquad
+\vect{E}=-\frac{e}{4\pi\epsilon_0}\del\left(\frac{1}{r}\right)=\frac{e}{4\pi\epsilon_0}\frac{\vect{n}}{r^2}
+\tag{6.157}
+\end{equation}
+where $r'=|\vect{x}-\vect{R}|$, $r=|\vect{x}|$, and $\vect{n}'$ and $\vect{n}$ are unit vectors in the directions of $(\vect{x}-\vect{R})$ and $\vect{x}$, respectively. The angular momentum $\vect{L}_{em}$ is given by the volume integral of $\vect{x}\times\vect{g}$, where $\vect{g}=(\vect{E}\times\vect{H})/c^2$ is the electromagnetic momentum density.
+% Source PDF 302
+\origpage{277}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-07}
+  \figcaption{6.7}{}
+\end{figure}%
+The total \emph{momentum} of the fields $\vect{P}_{em}$ (volume integral of $\vect{g}$) vanishes. This follows from the fact that $\vect{P}_{em}$ is a vector and the only vector available is $\vect{R}$. Thus $\vect{P}_{em}=(\vect{R}/R)P$, where $P$ is the volume integral of $\vect{g}\cdot(\vect{R}/R)$. But $\vect{g}\cdot\vect{R}\propto\vect{R}\cdot(\vect{n}\times\vect{n}')$. Since $\vect{R}$ lies in the plane defined by the vectors $\vect{n}$ and $\vect{n}'$, the triple scalar product vanishes and so does $\vect{P}_{em}$. This vanishing of the total momentum means that the \emph{angular momentum}
+\begin{equation}
+\vect{L}_{em}=\frac{1}{c^2}\int\vect{x}\times(\vect{E}\times\vect{H})\,d^3x
+\tag{6.158}
+\end{equation}
+is independent of choice of origin. To evaluate $\vect{L}_{em}$ one can first substitute from (6.157) for the electric field:
+\[
+\frac{4\pi}{\mu_0}\vect{L}_{em}=e\int\frac{1}{r}\,\vect{n}\times(\vect{n}\times\vect{H})\,d^3x=-e\int\frac{1}{r}\,[\vect{H}-\vect{n}(\vect{n}\cdot\vect{H})]\,d^3x
+\]
+Using a vector identity from the front flyleaf, this can be expressed as
+\[
+4\pi\vect{L}_{em}=-e\int(\vect{B}\cdot\del)\vect{n}\,d^3x
+\]
+where $\vect{B}=\mu_0\vect{H}$. Integration by parts gives
+\[
+4\pi\vect{L}_{em}=e\int\vect{n}(\del\cdot\vect{B})\,d^3x-e\int_S\vect{n}(\vect{B}\cdot\vect{n}_S)\,da
+\]
+where the second integral is over a surface $S$ at infinity and $\vect{n}_S$ is the outward normal to that surface. With $\vect{B}$ from (6.157) this surface integral reduces to $(g/4\pi)\int\vect{n}\,d\Omega=0$, since $\vect{n}$ is radially directed and has zero angular average. Since $\vect{B}$ is caused by a point monopole at $\vect{x}=\vect{R}$, its divergence is $\del\cdot\vect{B}=g\,\delta(\vect{x}-\vect{R})$. The field angular momentum is therefore\fn{This result was first stated by J. J. Thomson, \emph{Elements of the Mathematical Theory of Electricity and Magnetism}, Cambridge University Press, Section 284 of the third (1904) and subsequent editions. The argument of Section 284 is exactly the converse of ours. From the conservation of angular momentum, Thomson deduces the magnetic part $e(\vect{v}\times\vect{B})$ of the Lorentz force.}
+\begin{equation}
+\vect{L}_{em}=\frac{eg}{4\pi}\frac{\vect{R}}{R}
+\tag{6.159}
+\end{equation}
+% Source PDF 303
+\origpage{278}%
+It is directed along the line from the electric to the magnetic charge and has magnitude equal to the product of the charges (in SI units) divided by $4\pi$. If we now think of the collision process of Fig.~6.6 and the total angular momentum of the system, that is, the sum of the angular momenta of the particle and the electromagnetic field, we see that the total angular momentum is conserved. The change (6.156) in the angular momentum of the particle is just balanced by the change in the electromagnetic angular momentum (6.159) caused by the reversal of the direction $\vect{R}$. A systematic discussion of the classical and quantum-mechanical scattering problem, including the electromagnetic angular momentum, is given by Goldhaber (\emph{loc. cit.}).
+
+The Thomson result (6.159) was used by Saha\fn{M. N. Saha, \emph{Indian J. Phys.}\ \textbf{10}, 141 (1936); \emph{Phys.\ Rev.}\ \textbf{75}, 1968 (1949).} and independently by Wilson\fn{H. A. Wilson, \emph{Phys.\ Rev.}\ \textbf{75}, 309 (1949).} to derive the Dirac condition (6.153) by semiclassical means. To get $n/2$ \emph{instead of $n$} when only the field angular momentum is considered, it is necessary to postulate half-integral quantization of $\vect{L}_{em}$, a somewhat undesirable hypothesis for the electromagnetic field.
+
+Finally, we present a simplified discussion of Dirac's original (1931) argument leading to (6.153). In discussing the quantum mechanics of an electron in the presence of a magnetic monopole it is desirable to change as little as possible of the formalism of electromagnetic interactions, and to keep, for example, the interaction Hamiltonian in the standard form,
+\[
+H_{\text{int}}=e\Phi-\frac{e}{m}\,\vect{p}\cdot\vect{A}+\frac{e^2}{2m}\,\vect{A}\cdot\vect{A}
+\]
+where $\Phi$ and $\vect{A}$ are the scalar and vector potentials of the external sources. To do this with a magnetic charge it is necessary to employ an artifice. The magnetic charge $g$ is imagined to be the end of a line of dipoles or a tightly wound solenoid that stretches off to infinity, as shown in Fig.~6.8. The monopole and its attached string, as the line of dipoles or solenoid is called, can then be treated more or less normally within the framework of conventional electromagnetic interactions where $\vect{B}=\del\times\vect{A}$, etc. From (5.55) we see that the elemental vector potential $d\vect{A}$ for a magnetic dipole element $d\vect{m}$ at $\vect{x}'$ is
+\begin{equation}
+d\vect{A}(\vect{x})=-\frac{\mu_0}{4\pi}\,d\vect{m}\times\del\left(\frac{1}{|\vect{x}-\vect{x}'|}\right)
+\tag{6.160}
+\end{equation}
+Thus for a string of dipoles or solenoid whose location is given by the string $L$ the vector potential is
+\begin{equation}
+\vect{A}_L(\vect{x})=-\frac{g}{4\pi}\int_L d\vect{l}\times\del\left(\frac{1}{|\vect{x}-\vect{x}'|}\right)
+\tag{6.161}
+\end{equation}
+For all points except on the string, this vector potential has a curl that is directed radially outward from the end of the string, varies inversely with distance squared, with total outward flux $g$, as expected for the $\vect{B}$ field of monopole $g$. On the string itself the vector potential is singular. This singular behavior is equivalent to an intense field $\vect{B}'$ \emph{inside} the solenoid and bringing a return contribution of flux $(-g)$ in along the string to cancel the pole's outward flow. So far we have
+% Source PDF 304
+\origpage{279}%
+just described a long thin solenoid. To exhibit the field of the monopole alone we write
+\[
+\vect{B}_{\text{monopole}}=\del\times\vect{A}-\vect{B}'
+\]
+where $\vect{B}'$ exists only on the string (inside the solenoid). Dirac now argued that to describe the interaction of the electron with a magnetic \emph{monopole}, rather than with a long thin solenoid, it is mandatory that the electron never ``see'' the singular field $\vect{B}'$. He thus required the electronic wave function to vanish along the string. This arbitrary postulate has been criticized, but discussion of such aspects leads us too far afield and is not central to our limited purpose. Dirac's later work (1948) treats the question of the unobservability of the strings in detail.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-08}
+  \figcaption{6.8}{Two representations of a magnetic monopole $g$, one as the termination of a line of dipoles and the other as the end of a tightly wound solenoid, both ``strings'' stretching off to infinity.}
+\end{figure}
+
+If (6.161) for $\vect{A}_L(\vect{x})$ is accepted as the appropriate vector potential for a monopole and its string $L$, there remains the problem of the arbitrariness of the location of the string. Clearly, the physical observables should not depend on where the string is. We now show that a choice of different string positions is equivalent to different choices of gauge for the vector potential. Indeed, the requirements of gauge invariance of the Schr\"odinger equation and single-valuedness of the wave function lead to the Dirac quantization condition (6.153). Consider two different strings $L$ and $L'$, as shown in Fig.~6.9. The difference of the two vector potentials is given by (6.161) with the integral taken along the closed path $C=L'-L$ around the area $S$. By Problem~5.1, this can be written
+\begin{equation}
+\vect{A}_{L'}(\vect{x})=\vect{A}_L(\vect{x})+\frac{g}{4\pi}\,\del\Omega_C(\vect{x})
+\tag{6.162}
+\end{equation}
+where $\Omega_C$ is the solid angle subtended by the contour $C$ at the observation point $\vect{x}$. Comparison with the gauge transformation equations, $\vect{A}\to\vect{A}'=\vect{A}+\del\chi$, $\Phi\to\Phi'=\Phi-(1/c)(\partial\chi/\partial t)$, shows that a change in string from $L$ to $L'$ is equivalent to a gauge transformation, $\chi=g\Omega_C/4\pi$.\ednote{The factor $1/c$ in $\Phi'=\Phi-(1/c)(\partial\chi/\partial t)$ is printed so, but it belongs to Gaussian units; in the SI units of this chapter $\Phi'=\Phi-\partial\chi/\partial t$.}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-09}
+  \figcaption{6.9}{Two different strings $L$ and $L'$ give monopole vector potentials differing by a gauge transformation involving the gradient of the solid angle $\Omega_C(\vect{x})$ subtended at the observation point $P$ by the surface $S$ spanning the contour $C=L'-L$.}
+\end{figure}
+
+% Source PDF 305
+\origpage{280}%
+It is well known in quantum mechanics\fn{The demonstration is very easy. See, for example, H. A. Kramers, \emph{Quantum Mechanics}, North-Holland, Amsterdam, (1957); Dover reprint (1964), Section~62.} that a change in the gauge of the electromagnetic potentials leaves the form of the Schr\"odinger equation invariant, provided the wave function is transformed according to
+\[
+\psi\to\psi'=\psi e^{ie\chi/\hbar}
+\]
+where $e$ is the charge of the particle and $\chi$ is the gauge function. A change in the location of the string from $L$ to $L'$ must therefore be accompanied by a modification of the phase of the wave function of the electron,
+\begin{equation}
+\psi\to\psi'=\psi e^{ieg\Omega_C/4\pi\hbar}
+\tag{6.163}
+\end{equation}
+Since $\Omega_C$ changes suddenly by $4\pi$ as the electron crosses the surface $S$, the wave function will be multiple-valued unless we require
+\[
+\frac{eg}{\hbar}=2\pi n\qquad(n=0,\pm1,\pm2,\ldots)
+\]
+This is the Dirac quantization condition (6.153). It follows from the general requirements of gauge invariance and single-valuedness of the wave function, independent of the location of the monopole's string.
+
+The preceding discussion of magnetic monopoles presents only the most basic concepts. An extensive literature exists on modifications of the quantization condition, attempts at a quantum electrodynamics with magnetic monopoles and electric charges, and other aspects. The interested reader can pursue the subject through the article by Goldhaber and Trower (\emph{op. cit.}) and the references at the end of the chapter.
+
+\section{Polarization Potentials (Hertz Vectors)}
+
+It is sometimes useful to utilize potentials other than the standard scalar and vector potentials as auxiliary fields from which to determine the fundamental electromagnetic fields. The most important of these are the \emph{polarization potentials}
+% Source PDF 306
+\origpage{281}%
+or \emph{Hertz vectors}, introduced by Hertz (1889) and Righi (1901). As the name suggests, these potentials put the electric and magnetic polarization densities to the fore. We consider linear, isotropic media with sources of external polarization densities, $\vect{P}_{\text{ext}}$ and $\vect{M}_{\text{ext}}$, but no separate macroscopic charge or current. The media are described by electric and magnetic susceptibilities, $\epsilon$ and $\mu$. [The realistic situation of frequency-dependent quantities can be abstracted by choosing a unique sinusoidal time dependence and then using Fourier superposition.]
+
+The macroscopic fields are written
+\begin{equation}
+\vect{D}=\epsilon\vect{E}+\vect{P}_{\text{ext}};\qquad\vect{B}=\mu\vect{H}+\mu_0\vect{M}_{\text{ext}}
+\tag{6.164}
+\end{equation}
+Then with the standard definitions (6.7) and (6.9) of the fields in terms of the scalar and vector potentials, the macroscopic Maxwell equations yield the wave equations,
+\begin{align}
+\mu\epsilon\pdd{\vect{A}}{t}-\nabla^2\vect{A}&=\mu\pd{\vect{P}_{\text{ext}}}{t}+\mu_0\del\times\vect{M}_{\text{ext}}
+\tag{6.165a}\\
+\mu\epsilon\pdd{\Phi}{t}-\nabla^2\Phi&=-\frac{1}{\epsilon}\del\cdot\vect{P}_{\text{ext}}
+\tag{6.165b}
+\end{align}
+with
+\[
+\del\cdot\vect{A}+\mu\epsilon\pd{\Phi}{t}=0
+\]
+as the Lorenz condition. Two vector polarization potentials, $\bvec{\Pi}_{\text{e}}$ and $\bvec{\Pi}_{\text{m}}$, are introduced by writing $\vect{A}$ and $\Phi$ in a form paralleling the structures of the right-hand sides of the wave equations (6.165), namely,
+\begin{equation}
+\vect{A}=\mu\pd{\bvec{\Pi}_{\text{e}}}{t}+\mu_0\del\times\bvec{\Pi}_{\text{m}};\qquad\Phi=-\frac{1}{\epsilon}\del\cdot\bvec{\Pi}_{\text{e}}
+\tag{6.166}
+\end{equation}
+When we substitute these definitions into (6.165), we find that the Lorenz condition is automatically satisfied. The wave equations become the following equations for $\bvec{\Pi}_{\text{e}}$ and $\bvec{\Pi}_{\text{m}}$:
+\begin{align}
+\del\cdot\left[\nabla^2\bvec{\Pi}_{\text{e}}-\mu\epsilon\pdd{\bvec{\Pi}_{\text{e}}}{t}+\vect{P}_{\text{ext}}\right]&=0
+\tag{6.167a}\\
+\mu\pd{}{t}\left[\nabla^2\bvec{\Pi}_{\text{e}}-\mu\epsilon\pdd{\bvec{\Pi}_{\text{e}}}{t}+\vect{P}_{\text{ext}}\right]+\mu_0\del\times\left[\nabla^2\bvec{\Pi}_{\text{m}}-\mu\epsilon\pdd{\bvec{\Pi}_{\text{m}}}{t}+\vect{M}_{\text{ext}}\right]&=0
+\tag{6.167b}
+\end{align}
+From (6.167a) we find that the square-bracketed quantity can at most be equal to the curl of some vector function, call it $(\mu_0/\mu)\vect{V}$. When this form is inserted into (6.167b), we have a vanishing curl of a vector quantity that must therefore be equal at most to the gradient of some scalar field, call it $\partial\xi/\partial t$. The result is that the Hertz vectors satisfy the wave equations,
+\begin{align}
+\mu\epsilon\pdd{\bvec{\Pi}_{\text{e}}}{t}-\nabla^2\bvec{\Pi}_{\text{e}}&=\vect{P}_{\text{ext}}-\frac{\mu_0}{\mu}\del\times\vect{V}
+\tag{6.168a}\\
+\mu\epsilon\pdd{\bvec{\Pi}_{\text{m}}}{t}-\nabla^2\bvec{\Pi}_{\text{m}}&=\vect{M}_{\text{ext}}+\pd{\vect{V}}{t}+\del\pd{\xi}{t}
+\tag{6.168b}
+\end{align}
+% Source PDF 307
+\origpage{282}%
+It is left to the problems (Problem~6.23) to show that the arbitrary functions $\vect{V}$ and $\xi$ may be removed by a gauge transformation on the polarization potentials. We may thus set $\vect{V}$ and $\xi$ equal to zero with no loss of generality.
+
+The electric and magnetic fields are given in terms of the Hertz vectors by
+\begin{align}
+\vect{E}&=\frac{1}{\epsilon}\del(\del\cdot\bvec{\Pi}_{\text{e}})-\mu\pdd{\bvec{\Pi}_{\text{e}}}{t}-\mu_0\del\times\pd{\bvec{\Pi}_{\text{m}}}{t}
+\tag{6.169a}\\
+\vect{B}&=\mu\del\times\pd{\bvec{\Pi}_{\text{e}}}{t}+\mu_0\del\times\del\times\bvec{\Pi}_{\text{m}}
+\tag{6.169b}
+\end{align}
+Outside the source $\vect{P}_{\text{ext}}$ the wave equation (6.168a) can be used to express $\vect{E}$ in a form analogous to (6.169b) for $\vect{B}$ with the roles of the electric and magnetic Hertz vectors interchanged.
+
+The wave equations for $\bvec{\Pi}_{\text{e}}$ and $\bvec{\Pi}_{\text{m}}$ have solutions that are particularly simple if the external polarization densities are simple. For example, a time-dependent magnetic dipole at the point $\vect{x}_0$ has a magnetization density,
+\[
+\vect{M}_{\text{ext}}=\vect{m}(t)\delta(\vect{x}-\vect{x}_0)
+\]
+From the form of the wave equation (6.41) and its solution (6.47), we deduce that the magnetic Hertz vector is
+\[
+\bvec{\Pi}_{\text{m}}(\vect{x},t)=\frac{\vect{m}(t-\sqrt{\mu\epsilon}R)}{4\pi R}
+\]
+where $R=|\vect{x}-\vect{x}_0|$.
+
+Illustrations of the use of polarization potentials can be found in \emph{Born and Wolf}, in \emph{Stratton}, and in \emph{Panofsky and Phillips}, who discuss elementary multipole radiation in terms of a Hertz vector. We find it adequate to work with the usual potentials $\vect{A}$ and $\Phi$ or the fields themselves.
+
+\readings
+
+The conservation laws for the energy and momentum of electromagnetic fields are discussed in almost all text books. For example,
+\begin{reflist}
+\item Panofsky and Phillips, Chapter 10
+\item Stratton, Chapter II
+\end{reflist}
+\noindent
+Landau and Lifshitz, \emph{Electrodynamics of Continuous Media} (Sections 15, 16, 34) discuss the Maxwell stress tensor in some detail in considering forces in fluids and solids.
+
+The connection of lumped circuit concepts to a description using fields is given by
+\begin{reflist}
+\item Adler, Chu, and Fano
+\item Fano, Chu, and Adler
+\end{reflist}
+\noindent
+as has already been mentioned. The description of resonant cavities as circuit elements is treated in a classic paper by
+\begin{reflist}
+\item W. W. Hansen, \emph{J. Appl.\ Phys.}\ \textbf{9}, 654 (1938).
+\end{reflist}
+
+A thought-provoking discussion of the derivation of the macroscopic equations of electromagnetism, as well as of the thermodynamics of electric and magnetic systems, is given by
+\begin{reflist}
+\item Robinson
+\end{reflist}
+% Source PDF 308
+\origpage{283}%
+\noindent
+The derivation of the macroscopic Maxwell equations from a statistical-mechanical point of view has long been the subject of research for a school of Dutch physicists. Their conclusions are contained in two comprehensive books,
+\begin{reflist}
+\item de Groot
+\item de Groot and Suttorp
+\end{reflist}
+\noindent
+A treatment of the energy, momentum, and Maxwell stress tensor of electromagnetic fields somewhat at variance with these authors is given by
+\begin{reflist}
+\item Penfield and Haus,
+\item Haus and Melcher
+\end{reflist}
+
+For the reader who wishes to explore the detailed quantum-mechanical treatment of dielectric constants and macroscopic field equations in matter, the following are suggested:
+\begin{reflist}
+\item S. L. Adler, \emph{Phys.\ Rev}, \textbf{126}, 413 (1962).
+\item B. D. Josephson, \emph{Phys.\ Rev.}\ \textbf{152}, 21 (1966).
+\item G. D. Mahan, \emph{Phys.\ Rev.}\ \textbf{153}, 983 (1967).
+\end{reflist}
+
+Symmetry properties of electromagnetic fields under reflection and rotation are discussed by
+\begin{reflist}
+\item Argence and Kahan
+\end{reflist}
+
+The subject of magnetic monopoles has an extensive literature. We have already cited the paper by Goldhaber and his review with Trower, as well as the fundamental papers of Dirac. The relevance of monopoles to particle physics is discussed by
+\begin{reflist}
+\item J. Schwinger, \emph{Science} \textbf{165}, 757 (1969).
+\end{reflist}
+\noindent
+The interest in and status of searches for magnetic monopoles up to the 1980s can be found in
+\begin{reflist}
+\item R. A. Carrigan and W. P. Trower, \emph{Magnetic Monopoles}, NATO Adv.\ Sci.\ Inst.\ Series B, Physics, Vol.~102, Plenum Press, New York (1983).
+\end{reflist}
+
+The mathematical topics in this chapter center around the wave equation. The initial-value problem in one, two, three, and more dimensions is discussed by
+\begin{reflist}
+\item Morse and Feshbach (pp.~843--847)
+\end{reflist}
+\noindent
+and, in more mathematical detail, by
+\begin{reflist}
+\item Hadamard
+\end{reflist}
+
+\problems
+\begin{problemlist}
+
+\problem{6.1} In three dimensions the solution to the wave equation (6.32) for a point source in space and time (a light flash at $t'=0$, $\vect{x}'=0$) is a spherical shell disturbance of radius $R=ct$, namely the Green function $G^{(+)}$ (6.44). It may be initially surprising that in one or two dimensions, the disturbance possesses a ``wake,'' even though the source is a ``point'' in space and time. The solutions for fewer dimensions than three can be found by superposition in the superfluous dimension(s), to eliminate dependence on such variable(s). For example, a flashing line source of uniform amplitude is equivalent to a point source in two dimensions.
+\begin{parts}
+\item Starting with the retarded solution to the three-dimensional wave equation (6.47), show that the source $f(\vect{x}',t')=\delta(x')\delta(y')\delta(t')$, equivalent to a $t=0$ point source at the origin in two spatial dimensions, produces a two-dimensional wave,
+\[
+\Psi(x,y,t)=\frac{2c\Theta(ct-\rho)}{\sqrt{c^2t^2-\rho^2}}
+\]
+where $\rho^2=x^2+y^2$ and $\Theta(\xi)$ is the unit step function [$\Theta(\xi)=0$ (1) if $\xi<(>)\,0$.]
+\item
+% Source PDF 309
+\origpage{284}%
+Show that a ``sheet'' source, equivalent to a point pulsed source at the origin in one space dimension, produces a one-dimensional wave proportional to
+\[
+\Psi(x,t)=2\pi c\Theta(ct-|x|)
+\]
+\end{parts}
+
+\problem{6.2} The charge and current densities for a single point charge $q$ can be written formally as
+\[
+\rho(\vect{x}',t')=q\delta[\vect{x}'-\vect{r}(t')];\qquad
+\vect{J}(\vect{x}',t')=q\vect{v}(t')\delta[\vect{x}'-\vect{r}(t')]
+\]
+where $\vect{r}(t')$ is the charge's position at time $t'$ and $\vect{v}(t')$ is its velocity. In evaluating expressions involving the retarded time, one must put $t'=t_{\text{ret}}=t-R(t')/c$, where $\vect{R}=\vect{x}-\vect{r}(t')$ (but $\vect{R}=\vect{x}-\vect{x}'\,(t')$ inside the delta functions).
+\begin{parts}
+\item As a preliminary to deriving the Heaviside--Feynman expressions for the electric and magnetic fields of a point charge, show that
+\[
+\int d^3x'\;\delta[\vect{x}'-\vect{r}(t_{\text{ret}})]=\frac{1}{\kappa}
+\]
+where $\kappa=1-\vect{v}\cdot\uvec{R}/c$. Note that $\kappa$ is evaluated at the retarded time.
+\item Starting with the Jefimenko generalizations of the Coulomb and Biot--Savart laws, use the expressions for the charge and current densities for a point charge and the result of part a to obtain the Heaviside--Feynman expressions for the electric and magnetic fields of a point charge,
+\[
+\vect{E}=\frac{q}{4\pi\epsilon_0}\left\{\left[\frac{\uvec{R}}{\kappa R^2}\right]_{\text{ret}}
++\frac{\partial}{c\partial t}\left[\frac{\uvec{R}}{\kappa R}\right]_{\text{ret}}
+-\frac{\partial}{c^2\partial t}\left[\frac{\vect{v}}{\kappa R}\right]_{\text{ret}}\right\}
+\]
+and
+\[
+\vect{B}=\frac{\mu_0q}{4\pi}\left\{\left[\frac{\vect{v}\times\uvec{R}}{\kappa R^2}\right]_{\text{ret}}
++\frac{\partial}{c\partial t}\left[\frac{\vect{v}\times\uvec{R}}{\kappa R}\right]_{\text{ret}}\right\}
+\]
+\item In our notation Feynman's expression for the electric field is
+\[
+\vect{E}=\frac{q}{4\pi\epsilon_0}\left\{\left[\frac{\uvec{R}}{R^2}\right]_{\text{ret}}
++\frac{[R]_{\text{ret}}}{c}\,\frac{\partial}{\partial t}\left[\frac{\uvec{R}}{R^2}\right]_{\text{ret}}
++\frac{\partial^2}{c^2\partial t^2}\,[\uvec{R}]_{\text{ret}}\right\}
+\]
+while Heaviside's expression for the magnetic field is
+\[
+\vect{B}=\frac{\mu_0q}{4\pi}\left\{\left[\frac{\vect{v}\times\uvec{R}}{\kappa^2R^2}\right]_{\text{ret}}
++\frac{1}{c[R]_{\text{ret}}}\,\frac{\partial}{\partial t}\left[\frac{\vect{v}\times\uvec{R}}{\kappa}\right]_{\text{ret}}\right\}
+\]
+Show the equivalence of the two sets of expressions for the fields.
+\end{parts}
+\emph{References:} O. Heaviside, \emph{Electromagnetic Theory}, Vol.\ 3 (1912), p.\ 464, Eq.\ (214). R. P. Feynman, \emph{The Feynman Lectures in Physics}, Vol.\ 1 (1963), Chapter 28, Eq.\ (28.3).
+
+\problem{6.3} The homogeneous diffusion equation (5.160) for the vector potential for quasi-static fields in unbounded conducting media has a solution to the initial value problem of the form,
+\[
+\vect{A}(\vect{x},t)=\int d^3x'\;G(\vect{x}-\vect{x}',t)\vect{A}(\vect{x}',0)
+\]
+where $\vect{A}(\vect{x}',0)$ describes the initial field configuration and $G$ is an appropriate kernel.
+\begin{parts}
+\item
+% Source PDF 310
+\origpage{285}%
+Solve the initial value problem by use of a three-dimensional Fourier transform in space for $\vect{A}(\vect{x},t)$. With the usual assumptions on interchange of orders of integration, show that the Green function has the Fourier representation,
+\[
+G(\vect{x}-\vect{x}',t)=\frac{1}{(2\pi)^3}\int d^3k\;e^{-k^2t/\mu\sigma}e^{i\vect{k}\cdot(\vect{x}-\vect{x}')}
+\]
+and it is assumed that $t>0$.
+\item By introducing a Fourier decomposition in both space and time, and performing the frequency integral in the complex $\omega$ plane to recover the result of part a, show that $G(\vect{x}{-}\vect{x}',t)$ is the diffusion Green function that satisfies the inhomogeneous equation,
+\[
+\pd{G}{t}-\frac{1}{\mu\sigma}\,\nabla^2G=\delta^{(3)}(\vect{x}-\vect{x}')\delta(t)
+\]
+and vanishes for $t<0$.
+\item Show that if $\sigma$ is uniform throughout all space, the Green function is
+\[
+G(\vect{x},t;\vect{x}',0)=\Theta(t)\left(\frac{\mu\sigma}{4\pi t}\right)^{3/2}\exp\left(\frac{-\mu\sigma|\vect{x}-\vect{x}'|^2}{4t}\right)
+\]
+\item Suppose that at time $t'=0$, the initial vector potential $\vect{A}(\vect{x}',0)$ is nonvanishing only in a localized region of linear extent $d$ around the origin. The time dependence of the fields is observed at a point $P$ far from the origin, i.e., $|\vect{x}|=r\gg d$. Show that there are three regimes of time, $0<t\leqq T_1$, $T_1\leqq t\leqq T_2$, and $t\gg T_2$. Give plausible definitions of $T_1$ and $T_2$, and describe qualitatively the time dependence at $P$. Show that in the last regime, the vector potential is proportional to the volume integral of $\vect{A}(\vect{x}',0)$ times $t^{-3/2}$, assuming that integral exists. Relate your discussion to those of Section 5.18.B and Problems 5.35 and 5.36.
+\end{parts}
+
+\problem{6.4} A uniformly magnetized and conducting sphere of radius $R$ and total magnetic moment $m=4\pi MR^3/3$ rotates about its magnetization axis with angular speed $\omega$ In the steady state no current flows in the conductor. The motion is nonrelativistic; the sphere has no excess charge on it.
+\begin{parts}
+\item By considering Ohm's law in the moving conductor, show that the motion induces an electric field and a uniform volume charge density in the conductor, $\rho=-m\omega/\pi c^2R^3$.
+\item Because the sphere is electrically neutral, there is no monopole electric field outside. Use symmetry arguments to show that the lowest possible electric multipolarity is quadrupole. Show that only a quadrupole field exists outside and that the quadrupole moment tensor has nonvanishing components, $Q_{33}=-4m\omega R^2/3c^2$, $Q_{11}=Q_{22}=-Q_{33}/2$.
+\item By considering the radial electric fields inside and outside the sphere, show that the necessary surface-charge density $\sigma(\theta)$ is
+\[
+\sigma(\theta)=\frac{1}{4\pi R^2}\cdot\frac{4m\omega}{3c^2}\cdot\left[1-\frac{5}{2}\,P_2(\cos\theta)\right]
+\]
+\item The rotating sphere serves as a unipolar induction device if a stationary circuit is attached by a slip ring to the pole and a sliding contact to the equator. Show
+% Source PDF 311
+\origpage{286}%
+that the line integral of the electric field from the equator contact to the pole contact (by any path) is $\mathcal{E}=\mu_0m\omega/4\pi R$.
+\end{parts}
+[See Landau and Lifshitz, \emph{Electrodynamics of Continuous Media}, p.\ 221, for an alternative discussion of this electromotive force.]
+
+\problem{6.5} A localized electric charge distribution produces an electrostatic field, $\vect{E}=-\del\Phi$. Into this field is placed a small localized time-independent current density $\vect{J}(\vect{x})$, which generates a magnetic field $\vect{H}$.
+\begin{parts}
+\item Show that the momentum of these electromagnetic fields, (6.117), can be transformed to
+\[
+\vect{P}_{\text{field}}=\frac{1}{c^2}\int\Phi\vect{J}\;d^3x
+\]
+provided the product $\Phi\vect{H}$ falls off rapidly enough at large distances. How rapidly is ``rapidly enough''?
+\item Assuming that the current distribution is localized to a region small compared to the scale of variation of the electric field, expand the electrostatic potential in a Taylor series and show that
+\[
+\vect{P}_{\text{field}}=\frac{1}{c^2}\,\vect{E}(0)\times\vect{m}
+\]
+where $\vect{E}(0)$ is the electric field at the current distribution and $\vect{m}$ is the magnetic moment, (5.54), caused by the current.
+\item Suppose the current distribution is placed instead in a \emph{uniform} electric field $\vect{E}_0$ (filling all space). Show that, no matter how complicated is the localized $\vect{J}$, the result in part a is augmented by a surface integral contribution from infinity equal to minus one-third of the result of part b, yielding
+\[
+\vect{P}_{\text{field}}=\frac{2}{3c^2}\,\vect{E}_0\times\vect{m}
+\]
+\end{parts}
+Compare this result with that obtained by working directly with (6.117) and the considerations at the end of Section 5.6.
+
+\problem{6.6}
+\begin{parts}
+\item Consider a circular toroidal coil of mean radius $a$ and $N$ turns, with a small uniform cross section of area $A$ (both height and width small compared to $a$). The toroid has a current $I$ flowing in it and there is a point charge $Q$ located at its center. Calculate all the components of field momentum of the system; show that the component along the axis of the toroid is
+\[
+(\vect{P}_{\text{field}})_{\vect{z}}\approx\pm\frac{\mu_0QINA}{4\pi a^2}
+\]
+where the sign depends on the sense of the current flow in the coil. Assume that the electric field of the charge penetrates unimpeded into the region of nonvanishing magnetic field, as would happen for a toroid that is actually a set of $N$ small nonconducting tubes inside which ionized gas moves to provide the current flow.
+\par\hspace*{1.5em}Check that the answer conforms to the approximation of Problem 6.5b.
+\item If $Q=10^{-6}$~C (${\approx}\,6\times10^{12}$ electronic charges), $I=1.0$~A, $N=2000$, $A=10^{-4}$~m$^2$, $a=0.1$~m, find the electric field at the toroid in volts per meter, the magnetic induction in tesla, and the electromagnetic momentum in newton-%
+% Source PDF 312
+\origpage{287}%
+seconds. Compare with the momentum of a 10 $\mu$g insect flying at a speed of 0.1 m/s.
+\end{parts}
+\noindent[Note that the system of charge and toroid is at rest. Its \emph{total} momentum must vanish. There must therefore be a canceling ``hidden'' mechanical momentum---see Problem 12.8.]
+
+\problem{6.7} The microscopic current $\vect{j}(\vect{x},t)$ can be written as
+\[
+\vect{j}(\vect{x},t)=\sum_jq_j\vect{v}_j\delta(\vect{x}-\vect{x}_j(t))
+\]
+where the point charge $q_j$ is located at the point $\vect{x}_j(t)$ and has velocity $\vect{v}_j=d\vect{x}_j(t)/dt$. Just as for the charge density, this current can be broken up into a ``free'' (conduction) electron contribution and a bound (molecular) current contribution.
+
+Following the averaging procedures of Section 6.6 \emph{and} assuming \emph{nonrelativistic} addition of velocities, consider the averaged current, $\avg{\vect{j}(\vect{x},t)}$.
+\begin{parts}
+\item Show that the averaged current can be written in the form of (6.96) with the definitions (6.92), (6.97), and (6.98).
+\item Show that for a medium whose internal molecular velocities can be neglected, but which is in bulk motion (i.e., $\vect{v}_n=\vect{v}$ for all $n$),
+\[
+\frac{1}{\mu_0}\,\vect{B}-\vect{H}=\vect{M}+(\vect{D}-\epsilon_0\vect{E})\times\vect{v}
+\]
+This shows that a moving polarization ($\vect{P}$) produces an effective magnetization density.
+\end{parts}
+\emph{Hints for part} a: Consider quantities like $(d\vect{p}_n/dt)$, $(dQ'^{(n)}_{\alpha\beta}/dt)$ and see what they look like. Also note that
+\[
+\od{f}{t}\,(\vect{x}-\vect{x}_n(t))=-\vect{v}_n\cdot\del f(\vect{x}-\vect{x}_n(t))
+\]
+
+\problem{6.8} A dielectric sphere of dielectric constant $\epsilon$ and radius $a$ is located at the origin. There is a uniform applied electric field $E_0$ in the $x$ direction. The sphere rotates with an angular velocity $\omega$ about the $z$ axis. Show that there is a magnetic field $\vect{H}=-\del\Phi_M$, where
+\[
+\Phi_M=\frac{3}{5}\left(\frac{\epsilon-\epsilon_0}{\epsilon+2\epsilon_0}\right)\epsilon_0E_0\omega\left(\frac{a}{r_>}\right)^5\cdot xz
+\]
+where $r_>$ is the larger of $r$ and $a$. The motion is nonrelativistic.
+
+You may use the results of Section 4.4 for the dielectric sphere in an applied field.
+
+\problem{6.9} Discuss the conservation of energy and linear momentum for a macroscopic system of sources and electromagnetic fields in a uniform, isotropic medium described by a permittivity $\epsilon$ and a permeability $\mu$. Show that in a straightforward calculation the energy density, Poynting vector, field-momentum density, and Maxwell stress tensor are given by the Minkowski expressions,
+\begin{align*}
+u&=\frac{1}{2}\,(\epsilon E^2+\mu H^2)\\
+\vect{S}&=\vect{E}\times\vect{H}\\
+\vect{g}&=\mu\epsilon\vect{E}\times\vect{H}\\
+T_{ij}&=[\epsilon E_iE_j+\mu H_iH_j-\tfrac12\delta_{ij}(\epsilon E^2+\mu H^2)]
+\end{align*}
+What modifications arise if $\epsilon$ and $\mu$ are functions of position?
+
+% Source PDF 313
+\origpage{288}%
+\problem{6.10} With the same assumptions as in Problem 6.9 discuss the conservation of angular momentum. Show that the differential and integral forms of the conservation law are
+\[
+\frac{\partial}{\partial t}\,(\mathcal{L}_{\text{mech}}+\mathcal{L}_{\text{field}})+\del\cdot\dyad{M}=0
+\]
+and
+\[
+\frac{d}{dt}\int_V(\mathcal{L}_{\text{mech}}+\mathcal{L}_{\text{field}})\;d^3x+\int_S\vect{n}\cdot\dyad{M}\;da=0
+\]
+where the field angular-momentum density is
+\[
+\mathcal{L}_{\text{field}}=\vect{x}\times\vect{g}=\mu\epsilon\,\vect{x}\times(\vect{E}\times\vect{H})
+\]
+and the flux of angular momentum is described by the tensor
+\[
+\dyad{M}=\dyad{T}\times\vect{x}
+\]
+\emph{Note:} Here we have used the dyadic notation for $M_{ij}$ and $T_{ij}$. A double-headed arrow conveys a fairly obvious meaning. For example, $\vect{n}\cdot\dyad{M}$ is a vector whose $j$th component is $\Sigma_in_iM_{ij}$. The second-rank $\dyad{M}$ can be written as a third-rank tensor, $M_{ijk}=T_{ij}x_k-T_{ik}x_j$. But in the indices $j$ and $k$ it is antisymmetric and so has only three independent elements. Including the index $i$, $M_{ijk}$ therefore has nine components and can be written as a pseudotensor of the second rank, as above.
+
+\problem{6.11} A transverse plane wave is incident normally in vacuum on a perfectly absorbing flat screen.
+\begin{parts}
+\item From the law of conservation of linear momentum, show that the pressure (called radiation pressure) exerted on the screen is equal to the field energy per unit volume in the wave.
+\item In the neighborhood of the earth the flux of electromagnetic energy from the sun is approximately 1.4 kW/m$^2$. If an interplanetary ``sailplane'' had a sail of mass 1~g/m$^2$ of area and negligible other weight, what would be its maximum acceleration in meters per second squared due to the solar radiation pressure? How does this compare with the acceleration due to the solar ``wind'' (corpuscular radiation)?
+\end{parts}
+
+\problem{6.12} Consider the definition of the admittance $Y=G-iB$ of a two-terminal linear passive network in terms of field quantities by means of the complex Poynting theorem of Section~6.9.
+\begin{parts}
+\item By considering the complex conjugate of (6.134) obtain general expressions for the conductance $G$ and susceptance $B$ for the general case including radiation loss.
+\item Show that at low frequencies the expressions equivalent to (6.139) and (6.140) are
+\begin{align*}
+G&\simeq\frac{1}{|V_i|^2}\int_V\sigma\,|\vect{E}|^2\;d^3x\\
+B&\simeq-\frac{4\omega}{|V_i|^2}\int_V(w_m-w_e)\;d^3x
+\end{align*}
+\end{parts}
+
+\problem{6.13} A parallel plate capacitor is formed of two flat rectangular perfectly conducting sheets of dimensions $a$ and $b$ separated by a distance $d$ small compared to $a$ or $b$. Current is fed in and taken out uniformly along the adjacent edges of length $b$.
+% Source PDF 314
+\origpage{289}%
+With the input current and voltage defined at this end of the capacitor, calculate the input impedance or admittance using the field concepts of Section 6.9.
+\begin{parts}
+\item Calculate the electric and magnetic fields in the capacitor correct to second order in powers of the frequency, but neglecting fringing fields.
+\item Show that the expansion of the reactance (6.140) in powers of the frequency to an appropriate order is the same as that obtained for a lumped circuit consisting of a capacitance $C=\epsilon_0ab/d$ in series with an inductance $L=\mu_0ad/3b$.
+\end{parts}
+
+\problem{6.14} An ideal circular parallel plate capacitor of radius $a$ and plate separation $d\ll a$ is connected to a current source by axial leads, as shown in the sketch. The current in the wire is $I(t)=I_0\cos\omega t$.
+\probfig{figp6-14}{6.14}
+\begin{parts}
+\item Calculate the electric and magnetic fields between the plates to second order in powers of the frequency (or wave number), neglecting the effects of fringing fields.
+\item Calculate the volume integrals of $w_e$ and $w_m$ that enter the definition of the reactance $X$, (6.140), to second order in $\omega$. Show that in terms of the input current $I_i$, defined by $I_i=-i\omega Q$, where $Q$ is the \emph{total charge} on one plate, these energies are
+\[
+\int w_e\;d^3x=\frac{1}{4\pi\epsilon_0}\,\frac{|I_i|^2\,d}{\omega^2a^2},\qquad
+\int w_m\;d^3x=\frac{\mu_0}{4\pi}\,\frac{|I_i|^2\,d}{8}\left(1+\frac{\omega^2a^2}{12c^2}\right)
+\]
+\item Show that the equivalent series circuit has $C\simeq\pi\epsilon_0a^2/d$, $L\simeq\mu_0d/8\pi$, and that an estimate for the resonant frequency of the system is $\omega_{\text{res}}\simeq2\sqrt2\,c/a$. Compare with the first root of $J_0(x)$.
+\end{parts}
+
+\problem{6.15} If a conductor or semiconductor has current flowing in it because of an applied electric field, and a transverse magnetic field is applied, there develops a component of electric field in the direction orthogonal to both the applied electric field (direction of current flow) and the magnetic field, resulting in a voltage difference between the sides of the conductor. This phenomenon is known as the \emph{Hall effect.}
+\begin{parts}
+\item Use the known properties of electromagnetic fields under rotations and spatial reflections and the assumption of Taylor series expansions around zero magnetic field strength to show that for an isotropic medium the generalization of Ohm's law, correct to second order in the magnetic field, must have the form
+\[
+\vect{E}=\rho_0\vect{J}+R(\vect{H}\times\vect{J})+\beta_1H^2\vect{J}+\beta_2(\vect{H}\cdot\vect{J})\vect{H}
+\]
+% Source PDF 315
+\origpage{290}%
+where $\rho_0$ is the resistivity in the absence of the magnetic field and $R$ is called the Hall coefficient.
+\item What about the requirements of time reversal invariance?
+\end{parts}
+
+\problem{6.16}
+\begin{parts}
+\item Calculate the force in newtons acting on a Dirac monopole of the minimum magnetic charge located a distance 0.5 \AA\ from and in the median plane of a magnetic dipole with dipole moment equal to one nuclear magneton ($e\hbar/2m_{\text{p}}$).
+\item Compare the force in part a with atomic forces such as the direct electrostatic force between charges (at the same separation), the spin-orbit force, the hyperfine interaction. Comment on the question of binding of magnetic monopoles to nuclei with magnetic moments. Assume that the monopole mass is at least that of a proton.
+\end{parts}
+\noindent\emph{Reference:} D. Sivers, \emph{Phys.\ Rev.}\ \textbf{D2}, 2048 (1970).
+
+\problem{6.17}
+\begin{parts}
+\item For a particle possessing both electric and magnetic charges, show that the generalization of the Lorentz force in vacuum is
+\[
+\vect{F}=q_{\text{e}}\vect{E}+q_{\text{m}}\vect{B}/\mu_0+q_{\text{e}}\vect{v}\times\vect{B}-q_{\text{m}}\vect{v}\times\epsilon_0\vect{E}
+\]
+\item Show that this expression for the force is invariant under a duality transformation of both fields and charges, (6.151) and (6.152).
+\item Show that the Dirac quantization condition, (6.153), is generalized for two particles possessing electric and magnetic charges $e_1$, $g_1$ and $e_2$, $g_2$, respectively, to
+\[
+\frac{e_1g_2-e_2g_1}{\hbar}=2\pi n
+\]
+and that the relation is invariant under a duality transformation of the charges.
+\end{parts}
+
+\problem{6.18} Consider the Dirac expression
+\[
+\vect{A}(\vect{x})=\frac{g}{4\pi}\int_L\frac{d\vect{l}'\times(\vect{x}-\vect{x}')}{|\vect{x}-\vect{x}'|^3}
+\]
+for the vector potential of a magnetic monopole and its associated string $L$. Suppose for definiteness that the monopole is located at the origin and the string along the negative $z$ axis.
+\begin{parts}
+\item Calculate $\vect{A}$ explicitly and show that in spherical coordinates it has components
+\[
+A_r=0,\qquad A_\theta=0,\qquad
+A_\phi=\frac{g(1-\cos\theta)}{4\pi r\sin\theta}=\left(\frac{g}{4\pi r}\right)\tan\left(\frac{\theta}{2}\right)
+\]
+\item Verify that $\vect{B}=\del\times\vect{A}$ is the Coulomb-like field of a point charge, except perhaps at $\theta=\pi$.
+\item With the $\vect{B}$ determined in part b, evaluate the total magnetic flux passing through the circular loop of radius $R\sin\theta$ shown in the figure. Consider $\theta<\pi/2$ and $\theta>\pi/2$ separately, but always calculate the upward flux.
+\item From $\oint\vect{A}\cdot d\vect{l}$ around the loop, determine the total magnetic flux through the loop. Compare the result with that found in part c. Show that they are equal for ${0<\theta<\pi/2}$, but have a \emph{constant} difference for $\pi/2<\theta<\pi$. Interpret this difference.
+\end{parts}
+% Source PDF 316
+\origpage{291}%
+\probfig{figp6-18}{6.18}
+
+\problem{6.19}
+\begin{parts}
+\item Apply space inversion to the monopole vector potential of Problem 6.18 and show that the vector potential becomes
+\[
+A'_\phi=-g\,\frac{(1+\cos\theta)}{4\pi r\sin\theta}=-\frac{g}{4\pi r}\cot\left(\frac{\theta}{2}\right)
+\]
+with the other components vanishing. Show explicitly that its curl gives the magnetic field of a magnetic monopole, except perhaps at $\theta=0$. [Remember the space-inversion properties of the magnetic charge!]
+\item Show that the difference, $\delta\vect{A}=\vect{A}'-\vect{A}$, can be expressed as the gradient of a scalar function, indicating that the original and space-inverted vector potentials differ by a gauge transformation.
+\item Interpret the gauge function in terms of Fig.\ 6.9. [\emph{Hint:} Choose the contour $C$ to be a rectangle lying in a plane containing the $z$ axis, with three sides at infinity.]
+\end{parts}
+
+\problem{6.20} An example of the preservation of causality and finite speed of propagation in spite of the use of the Coulomb gauge is afforded by a dipole source that is flashed on and off at $t=0$. The effective charge and current densities are
+\begin{align*}
+\rho(\vect{x},t)&=\delta(x)\delta(y)\delta'(z)\delta(t)\\
+J_z(\vect{x},t)&=-\delta(x)\delta(y)\delta(z)\delta'(t)
+\end{align*}
+where a prime means differentiation with respect to the argument. This dipole is of unit strength and it points in the negative $z$ direction.
+\begin{parts}
+\item Show that the instantaneous Coulomb potential (6.23) is
+\[
+\Phi(\vect{x},t)=-\frac{1}{4\pi\epsilon_0}\,\delta(t)\,\frac{z}{r^3}
+\]
+\item Show that the \emph{transverse} current $\vect{J}_t$ is
+\[
+\vect{J}_t(\vect{x},t)=-\delta'(t)\left[\tfrac23\bvec{\epsilon}_3\delta(\vect{x})-\frac{\bvec{\epsilon}_3}{4\pi r^3}+\frac{3}{4\pi r^3}\,\vect{n}(\bvec{\epsilon}_3\cdot\vect{n})\right]
+\]
+where the factor of 2/3 multiplying the delta function comes from treating the gradient of $z/r^3$ according to (4.20).
+\item
+% Source PDF 317
+\origpage{292}%
+Show that the electric and magnetic fields are causal and that the electric field components are
+\[
+E_x(\vect{x},t)=\frac{1}{4\pi\epsilon_0}\,\frac{c}{r}\left[-\delta''(r-ct)+\frac{3}{r}\,\delta'(r-ct)-\frac{3}{r^2}\,\delta(r-ct)\right]\sin\theta\cos\theta\cos\phi
+\]
+$E_y$ is the same as $E_x$, with $\cos\phi$ replaced by $\sin\phi$, and
+\[
+E_z(\vect{x},t)=\frac{1}{4\pi\epsilon_0}\,\frac{c}{r}\left[\sin^2\theta\,\delta''(r-ct)+(3\cos^2\theta-1)\cdot\left(\frac{\delta'(r-ct)}{r}-\frac{\delta(r-ct)}{r^2}\right)\right]
+\]
+\end{parts}
+\emph{Hint:} While the answer in part b displays the transverse current explicitly, the less explicit form
+\[
+\vect{J}_t(\vect{x},t)=-\delta'(t)\left[\bvec{\epsilon}_3\delta(\vect{x})+\frac{1}{4\pi}\,\del\,\frac{\partial}{\partial z}\left(\frac{1}{r}\right)\right]
+\]
+can be used with (6.47) to calculate the vector potential and the fields for part c. An alternative method is to use the Fourier transforms in time of $\vect{J}_t$ and $\vect{A}$, the Green function (6.40) and its spherical wave expansion from Chapter 9.
+
+\problem{6.21} An electric dipole of dipole moment $\vect{p}$, fixed in direction, is located at a position $\vect{r}_0(t)$ with respect to the origin. Its velocity $\vect{v}=d\vect{r}_0/dt$ is nonrelativistic.
+\begin{parts}
+\item Show that the dipole's charge and current densities can be expressed formally as
+\[
+\rho(\vect{x},t)=-(\vect{p}\cdot\del)\delta(\vect{x}-\vect{r}_0(t));\qquad
+\vect{J}(\vect{x},t)=-\vect{v}(\vect{p}\cdot\del)\delta(\vect{x}-\vect{r}_0(t))
+\]
+\item Show that the off-center moving dipole gives rise to a magnetic dipole field and an electric quadrupole field in addition to an electric dipole field, with moments
+\[
+\vect{m}=\tfrac12\vect{p}\times\vect{v}
+\]
+and
+\[
+Q_{ij}=3(x_{0i}p_j+x_{0j}p_i)-2\vect{r}_0\cdot\vect{p}\delta_{ij}
+\]
+[There are, of course, still higher moments.]
+\item Show that the quasi-static electric quadrupole field is
+\[
+\vect{E}(\vect{x})=\frac{1}{4\pi\epsilon_0}\,\frac{1}{r^4}\,[15\vect{n}(\vect{n}\cdot\vect{r}_0)(\vect{n}\cdot\vect{p})-3\vect{r}_0(\vect{n}\cdot\vect{p})-3\vect{p}(\vect{n}\cdot\vect{r}_0)-3\vect{n}(\vect{r}_0\cdot\vect{p})]
+\]
+where $\vect{n}$ is a unit vector in the radial direction.
+\end{parts}
+
+\problem{6.22}
+\begin{parts}
+\item For the off-center, slowly moving, electric dipole of Problem 6.21, show that the quasi-static vector potential produced by the current flow associated with the dipole motion is
+\[
+\vect{A}(\vect{x},t)=\frac{\mu_0\vect{v}(\vect{n}\cdot\vect{p})}{4\pi r^2}=\frac{\mu_0}{4\pi}\left[\frac{1}{2}\,\frac{(\vect{p}\times\vect{v})\times\vect{x}}{r^3}+\frac{1}{2}\,\frac{[\vect{p}(\vect{x}\cdot\vect{v})+\vect{v}(\vect{x}\cdot\vect{p})]}{r^3}\right]
+\]
+where the first term of the second form (antisymmetric in $\vect{v}$ and $\vect{p}$) is the vector potential of the magnetic dipole whose moment is given in Problem 6.21. The added term is symmetric in $\vect{v}$ and $\vect{p}$.
+\item Show that the magnetic field of the symmetric term is
+\[
+\vect{B}_{\text{sym}}=-\frac{3\mu_0}{8\pi r^3}\,\vect{n}\times[\vect{p}(\vect{v}\cdot\vect{n})+\vect{v}(\vect{p}\cdot\vect{n})]
+\]
+\item
+% Source PDF 318
+\origpage{293}%
+By calculating its curl, show that $\vect{B}_{\text{sym}}$ is consistent with being the quasi-static magnetic field associated with the electric quadrupole field of Problem 6.21c.
+\item Show that the total magnetic field (computed from the first form of the vector potential, i.e., the sum of $\vect{B}_{\text{sym}}$ and the magnetic \emph{dipole} field) is
+\[
+\vect{B}=\frac{\mu_0}{4\pi}\,\vect{v}\times\frac{[3\vect{n}(\vect{n}\cdot\vect{p})-\vect{p}]}{r^3}
+\]
+Comment.
+\end{parts}
+
+\problem{6.23} The wave equations (6.168) for the Hertz vectors contain arbitrary source terms involving the functions $\vect{V}$ and $\xi$. Consider the gauge transformations
+\[
+\bvec{\Pi}'_{\text{e}}=\bvec{\Pi}_{\text{e}}+\mu_0\del\times\vect{G}-\del g;\qquad
+\bvec{\Pi}'_{\text{m}}=\bvec{\Pi}_{\text{m}}-\mu\,\pd{\vect{G}}{t}
+\]
+where $\vect{G}$ and $g$ are well-behaved functions of space and time.
+\begin{parts}
+\item Show that, if $\vect{G}$ and $g$ satisfy the wave equations
+\[
+\left(\mu\epsilon\,\pdd{}{t}-\nabla^2\right)\begin{Bmatrix}\vect{G}\\[1ex] g\end{Bmatrix}
+=\begin{Bmatrix}\dfrac{1}{\mu}\,(\vect{V}+\del\xi)\\[2ex] 0\end{Bmatrix}
+\]
+then the new polarization potentials $\bvec{\Pi}'_{\text{e}}$ and $\bvec{\Pi}'_{\text{m}}$ satisfy (6.168) with vanishing $\vect{V}$ and $\xi$.
+\item Show that the gauge transformation on the Hertz vectors is equivalent to a gauge transformation on $\vect{A}$ and $\bvec{\Phi}$. What is the gauge function $\Lambda$ of (6.19) in terms of $\vect{G}$ and $g$?
+\end{parts}
+
+\problem{6.24} A current distribution $\vect{J}(\vect{x},t)$ localized near the origin varies slowly in time.
+\begin{parts}
+\item Use the Jefimenko expressions (6.55) and (6.56) for the retarded fields to evaluate the quasi-static fields far from the current distribution. Assuming that there are no electric multipole moments and retaining only the magnetic dipole contributions, show that the magnetic and electric fields at the point ($\vect{x}=\uvec{r}r$, $t$) to first order in an expansion in successive time derivatives are
+\begin{align*}
+\vect{B}&=\frac{\mu_0}{4\pi}\,\frac{1}{r^3}\left(1+\frac{r}{c}\,\frac{\partial}{\partial t}\right)[3(\vect{m}(t-r/c)\cdot\uvec{r})\uvec{r}-\vect{m}(t-r/c)]\\
+\vect{E}&=\frac{\mu_0}{4\pi}\,\frac{1}{r^2}\,\uvec{r}\times\frac{\partial\vect{m}(t-r/c)}{\partial t}
+\end{align*}
+\item The construction and excitation of an infinite, straight, right circular solenoid of radius $a$, with $N$ turns per unit length, are such that its current $I(t)$ is the same everywhere along its length and is changed very slowly in time. Show that the fields far from the solenoid are approximately
+\begin{align*}
+\vect{B}&\approx0+O\left(\pdd{I}{t}\right)\\
+\vect{E}&\approx-\frac{\mu_0}{2}\,\frac{Na^2}{\rho}\,\frac{\partial I(t-\rho/c)}{\partial t}\,\hat{\bvec{\phi}}
+\end{align*}
+where $\rho$ is the perpendicular distance from the axis, provided $\max(|dI/dt/I|)\ll c/\rho$. A long solenoid with a time-varying current has an electric field outside it, in contrast to the static situation. Verify that Faraday's law is satisfied.
+\end{parts}
+
+% Source PDF 319
+\origpage{294}%
+\problem{6.25}
+\begin{parts}
+\item Starting with the Lorentz force expression (6.114), show that in the dipole approximation the force acting on a neutral atom at rest can be expressed as
+\[
+\frac{d\vect{P}_{\text{atom}}}{dt}=(\vect{d}\cdot\del)\,\vect{E}+\dot{\vect{d}}\times\vect{B}
+\]
+where $\vect{d}$ is the atomic dipole moment and $\vect{E}$ and $\vect{B}$ are the electric and magnetic fields at the site of the atom.
+\item For a uniform plane wave of frequency $\omega$ in a nonmagnetic tenuous dielectric medium with index of refraction $n(\omega)$, show that the time rate of change of mechanical momentum per unit volume $\vect{g}_{\text{mech}}$ accompanying the electromagnetic momentum $\vect{g}_{\text{em}}$ (6.118) of the wave is
+\[
+\frac{d\vect{g}_{\text{mech}}}{dt}=\frac{1}{2}\,(n^2-1)\,\frac{d\vect{g}_{\text{em}}}{dt}
+\]
+[see Peierls (loc.\ cit.)\ for corrections for dense media and non-uniform waves.]
+\end{parts}
+\end{problemlist}
+
+\bigskip
+\noindent\textbf{Note of explanation:}\par\nopagebreak
+The reader may be startled to find (in all but the earliest printings) the association of Danish physicist Ludvig V. Lorenz's name instead of Dutch physicist Hendrik A. Lorentz's with the relation (6.14) between the scalar and vector potentials. Yet it is a fact that in 1867 Lorenz, in a paper entitled ``On the identity of the vibrations of light with electrical currents,'' (op.\ cit.)\ exploited the retarded solutions for the potentials, derived (6.14) and equations equivalent to wave equations for the electric field, and discussed the characteristics of light propagation in conductors and transparent media, contemporaneously with Maxwell. H. A. Lorentz has ample recognition in physics terminology without the mis-attribution of (6.14) to him (by others, beginning around 1900). As Van Bladel\fn{J. Van Bladel, IEEE Antennas and Propagation Magazine \textbf{33}, No.\ 2, 69 (April 1991).} observes, it is up to textbook authors to accord Lorenz his due.\fn{An earlier author who deplored the lack of recognition of Lorenz's contributions is A. O'Rahilly, \emph{Electromagnetic Theory,} Dover Publications, New York (1965) [originally published as \emph{Electromagnetics,} Longman Green and Cork University Press (1938)], footnote, p.\ 184.}

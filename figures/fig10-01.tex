@@ -1,0 +1,26 @@
+% Figure 10.1: polarization and propagation vectors. Units pt of the scan, origin at the common point, y up.
+% Scattering angle 18.7 degrees, unit vectors 43.8 long, the y axis foreshortened.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,line join=round,
+  unit/.style={line width=1.4pt,-{Straight Barb[length=2mm,width=1.8mm]}},
+  turn/.style={thin,-{Straight Barb[length=1.6mm,width=1.4mm]}}]
+  \def\T{18.7}
+  \draw[semithick] (0,0) -- (0,116) node[above=1pt,inner sep=1pt] {$z$};
+  \draw[semithick] (0,0) -- (-114,0) node[left=1pt,inner sep=1pt] {$x$};
+  \draw[semithick] (0,0) -- (-27.4:79) node[right=1pt,inner sep=1pt] {$y$};
+  \draw[semithick] (0,0) -- (90+\T:110.3);
+  \draw[thin] (90+\T:7.5) -- ++(180+\T:7.5) -- (180+\T:7.5);
+  \draw[unit] (0,0) -- (0,43.8);
+  \draw[unit] (0,0) -- (90+\T:43.8);
+  \draw[unit] (0,0) -- (180:43.8);
+  \draw[unit] (0,0) -- (180+\T:43.8);
+  \draw[unit] (0,0) -- (-27.4:29.5);
+  \draw[turn] (90:60) arc[start angle=90,end angle=90+\T,radius=60];
+  \draw[turn] (180:28) arc[start angle=180,end angle=180+\T,radius=28];
+  \node[inner sep=0pt] at (-8.7,63.5) {$\theta$};
+  \node[inner sep=0pt] at (-33.5,-4.8) {$\theta$};
+  \node[inner sep=0pt] at (-19,37.5) {$\vect{n}$};
+  \node[inner sep=0pt,anchor=west] at (4,37) {$\vect{n}_0$};
+  \node[inner sep=0pt] at (-41,8.5) {$\bvec{\epsilon}_0^{(1)}$};
+  \node[inner sep=0pt] at (-50,-15.5) {$\bvec{\epsilon}^{(1)}$};
+  \node[inner sep=0pt,anchor=west] at (26.5,-5) {$\bvec{\epsilon}_0^{(2)}=\bvec{\epsilon}^{(2)}$};
+\end{tikzpicture}%

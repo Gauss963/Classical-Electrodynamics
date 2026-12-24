@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small,line join=round,line cap=round,
+  barb/.style={thin,-{Straight Barb[length=1.4mm,width=1.4mm]}}]
+  % angle of incidence i, penetration depth delta; the rays obey i = r' exactly
+  \pgfmathsetmacro{\Inc}{32}\pgfmathsetmacro{\Dep}{23.6}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at ({\Dep*tan(\Inc)},\Dep);
+  \draw[thin] (-58.8,0)--(66.7,0);
+  \draw[thin] (0,-83.2)--(0,31);
+  \draw[thin,dash pattern=on 6pt off 3pt] (-58.8,\Dep)--(65,\Dep);
+  \draw[profile] (-90-\Inc:82.5)--(A)--($(A)+(-90+\Inc:95.6)$);
+  \draw[profile] (O)--(-90+\Inc:83);
+  % delta
+  \draw[barb] (-39.5,15.6)--(-39.5,\Dep);
+  \draw[barb] (-39.5,8)--(-39.5,0);
+  \node at (-39.5,11.8) {$\delta$};
+  % D, perpendicular to the two parallel rays
+  \coordinate (P) at (-90+\Inc:54.2);
+  \coordinate (Q) at ($(P)+(\Inc:{2*\Dep*sin(\Inc)})$);
+  \draw[barb] ($(P)!.31!(Q)$)--(P);
+  \draw[barb] ($(P)!.69!(Q)$)--(Q);
+  \node at ($(P)!.5!(Q)$) {$D$};
+  \node at (-9.3,-30.5) {$i$};
+  \node[above=0pt] at (62.5,0) {$n'$};
+  \node[below=0pt] at (62,0) {$n$};
+\end{tikzpicture}%

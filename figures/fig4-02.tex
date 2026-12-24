@@ -1,0 +1,24 @@
+% Figure 4.2: ellipses fitted to the scan. The shaded part of a molecule lies inside the
+% volume on the left (\molin) and outside it on the right (\molout).
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt,line width=.6pt]
+  \def\vol{(66.80,67.37) circle[radius=43.82]}
+  \def\ell#1#2#3#4{(#1) circle[x radius=#2,y radius=#3,rotate=#4]}
+  \def\molin#1#2#3#4#5{\begin{scope}\clip \vol; \fill[black!22] \ell{#1}{#2}{#3}{#4};\end{scope}
+    \draw \ell{#1}{#2}{#3}{#4}; \fill (#5) circle[radius=1.6];}
+  \def\molout#1#2#3#4#5{\begin{scope}\clip \ell{#1}{#2}{#3}{#4};
+      \fill[black!22,even odd rule] (-10,-10) rectangle (150,130) \vol;\end{scope}
+    \draw \ell{#1}{#2}{#3}{#4}; \fill (#5) circle[radius=1.6];}
+  \molin{29.41,35.84}{10.37}{6.59}{-6.3}{28.3,35.5}
+  \molin{20.36,47.52}{10.27}{6.50}{-3.9}{20.2,47.5}
+  \molin{17.67,63.99}{10.33}{6.53}{0.8}{17,63.9}
+  \molin{19.65,80.31}{10.30}{6.62}{4.0}{18.5,80.6}
+  \molin{26.00,95.05}{10.31}{6.55}{3.6}{25.5,95.3}
+  \molin{38.93,107.99}{10.37}{6.58}{3.5}{38.6,108.3}
+  \molout{76.15,24.79}{14.19}{4.72}{31.0}{70.7,28.2}
+  \molout{91.91,31.07}{14.17}{4.74}{24.9}{86.4,33.9}
+  \molout{103.42,42.38}{14.13}{4.69}{17.2}{97.7,44}
+  \molout{109.58,59.14}{14.14}{4.67}{7.4}{104.2,59.7}
+  \molout{113.52,74.72}{14.15}{4.69}{1.9}{105.6,75}
+  \molout{104.52,90.28}{14.18}{4.66}{0.1}{98.2,90.1}
+  \draw \vol;
+\end{tikzpicture}%

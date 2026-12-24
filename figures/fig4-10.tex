@@ -1,0 +1,29 @@
+% Figure 4.10: molecular polarizability against 1/T for polar and nonpolar substances.
+\begin{tikzpicture}[x=1.3pt,y=-1.3pt,font=\small,line cap=round]
+  \newcommand{\errbar}[2]{\draw[line width=.7pt,line cap=butt] (#1,{#2-3.3}) -- (#1,{#2+3.3})
+    (#1-1.5,{#2-3.3}) -- (#1+1.5,{#2-3.3}) (#1-1.5,{#2+3.3}) -- (#1+1.5,{#2+3.3});}
+  % axes
+  \draw[line width=.7pt] (37.3,10) -- (37.3,126) -- (212.5,126);
+  \draw[thin,-{Latex[length=2mm]}] (28,60) -- (28,40);
+  \node at (28,66.5) {$\gamma_{\text{mol}}$};
+  \node at (116,132.5) {$1/T$};
+  \draw[thin,-{Latex[length=2mm]}] (124.5,132.5) -- (148,132.5);
+  % lines
+  \draw[profile] (75,78) -- (179,5);
+  \draw[profile] (81,81.5) -- (191,43.3);
+  \draw[profile] (66,59.5) -- (189.5,59.5);
+  % points with error bars, all on their lines
+  \foreach \x in {91,106,120.5,136.5,149.5,166.3}{
+    \pgfmathsetmacro\y{78-73/104*(\x-75)}\errbar{\x}{\y}\fill (\x,\y) circle[radius=1.8pt];}
+  \foreach \x in {76,93.3,119.5,133.8,143,155.5,176}{
+    \errbar{\x}{59.5}\fill (\x,59.5) circle[radius=1.8pt];}
+  \foreach \x in {89.2,108.2,125.5,163.5,182.7}{
+    \pgfmathsetmacro\y{81.5-38.2/110*(\x-81)}\errbar{\x}{\y}%
+    \draw[line width=.7pt,line cap=butt] (\x-1.7,\y-1.7) -- (\x+1.7,\y+1.7) (\x-1.7,\y+1.7) -- (\x+1.7,\y-1.7);}
+  % labels
+  \node[right,inner sep=1.5pt] at (155.5,34) {Polar};
+  \draw[thin,-{Latex[length=2mm,width=1.4mm]}] (155,34) .. controls (150.5,34) and (147.5,32.6) .. (144.2,29.6);
+  \draw[thin,-{Latex[length=2mm,width=1.4mm]}] (155,34) .. controls (150.2,36.5) and (150.5,44) .. (149.8,57.4);
+  \node[right,inner sep=1.5pt] at (174.5,72) {Nonpolar};
+  \draw[thin,-{Latex[length=2mm,width=1.4mm]}] (174,72) .. controls (169,72.3) and (167.6,67.5) .. (165,59.9);
+\end{tikzpicture}

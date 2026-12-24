@@ -1,0 +1,2356 @@
+% J. D. Jackson, Classical Electrodynamics, 3rd ed.
+% Chapter 11: Special Theory of Relativity (book pages 514--578, source PDF 539--603)
+% Source PDF 539
+\chapter{Special Theory of Relativity}
+\origpage{514}%
+\noindent{\setlength{\fboxsep}{10pt}\setlength{\fboxrule}{.8pt}%
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+Beginning with Chapter 11 we employ Gaussian units instead of SI units for electromagnetic quantities. Explicit factors of $c$ appear in a natural manner in these units, making them more appropriate than SI units for relativistic phenomena. The issue of ``rationalization'' (suppression of explicit factors of $4\pi$ in the Maxwell equations) is another matter. Some workers, especially quantum field theorists, prefer Heaviside--Lorentz units---see the Appendix.
+\end{minipage}}}\par
+\vspace{5ex}
+\noindent
+The special theory of relativity has, since its publication by Einstein in 1905, become a commonplace in physics, as taken for granted as Newton's laws of classical mechanics, the Maxwell equations of electromagnetism, or the Schr\"odinger equation of quantum mechanics. Daily it is employed by scientists in their consideration of precise atomic phenomena, in nuclear physics, and above all in high-energy physics.
+
+The origins of the special theory of relativity lie in electromagnetism. In fact, one can say that the development of the Maxwell equations with the unification of electricity and magnetism and optics forced special relativity on us. Lorentz above all laid the groundwork with his studies of electrodynamics from 1890 onwards. Poincar\'e made important contributions, but it fell to Einstein to make the crucial generalization to all physical phenomena, not just electrodynamics, and to stress the far-reaching consequences of the second postulate. The special theory of relativity is now believed to apply to all forms of interaction except large-scale gravitational phenomena. It serves as a touchstone in modern physics for the possible forms of interaction between fundamental particles. Only theories consistent with special relativity need to be considered. This often severely limits the possibilities.
+
+The experimental basis and the historical development of the special theory of relativity, as well as many of its elementary consequences, are discussed in many places. A list of books and articles is given at the end of the chapter. We content ourselves with a summary of the key points and some examples of recent definitive experimental confirmations. Then the basic kinematic results are summarized, including coordinate transformations, proper time and time dilatation, the relativistic Doppler shift, and the addition of velocities. The relativistic energy and momentum of a particle are derived from general principles, independent of the force equation. Then the idea of the Lorentz group and its mathematical description is presented and a specific representation in terms of $4\times4$ matrices
+% Source PDF 540
+\origpage{515}%
+is given. The important phenomenon of Thomas precession is then discussed. The experimental basis for the invariance of electric charge, the covariance of electrodynamics, and the explicit transformation properties of electric and magnetic fields follow. The chapter concludes with a treatment of the relativistic equations of motion for spin and a remark on the notation and conventions of relativistic kinematics.
+
+\section{The Situation Before 1900, Einstein's Two Postulates}
+
+In the 40 years before 1900 electromagnetism and optics were correlated and explained in triumphal fashion by the wave theory based on the Maxwell equations. Since previous experience with wave motion had always involved a medium for the propagation of waves, it was natural for physicists to assume that light needed a medium through which to propagate. In view of the known facts about light, it was necessary to assume that this medium, called the ether, permeated all space, was of negligible density, and had negligible interaction with matter. It existed solely as a vehicle for the propagation of electromagnetic waves.
+
+The hypothesis of an ether set electromagnetic phenomena apart from the rest of physics. For a long time it had been known that the laws of mechanics were the same in different coordinate systems moving uniformly relative to one another. We say that the laws of mechanics are invariant under Galilean transformations. To emphasize the distinction between classical mechanics and electromagnetism let us consider explicitly the question of Galilean relativity for each. For two reference frames $K$ and $K'$ with coordinates $(x,y,z,t)$ and $(x',y',z',t')$, respectively, and moving with relative velocity $\vect{v}$, the space and time coordinates in the two frames are related according to Galilean relativity by
+\begin{equation}
+\begin{aligned}
+\vect{x}'&=\vect{x}-\vect{v}t\\
+t'&=t
+\end{aligned}
+\tag{11.1}
+\end{equation}
+provided the origins in space and time are chosen suitably. As an example of a mechanical system, consider a group of particles interacting via two-body central potentials. In an obvious notation the equation of motion of the $i$th particle in the reference frame $K'$ is
+\begin{equation}
+m_i\,\frac{d\vect{v}_i'}{dt'}=-\del_i'\sum_jV_{ij}(|\vect{x}_i'-\vect{x}_j'|)
+\tag{11.2}
+\end{equation}
+From the connections (11.1) between the coordinates in $K$ and $K'$ it is evident that $\vect{v}_i'=\vect{v}_i-\vect{v}$, $\del_i'=\del_i$, $d\vect{v}_i/dt'=d\vect{v}_i/dt$, and $\vect{x}_i'-\vect{x}_j'=\vect{x}_i-\vect{x}_j$. Thus (11.2) can be transformed into
+\begin{equation}
+m_i\,\frac{d\vect{v}_i}{dt}=-\del_i\sum_jV_{ij}(|\vect{x}_i-\vect{x}_j|)
+\tag{11.3}
+\end{equation}
+namely Newton's equation of motion in the reference frame $K$.
+
+The preservation of the \emph{form} of the equations of classical mechanics under the transformation (11.1) is in contrast to the change in form of the equations
+% Source PDF 541
+\origpage{516}%
+governing wave phenomena. Suppose that a field $\psi(\vect{x}',t')$ satisfies the wave equation
+\begin{equation}
+\left(\sum_i\frac{\partial^2}{\partial x_i'^2}-\frac{1}{c^2}\,\frac{\partial^2}{\partial t'^2}\right)\psi=0
+\tag{11.4}
+\end{equation}
+in the reference frame $K'$. By straightforward use of (11.1) it is found that in terms of the coordinates in the reference frame $K$ the wave equation (11.4) becomes
+\begin{equation}
+\left(\nabla^2-\frac{1}{c^2}\,\frac{\partial}{\partial t^2}-\frac{2}{c^2}\,\vect{v}\cdot\del\,\frac{\partial}{\partial t}-\frac{1}{c^2}\,\vect{v}\cdot\del\,\vect{v}\cdot\del\right)\psi=0
+\tag{11.5}
+\end{equation}
+The form of the wave equation is not invariant under Galilean transformations.\ednote{In (11.5) the second term is printed with $\partial/\partial t^2$; it should be $\partial^2/\partial t^2$, as in (11.4).} Furthermore, no kinematic transformation of $\psi$ can restore to (11.5) the appearance of (11.4).\fn{The reader might wish to ponder the differences between the wave equation and the Schr\"odinger equation under Galilean transformations. If in $K'$ the Schr\"odinger equation reads
+\[
+-\frac{\hbar^2}{2m}\,\nabla'^2\psi'+V\psi'=i\hbar\,\frac{\partial\psi'}{\partial t'}
+\]
+then in $K$ the equation has the same form for the wave function $\psi$ provided $V$ is a Galilean invariant and $\psi=\psi'\exp[i(m/\hbar)\vect{v}\cdot\vect{x}-i(mv^2/2\hbar)t]$. The Schr\"odinger equation \emph{is} invariant under Galilean transformations.} For sound waves the lack of invariance under Galilean transformations is quite acceptable. The wind throws our voices. Sound waves are compressions and rarefactions in the air or in other materials, and the preferred reference frame $K'$ in which (11.4) is valid is obviously the frame in which the transmitting medium is at rest.
+
+So it also appeared for electromagnetism. The vital difference is this. Sound waves and similar wave phenomena are consequences of Galilean classical mechanics. The existence of preferred reference frames where the phenomena are simple is well understood in terms of the bulk motions of the media of propagation. For electromagnetic disturbances, on the other hand, the medium seemed truly ethereal with no manifestation or purpose other than to support the propagation.
+
+When Einstein began to think about these matters there existed several possibilities:
+\begin{enumerate}
+\item The Maxwell equations were incorrect. The proper theory of electromagnetism was invariant under Galilean transformations.
+\item Galilean relativity applied to classical mechanics, but electromagnetism had a preferred reference frame, the frame in which the luminiferous ether was at rest.
+\item There existed a relativity principle for both classical mechanics and electromagnetism, but it was not Galilean relativity. This would imply that the laws of mechanics were in need of modification.
+\end{enumerate}
+
+The first possibility was hardly viable. The amazing successes of the Maxwell theory at the hands of Hertz, Lorentz, and others made it doubtful that the
+% Source PDF 542
+\origpage{517}%
+equations of electromagnetism were in serious error. The second alternative was accepted by most physicists of the time. Efforts to observe motion of the earth and its laboratories relative to the rest frame of the ether, for example, the Michelson--Morley experiment, had failed. But for this important experiment at least, the null result could be explained by the FitzGerald--Lorentz contraction hypothesis (1892) whereby objects moving at a velocity $\vect{v}$ through the ether are contracted in the direction of motion according to the formula
+\begin{equation}
+L(v)=L_0\sqrt{1-\frac{v^2}{c^2}}
+\tag{11.6}
+\end{equation}
+This rather unusual hypothesis apparently lies outside electromagnetism, since it applies to bulk matter, but Lorentz later argued that it was rooted in electrodynamics. He and Poincar\'e showed that the Maxwell equations are invariant in form under what are known as Lorentz transformations (see Section 11.9) and that the contraction (11.6) held for moving charge densities, etc., in electrodynamics. With the idea that matter is electromagnetic in nature (the discovery of the electron encouraged this hypothesis), it is plausible to assume that (11.6) holds for macroscopic aggregates of electrons and atoms. Lorentz thus saved the ether hypothesis from contradiction with the Michelson--Morley experiment.
+
+Other experiments caused embarrassment to the ether idea. Fizeau's famous experiments (1851, 1853) and later similar experiments by Michelson and Morley (1886) on the velocity of light in moving fluids could be understood only if one supposed that the ether was dragged along partially by the moving fluid, with the effectiveness of the medium in dragging the ether related to its index of refraction!
+
+Apparently it was the implausibility of the explanation of the Fizeau observations, more than anything else, that convinced Einstein of the unacceptability of the hypothesis of an ether. He chose the third alternative above and sought principles of relativity that would encompass classical mechanics, electrodynamics, and indeed all natural phenomena. Einstein's special theory of relativity is based on two postulates:
+\Needspace{5\baselineskip}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{2ex}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}
+\item \textbf{1.\quad POSTULATE OF RELATIVITY}\\*[.3ex]
+The laws of nature and the results of all experiments performed in a given frame of reference are independent of the translational motion of the system as a whole. More precisely, there exists a triply infinite set of equivalent Euclidean reference frames moving with constant velocities in rectilinear paths relative to one another in which all physical phenomena occur in an identical manner.
+\end{list}
+\noindent
+For brevity these equivalent coordinate systems are called \emph{inertial} reference frames. The postulate of relativity, phrased here more or less as by Poincar\'e, is consistent with all our experience in mechanics where only relative motion between bodies is relevant, and has been an explicit hypothesis in mechanics since the days of Copernicus, if not before. It is also consistent with the Michelson--Morely experiment and makes meaningless the question of detecting motion relative to the ether.
+% Source PDF 543
+\origpage{518}%
+\Needspace{5\baselineskip}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{2ex}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}
+\item \textbf{2.\quad POSTULATE OF THE CONSTANCY OF THE SPEED OF LIGHT}\\*[.3ex]
+The speed of light is finite and independent of the motion of its source.
+\end{list}
+\noindent
+This postulate, untested when Einstein proposed it (and verified decisively only in recent years---see Section 11.2.B), is simplicity itself. Yet it forces on us such a radical rethinking of our ideas about space and time that it was resisted for many years.
+
+Because special relativity applies to everything, not just light, it is desirable to express the second postulate in terms that convey its generality:
+\Needspace{5\baselineskip}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{2ex}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}
+\item \textbf{2$'$.\quad POSTULATE OF A UNIVERSAL LIMITING SPEED}\\*[.3ex]
+In every inertial frame, there is a finite universal limiting speed $C$ for physical entities.
+\end{list}
+\noindent
+Experimentally, the limiting speed $C$ is equal to the speed $c$ of light in vacuum. Postulate 2$'$ (with the first postulate) can be used equally to derive the Lorentz transformation of coordinates (see Problem 11.1). Our own derivation in Section 11.3 is the traditional one, based on Postulates 1 and 2, but, as Mermin has emphasized,\fn{N. D. Mermin, Relativity without light, \emph{Am.\ J. Phys.}\ \textbf{52}, 119--124 (1984).} the general structure of the Lorentz transformation can be deduced from the first postulate alone, plus some obvious assumptions, without reference to the speed of light, except as the empirical parameter that distinguishes the transformation from the Galilean (see Problem 11.2).
+
+The history of the special theory of relativity and its gradual establishment through experiments is dealt with in an extensive literature. Some references are given at the end of the chapter. Of particular note is the ``Resource letter on relativity'' published in the \emph{American Journal of Physics} [\textbf{30}, 462 (1962)]. This article contains references to books and journal articles on the history, experimental verification, and laboratory demonstrations on all aspects of special relativity.
+
+In passing we remark that Einstein's postulates require modification of the laws of mechanics for high-speed motions. There was no evidence at the time indicating a failure of Galilean relativity for mechanics. This is basically because relativistic particles and their dynamics were unknown until the discovery of beta rays around 1900. Poincar\'e had speculated that the speed of light might be a limiting speed for material particles, but Einstein's special theory of relativity originated from his desire to treat all physical phenomena in the same way rather than from any need to ``fix up'' classical mechanics. The consequences of the special theory for mechanical concepts like momentum and energy are discussed in Section 11.5.
+
+\section{Some Recent Experiments}
+
+Although we omit discussion of the standard material, appealing to the reader's prior knowledge and the existence of many books on the special theory of relativity, there are two experiments worthy of note. One concerns the first postulate, namely the search for an ``ether drift'' (evidence of motion of the laboratory relative to the ether) and the other the second postulate.
+
+% Source PDF 544
+\origpage{519}%
+\subsection*{A. Ether Drift}
+
+The null result of the Michelson--Morley experiment (1887) established that the velocity of the earth through the presumed ether was less than one-third of its orbital speed of approximately $3\times10^4$ m/s. The experiment was repeated many times with various modifications, always with no firm evidence of motion relative to the ether. A summary of all available evidence is given by Shankland et al.\ [\emph{Rev.\ Mod.\ Phys.}\ \textbf{27}, 167 (1955)].
+
+As already noted, these null results can be explained without abandoning the concept of an ether by the hypothesis of the FitzGerald--Lorentz contraction. The discovery by M\"ossbauer (1958) of ``recoilless'' emission or absorption of gamma rays (called the M\"ossbauer effect) allows comparison of frequencies to astounding precision and gives the possibility of very accurate ether drift experiments based on the Doppler shift. In the M\"ossbauer effect the recoil momentum from the emission or absorption of a gamma ray is taken up by the whole solid rather than by the emitting or absorbing nucleus. This means that the \emph{energy} of recoil is totally negligible. A gamma ray is emitted with the full energy $E_0$ of the nuclear transition, not the reduced energy $E\simeq E_0-E_0^2/2Mc^2$, where $M$ is the mass of the recoiling nucleus, resulting from the recoil. Furthermore, with such recoilless transitions there are no thermal Doppler shifts. The gamma-ray line thus approaches its natural shape with no broadening or shift in frequency. By employing an absorber containing the same material as the emitter, one can study nuclear resonance absorption or use it as an instrument for the study of extremely small changes of frequency.
+
+To understand the principle of an ether drift experiment based on the M\"ossbauer effect, we need to recall the classic results of the Doppler shift. The phase of a plane wave is an invariant quantity, the same in all coordinate frames. This is because the elapsed phase of a wave is proportional to the number of wave crests that have passed the observer. Since this is merely a counting operation, it must be independent of coordinate frame. If there is a plane electromagnetic wave in vacuum its phase as observed in the inertial frames $K$ and $K'$, connected by the Galilean coordinate transformation (11.1), is
+\begin{equation}
+\phi=\omega\left(t-\frac{\vect{n}\cdot\vect{x}}{c}\right)=\omega'\left(t'-\frac{\vect{n}'\cdot\vect{x}'}{c'}\right)
+\tag{11.7}
+\end{equation}
+If $t$ and $\vect{x}$ are expressed in terms of $t'$ and $\vect{x}'$ from (11.1), we obtain
+\[
+\omega\left[t'\left(1-\frac{\vect{n}\cdot\vect{v}}{c}\right)-\frac{\vect{n}\cdot\vect{x}'}{c}\right]=\omega'\left(t'-\frac{\vect{n}'\cdot\vect{x}'}{c}\right)
+\]
+Since this equality must hold for all $t'$ and $\vect{x}'$,\ednote{In the display above, the last denominator is printed $c$; it should be $c'$, as in (11.7), for (11.8) to follow.} it is necessary that the coefficients of $t'$, $x_1'$, $x_2'$, $x_3'$ on both sides be separately equal. We therefore find
+\begin{equation}
+\left.\begin{aligned}
+\vect{n}&=\vect{n}'\\
+\omega'&=\omega\left(1-\frac{\vect{n}\cdot\vect{v}}{c}\right)\\
+c'&=c-\vect{n}\cdot\vect{v}
+\end{aligned}\right\}
+\tag{11.8}
+\end{equation}
+These are the standard Doppler shift formulas of Galilean relativity.
+
+The unit wave normal $\vect{n}$ is seen from (11.8) to be an invariant, the same in all inertial frames. The direction of energy flow changes, however, from frame
+% Source PDF 545
+\origpage{520}%
+to frame. To see this, consider the segments of a plane wave sketched in Fig.~11.1. The segments can be thought of as schematic representations of wave packets. At $t=t'=0$ the center of the segment is at the point $A$ in both $K$ and $K'$. If inertial frame $K$ is the preferred reference frame (ether at rest) the wave packet moves in the direction $\vect{n}$, arriving after one unit of time at the point $B$ in frame $K$. The distance $AB$ is equal to $c$. In frame $K'$ the center of the wave packet arrives at the point $B'$ after one unit of time. Because of the Galilean transformation of coordinates (11.1) the point $B'$ differs from $B$ by a vectorial amount $-\vect{v}$, as indicated in the bottom half of Fig.~11.1. The direction of motion of the wave packet, assumed to be the direction of energy flow, is thus not parallel to $\vect{n}$ in $K'$, but along a unit vector $\vect{m}$ shown in Fig.~11.1 and specified by
+\begin{equation}
+\vect{m}=\frac{c\vect{n}-\vect{v}}{|c\vect{n}-\vect{v}|}
+\tag{11.9}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-01}
+  \figcaption{11.1}{}
+\end{figure}
+
+Since the experiments involve photon propagation in the laboratory, it is convenient to have the Doppler formulas (11.8) expressed in terms of the $\vect{m}$ appropriate to the laboratory rather than $\vect{n}$. It is sufficient to have $\vect{n}$ in terms of $\vect{m}$ correct to first order in $v/c$. From (11.9) we find
+\begin{equation}
+\vect{n}\simeq\left(1-\frac{\vect{m}\cdot\vect{v}_0}{c}\right)\vect{m}+\frac{\vect{v}_0}{c}
+\tag{11.10}
+\end{equation}
+where $\vect{v}_0$ is the velocity of the laboratory relative to the ether rest frame.
+
+% Source PDF 546
+\origpage{521}%
+Consider now a plane wave whose frequency is $\omega$ in the ether rest frame, $\omega_0$ in the laboratory, and $\omega_1$ in an inertial frame $K_1$ moving with a velocity $\vect{v}_1=\vect{u}_1+\vect{v}_0$ relative to the ether rest frame. From (11.8) the observed frequencies are
+\begin{align*}
+\omega_1&=\omega\left(1-\frac{\vect{n}\cdot\vect{v}_1}{c}\right)\\
+\omega_0&=\omega\left(1-\frac{\vect{n}\cdot\vect{v}_0}{c}\right)
+\end{align*}
+If $\omega_1$ is expressed in terms of the laboratory frequency $\omega_0$ and the wave normal $\vect{n}$ is eliminated by means of (11.10), the result, correct to order $v^2/c^2$, is easily shown to be
+\begin{equation}
+\omega_1\simeq\omega_0\left[1-\frac{\vect{u}_1}{c}\cdot\left(\vect{m}+\frac{\vect{v}_0}{c}\right)\right]
+\tag{11.11}
+\end{equation}
+where $\vect{u}_1$ is the velocity of the frame $K_1$ relative to the laboratory, $\vect{m}$ is the direction of energy propagation in the laboratory, $\omega_0$ is the frequency of the wave in the laboratory, and $\vect{v}_0$ is the velocity of the laboratory with respect to the ether.
+
+Equation (11.11) forms the basis of the analysis of the M\"ossbauer ether drift experiments. It is a consequence of the validity of both the wave equation in the ether rest frame and Galilean relativity to transform to other inertial frames. Since it involves $\vect{v}_0$, it obviously predicts an ether drift effect. Consider two M\"ossbauer systems, one an emitter and the other an absorber, moving with velocities $\vect{u}_1$ and $\vect{u}_2$ in the laboratory. From (11.11) the difference in frequency between emitter and absorber is
+\[
+\frac{\omega_1-\omega_2}{\omega_0}=\frac{1}{c}\,(\vect{u}_2-\vect{u}_1)\cdot\left(\vect{m}+\frac{\vect{v}_0}{c}\right)
+\]
+If the emitter and absorber are located on the opposite ends of a rod of length $2R$ that is rotated about its center with angular velocity $\Omega$, as indicated in Fig.~11.2, then $(\vect{u}_2-\vect{u}_1)\cdot\vect{m}=0$ and the fractional frequency difference is
+\begin{equation}
+\frac{\omega_1-\omega_2}{\omega_0}=\frac{2\Omega R}{c^2}\sin\Omega t\,|(\vect{v}_0)_{\perp}|
+\tag{11.12}
+\end{equation}
+where $(\vect{v}_0)_{\perp}$ is the component of $\vect{v}_0$ perpendicular to the axis of rotation.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-02}
+  \figcaption{11.2}{}
+\end{figure}
+
+A resonant absorption experiment of this type was performed in 1963 in Birmingham.\fn{D. C. Champeney, G. R. Isaak, and A. M. Khan, \emph{Phys.\ Lett.}\ \textbf{7}, 241 (1963). See also G. R. Isaak, \emph{Phys.\ Bull.}\ \textbf{21}, 255 (1970).} The M\"ossbauer line was the 14.4 keV gamma ray in ${}^{57}$Fe, following the $\beta^+$ decay of ${}^{57}$Co. The isotope ${}^{57}$Fe is stable and occurs with a natural abundance of 2.2\%; the absorber was made with iron enriched to 52\% in ${}^{57}$Fe. The cobalt source was emplanted in ${}^{56}$Fe. The emitter and absorber foils were located as in Fig.~11.2 with $R\simeq4$ cm. The observed fractional width of the M\"ossbauer line was $\Delta\omega/\omega\simeq2\times10^{-12}$. Counters fixed in the laboratory and located symmetrically along a diameter of the circle in the plane of the source and absorber recorded the gamma rays transmitted through the absorber. Two rotational speeds, $\Omega_L=1257~\text{s}^{-1}$ and $\Omega_H=7728~\text{s}^{-1}$, were alternated during each 4-hour cycle that data were taken and a diurnal effect connected to the earth's rotation
+% Source PDF 547
+\origpage{522}%
+was sought. From (11.12) it can be seen that with $\Omega\sim6000~\text{s}^{-1}$ and $R=4$ cm, an ether drift velocity of 200 m/s would produce a total change of frequency of the magnitude of the M\"ossbauer line width. The data showed no diurnal change in transmission to an accuracy of 1 or 2\%. The authors conclude that the magnitude of the component of $\vect{v}_0$ past the earth in a plane perpendicular to the earth's axis of rotation is $|(\vect{v}_0)_{\perp}|=1.6\pm2.8$ m/s, a null result. An improved experiment along the same lines in 1970 gave a limit of 5 cm/s (see \emph{Isaak, op.\ cit.}).
+
+A conceptually similar experiment was performed in 1958 using ammonia masers.\fn{C. J. Cedarholm, G. F. Bland, B. L. Havens, and C. H. Townes, \emph{Phys.\ Rev.\ Lett.}\ \textbf{1}, 342 (1958). See also T.~S. Jaseja, A. Javan, J. Murray, and C. H. Townes, \emph{Phys.\ Rev.}\ \textbf{133}, A1221 (1964).} The ammonia molecules have a well-defined direction and nonzero speeds when they enter the maser cavity. According to (11.11) there is therefore a shift in the frequency. If the frequencies of two masers whose ammonia molecules travel in opposite directions are compared, there should be an observable beat frequency. Furthermore, if the two masers are rotated together through $180^\circ$, the beat frequency should change by $\Delta\omega/\omega_0=4\,|\vect{u}_{\text{mol}}\cdot\vect{v}_0|/c^2$. The null result of this experiment set the component of ether drift velocity at less than 30 m/s.
+
+These two Doppler shift experiments set observable ether drift speed limits 6000 and 1000 times smaller than the speed of the earth in its orbit and make the idea that we can ever detect any motion relative to some ``absolute'' reference frame quite implausible.
+
+\subsection*{B. Speed of Light from a Moving Source}
+
+The second postulate of Einstein, that the speed of light is independent of the motion of the source, destroys the concept of time as a universal variable independent of the spatial coordinates. Because this was a revolutionary and unpalatable idea, many attempts were made to invent theories that would explain all the observed facts without this assumption. The most notable and resilient scheme was Ritz's version of electrodynamics (1908--1911). Ritz kept the two homogeneous Maxwell equations intact, but modified the equations involving the sources in such a way that the speed of light was equal to $c$ only when measured relative to the source. The Ritz theory is in accord with observation for the aberration of star positions, the Fizeau experiments, and the original
+% Source PDF 548
+\origpage{523}%
+Michelson--Morley experiment. It is customary, however, to cite Michelson--Morley experiments performed with extraterrestrial light sources (the sun or other stars) and light from binary stars as establishing the second postulate and ruling out Ritz's theory. Unfortunately, it seems clear that most of the early evidence is invalid because of the interaction of the radiation with the matter through which it passes before detection.\fn{See the papers of criticism by J. G. Fox, \emph{Am.\ J. Phys.}\ \textbf{30}, 297 (1962), \textbf{33}, 1 (1965); \emph{J. Opt.\ Soc.}\ \textbf{57}, 967 (1967). The second paper cited is a detailed discussion of Ritz's emission theory and a critique of the various arguments against it. See also T. Alvager, A. Nilsson, and J. Kjellman, \emph{Ark.\ Fys.}\ \textbf{26}, 209 (1963).}
+
+There are, however, some more recent experiments that do not suffer from the criticism of Fox. The most definitive is a beautiful experiment performed at CERN, Geneva, Switzerland, in 1964.\fn{T. Alvager, J. M. Bailey, F. J. M. Farley, J. Kjellman, and I. Wallin, \emph{Phys.\ Lett.}\ \textbf{12}, 260 (1964); \emph{Ark.\ Fys.}\ \textbf{31}, 145 (1965).} The speed of 6 GeV photons produced in the decay of very energetic neutral pions was measured by time of flight over paths up to 80 meters. The pions were produced by bombardment of a beryllium target by 19.2 GeV protons and had speeds (inferred from measured speeds of charged pions produced in the same bombardment) of $0.99975c$. The timing was done by utilizing the rf structure of the beam. Within experimental error it was found that the speed of the photons emitted by the extremely rapidly moving source was equal to $c$. If the observed speed is written as $c'=c+kv$, where $v$ is the speed of the source, the experiment showed $k=(0\pm1.3)\times10^{-4}$.
+
+The CERN experiment established conclusively and on a laboratory scale the validity of the second postulate (2) of the special theory of relativity. Other experiments\fn{G. R. Kalbfleisch, N. Baggett, E. C. Fowler, and J. Alspector, \emph{Phys.\ Rev.\ Lett.}\ \textbf{43}, 1361 (1979).} on charged particles and neutrinos independently establish the validity of postulate 2$'$. See also Section 11.5.
+
+\subsection*{C. Frequency Dependence of the Speed of Light in Vacuum}
+
+The speed of light is known to an accuracy of a few parts in $10^9$ from measurements at infrared frequencies and lesser accuracy at higher frequencies (or equivalently, the meter is defined to this precision). One can ask whether there is any evidence for a frequency dependence of the speed of electromagnetic waves in vacuum. One possible source of variation is attributable to a photon mass. The group velocity in this case is
+\begin{equation}
+c(\omega)=c\left(1-\frac{\omega_0^2}{\omega^2}\right)^{1/2}
+\tag{11.13}
+\end{equation}
+where the photon rest energy is $\hbar\omega_0$. As discussed in the Introduction, the mere existence of normal modes in the earth-ionosphere resonant cavity sets a limit of $\omega_0<10c/R$ where $R$ is the radius of the earth. From radiofrequencies ($\omega\sim10^8~\text{s}^{-1}$) to $\omega\rightarrow\infty$, the change in velocity of propagation from a photon mass is therefore less than $\Delta c/c\simeq10^{-10}$.
+
+Another source of frequency variation in the speed of light is dispersion of the vacuum, a concept lying outside special relativity but occurring in models with a discrete space-time. The discovery of pulsars make it possible to test this
+% Source PDF 549
+\origpage{524}%
+idea with high precision. Pulsar observations cover at least 13 decades of frequency, with any one observing apparatus having a certain ``window'' in the frequency spectrum. The quite small time duration of the pulse from some pulsars permits a simple estimate for the upper limit of variation on the speed of light for two frequencies $\omega_1$ and $\omega_2$ inside the frequency window of each apparatus:
+\[
+\left|\frac{c(\omega_1)-c(\omega_2)}{c}\right|\leq\frac{c\,\Delta t}{D}
+\]
+where $\Delta t$ is the pulse duration and $D$ is the distance from the source to observer. For the Crab pulsar Np 0532, $\Delta t\simeq3\times10^{-3}$ s and $D\simeq6\times10^3$ light-years so that $(c\,\Delta t/D)\simeq1.7\times10^{-14}$. Various overlapping observations from ${\sim}4\times10^8$ Hz through the optical region and up to photon energies of 1 MeV indicate constancy of the speed at the level of $\Delta c/c<10^{-14}$ by this simple estimation.\fn{J. M. Rawls, \emph{Phys.\ Rev.}\ \textbf{D5}, 487 (1972).} For higher energies, an experiment at the Stanford Linear Accelerator\fn{B. C. Brown et al., \emph{Phys.\ Rev.\ Lett.}\ \textbf{30}, 763 (1973).} compared the speed of 7 GeV photons with that of visible light and found $\Delta c/c<10^{-5}$. Up to very high energies, then, there is no evidence for dispersion of the vacuum. The speed of light is a universal constant, independent of frequency.
+
+\section{Lorentz Transformations and Basic Kinematic Results of Special Relativity}
+
+As is well known, the constancy of the velocity of light, independent of the motion of the source, gives rise to the relations between space and time coordinates in different inertial reference frames known as Lorentz transformations. We derive these results in a more formal manner in Section 11.7, but for the present summarize the elementary derivation and important consequences, omitting the details that can be found in the many textbooks on relativity. The reader who wishes more than a reminder can consult the books listed at the end of the chapter.
+
+\subsection*{A. Simple Lorentz Transformation of Coordinates}
+
+Consider two inertial reference frames $K$ and $K'$ with a relative velocity $\vect{v}$ between them. The time and space coordinates of a point are $(t,x,y,z)$ and $(t',x',y',z')$ in the frames $K$ and $K'$, respectively. The coordinate axes in the two frames are parallel and oriented so that the frame $K'$ is moving in the positive $z$ direction with speed $v$, as viewed from $K$. For simplicity, let the origins of the coordinates in $K$ and $K'$ be coincident at $t=t'=0$. If a light source at rest at the origin in $K$ (and so moving with a speed $v$ in the negative $z$ direction, as seen from $K'$) is flashed on and off rapidly at $t=t'=0$, Einstein's second postulate implies that observers in \emph{both} $K$ and $K'$ will see a spherical shell of radiation expanding outward from the respective origins with speed $c$. The wave front reaches a point $(x,y,z)$ in the frame $K$ at a time $t$ given by the equation,
+\begin{equation}
+c^2t^2-(x^2+y^2+z^2)=0
+\tag{11.14}
+\end{equation}
+% Source PDF 550
+\origpage{525}%
+Similarly, in the frame $K'$ the wave front is specified by
+\begin{equation}
+c^2t'^2-(x'^2+y'^2+z'^2)=0
+\tag{11.14$'$}
+\end{equation}
+
+With the assumption that space-time is homogeneous and isotropic, as implied by the first postulate, the connection between the two sets of coordinates is linear. The quadratic forms (11.14) and (11.14$'$) are then related by
+\begin{equation}
+c^2t'^2-(x'^2+y'^2+z'^2)=\lambda^2[c^2t^2-(x^2+y^2+z^2)]
+\tag{11.15}
+\end{equation}
+where $\lambda=\lambda(\vect{v})$ is a possible change of scale between frames. With the choice of orientation of axes and considerations of the inverse transformation from $K'$ to $K$ it is straightforward to show that $\lambda(v)=1$ for all $v$ and that the time and space coordinates in $K'$ are related to those in $K$ by the \emph{Lorentz transformation}
+\begin{equation}
+\left.\begin{aligned}
+x_0'&=\gamma(x_0-\beta x_1)\\
+x_1'&=\gamma(x_1-\beta x_0)\\
+x_2'&=x_2\\
+x_3'&=x_3
+\end{aligned}\right\}
+\tag{11.16}
+\end{equation}
+where we have introduced the suggestive notation $x_0=ct$, $x_1=z$, $x_2=x$, $x_3=y$ and also the convenient symbols,
+\begin{equation}
+\begin{aligned}
+\bvec{\beta}&=\frac{\vect{v}}{c},\qquad\beta=|\bvec{\beta}|\\
+\gamma&=(1-\beta^2)^{-1/2}
+\end{aligned}
+\tag{11.17}
+\end{equation}
+The inverse Lorentz transformation is
+\begin{equation}
+\left.\begin{aligned}
+x_0&=\gamma(x_0'+\beta x_1')\\
+x_1&=\gamma(x_1'+\beta x_0')\\
+x_2&=x_2'\\
+x_3&=x_3'
+\end{aligned}\right\}
+\tag{11.18}
+\end{equation}
+It can be found from (11.16) by direct calculation, but we know from the first postulate that it must result from (11.16) by interchange of primed and unprimed variables along with a change in the sign of $\beta$. According to (11.16) or (11.18), the coordinates perpendicular to the direction of relative motion are unchanged while the parallel coordinate \emph{and the time} are transformed. This can be contrasted with the Galilean transformation (11.1).
+
+Equations (11.16) and (11.17) describe the special circumstance of a Lorentz transformation from one frame to another moving with velocity $\vect{v}$ parallel to the $x_1$ axis. If the axes in $K$ and $K'$ remain parallel, but the velocity $\vect{v}$ of the frame $K'$ in frame $K$ is in an arbitrary direction, the generalization of (11.16) is
+\begin{equation}
+\left.\begin{aligned}
+x_0'&=\gamma(x_0-\bvec{\beta}\cdot\vect{x})\\
+\vect{x}'&=\vect{x}+\frac{(\gamma-1)}{\beta^2}\,(\bvec{\beta}\cdot\vect{x})\bvec{\beta}-\gamma\bvec{\beta}x_0
+\end{aligned}\right\}
+\tag{11.19}
+\end{equation}
+The first equation here follows almost trivially from the first equation in (11.16). The second appears somewhat complicated, but is really only the sorting out of components of $\vect{x}$ and $\vect{x}'$ parallel and perpendicular to $\vect{v}$ for separate treatment in accord with (11.16).
+
+% Source PDF 551
+\origpage{526}%
+The connection between $\beta$ and $\gamma$ given in (11.17) and the ranges $0\leq\beta\leq1$, $1\leq\gamma\leq\infty$ allow the alternative parametrization,
+\begin{equation}
+\left.\begin{aligned}
+\beta&=\tanh\zeta\\
+\makebox[0pt][r]{and so\hspace{6.23cm}}&\\
+\gamma&=\cosh\zeta\\
+\gamma\beta&=\sinh\zeta
+\end{aligned}\right\}
+\tag{11.20}
+\end{equation}
+where $\zeta$ is known as the \emph{boost parameter} or \emph{rapidity}. In terms of $\zeta$ the first two equations of (11.16) become
+\begin{equation}
+\begin{aligned}
+x_0'&=x_0\cosh\zeta-x_1\sinh\zeta\\
+x_1'&=-x_0\sinh\zeta+x_1\cosh\zeta
+\end{aligned}
+\tag{11.21}
+\end{equation}
+The structure of these equations is reminiscent of a rotation of coordinates, but with hyperbolic functions instead of circular, basically because of the relative negative sign between the space and time terms in (11.14) [see Section 11.7 and (11.95)].
+
+\subsection*{B. 4-Vectors}
+
+The Lorentz transformation (11.16), or more generally (11.19), describes the transformation of the coordinates of a point from one inertial frame to another. Just as for rotations in three dimensions, the basic transformation law is defined in terms of the coordinates of a point. In three dimensions we call $\vect{x}$ a vector and speak of $x_1$, $x_2$, $x_3$ as the components of a vector. We designate by the same name any three physical quantities that transform under rotations in the same way as the components of $\vect{x}$. It is natural therefore to anticipate that there are numerous physical quantities that transform under Lorentz transformations in the same manner as the time and space coordinates of a point. By analogy we speak of \emph{4-vectors}. The coordinate 4-vector is $(x_0,x_1,x_2,x_3)$; we designate the components of an arbitrary 4-vector similarly as $(A_0,A_1,A_2,A_3)$,\fn{Because we are deferring the explicit algebraic treatment of the Lorentz group to Section 11.7, we do not write a single symbol for this 4-vector. As written, they are the components of the contravariant 4-vector $A^\alpha$.} where $A_1$, $A_2$, $A_3$ are the components of a 3-vector $\vect{A}$. The Lorentz transformation law equivalent to (11.16) for an arbitrary 4-vector is
+\begin{equation}
+\left.\begin{aligned}
+A_0'&=\gamma(A_0-\bvec{\beta}\cdot\vect{A})\\
+A_\parallel'&=\gamma(A_\parallel-\beta A_0)\\
+\vect{A}_\perp'&=\vect{A}_\perp
+\end{aligned}\right\}
+\tag{11.22}
+\end{equation}
+where the parallel and perpendicular signs indicate components relative to the velocity $\vect{v}=c\bvec{\beta}$. The invariance from one inertial frame to another embodied through the second postulate in (11.15) has its counterpart for any 4-vector in the invariance,
+\begin{equation}
+A_0'^2-|\vect{A}'|^2=A_0^2-|\vect{A}|^2
+\tag{11.23}
+\end{equation}
+% Source PDF 552
+\origpage{527}%
+where the components $(A_0',\vect{A}')$ and $(A_0,\vect{A})$ refer to any two inertial reference frames. For two 4-vectors $(A_0,A_1,A_2,A_3)$ and $(B_0,B_1,B_2,B_3)$ the ``scalar product'' is an invariant, that is,
+\begin{equation}
+A_0'B_0'-\vect{A}'\cdot\vect{B}'=A_0B_0-\vect{A}\cdot\vect{B}
+\tag{11.24}
+\end{equation}
+This result can be verified by explicit construction of the left-hand side, using (11.22) for the primed components, or using (11.23) for the sum of two 4-vectors. It is the Lorentz transformation analog of the invariance of $\vect{A}\cdot\vect{B}$ under rotations in three dimensions.
+
+\subsection*{C. Light Cone, Proper Time, and Time Dilatation}
+
+A fruitful concept in special relativity is the idea of the light cone and ``spacelike'' and ``timelike'' separations between two events. Consider Fig.~11.3, in which the time axis (actually $ct$) is vertical and the space axes are perpendicular to it. For simplicity only one space dimension is shown. At $t=0$ a physical system, say a particle, is at the origin. Because the velocity of light is an upper bound on all velocities, the space-time domain can be divided into three regions by a ``cone,'' called the light cone, whose surface is specified by $x^2+y^2+z^2=c^2t^2$. Light signals emitted at $t=0$ from the origin would travel out the $45^\circ$ lines in the figure. But any material system has a velocity less than $c$. Consequently as time goes on it would trace out a path, called its \emph{world line}, inside the upper half-cone: for example, the curve $OB$. Since the path of the system lies inside the \emph{upper half-cone} for times $t>0$, that region is called the \emph{future}. Similarly the \emph{lower half-cone} is called the \emph{past}. The system may have reached $O$ by a path such as $AO$ lying inside the lower half-cone. The shaded region outside the light cone is called \emph{elsewhere}. A system at $O$ can never reach or come from a point in space-time in elsewhere.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-03}
+  \figcaption{11.3}{World line of a system and the light cone. The unshaded interior of the cone represents the past and the future, while the shaded region outside the cone is called ``elsewhere.'' A point inside (outside) the light cone is said to have a timelike (spacelike) separation from the origin.}
+\end{figure}
+
+The division of space-time into the past-future region (inside the light cone) and elsewhere (outside the light cone) can be emphasized by considering the invariant separation or interval $s_{12}$ between two events $P_1(t_1,\vect{x}_1)$ and $P_2(t_2,\vect{x}_2)$ in space-time (we are reverting to $t$ and $\vect{x}$ temporarily to avoid proliferation of subscripts). The square of the invariant interval is
+\begin{equation}
+s_{12}^2=c^2(t_1-t_2)^2-|\vect{x}_1-\vect{x}_2|^2
+\tag{11.25}
+\end{equation}
+For any two events $P_1$ and $P_2$ there are three possibilities: (1) $s_{12}^2>0$, (2) $s_{12}^2<0$, (3) $s_{12}^2=0$. If $s_{12}^2>0$, the events are said to have a \emph{timelike separation}. It is always
+% Source PDF 553
+\origpage{528}%
+possible to find a Lorentz transformation\fn{By considering equations (11.16), the reader can verify that there exists a Lorentz transformation with $\beta<1$ provided $s_{12}^2>0$. Explicitly, $|\bvec{\beta}|=|\vect{x}_1-\vect{x}_2|/c\,|t_1-t_2|$.} to a new coordinate frame $K'$ such that $\vect{x}_1'=\vect{x}_2'$. Then
+\[
+s_{12}^2=c^2(t_1'-t_2')^2>0
+\]
+In the frame $K'$ the two events occur at the same space point, but are separated in time. Referring to Fig.~11.3, one point can be located at the origin and the other lies in the past or future. If $s_{12}^2<0$, the events are said to have a \emph{spacelike separation}. Now it is possible to find an inertial frame $K''$ where $t_1''=t_2''$. Then
+\[
+s_{12}^2=-\,|\vect{x}_1''-\vect{x}_2''|^2<0
+\]
+In $K''$ the two events occur at different space points at the same instant of time. In terms of Fig.~11.3, one event is at the origin, while the other lies in the elsewhere region. The final possibility, $s_{12}^2=0$, implies a \emph{lightlike separation}. The events lie on the light cone with respect to each other and can be connected only by light signals.
+
+The division of the separation of two events in space-time into two classes---spacelike separations or timelike separations with the light cone as the boundary surface between---is a Lorentz invariant one. Two events with a spacelike separation in one coordinate system have a spacelike separation in all coordinate systems. This means that two such events cannot be causally connected. Since physical interactions propagate from one point to another with velocities no greater than that of light, only events with timelike separations can be causally related. An event at the origin in Fig.~11.3 can be influenced causally only by the events that occur in the past region of the light cone.
+
+Another useful concept is \emph{proper time}. Consider a system, which for definiteness we will think of as a particle, moving with an instantaneous velocity $\vect{u}(t)$ relative to some inertial system $K$. In a time interval $dt$ its position changes by $d\vect{x}=\vect{u}\,dt$. From (11.25) the square of the corresponding infinitesimal invariant interval $ds$ is
+\[
+ds^2=c^2\,dt^2-|d\vect{x}|^2=c^2\,dt^2(1-\beta^2)
+\]
+where here $\beta=u/c$. In the coordinate system $K'$ where the system is instantaneously at rest the space-time increments are $dt'\equiv d\tau$, $d\vect{x}'=0$. Thus the invariant interval is $ds=c\,d\tau$. The increment of time $d\tau$ in the instantaneous rest frame of the system is thus a \emph{Lorentz invariant quantity} that takes the form,
+\begin{equation}
+d\tau=dt\sqrt{1-\beta^2(t)}=\frac{dt}{\gamma(t)}
+\tag{11.26}
+\end{equation}
+The time $\tau$ is called the \emph{proper time of the particle or system}. It is the time as seen in the rest frame of the system. From (11.26) it follows that a certain proper time interval $\tau_2-\tau_1$ will be seen in the frame $K$ as a time interval,
+\begin{equation}
+t_2-t_1=\int_{\tau_1}^{\tau_2}\frac{d\tau}{\sqrt{1-\beta^2(\tau)}}=\int_{\tau_1}^{\tau_2}\gamma(\tau)d\tau
+\tag{11.27}
+\end{equation}
+
+Equation (11.27) or (11.26) expresses the phenomenon known as \emph{time dilatation}. A moving clock runs more slowly than a stationary clock. For equal time
+% Source PDF 554
+\origpage{529}%
+intervals in the clock's rest frame, the time intervals observed in the frame $K$ are greater by a factor of $\gamma>1$. This paradoxical result is verified daily in high-energy physics laboratories where beams of unstable particles of known lifetimes $\tau_0$ are transported before decay over distances many many times the upper limit on the Galilean decay distance of $c\tau_0$. For example, at the Fermi National Accelerator Laboratory charged pions with energies of 200 GeV are produced and transported 300 meters with less than 3\% loss because of decay. With a lifetime of $\tau_0=2.56\times10^{-8}$ s, the Galilean decay distance is $c\tau_0=7.7$ meters. Without time dilatation, only $e^{-300/7.7}\simeq10^{-17}$ of the pions would survive. But at 200 GeV, $\gamma\simeq1400$ and the mean free path for pion decay is actually $\gamma c\tau_0\simeq11$ km!
+
+A careful test of time dilatation under controlled laboratory conditions is afforded by the study of the decay of mu-mesons orbiting at nearly constant speed in a magnetic field. Such a test, incidental to another experiment, confirms fully the formula (11.27). [See the paper by Bailey et al.\ cited at the end of Section 11.11.]
+
+A totally different and entertaining experiment on time dilatation has been performed with macroscopic clocks of the type used as official time standards.\fn{J. C. Hafele and R. E. Keating, \emph{Science} \textbf{177}, 166, 168 (1972).} The motion of the clocks was relative to the earth in commercial aircraft, the very high precision of the cesium beam atomic clocks compensating for the relatively small speeds of the jet aircraft. The four clocks were flown around the world twice, once in an eastward and once in a westward sense. During the journeys logs were kept of the aircrafts' location and ground speed so that the integral in (11.27) could be calculated. Before and after each journey the clocks were compared with identical clocks at the U.S. Naval Observatory. With allowance for the earth's rotation and the gravitational ``red shift'' of general relativity, the average observed and calculated time differences in \emph{nanoseconds} are $-59\pm10$ and $-40\pm23$ for the eastward trip and $273\pm7$ and $275\pm21$ for the westward. The kinematic effect of special relativity is comparable to the general relativistic effect. The agreement between observation and calculation establishes that people who continually fly eastward on jet aircraft age less rapidly than those of us who stay home, but not by much!
+
+\subsection*{D. Relativistic Doppler Shift}
+
+As remarked in Section 11.2.A, the phase of a wave is an invariant quantity because the phase can be identified with the mere counting of wave crests in a wave train, an operation that must be the same in all inertial frames. In Section 11.2 the Galilean transformation of coordinates (11.1) was used to obtain the Galilean (nonrelativistic) Doppler shift formulas (11.8). Here we use the Lorentz transformation of coordinates (11.16) to obtain the \emph{relativistic Doppler shift}. Consider a plane wave of frequency $\omega$ and wave vector $\vect{k}$ in the inertial frame $K$. In the moving frame $K'$ this wave will have, in general, a different frequency $\omega'$ and wave vector $\vect{k}'$, but the phase of the wave is an invariant:
+\begin{equation}
+\phi=\omega t-\vect{k}\cdot\vect{x}=\omega't'-\vect{k}'\cdot\vect{x}'
+\tag{11.28}
+\end{equation}
+[Parenthetically we remark that because the equations of (11.16) are linear the plane wave in $K$ with phase $\phi$ indeed remains a plane wave in frame $K'$.] Using
+% Source PDF 555
+\origpage{530}%
+(11.16) and the same arguments as we did in going from (11.7) to (11.8), we find that the frequency $\omega'=ck_0'$ and wave vector $\vect{k}'$ are given in terms of $\omega=ck_0$ and $\vect{k}$ by
+\begin{equation}
+\left.\begin{aligned}
+k_0'&=\gamma(k_0-\bvec{\beta}\cdot\vect{k})\\
+k_\parallel'&=\gamma(k_\parallel-\beta k_0)\\
+\vect{k}_\perp'&=\vect{k}_\perp
+\end{aligned}\right\}
+\tag{11.29}
+\end{equation}
+The Lorentz transformation of $(k_0,\vect{k})$ has exactly the same form as for $(x_0,\vect{x})$. \emph{The frequency and wave number of any plane wave thus form a 4-vector.} The invariance (11.28) of the phase is the invariance of the ``scalar product'' of two 4-vectors (11.24). This correspondence is, in fact, an alternate path from (11.28) to the transformation law (11.29).
+
+For \emph{light waves}, $|\vect{k}|=k_0$, $|\vect{k}'|=k_0'$. Then the results (11.29) can be expressed in the more familiar form of the Doppler shift formulas
+\begin{align}
+\omega'&=\gamma\omega(1-\beta\cos\theta)\tag{11.30}\\
+\tan\theta'&=\frac{\sin\theta}{\gamma(\cos\theta-\beta)}\notag
+\end{align}
+where $\theta$ and $\theta'$ are the angles of $\vect{k}$ and $\vect{k}'$ relative to the direction of $\vect{v}$. The inverse equations are obtained by interchanging primed and unprimed quantities and reversing the sign of $\beta$.
+
+The first equation in (11.30) is the customary Doppler shift, modified by the factor of $\gamma$. Its presence shows that there is a \emph{transverse} Doppler shift, even when $\theta=\pi/2$. This relativistic transverse Doppler shift has been observed spectroscopically with atoms in motion (Ives--Stilwell experiment, 1938). It also has been observed using a precise resonance-absorption M\"ossbauer experiment, with a nuclear gamma-ray source on the axis of a rapidly rotating cylinder and the absorber attached to the circumference of the cylinder.\fn{H. J. Hay, J. P. Schiffer, T. E. Cranshaw, and P. A. Egelstaff, \emph{Phys.\ Rev.\ Lett.}\ \textbf{4}, 165 (1960). See also T.~E. Cranshaw in \emph{Proceedings of the International School of Physics}, Varenna, Course XX, 1961, Academic Press, New York (1962), p.~208.}
+
+\section{Addition of Velocities, 4-Velocity}
+
+The Lorentz transformation (11.16) or (11.18) for coordinates can be used to obtain the law for addition of velocities. Suppose that there is a moving point $P$ whose velocity vector $\vect{u}'$ has spherical coordinates $(u',\theta',\phi')$ in the inertial frame $K'$, as shown in Fig.~11.4. The frame $K'$ is moving with velocity $\vect{v}=c\bvec{\beta}$ in the positive $x_1$ direction with respect to the inertial frame $K$. We wish to know the components of the velocity $\vect{u}$ of the point $P$ as seen from $K$. From (11.18) the differential expressions for $dx_0$, $dx_1$, $dx_2$, $dx_3$ are
+\begin{align*}
+dx_0&=\gamma_v(dx_0'+\beta\,dx_1')\\
+dx_1&=\gamma_v(dx_1'+\beta\,dx_0')\\
+dx_2&=dx_2'\\
+dx_3&=dx_3'
+\end{align*}
+% Source PDF 556
+\origpage{531}%
+where we have put a subscript on $\gamma$ to distinguish it below from $\gamma_u=(1-u^2/c^2)^{-1/2}$ and $\gamma_{u'}=(1-u'^2/c^2)^{-1/2}$. The velocity components in each frame are $u_i'=c\,dx_i'/dx_0'$ and $u_i=c\,dx_i/dx_0$. This means that the components of velocity transform according to
+\begin{equation}
+\begin{aligned}
+u_\parallel&=\frac{u_\parallel'+v}{1+\dfrac{\vect{v}\cdot\vect{u}'}{c^2}}\\[1ex]
+\vect{u}_\perp&=\frac{\vect{u}_\perp'}{\gamma_v\left(1+\dfrac{\vect{v}\cdot\vect{u}'}{c^2}\right)}
+\end{aligned}
+\tag{11.31}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-04}
+  \figcaption{11.4}{Addition of velocities.}
+\end{figure}
+
+\noindent
+The notation $u_\parallel$ and $\vect{u}_\perp$ refers to components of velocity parallel and perpendicular, respectively, to $\vect{v}$. The magnitude of $\vect{u}$ and its polar angles $\theta$, $\phi$ in the frame $K$ are easily found. Since $u_2/u_2'=u_3/u_3'$, the azimuthal angles in the two frames are equal. Furthermore,
+\begin{gather}
+\tan\theta=\frac{u'\sin\theta'}{\gamma_v(u'\cos\theta'+v)}\notag\\
+\makebox[.8\linewidth][l]{\hspace*{-.066\linewidth}and}\tag{11.32}\\
+u=\frac{\sqrt{u'^2+v^2+2u'v\cos\theta'-\left(\dfrac{u'v\sin\theta'}{c}\right)^{\!2}}}{1+\dfrac{u'v}{c^2}\cos\theta'}\notag
+\end{gather}
+The inverse results for $\vect{u}'$ in terms of $\vect{u}$ can be found, as usual, from (11.31) and (11.32), by interchanging primed and unprimed quantities and changing the sign of $v$.
+
+% Source PDF 557
+\origpage{532}%
+For speeds $u'$ and $v$ both small compared to $c$, the velocity addition law (11.31) reduces to the Galilean result, $\vect{u}=\vect{u}'+\vect{v}$, but if either speed is comparable to $c$ modifications appear. It is impossible to obtain a speed greater than that of light by adding two velocities, even if each is very close to $c$. For the simple case of parallel velocities the addition law is
+\begin{equation}
+u=\frac{u'+v}{1+\dfrac{vu'}{c^2}}
+\tag{11.33}
+\end{equation}
+If $u'=c$, then $u=c$ also. This is an explicit example of Einstein's second postulate. The reader can check from the second equation in (11.32) that $u'=c$ implies $u=c$ for nonparallel velocities as well.
+
+The formula for the addition of velocities is in accord with such observational tests as the Fizeau experiments on the speed of light in moving liquids and the aberration of star positions from the motion of the earth in orbit.
+
+The structure of (11.31) makes it obvious that the law of transformation of velocities is not that of 4-vectors, as given by (11.22) and of which (11.16) and (11.29) are examples. There is however, a 4-vector closely related to ordinary velocity. To exhibit this 4-vector we rewrite (11.31). From the second equation in (11.32) it can be shown directly that the factor $(1+\vect{v}\cdot\vect{u}'/c^2)$ can be expressed alternatively through
+\begin{equation}
+\gamma_u=\gamma_v\gamma_{u'}\left(1+\frac{\vect{v}\cdot\vect{u}'}{c^2}\right)
+\tag{11.34}
+\end{equation}
+where $\gamma_v$, $\gamma_u$, $\gamma_{u'}$ are the gammas defined by (11.17) for $\vect{v}$, $\vect{u}$, and $\vect{u}'$, respectively. When (11.34) is substituted into (11.31) those equations become
+\begin{equation}
+\begin{aligned}
+\gamma_uu_\parallel&=\gamma_v(\gamma_{u'}u_\parallel'+v\gamma_{u'})\\
+\gamma_u\vect{u}_\perp&=\gamma_{u'}\vect{u}_\perp'
+\end{aligned}
+\tag{11.35}
+\end{equation}
+Comparison of (11.34) and (11.35) with the inverse of (11.22) implies that \emph{the four quantities} $(\gamma_uc,\gamma_u\vect{u})$ transform in the same way as $(x_0,\vect{x})$ and so form a 4-vector under Lorentz transformations. These four quantities are called the \emph{time and space components of the 4-velocity} $(U_0,\vect{U})$.
+
+An alternative approach to the 4-velocity is through the concept of proper time $\tau$. Ordinary velocity $\vect{u}$ is defined as the time derivative of the coordinate $\vect{x}(t)$. The addition law (11.31) for velocities is not a 4-vector transformation law because time is not invariant under Lorentz transformations. But we have seen that the proper time $\tau$ \emph{is} a Lorentz invariant. We can thus construct a 4-vector ``velocity'' by differentiation of the 4-vector $(x_0,\vect{x})$ with respect to $\tau$ instead of $t$. Using (11.26) we have
+\begin{equation}
+\left.\begin{aligned}
+U_0&\equiv\frac{dx_0}{d\tau}=\frac{dx_0}{dt}\frac{dt}{d\tau}=\gamma_uc\\[1ex]
+\vect{U}&\equiv\frac{d\vect{x}}{d\tau}=\frac{d\vect{x}}{dt}\frac{dt}{d\tau}=\gamma_u\vect{u}
+\end{aligned}\right\}
+\tag{11.36}
+\end{equation}
+We show in the next section that the components of 4-velocity of a particle are proportional to its total energy and momentum.
+
+% Source PDF 558
+\origpage{533}%
+\section{Relativistic Momentum and Energy of a Particle}
+
+We next consider the relativistic generalizations of the momentum and kinetic energy of a particle. These can be obtained for charged particles from the Lorentz force equation and the transformation properties of electromagnetic fields already established by Lorentz before 1900, but it is useful to give a more general derivation based only on the laws of conservation of energy and momentum and on the kinematics of Lorentz transformations. This approach shows clearly the universality of the relationships, independent of the existence of electromagnetic interactions for the particle in question.
+
+For a particle with speed small compared to the speed of light its momentum and energy are known to be
+\begin{equation}
+\begin{aligned}
+\vect{p}&=m\vect{u}\\
+E&=E(0)+\tfrac12mu^2
+\end{aligned}
+\tag{11.37}
+\end{equation}
+where $m$ is the mass of the particle, $\vect{u}$ is its velocity, and $E(0)$ is a constant identified as the rest energy of the particle. In nonrelativistic considerations the rest energies can be ignored; they contribute the same additive constant to both sides of an energy balance equation. In special relativity, however, the rest energy cannot be ignored. We will see below that it is the total energy (the sum of rest energy plus kinetic energy) of a particle that is significant.
+
+We wish to find expressions for the momentum and energy of a particle consistent with the Lorentz transformation law (11.31) of velocities and reducing to (11.37) for nonrelativistic motion. The only possible generalizations consistent with the first postulate are
+\begin{equation}
+\begin{aligned}
+\vect{p}&=\mathcal{M}(u)\vect{u}\\
+E&=\mathcal{E}(u)
+\end{aligned}
+\tag{11.38}
+\end{equation}
+where $\mathcal{M}(u)$ and $\mathcal{E}(u)$ are functions of the magnitude of the velocity $\vect{u}$. Comparison with (11.37) yields the limiting values,
+\begin{equation}
+\begin{aligned}
+\mathcal{M}(0)&=m\\
+\pd{\mathcal{E}}{u^2}\,(0)&=\frac{m}{2}
+\end{aligned}
+\tag{11.39}
+\end{equation}
+We make the reasonable assumption that $\mathcal{M}(u)$ and $\mathcal{E}(u)$ are well-behaved monotonic functions of their arguments.
+
+To determine the forms of $\mathcal{M}(u)$ and $\mathcal{E}(u)$ we consider the elastic collision of two \emph{identical} particles and require that conservation of momentum and energy hold in all equivalent inertial frames, as implied by the first postulate. In particular, we consider the collision in two frames $K$ and $K'$ connected by a Lorentz transformation parallel to the $z$ axis. A certain amount of algebra is unavoidable. To keep it to a minimum, two approaches are open. One is to set up the velocities and directions of the particles in such a clever way that the algebra shakes down quickly into an elegant and transparent result. The other is to pick a straightforward kinematic situation and proceed judiciously. The first approach lacks motivation. We adopt the second.
+
+Let the inertial frame $K'$ be the ``center of mass'' frame with the two identical
+% Source PDF 559
+\origpage{534}%
+particles having initial velocities $\vect{u}_a'=\vect{v}$, $\vect{u}_b'=-\vect{v}$ along the $z$ axis. The particles collide and scatter, emerging with final velocities, $\vect{u}_c'=\vect{v}'$, $\vect{u}_d'=\vect{v}''$. The various velocities are indicated in Fig.~11.5. In $K'$ the conservation equations for momentum and energy read
+\begin{align*}
+\vect{p}_a'+\vect{p}_b'&=\vect{p}_c'+\vect{p}_d'\\
+E_a'+E_b'&=E_c'+E_d'
+\end{align*}
+or, with the forms (11.38),
+\begin{equation}
+\begin{aligned}
+\mathcal{M}(v)\vect{v}-\mathcal{M}(v)\vect{v}&=\mathcal{M}(v')\vect{v}'+\mathcal{M}(v'')\vect{v}''\\
+\mathcal{E}(v)+\mathcal{E}(v)&=\mathcal{E}(v')+\mathcal{E}(v'')
+\end{aligned}
+\tag{11.40}
+\end{equation}
+Because the particles are identical it is necessary that $\mathcal{E}(v')=\mathcal{E}(v'')$ and, with the hypothesis of monotonic behavior of $\mathcal{E}(v)$, that $v'=v''$. The second equation in (11.40) then demands $v'=v''=v$. The first equation requires $\vect{v}''=-\vect{v}'$. All four velocities have the same magnitude with the final velocities equal and opposite, just as are the initial velocities. This rather obvious state of affairs is shown in the right-hand diagram of Fig.~11.6 where the scattering angle in $K'$ is denoted by $\theta'$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-05}
+  \figcaption{11.5}{Initial and final velocity vectors in the frame $K'$ for the collision of two identical particles.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-06}
+  \figcaption{11.6}{Initial and final velocity vectors in frames $K$ and $K'$ for the collision of two identical particles. The lengths and angles of the solid lines representing the velocities correspond to $\theta'=30^\circ$ and $\beta^2=\frac13$. The dashed lines in $K$ are the results of a Galilean transformation from $K'$ to $K$.}
+\end{figure}
+
+We now consider the collision in another inertial frame $K$ moving with a velocity $-\vect{v}$ in the $z$ direction with respect to $K'$. From the transformation equations
+% Source PDF 560
+\origpage{535}%
+(11.31) for velocity it can be seen that particle $b$ is at rest in $K$ while particle $a$ is incident along the $z$ axis with a velocity
+\begin{equation}
+\vect{u}_a=\frac{2\vect{v}}{1+\dfrac{v^2}{c^2}}=\frac{2c\bvec{\beta}}{1+\beta^2}
+\tag{11.41}
+\end{equation}
+where $\bvec{\beta}=\vect{v}/c$. The velocity components of the final velocities $\vect{u}_c$ and $\vect{u}_d$ in $K$ are similarly
+\begin{equation}
+\left.\begin{aligned}
+(\vect{u}_c)_x&=\frac{c\beta\sin\theta'}{\gamma(1+\beta^2\cos\theta')}, &\qquad
+(\vect{u}_c)_z&=\frac{c\beta(1+\cos\theta')}{1+\beta^2\cos\theta'}\\[1ex]
+(\vect{u}_d)_x&=-\frac{c\beta\sin\theta'}{\gamma(1-\beta^2\cos\theta')}, &\qquad
+(\vect{u}_d)_z&=\frac{c\beta(1-\cos\theta')}{1-\beta^2\cos\theta'}
+\end{aligned}\right\}
+\tag{11.42}
+\end{equation}
+with $\gamma=(1-\beta^2)^{-1/2}$.
+
+The equations of conservation of momentum and energy in the inertial frame $K$ read
+\begin{equation}
+\begin{aligned}
+\mathcal{M}(u_a)\vect{u}_a+\mathcal{M}(u_b)\vect{u}_b&=\mathcal{M}(u_c)\vect{u}_c+\mathcal{M}(u_d)\vect{u}_d\\
+\mathcal{E}(u_a)+\mathcal{E}(u_b)&=\mathcal{E}(u_c)+\mathcal{E}(u_d)
+\end{aligned}
+\tag{11.43}
+\end{equation}
+It is apparent from (11.41) and (11.42) or the left-hand diagram of Fig.~11.6 that while particle $b$ is at rest the other three velocities are all different in general. Thus the determination of $\mathcal{M}(u)$ and $\mathcal{E}(u)$ from (11.43) seems obscure. We can, however, consider the limiting situation of a glancing collision in which $\theta'$ is very small. Then in the frame $K$, $\vect{u}_d$ will be nonrelativistic and $\vect{u}_c$ will differ only slightly from $\vect{u}_a$. We can therefore make appropriate Taylor series expansions around $\theta'=0$ and obtain equations involving $\mathcal{M}(u)$, $\mathcal{E}(u)$, and perhaps their first derivatives. Explicitly, the $x$ component of the momentum conservation equation in (11.43) is
+\[
+0=\mathcal{M}(u_c)\,\frac{c\beta\sin\theta'}{\gamma(1+\beta^2\cos\theta')}-\mathcal{M}(u_d)\,\frac{c\beta\sin\theta'}{\gamma(1-\beta^2\cos\theta')}.
+\]
+Canceling common factors and rearranging terms, we have
+\[
+\mathcal{M}(u_c)=\left(\frac{1+\beta^2\cos\theta'}{1-\beta^2\cos\theta'}\right)\mathcal{M}(u_d)
+\]
+This relation is valid for all $\theta'$ and in particular for $\theta'=0^+$. Inspection of (11.42) shows that in that limit $\vect{u}_c=\vect{u}_a$, $\vect{u}_d=0$. Thus we obtain
+\begin{equation}
+\mathcal{M}(u_a)=\left(\frac{1+\beta^2}{1-\beta^2}\right)\mathcal{M}(0)
+\tag{11.44}
+\end{equation}
+From (11.41) it is easy to demonstrate that
+\begin{equation}
+\frac{1+\beta^2}{1-\beta^2}=\frac{1}{\sqrt{1-\dfrac{u_a^2}{c^2}}}\equiv\gamma_a
+\tag{11.45}
+\end{equation}
+% Source PDF 561
+\origpage{536}%
+With the value $\mathcal{M}(0)=m$ from (11.39) we thus have
+\[
+\mathcal{M}(u_a)=\gamma_am
+\]
+or equivalently that the momentum of a particle of mass $m$ and velocity $\vect{u}$ is
+\begin{equation}
+\vect{p}=\gamma m\vect{u}=\frac{m\vect{u}}{\sqrt{1-\dfrac{u^2}{c^2}}}
+\tag{11.46}
+\end{equation}
+
+Determining the functional form of $\mathcal{E}(u)$ requires more than the straightforward evaluation of the conservation of energy equation at $\theta'=0^+$. We must examine the equation for small $\theta'$. From (11.43) we have
+\begin{equation}
+\mathcal{E}(u_a)+\mathcal{E}(0)=\mathcal{E}(u_c)+\mathcal{E}(u_d)
+\tag{11.47}
+\end{equation}
+where $u_c$ and $u_d$ are functions of $\theta'$. From (11.42) or (11.32) we find, correct to order $\theta'^2$ inclusive,
+\begin{align*}
+u_c^2&=u_a^2-\frac{\eta}{\gamma_a^3}+O(\eta^2)\\
+u_d^2&=\eta+O(\eta^2)
+\end{align*}
+where $\gamma_a$ is given by (11.45) and $\eta=c^2\beta^2\theta'^2/(1-\beta^2)$ is a convenient expansion parameter. We now expand both sides of (11.47) in Taylor series and equate coefficients of different powers of $\eta$:
+\begin{align*}
+\mathcal{E}(u_a)+\mathcal{E}(0)=\mathcal{E}(u_a)&+\eta\cdot\left(\frac{d\mathcal{E}(u_c)}{du_c^2}\cdot\pd{u_c^2}{\eta}\right)_{\!\eta=0}\\
+&+\cdots\,\mathcal{E}(0)+\eta\cdot\left(\frac{d\mathcal{E}(u_d)}{du_d^2}\cdot\pd{u_d^2}{\eta}\right)_{\!\eta=0}+\cdots
+\end{align*}
+The zeroth-order terms give an identity,\ednote{In the second line of the display above, a plus sign is missing in print before $\mathcal{E}(0)$.} but the first-order terms yield
+\[
+0=-\frac{1}{\gamma_a^3}\frac{d\mathcal{E}(u_a)}{du_a^2}+\left(\frac{d\mathcal{E}(u_d)}{du_d^2}\right)_{\!u_d=0}
+\]
+With the known nonrelativistic value of the second term from (11.39), we find
+\[
+\frac{d\mathcal{E}(u_a)}{du_a^2}=\frac{m}{2}\,\gamma_a^3=\frac{m}{2\left(1-\dfrac{u_a^2}{c^2}\right)^{\!3/2}}
+\]
+Integration yields the expression,
+\begin{equation}
+\mathcal{E}(u)=\frac{mc^2}{\left(1-\dfrac{u^2}{c^2}\right)^{\!1/2}}+[\mathcal{E}(0)-mc^2]
+\tag{11.48}
+\end{equation}
+for the energy of a particle of mass $m$ and velocity $\vect{u}$, up to an arbitrary constant of integration. Parenthetically we remark that in an elastic scattering process the conservation of energy condition can be expressed in terms of kinetic energies
+% Source PDF 562
+\origpage{537}%
+alone. Thus the undetermined constant in (11.48) is necessary and is not, as the reader might have conjectured, the result of our Taylor series expansions. Note that the \emph{kinetic} energy $T(u)$ is given unambiguously by
+\begin{equation}
+T(u)\equiv\mathcal{E}(u)-\mathcal{E}(0)=mc^2\left[\frac{1}{\left(1-\dfrac{u^2}{c^2}\right)^{\!1/2}}-1\right]
+\tag{11.49}
+\end{equation}
+
+Equations (11.46) and (11.48) are the necessary relativistic generalizations for the momentum and energy of a particle, consistent with the conservation laws and the postulates of special relativity. The only remaining question is the value of the rest energy $\mathcal{E}(0)$. We can appeal directly to experiment or we can examine the theoretical framework. First, experiment. Although $\mathcal{E}(0)$ cannot be determined from elastic scattering, it can be found from inelastic processes in which one type of particle is transformed into another or others of different masses. Decay processes are particularly transparent. Consider, for example, the decay of a neutral K-meson into two photons, $\text{K}^0\to\gamma\gamma$. In the rest frame of the K-meson, conservation of energy requires that the sum of the energies of the two photons be equal to $\mathcal{E}_{\text{K}}(0)$. For another decay mode of a neutral K-meson, into two pions, the kinetic energy of each pion in the K-meson's rest frame must be
+\[
+T_\pi=\tfrac12\mathcal{E}_{\text{K}}(0)-\mathcal{E}_\pi(0)
+\]
+Measurement of the pion kinetic energy (11.49) and knowledge of $\mathcal{E}_{\text{K}}(0)$ allows determination of $\mathcal{E}_\pi(0)$. In these examples and every other case it is found that the rest energy of a particle (or more complicated system) of mass $m$ is given by the famous Einstein mass-energy relation,
+\begin{equation}
+\mathcal{E}(0)=mc^2
+\tag{11.50}
+\end{equation}
+Thus the second, square-bracketed, term in (11.48) is absent. The total energy of a particle of mass $m$ and velocity $\vect{u}$ is
+\begin{equation}
+E=\gamma mc^2=\frac{mc^2}{\sqrt{1-\dfrac{u^2}{c^2}}}
+\tag{11.51}
+\end{equation}
+
+A second path to the results (11.50) and (11.51) is theoretical. Although the expressions (11.46) and (11.48) for the momentum and energy of a particle were found by applying the principles of special relativity to the conservation of energy and momentum, the properties of $\vect{p}$ and $E$ under Lorentz transformations are not yet explicit. The conservation equations are a set of four equations assumed to be valid in all equivalent inertial frames. Momentum conservation consists of three equations relating the spatial components of vectors. Within the framework of special relativity it is natural to attempt to identify the \emph{four} equations of conservation as relations among 4-vectors. We observe that the momentum (11.46) is proportional to the spatial components of the 4-velocity $(U_0,\vect{U})$ defined in (11.36), that is $\vect{p}=m\vect{U}$. The time component of this 4-vector is $p_0=mU_0=m\gamma_uc$. Comparison with (11.48) shows that the energy of a particle differs from $cp_0$ by an additive constant $[\mathcal{E}(0)-mc^2]$. This means that the four equations of
+% Source PDF 563
+\origpage{538}%
+energy and momentum conservation for an arbitrary collision process can be written as
+\begin{equation}
+\begin{gathered}
+\sum_{\substack{a\\\text{initial}}}(p_0)_a-\sum_{\substack{b\\\text{final}}}(p_0)_b=\Delta_0\\
+\sum_{\substack{a\\\text{initial}}}\vect{p}_a-\sum_{\substack{b\\\text{final}}}\vect{p}_b=\bvec{\Delta}
+\end{gathered}
+\tag{11.52}
+\end{equation}
+where $(\Delta_0,\bvec{\Delta})$ is a 4-vector with $\bvec{\Delta}=0$ and
+\[
+c\Delta_0=\sum_{\substack{b\\\text{final}}}[\mathcal{E}_b(0)-m_bc^2]-\sum_{\substack{a\\\text{initial}}}[\mathcal{E}_a(0)-m_ac^2]
+\]
+From the first postulate, (11.52) must be valid in all equivalent inertial frames. But if $\bvec{\Delta}\equiv0$ in all inertial frames it can be seen from (11.22) that it is necessary that $\Delta_0\equiv0$; the 4-vector $(\Delta_0,\bvec{\Delta})$ is a null vector. If different types or numbers of particles can occur in the initial and final states of some process, the condition $\Delta_0=0$ can only be met by requiring that (11.50) hold for each particle separately. We are thus led to (11.51) as the correct form of the total energy.
+
+The velocity of the particle can evidently be expressed in terms of its momentum and energy from (11.46) and (11.51) as
+\begin{equation}
+\vect{u}=\frac{c^2\vect{p}}{E}
+\tag{11.53}
+\end{equation}
+The invariant ``length'' of the energy-momentum 4-vector $(p_0=E/c,\vect{p})$ is
+\begin{equation}
+p_0^2-\vect{p}\cdot\vect{p}=(mc)^2
+\tag{11.54}
+\end{equation}
+We see that the invariant property that characterizes a particle's momentum and energy is its mass, $m$, sometimes called its rest mass.\fn{Some authors define the mass of a particle to be $E/c^2$, designating it as $m$ or $m(u)$ and reserving the symbol $m_0$ for the rest mass. We always use the word ``mass'' for the Lorentz invariant quantity whose square appears in (11.54).} Equation (11.54), combined with the conservation equations, forms a powerful and elegant means of treating relativistic kinematics in collision and decay processes (see the problems at the end of the chapter). Note that (11.54) permits the energy $E$ to be expressed in terms of the momentum as
+\begin{equation}
+E=\sqrt{c^2p^2+m^2c^4}
+\tag{11.55}
+\end{equation}
+
+The relations (11.46), (11.51), and (11.53) for momentum, energy, and velocity of a particle are so universally accepted that it seems superfluous to speak of experimental tests. It is perhaps worthwhile, nevertheless, to cite some laboratory demonstrations. One is the connection between the kinetic energy (11.49) of a particle and its speed.\fn{W. Bertozzi, \emph{Am.\ J.\ Phys.}\ \textbf{32}, 551 (1964).} The speeds of electrons of known kinetic energies from 0.5 to 15 MeV (accelerated through a known voltage in a Van de Graaff generator, verified at the beam catcher by calorimetry) are measured by having bursts of electrons ($\Delta t=3\times10^{-9}$~s) travel a flight path of 8.4 meters. As the energy increases the transit time falls toward a limiting value of $2.8\times10^{-8}$~s, in good agreement with (11.49). Verification of $c$ as a limiting speed for material
+% Source PDF 564
+\origpage{539}%
+particles has been carried out for 11 GeV electrons ($\gamma\simeq2\times10^7$)\ednote{Printed $10^7$. An electron of energy 11 GeV has $\gamma=E/mc^2\simeq2\times10^4$.} in the Stanford experiment cited at the end of Section~11.2, where it was found that the electrons' speed differed fractionally from $c$ by less than $5\times10^{-6}$. An undergraduate experiment to verify the relation (11.55) between momentum and energy employs a simple magnet with roughly 10 cm radius of curvature for the momentum measurement and a NaI crystal for the energy measurement on beta rays.\fn{S. Parker, \emph{Am.\ J.\ Phys.}\ \textbf{40}, 241 (1972).}
+
+The specification of the kinematic properties of a particle (velocity, momentum, energy) in any inertial frame can be accomplished by giving its mass and either its velocity $\vect{u}$ or its momentum $\vect{p}$ in that frame. A Lorentz transformation (11.22) of $(p_0,\vect{p})$ gives the results in any other frame. It is sometimes convenient to use the two components of $\vect{p}$ perpendicular to the $z$ axis and a rapidity $\zeta$ (11.20) as kinematic variables. Suppose that a particle has momentum $\vect{p}$ in frame $K$, with transverse momentum $\vect{p}_\perp$ and a $z$ component $p_\parallel$. There is a unique Lorentz transformation in the $z$ direction to a frame $K'$ where the particle has no $z$ component of momentum. In $K'$ the particle has momentum and energy,
+\begin{equation}
+\vect{p}'=\vect{p}_\perp,\qquad\frac{E'}{c}=\Omega=\sqrt{p_\perp^2+m^2c^2}
+\tag{11.56}
+\end{equation}
+Let the rapidity parameter associated with the Lorentz transformation from $K$ to $K'$ be $\zeta$. Then from the inverse of (11.21) the momentum components and energy of the particle in the original frame $K$ can be written
+\begin{equation}
+\vect{p}_\perp,\qquad p_\parallel=\Omega\sinh\zeta,\qquad\frac{E}{c}=\Omega\cosh\zeta
+\tag{11.57}
+\end{equation}
+with $\Omega=\sqrt{p_\perp^2+m^2c^2}$. The quantity $\Omega/c$ is sometimes called the transverse mass (because it depends on $\vect{p}_\perp$) or the longitudinal mass (because it is involved in a longitudinal boost). If the particle is at rest in $K'$, that is, $\vect{p}_\perp=0$, then the expressions (11.57) become
+\begin{equation}
+p=mc\sinh\zeta,\qquad E=mc^2\cosh\zeta
+\tag{11.58}
+\end{equation}
+alternatives to (11.46) and (11.51).
+
+One convenience of $\vect{p}_\perp^{(i)}$ and $\zeta^{(i)}$ as kinematic variables is that a Lorentz transformation in the $z$ direction shifts all rapidities by a constant amount, $\zeta^{(i)}\to\zeta^{(i)}-Z$, where $Z$ is the rapidity parameter of the transformation. With these variables, the configuration of particles in a collision process viewed in the laboratory frame differs only by a trivial shift of the origin of rapidity from the same process viewed in the center of mass frame.
+
+\section{Mathematical Properties of the Space-Time of Special Relativity}
+
+The kinematics of special relativity presented in the preceding sections can be discussed in a more profound and elegant manner that simultaneously simplifies and illuminates the theory. Three-dimensional rotations in classical and quantum mechanics can be discussed in terms of the group of transformations of the coordinates
+% Source PDF 565
+\origpage{540}%
+that leave the norm of the vector $\vect{x}$ invariant. In the special theory of relativity, Lorentz transformations of the four-dimensional coordinates $(x_0,\vect{x})$ follow from the invariance of
+\begin{equation}
+s^2=x_0^2-x_1^2-x_2^2-x_3^2
+\tag{11.59}
+\end{equation}
+We can therefore rephrase the kinematics of special relativity as the consideration of the group of all transformations that leave $s^2$ invariant. Technically, this group is called the \emph{homogeneous Lorentz group}. It contains ordinary rotations as well as the Lorentz transformations of Section~11.3. The group of transformations that leave invariant
+\[
+s^2(x,y)=(x_0-y_0)^2-(x_1-y_1)^2-(x_2-y_2)^2-(x_3-y_3)^2
+\]
+is called the \emph{inhomogeneous Lorentz group} or the \emph{Poincar\'e group}. It contains translations and reflections in both space and time, as well as the transformations of the homogeneous Lorentz group. We shall restrict our discussion to the homogeneous transformations and subsequently omit ``homogeneous'' when referring to the Lorentz group.
+
+From the first postulate it follows that the mathematical equations expressing the laws of nature must be \emph{covariant}, that is, invariant in form, under the transformations of the Lorentz group. They must therefore be relations among Lorentz scalars, 4-vectors, 4-tensors, etc., defined by their transformation properties under the Lorentz group in ways analogous to the familiar specification of tensors of a given rank under three-dimensional rotations. We are thus led to consider briefly the mathematical structure of a space-time whose norm is defined by (11.59).
+
+We begin by summarizing the elements of tensor analysis in a non-Euclidean vector space. The space-time continuum is defined in terms of a four-dimensional space with coordinates $x^0$, $x^1$, $x^2$, $x^3$. We suppose that there is a well-defined transformation that yields new coordinates $x'^0$, $x'^1$, $x'^2$, $x'^3$, according to some rule,
+\begin{equation}
+x'^\alpha=x'^\alpha(x^0,x^1,x^2,x^3)\qquad(\alpha=0,1,2,3)
+\tag{11.60}
+\end{equation}
+For the moment the transformation law is not specified.
+
+Tensors of rank $k$ associated with the space-time point $x$ are defined by their transformation properties under the transformation $x\to x'$. A \emph{scalar} (tensor of rank zero) is a single quantity whose value is not changed by the transformation. The interval $s^2$ (11.59) is obviously a Lorentz scalar. For tensors of rank one, called \emph{vectors}, two kinds must be distinguished. The first is called a \emph{contravariant vector} $A^\alpha$ with four components $A^0$, $A^1$, $A^2$, $A^3$ that are transformed according to the rule
+\begin{equation}
+A'^\alpha=\pd{x'^\alpha}{x^\beta}\,A^\beta
+\tag{11.61}
+\end{equation}
+In this equation the derivative is computed from (11.60) and the repeated index $\beta$ implies a summation over $\beta=0,1,2,3$. Thus explicitly we have
+\[
+A'^\alpha=\pd{x'^\alpha}{x^0}\,A^0+\pd{x'^\alpha}{x^1}\,A^1+\pd{x'^\alpha}{x^2}\,A^2+\pd{x'^\alpha}{x^3}\,A^3
+\]
+% Source PDF 566
+\origpage{541}%
+We will henceforth employ this \emph{summation convention} for repeated indices. A \emph{covariant vector} or tensor of rank one $B_\alpha$ is defined by the rule
+\begin{equation}
+B_\alpha'=\pd{x^\beta}{x'^\alpha}\,B_\beta
+\tag{11.62}
+\end{equation}
+or, explicitly, by
+\[
+B_\alpha'=\pd{x^0}{x'^\alpha}\,B_0+\pd{x^1}{x'^\alpha}\,B_1+\pd{x^2}{x'^\alpha}\,B_2+\pd{x^3}{x'^\alpha}\,B_3
+\]
+The partial derivative in (11.62) is to be calculated from the inverse of (11.60) with $x^\beta$ expressed as a function of $x'^0$, $x'^1$, $x'^2$, $x'^3$.
+
+Note that contravariant vectors have superscripts and covariant vectors have subscripts, corresponding to the presence of $\partial x'^\alpha/\partial x^\beta$ and its inverse in the rule of transformation. It can be verified from (11.61) that if the law of transformation (11.60) is linear then the coordinates $x^0$, $x^1$, $x^2$, $x^3$ form the components of a contravariant vector.
+
+A contravariant tensor of rank two $F^{\alpha\beta}$ consists of 16 quantities that transform according to
+\begin{equation}
+F'^{\alpha\beta}=\pd{x'^\alpha}{x^\gamma}\,\pd{x'^\beta}{x^\delta}\,F^{\gamma\delta}
+\tag{11.63}
+\end{equation}
+A covariant tensor of rank two, $G_{\alpha\beta}$, transforms as
+\begin{equation}
+G_{\alpha\beta}'=\pd{x^\gamma}{x'^\alpha}\,\pd{x^\delta}{x'^\beta}\,G_{\gamma\delta}
+\tag{11.64}
+\end{equation}
+and the mixed second-rank tensor $H^\alpha{}_\beta$ transforms as
+\begin{equation}
+H'^\alpha{}_\beta=\pd{x'^\alpha}{x^\gamma}\,\pd{x^\delta}{x'^\beta}\,H^\gamma{}_\delta
+\tag{11.65}
+\end{equation}
+The generalization to contravariant, covariant, or mixed tensors of arbitrary rank should be obvious from these examples.
+
+The inner or scalar product of two vectors is defined as the product of the components of a covariant and a contravariant vector,
+\begin{equation}
+B\cdot A\equiv B_\alpha A^\alpha
+\tag{11.66}
+\end{equation}
+With this definition the scalar product is an invariant or scalar under the transformation (11.60). This is established by considering the scalar product $B'\cdot A'$ and employing (11.61) and (11.62):
+\[
+B'\cdot A'=\pd{x^\beta}{x'^\alpha}\,\pd{x'^\alpha}{x^\gamma}\,B_\beta A^\gamma=\pd{x^\beta}{x^\gamma}\,B_\beta A^\gamma=\delta^\beta{}_\gamma B_\beta A^\gamma=B\cdot A
+\]
+The inner product or contraction with respect to any pair of indices, either on the same tensor or one on one tensor and the other on another, is defined in analogy with (11.66). One index is contravariant and the other covariant always.
+
+The results or definitions above are general. The specific geometry of the space-time of special relativity is defined by the invariant interval $s^2$, (11.59). In
+% Source PDF 567
+\origpage{542}%
+differential form, the infinitesimal interval $ds$ that defines the norm of our space is
+\begin{equation}
+(ds)^2=(dx^0)^2-(dx^1)^2-(dx^2)^2-(dx^3)^2
+\tag{11.67}
+\end{equation}
+Here we have used superscripts on the coordinates because of our present conventions. This \emph{norm} or \emph{metric} is a special case of the general differential length element,
+\begin{equation}
+(ds)^2=g_{\alpha\beta}\,dx^\alpha\,dx^\beta
+\tag{11.68}
+\end{equation}
+where $g_{\alpha\beta}=g_{\beta\alpha}$ is called the \emph{metric tensor}. For the flat space-time of special relativity (in distinction to the curved space-time of general relativity) the metric tensor is diagonal, with elements
+\begin{equation}
+g_{00}=1,\qquad g_{11}=g_{22}=g_{33}=-1
+\tag{11.69}
+\end{equation}
+The contravariant metric tensor $g^{\alpha\beta}$ is defined as the normalized cofactor of $g_{\alpha\beta}$. For flat space-time it is the same:
+\begin{equation}
+g^{\alpha\beta}=g_{\alpha\beta}
+\tag{11.70}
+\end{equation}
+Note that the contraction of the contravariant and covariant metric tensors gives the Kronecker delta in four dimensions:
+\begin{equation}
+g_{\alpha\gamma}g^{\gamma\beta}=\delta_\alpha{}^\beta
+\tag{11.71}
+\end{equation}
+where $\delta_\alpha{}^\beta=0$ for $\alpha\ne\beta$ and $\delta_\alpha{}^\alpha=1$ for $\alpha=0,1,2,3$.
+
+Comparison of the invariant length element $(ds)^2$ in (11.68) with the similarly invariant scalar product (11.66) suggests that the covariant coordinate 4-vector $x_\alpha$ can be obtained from the contravariant $x^\beta$ by contraction with $g_{\alpha\beta}$, that is,
+\begin{equation}
+x_\alpha=g_{\alpha\beta}x^\beta
+\tag{11.72}
+\end{equation}
+and its inverse,
+\begin{equation}
+x^\alpha=g^{\alpha\beta}x_\beta
+\tag{11.73}
+\end{equation}
+In fact, contraction with $g_{\alpha\beta}$ or $g^{\alpha\beta}$ is the procedure for changing an index on any tensor from being contravariant to covariant, and vice versa. Thus
+\begin{gather}
+F^{\,.\mkern5mu.\mkern2mu\alpha\mkern2mu.\mkern5mu.}_{\,.\mkern5mu.}=g^{\alpha\beta}F^{\,.\mkern5mu.\mkern5mu.\mkern5mu.}_{\,.\mkern5mu.\mkern2mu\beta}\notag\\
+\makebox[.8\linewidth][l]{\hspace*{-.066\linewidth}and}\tag{11.74}\\
+G^{\,.\mkern5mu.\mkern5mu.}_{\,.\mkern5mu.\mkern5mu.\mkern2mu\alpha\mkern2mu.}=g_{\alpha\beta}G^{\,.\mkern5mu.\mkern5mu.\mkern2mu\beta}_{\,.\mkern5mu.\mkern5mu.\mkern5mu.}\notag
+\end{gather}
+
+With the metric tensor (11.69) it follows that if a contravariant 4-vector has components, $A^0$, $A^1$, $A^2$, $A^3$, its covariant partner has components, $A_0=A^0$, $A_1=-A^1$, $A_2=-A^2$, $A_3=-A^3$. We write this concisely as
+\begin{equation}
+A^\alpha=(A^0,\vect{A}),\qquad A_\alpha=(A^0,-\vect{A})
+\tag{11.75}
+\end{equation}
+where the 3-vector $\vect{A}$ has components $A^1$, $A^2$, $A^3$. The scalar product (11.66) of two 4-vectors is
+\[
+B\cdot A\equiv B_\alpha A^\alpha=B^0A^0-\vect{B}\cdot\vect{A}
+\]
+in agreement with (11.24).
+
+% Source PDF 568
+\origpage{543}%
+Consider now the partial derivative operators with respect to $x^\alpha$ and $x_\alpha$. The transformation properties of these operators can be established directly by using the rules of implicit differentiation. For example, we have
+\[
+\pd{}{x'^\alpha}=\pd{x^\beta}{x'^\alpha}\,\pd{}{x^\beta}
+\]
+Comparison with (11.62) shows that \emph{differentiation with respect to a contravariant component} of the coordinate vector transforms as the component of a \emph{covariant vector operator}. From (11.72) it follows that differentiation with respect to a covariant component gives a contravariant vector operator. We therefore employ the notation,
+\begin{equation}
+\begin{aligned}
+\partial^\alpha&\equiv\pd{}{x_\alpha}=\left(\pd{}{x^0},-\del\right)\\
+\partial_\alpha&\equiv\pd{}{x^\alpha}=\left(\pd{}{x^0},\del\right)
+\end{aligned}
+\tag{11.76}
+\end{equation}
+The 4-divergence of a 4-vector $A$ is the invariant,
+\begin{equation}
+\partial^\alpha A_\alpha=\partial_\alpha A^\alpha=\pd{A^0}{x^0}+\del\cdot\vect{A}
+\tag{11.77}
+\end{equation}
+an equation familiar in form from continuity of charge and current density, the Lorentz condition on the scalar and vector potentials, etc. These examples give a first inkling of how the covariance of a physical law emerges provided suitable Lorentz transformation properties are attributed to the quantities entering the equation.
+
+The four-dimensional Laplacian operator is defined to be the invariant contraction,
+\begin{equation}
+\Box\equiv\partial_\alpha\partial^\alpha=\frac{\partial^2}{\partial x^{02}}-\nabla^2
+\tag{11.78}
+\end{equation}
+This is, of course, just the operator of the wave equation in vacuum.
+
+\section{Matrix Representation of Lorentz Transformations, Infinitesimal Generators}
+
+We now turn to the consideration of the Lorentz group of transformations. To make the manipulations explicit and less abstract, it is convenient to use a matrix representation with the components of a contravariant 4-vector forming the elements of a column vector. The coordinates $x^0$, $x^1$, $x^2$, $x^3$ thus define a coordinate vector whose representative is
+\begin{equation}
+x=\begin{pmatrix}x^0\\ x^1\\ x^2\\ x^3\end{pmatrix}
+\tag{11.79}
+\end{equation}
+% Source PDF 569
+\origpage{544}%
+\emph{Matrix scalar products} of 4-vectors $(a,b)$ are defined in the usual way by summing over the products of the elements of $a$ and $b$, or equivalently by matrix multiplication of the transpose of $a$ on $b$:
+\begin{equation}
+(a,b)\equiv\tilde{a}b
+\tag{11.80}
+\end{equation}
+The metric tensor $g_{\alpha\beta}$ has as its representative the square $4\times4$ matrix
+\begin{equation}
+g=\begin{pmatrix*}[r]1&0&0&0\\ 0&-1&0&0\\ 0&0&-1&0\\ 0&0&0&-1\end{pmatrix*}
+\tag{11.81}
+\end{equation}
+with $g^2=I$, the $4\times4$ unit matrix. The covariant coordinate vector is
+\begin{equation}
+gx=\begin{pmatrix*}[r]x^0\\ -x^1\\ -x^2\\ -x^3\end{pmatrix*}
+\tag{11.82}
+\end{equation}
+obtained by matrix multiplication of $g$ (11.81) on $x$ (11.79). \emph{Note that in the present notation the scalar product} (11.66) \emph{of two 4-vectors reads}
+\begin{equation}
+a\cdot b=(a,gb)=(ga,b)=\tilde{a}gb
+\tag{11.83}
+\end{equation}
+
+On the basis of arguments already presented in Section~11.3 we seek a group of linear transformations on the coordinates,
+\begin{equation}
+x'=Ax
+\tag{11.84}
+\end{equation}
+where $A$ is a square $4\times4$ matrix, such that the norm $(x,gx)$ is left invariant:
+\begin{equation}
+\tilde{x}'gx'=\tilde{x}gx
+\tag{11.85}
+\end{equation}
+Substitution of (11.84) into the left-hand side yields the equality,
+\[
+\tilde{x}\tilde{A}gAx=\tilde{x}gx
+\]
+Since this must hold for all coordinate vectors $x$, $A$ must satisfy the matrix equation,
+\begin{equation}
+\tilde{A}gA=g
+\tag{11.86}
+\end{equation}
+
+Certain properties of the transformation matrix $A$ can be deduced immediately from (11.86). The first concerns the determinant of $A$. Taking the determinant of both sides of (11.86) gives us
+\[
+\det(\tilde{A}gA)=\det g\,(\det A)^2=\det g
+\]
+Since $\det g=-1\ne0$, we obtain
+\[
+\det A=\pm1
+\]
+There are two classes of transformations: \emph{proper Lorentz transformations}, continuous with the identity transformation and so necessarily having $\det A=+1$, and \emph{improper Lorentz transformations}. For \emph{improper} transformations it is sufficient, but not necessary, to have $\det A=-1$. The fact that $\det A=\pm1$ does not unambiguously sort out the two classes is a consequence of the indefinite metric of space-time. Two examples of improper transformations, $A=g$ (space inversion) with $\det A=-1$ and $A=-I$ (space \emph{and} time inversion) with $\det A=+1$, illustrate this point.
+
+% Source PDF 570
+\origpage{545}%
+The second property of $A$ is the number of parameters needed to specify completely a transformation of the group. Since $A$ and $g$ are $4\times4$ matrices, (11.86) represents 16 equations for the $4^2=16$ elements of $A$. But they are not all independent because of symmetry under transposition. There are thus $16-(1+2+3)=10$ linearly independent equations for the 16 elements of $A$. This means that there are \emph{six free parameters}---the Lorentz group is a six-parameter group. The six parameters can be conveniently thought of as (a) three parameters (e.g., Euler angles) to specify the relative orientation of the coordinate axes and (b) three parameters (e.g., components of $\bvec{\beta}$) to specify the relative velocity of the two inertial frames. Parenthetically we remark that for every six-parameter $A$ giving a proper Lorentz transformation, there is an improper one represented by $-A$. From now on we consider only proper Lorentz transformations.
+
+The explicit construction of $A$ can proceed as follows. We make the ansatz
+\begin{equation}
+A=e^L
+\tag{11.87}
+\end{equation}
+where $L$ is a $4\times4$ matrix. The determinant of $A$ is\fn{To prove this, note first that the value of the determinant or the trace of a matrix is unchanged by a similarity transformation. Then make such a transformation to put $L$ in diagonal form. The matrix $A$ will then be diagonal with elements that are the exponentials of the corresponding elements of $L$. The result follows immediately.}
+\[
+\det A=\det(e^L)=e^{\Tr L}
+\]
+If $L$ is a real matrix, $\det A=-1$ is excluded. Furthermore, if $L$ is traceless, then $\det A=+1$. Thus, for proper Lorentz transformations, $L$ is a real, traceless $4\times4$ matrix. Equation (11.86) can be written
+\begin{equation}
+g\tilde{A}g=A^{-1}
+\tag{11.88}
+\end{equation}
+From the definition (11.87) and the fact that $g^2=I$ we have
+\[
+\tilde{A}=e^{\tilde{L}},\qquad g\tilde{A}g=e^{g\tilde{L}g},\qquad A^{-1}=e^{-L}
+\]
+Therefore (11.88) is equivalent to
+\begin{gather}
+g\tilde{L}g=-L\notag\\
+\makebox[.8\linewidth][l]{\hspace*{-.066\linewidth}or}\tag{11.89}\\
+\widetilde{gL}=-gL\notag
+\end{gather}
+The matrix $gL$ is thus antisymmetric. From the properties of $g$ (11.81) it is evident that the general form of $L$ is
+\begin{equation}
+L=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base] {$0$} (2.8,0) node[anchor=base] {$L_{01}$} (5.9,0) node[anchor=base] {$L_{02}$} (8.6,0) node[anchor=base] {$L_{03}$};
+  \path (0,1) node[anchor=base] {$L_{01}$} (2.8,1) node[anchor=base] {$0$} (5.9,1) node[anchor=base] {$L_{12}$} (8.6,1) node[anchor=base] {$L_{13}$};
+  \path (0,2) node[anchor=base] {$L_{02}$} (2.8,2) node[anchor=base] {$-L_{12}$} (5.9,2) node[anchor=base] {$0$} (8.6,2) node[anchor=base] {$L_{23}$};
+  \path (0,3) node[anchor=base] {$L_{03}$} (2.8,3) node[anchor=base] {$-L_{13}$} (5.9,3) node[anchor=base] {$-L_{23}$} (8.6,3) node[anchor=base] {$0$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (1.1,-0.85)--(1.1,3.3) (-0.75,0.27)--(9.5,0.27);
+\end{tikzpicture}}}\,\right)
+\tag{11.90}
+\end{equation}
+The dashed lines are inserted to set off the $3\times3$ antisymmetric spatial matrix corresponding to the familiar \emph{rotations} in a fixed inertial frame from the symmetric space-time part of the matrix corresponding to Lorentz transformations or \emph{boosts} from one inertial frame to another.
+
+% Source PDF 571
+\origpage{546}%
+The matrix (11.90), with its six parameters is an explicit construction [through (11.87)] of the transformation matrix $A$. It is customary, however, to systematize $L$ and its six parameters by introducing a set of six fundamental matrices defined by
+\begin{equation}
+\begin{gathered}
+S_1=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base east] {$0$} (2.2,0) node[anchor=base east] {$0$} (4.1,0) node[anchor=base east] {$0$} (6,0) node[anchor=base east] {$0$};
+  \path (0,1) node[anchor=base east] {$0$} (2.2,1) node[anchor=base east] {$0$} (4.1,1) node[anchor=base east] {$0$} (6,1) node[anchor=base east] {$0$};
+  \path (0,2) node[anchor=base east] {$0$} (2.2,2) node[anchor=base east] {$0$} (4.1,2) node[anchor=base east] {$0$} (6,2) node[anchor=base east] {$-1$};
+  \path (0,3) node[anchor=base east] {$0$} (2.2,3) node[anchor=base east] {$0$} (4.1,3) node[anchor=base east] {$1$} (6,3) node[anchor=base east] {$0$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (0.42,-0.85)--(0.42,3.3) (-0.55,0.27)--(6.1,0.27);
+\end{tikzpicture}}}\,\right),\qquad
+S_2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base east] {$0$} (2.2,0) node[anchor=base east] {$0$} (4.1,0) node[anchor=base east] {$0$} (6,0) node[anchor=base east] {$0$};
+  \path (0,1) node[anchor=base east] {$0$} (2.2,1) node[anchor=base east] {$0$} (4.1,1) node[anchor=base east] {$0$} (6,1) node[anchor=base east] {$1$};
+  \path (0,2) node[anchor=base east] {$0$} (2.2,2) node[anchor=base east] {$0$} (4.1,2) node[anchor=base east] {$0$} (6,2) node[anchor=base east] {$0$};
+  \path (0,3) node[anchor=base east] {$0$} (2.2,3) node[anchor=base east] {$-1$} (4.1,3) node[anchor=base east] {$0$} (6,3) node[anchor=base east] {$0$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (0.42,-0.85)--(0.42,3.3) (-0.55,0.27)--(6.1,0.27);
+\end{tikzpicture}}}\,\right),\\[1.5ex]
+S_3=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base east] {$0$} (2.2,0) node[anchor=base east] {$0$} (4.1,0) node[anchor=base east] {$0$} (6,0) node[anchor=base east] {$0$};
+  \path (0,1) node[anchor=base east] {$0$} (2.2,1) node[anchor=base east] {$0$} (4.1,1) node[anchor=base east] {$-1$} (6,1) node[anchor=base east] {$0$};
+  \path (0,2) node[anchor=base east] {$0$} (2.2,2) node[anchor=base east] {$1$} (4.1,2) node[anchor=base east] {$0$} (6,2) node[anchor=base east] {$0$};
+  \path (0,3) node[anchor=base east] {$0$} (2.2,3) node[anchor=base east] {$0$} (4.1,3) node[anchor=base east] {$0$} (6,3) node[anchor=base east] {$0$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (0.42,-0.85)--(0.42,3.3) (-0.55,0.27)--(6.1,0.27);
+\end{tikzpicture}}}\,\right)\\[1.5ex]
+K_1=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base east] {$0$} (1.3,0) node[anchor=base east] {$1$} (2.5,0) node[anchor=base east] {$0$} (3.7,0) node[anchor=base east] {$0$};
+  \path (0,1) node[anchor=base east] {$1$};
+  \path (0,2) node[anchor=base east] {$0$};
+  \path (0,3) node[anchor=base east] {$0$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (0.4,-0.85)--(0.4,3.3) (-0.55,0.27)--(3.85,0.27);
+  \node at (2.25,1.75) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right),\qquad
+K_2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base east] {$0$} (1.3,0) node[anchor=base east] {$0$} (2.5,0) node[anchor=base east] {$1$} (3.7,0) node[anchor=base east] {$0$};
+  \path (0,1) node[anchor=base east] {$0$};
+  \path (0,2) node[anchor=base east] {$1$};
+  \path (0,3) node[anchor=base east] {$0$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (0.4,-0.85)--(0.4,3.3) (-0.55,0.27)--(3.85,0.27);
+  \node at (2.25,1.75) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right),\qquad
+K_3=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0,0) node[anchor=base east] {$0$} (1.3,0) node[anchor=base east] {$0$} (2.5,0) node[anchor=base east] {$0$} (3.7,0) node[anchor=base east] {$1$};
+  \path (0,1) node[anchor=base east] {$0$};
+  \path (0,2) node[anchor=base east] {$0$};
+  \path (0,3) node[anchor=base east] {$1$};
+  \draw[semithick,dash pattern=on 1.8pt off 1.4pt] (0.4,-0.85)--(0.4,3.3) (-0.55,0.27)--(3.85,0.27);
+  \node at (2.25,1.75) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right)
+\end{gathered}
+\tag{11.91}
+\end{equation}
+The matrices $S_i$ evidently generate rotations in three dimensions, while the matrices $K_i$ produce boosts. For reference, we note that the squares of these six matrices are all diagonal and of the form,
+\begin{equation}
+\begin{gathered}
+S_1^2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0.0,0) node[anchor=base east] {$0$} (1.75,1) node[anchor=base east] {$0$} (3.5,2) node[anchor=base east] {$-1$} (5.25,3) node[anchor=base east] {$-1$};
+  \node at (4.45,.05) {\Large\sffamily 0};
+  \node at (.8,2.65) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right),\qquad
+S_2^2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0.0,0) node[anchor=base east] {$0$} (1.75,1) node[anchor=base east] {$-1$} (3.5,2) node[anchor=base east] {$0$} (5.25,3) node[anchor=base east] {$-1$};
+  \node at (4.45,.05) {\Large\sffamily 0};
+  \node at (.8,2.65) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right),\\[1ex]
+S_3^2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0.0,0) node[anchor=base east] {$0$} (1.75,1) node[anchor=base east] {$-1$} (3.5,2) node[anchor=base east] {$-1$} (5.25,3) node[anchor=base east] {$0$};
+  \node at (4.45,.05) {\Large\sffamily 0};
+  \node at (.8,2.65) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right)\\[1ex]
+K_1^2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0.0,0) node[anchor=base east] {$1$} (1.75,1) node[anchor=base east] {$1$} (3.5,2) node[anchor=base east] {$0$} (5.25,3) node[anchor=base east] {$0$};
+  \node at (4.45,.05) {\Large\sffamily 0};
+  \node at (.8,2.65) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right),\qquad
+K_2^2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0.0,0) node[anchor=base east] {$1$} (1.75,1) node[anchor=base east] {$0$} (3.5,2) node[anchor=base east] {$1$} (5.25,3) node[anchor=base east] {$0$};
+  \node at (4.45,.05) {\Large\sffamily 0};
+  \node at (.8,2.65) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right),\\[1ex]
+K_3^2=\left(\,\vcenter{\hbox{\begin{tikzpicture}[x=1em,y=-1.3em,every node/.style={inner sep=0pt}]
+  \path (0.0,0) node[anchor=base east] {$1$} (1.75,1) node[anchor=base east] {$0$} (3.5,2) node[anchor=base east] {$0$} (5.25,3) node[anchor=base east] {$1$};
+  \node at (4.45,.05) {\Large\sffamily 0};
+  \node at (.8,2.65) {\Large\sffamily 0};
+\end{tikzpicture}}}\,\right)
+\end{gathered}
+\tag{11.92}
+\end{equation}
+Furthermore, it can be shown that $(\bvec{\epsilon}\cdot\vect{S})^3=-\bvec{\epsilon}\cdot\vect{S}$ and $(\bvec{\epsilon}'\cdot\vect{K})^3=\bvec{\epsilon}'\cdot\vect{K}$, where $\bvec{\epsilon}$ and $\bvec{\epsilon}'$ are any real unit 3-vectors. Thus any power of one of the matrices can be expressed as a multiple of the matrix or its square.
+
+The general result (11.90) for $L$ can now be written alternatively as
+\begin{equation}
+\makebox[0pt][r]{\text{and}\hspace{.35\linewidth}}
+\left.\begin{aligned}
+L&=-\bvec{\omega}\cdot\vect{S}-\bvec{\zeta}\cdot\vect{K}\\[1.5ex]
+A&=e^{-\bvec{\omega}\cdot\vect{S}-\bvec{\zeta}\cdot\vect{K}}
+\end{aligned}\right\}
+\tag{11.93}
+\end{equation}
+% Source PDF 572
+\origpage{547}%
+where $\bvec{\omega}$ and $\bvec{\zeta}$ are constant 3-vectors. The three components each of $\bvec{\omega}$ and $\bvec{\zeta}$ correspond to the six parameters of the transformation. To establish contact with earlier results such as (11.16) or (11.21), we consider first a simple situation in which $\bvec{\omega}=0$ and $\bvec{\zeta}=\zeta\bvec{\epsilon}_1$. Then $L=-\zeta K_1$ and with the help of (11.92) and $K_1^3=K_1$ we find
+\begin{equation}
+A=e^L=(I-K_1^2)-K_1\sinh\zeta+K_1^2\cosh\zeta
+\tag{11.94}
+\end{equation}
+Explicitly,
+\begin{equation}
+A=\begin{pmatrix}
+\cosh\zeta&-\sinh\zeta&0&0\\
+-\sinh\zeta&\cosh\zeta&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix}
+\tag{11.95}
+\end{equation}
+This matrix corresponds exactly to the transformation (11.21).\fn{The reader is reminded that in Sections 11.3, 11.4, and 11.5 no distinction is made between subscripts and superscripts. All components of vectors there are to be interpreted as contravariant components, in accordance with (11.75).} If $\bvec{\zeta}=0$ and $\bvec{\omega}=\omega\bvec{\epsilon}_3$, the transformation is similarly found to be
+\begin{equation}
+A=\begin{pmatrix}
+1&0&0&0\\
+0&\cos\omega&\sin\omega&0\\
+0&-\sin\omega&\cos\omega&0\\
+0&0&0&1
+\end{pmatrix}
+\tag{11.96}
+\end{equation}
+corresponding to a rotation of the coordinate axes in a clockwise sense around the 3-axis.
+
+For a boost (without rotation) in an arbitrary direction,
+\[
+A=e^{-\bvec{\zeta}\cdot\vect{K}}
+\]
+The boost vector $\bvec{\zeta}$ can be written in terms of the relative velocity $\bvec{\beta}$ as
+\[
+\bvec{\zeta}=\hat{\bvec{\beta}}\tanh^{-1}\beta
+\]
+where $\hat{\bvec{\beta}}$ is a unit vector in the direction of the relative velocity of the two inertial frames. The pure boost is then
+\begin{equation}
+A_{\text{boost}}(\bvec{\beta})=e^{-\hat{\bvec{\beta}}\cdot\vect{K}\tanh^{-1}\beta}
+\tag{11.97}
+\end{equation}
+It is left as an exercise to verify that this transformation gives the explicit matrix:
+\begin{equation}
+A_{\text{boost}}(\bvec{\beta})=\begin{pmatrix}
+\gamma&-\gamma\beta_1&-\gamma\beta_2&-\gamma\beta_3\\[1ex]
+-\gamma\beta_1&1+\dfrac{(\gamma-1)\beta_1^2}{\beta^2}&\dfrac{(\gamma-1)\beta_1\beta_2}{\beta^2}&\dfrac{(\gamma-1)\beta_1\beta_3}{\beta^2}\\[2.2ex]
+-\gamma\beta_2&\dfrac{(\gamma-1)\beta_1\beta_2}{\beta^2}&1+\dfrac{(\gamma-1)\beta_2^2}{\beta^2}&\dfrac{(\gamma-1)\beta_2\beta_3}{\beta^2}\\[2.2ex]
+-\gamma\beta_3&\dfrac{(\gamma-1)\beta_1\beta_3}{\beta^2}&\dfrac{(\gamma-1)\beta_2\beta_3}{\beta^2}&1+\dfrac{(\gamma-1)\beta_3^2}{\beta^2}
+\end{pmatrix}
+\tag{11.98}
+\end{equation}
+% Source PDF 573
+\origpage{548}%
+The equation $x'=A_{\text{boost}}(\bvec{\beta})x$ is a matrix statement of the four equations of (11.19).
+
+The six matrices (11.91) are a representation of the \emph{infinitesimal generators} of the Lorentz group. Straightforward calculation shows that they satisfy the following commutation relations,
+\begin{equation}
+\begin{aligned}
+{[S_i,S_j]}&=\epsilon_{ijk}S_k\\
+[S_i,K_j]&=\epsilon_{ijk}K_k\\
+[K_i,K_j]&=-\epsilon_{ijk}S_k
+\end{aligned}
+\tag{11.99}
+\end{equation}
+where the commutator notation is $[A,B]\equiv AB-BA$. The first relation corresponds to the commutation relations for angular momentum, the second relation merely shows that $K$ transforms as a vector under rotations, and the final relation shows that boosts do not in general commute. The commutation relations (11.99), with the characteristic minus sign in the last commutator, specify the algebraic structure of the Lorentz group to be $SL(2,C)$ or $O(3,1)$.
+
+\section{Thomas Precession}
+
+The description of Lorentz transformations in terms of noncommuting matrices demonstrates that in general the result of successive Lorentz transformations depends on the order in which they are performed. The commutation relations (11.99) imply that two successive Lorentz transformations are equivalent to a single Lorentz transformation plus a three-dimensional rotation. An example of the kinematic consequences of the noncommutativity of Lorentz transformations is the phenomenon known as \emph{Thomas precession}.\fn{L. H. Thomas, \emph{Phil. Mag.} \textbf{3}, 1 (1927).} To motivate the discussion we first describe the physical context.
+
+In 1926 Uhlenbeck and Goudsmit introduced the idea of electron spin and showed that, if the electron had a $g$ factor of 2, the anomalous Zeeman effect could be explained, as well as the existence of multiplet splittings. There was a difficulty, however, in that the observed fine structure intervals were only half the theoretically expected values. If a $g$ factor of unity were chosen, the fine structure intervals were given correctly, but the Zeeman effect was then the normal one. The complete explanation of spin, including correctly the $g$ factor and the proper fine structure interaction, came only with the relativistic electron theory of Dirac. But within the framework of an empirical spin angular momentum and a $g$ factor of 2, Thomas showed in 1927 that the origin of the discrepancy was a relativistic kinematic effect which, when included properly, gave both the anomalous Zeeman effect and the correct fine structure splittings. The \emph{Thomas precession}, as it is called, also gives a qualitative explanation for a spin-orbit interaction in atomic nuclei and shows why the doublets are ``inverted'' in nuclei.
+
+The Uhlenbeck--Goudsmit hypothesis was that an electron possesses a spin angular momentum $\vect{s}$ (which can take on quantized values of $\pm\hbar/2$ along any axis) and a magnetic moment $\bvec{\mu}$ related to $\vect{s}$ by
+\begin{equation}
+\bvec{\mu}=\frac{ge}{2mc}\,\vect{s}
+\tag{11.100}
+\end{equation}
+% Source PDF 574
+\origpage{549}%
+where the $g$ factor has the value $g=2$. Suppose that an electron moves with a velocity $\vect{v}$ in external fields $\vect{E}$ and $\vect{B}$. Then the equation of motion for its angular momentum in its rest frame is
+\begin{equation}
+\left(\od{\vect{s}}{t}\right)_{\text{rest frame}}=\bvec{\mu}\times\vect{B}'
+\tag{11.101}
+\end{equation}
+where $\vect{B}'$ is the magnetic induction in that frame. We will show in Section 11.10 that in a coordinate system moving with the electron the magnetic induction is
+\begin{equation}
+\vect{B}'\simeq\left(\vect{B}-\frac{\vect{v}}{c}\times\vect{E}\right)
+\tag{11.102}
+\end{equation}
+where we have neglected terms of the order of $(v^2/c^2)$. Then (11.101) becomes
+\begin{equation}
+\left(\od{\vect{s}}{t}\right)_{\text{rest frame}}=\bvec{\mu}\times\left(\vect{B}-\frac{\vect{v}}{c}\times\vect{E}\right)
+\tag{11.103}
+\end{equation}
+Equation (11.103) is equivalent to an energy of interaction of the electron spin:
+\begin{equation}
+U'=-\bvec{\mu}\cdot\left(\vect{B}-\frac{\vect{v}}{c}\times\vect{E}\right)
+\tag{11.104}
+\end{equation}
+In an atom the electric force $e\vect{E}$ can be approximated as the negative gradient of a spherically symmetric average potential energy $V(r)$. For one-electron atoms this is, of course, exact. Thus
+\begin{equation}
+e\vect{E}=-\frac{\vect{r}}{r}\,\od{V}{r}
+\tag{11.105}
+\end{equation}
+Then the spin-interaction energy can be written
+\begin{equation}
+U'=-\frac{ge}{2mc}\,\vect{s}\cdot\vect{B}+\frac{g}{2m^2c^2}\,(\vect{s}\cdot\vect{L})\,\frac{1}{r}\,\od{V}{r}
+\tag{11.106}
+\end{equation}
+where $\vect{L}=m(\vect{r}\times\vect{v})$ is the electron's orbital angular momentum. This interaction energy gives the anomalous Zeeman effect correctly, but has a spin-orbit interaction that is twice too large.
+
+The error in (11.106) can be traced to the incorrectness of (11.101) as an equation of motion for the electron spin. The left-hand side of (11.101) gives the rate of change of spin in the rest frame of the electron. If, as Thomas first pointed out, that coordinate system rotates, then the total time rate of change of the spin, or more generally, any vector $\vect{G}$ is given by the well-known result,\fn{See, for example, \emph{Goldstein} (pp.~174--177).}
+\begin{equation}
+\left(\od{\vect{G}}{t}\right)_{\text{nonrot}}=\left(\od{\vect{G}}{t}\right)_{\text{rest frame}}+\bvec{\omega}_T\times\vect{G}
+\tag{11.107}
+\end{equation}
+where $\bvec{\omega}_T$ is the angular velocity of rotation found by Thomas. When applied to the electron spin, (11.107) gives an equation of motion:
+\begin{equation}
+\left(\od{\vect{s}}{t}\right)_{\text{nonrot}}=\vect{s}\times\left(\frac{ge\vect{B}'}{2mc}-\bvec{\omega}_T\right)
+\tag{11.108}
+\end{equation}
+% Source PDF 575
+\origpage{550}%
+The corresponding energy of interaction is
+\begin{equation}
+U=U'+\vect{s}\cdot\bvec{\omega}_T
+\tag{11.109}
+\end{equation}
+where $U'$ is the electromagnetic spin interaction (11.104) or (11.106).
+
+The origin of the Thomas precessional frequency $\bvec{\omega}_T$ is the acceleration experienced by the electron as it moves under the action of external forces. Consider an electron moving with velocity $\vect{v}(t)$ with respect to a laboratory inertial frame. The electron's rest frame of coordinates is defined as a co-moving sequence of inertial frames whose successive origins move at each instant with the velocity of the electron. Let the velocity of the rest frame with respect to the laboratory at laboratory time $t$ be $\vect{v}(t)=c\bvec{\beta}$, and at laboratory time $t+\delta t$ be $\vect{v}(t+\delta t)=c(\bvec{\beta}+\delta\bvec{\beta})$. The connection between the coordinates in the electron's rest frame at time $t$ and the coordinates in the laboratory frame is
+\begin{equation}
+x'=A_{\text{boost}}(\bvec{\beta})x
+\tag{11.110}
+\end{equation}
+At time $t+\delta t$ the connection is
+\begin{equation}
+x''=A_{\text{boost}}(\bvec{\beta}+\delta\bvec{\beta})x
+\tag{11.111}
+\end{equation}
+It is important to note that these transformations of coordinate from the laboratory to the rest frame are defined here in terms of pure Lorentz boosts without rotations. We are interested in the behavior of the coordinate axes of the electron's rest frame as a function of time. Thus we want the connection between the two sets of rest-frame coordinates, $x'$ at time $t$ and $x''$ at time $t+\delta t$. This relation is
+\[
+x''=A_Tx'
+\]
+where
+\begin{equation}
+A_T=A_{\text{boost}}(\bvec{\beta}+\delta\bvec{\beta})A_{\text{boost}}^{-1}(\bvec{\beta})=A_{\text{boost}}(\bvec{\beta}+\delta\bvec{\beta})A_{\text{boost}}(-\bvec{\beta})
+\tag{11.112}
+\end{equation}
+For purposes of calculating $A_T$ a suitable choice of axes in the laboratory frame is shown in Fig.~11.7. The velocity vector $\bvec{\beta}$ at time $t$ is parallel to the 1 axis and the increment of velocity $\delta\bvec{\beta}$ lies in the 1-2 plane. From (11.98) it follows that
+\begin{equation}
+A_{\text{boost}}(-\bvec{\beta})=\begin{pmatrix}
+\gamma&\gamma\beta&0&0\\
+\gamma\beta&\gamma&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix}
+\tag{11.113}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-07}
+  \figcaption{11.7}{}
+\end{figure}
+
+% Source PDF 576
+\origpage{551}%
+\noindent Similarly we obtain from (11.98), keeping only first-order terms in $\delta\bvec{\beta}$,
+\begin{equation}
+A_{\text{boost}}(\bvec{\beta}+\delta\bvec{\beta})=\begin{pmatrix}
+\gamma+\gamma^3\beta\,\delta\beta_1&-(\gamma\beta+\gamma^3\,\delta\beta_1)&-\gamma\,\delta\beta_2&0\\[1ex]
+-(\gamma\beta+\gamma^3\,\delta\beta_1)&\gamma+\gamma^3\beta\,\delta\beta_1&\left(\dfrac{\gamma-1}{\beta}\right)\delta\beta_2&0\\[2ex]
+-\gamma\,\delta\beta_2&\left(\dfrac{\gamma-1}{\beta}\right)\delta\beta_2&1&0\\[2ex]
+0&0&0&1
+\end{pmatrix}
+\tag{11.114}
+\end{equation}
+Straightforward matrix multiplication according to (11.112) yields
+\begin{equation}
+A_T=\begin{pmatrix}
+1&-\gamma^2\,\delta\beta_1&-\gamma\,\delta\beta_2&0\\[1ex]
+-\gamma^2\,\delta\beta_1&1&\left(\dfrac{\gamma-1}{\beta}\right)\delta\beta_2&0\\[2ex]
+-\gamma\,\delta\beta_2&-\left(\dfrac{\gamma-1}{\beta}\right)\delta\beta_2&1&0\\[2ex]
+0&0&0&1
+\end{pmatrix}
+\tag{11.115}
+\end{equation}
+This represents an infinitesimal Lorentz transformation that can be written in terms of the matrices $S$ and $K$ as
+\begin{equation}
+A_T=I-\left(\frac{\gamma-1}{\beta^2}\right)(\bvec{\beta}\times\delta\bvec{\beta})\cdot\vect{S}-(\gamma^2\,\delta\bvec{\beta}_\parallel+\gamma\,\delta\bvec{\beta}_\perp)\cdot\vect{K}
+\tag{11.116}
+\end{equation}
+where $\delta\bvec{\beta}_\parallel$ and $\delta\bvec{\beta}_\perp$ are the components of $\delta\bvec{\beta}$ parallel and perpendicular to $\bvec{\beta}$, respectively. To first order in $\delta\bvec{\beta}$, (11.116) is equivalent to
+\begin{equation}
+A_T=A_{\text{boost}}(\Delta\bvec{\beta})R(\Delta\bvec{\Omega})=R(\Delta\bvec{\Omega})A_{\text{boost}}(\delta\bvec{\beta})
+\tag{11.117}
+\end{equation}
+where\ednote{In the last factor of (11.117) the book prints $A_{\text{boost}}(\delta\bvec{\beta})$; the argument should be $\Delta\bvec{\beta}$, as in the first form.}
+\[
+\begin{aligned}
+A_{\text{boost}}(\Delta\bvec{\beta})&=I-\Delta\bvec{\beta}\cdot\vect{K}\\
+R(\Delta\bvec{\Omega})&=I-\Delta\bvec{\Omega}\cdot\vect{S}
+\end{aligned}
+\]
+are commuting infinitesimal boosts and rotations, with velocity,
+\[
+\Delta\bvec{\beta}=\gamma^2\,\delta\bvec{\beta}_\parallel+\gamma\,\delta\bvec{\beta}_\perp
+\]
+and angle of rotation,
+\[
+\Delta\bvec{\Omega}=\left(\frac{\gamma-1}{\beta^2}\right)\bvec{\beta}\times\delta\bvec{\beta}=\frac{\gamma^2}{\gamma+1}\,\bvec{\beta}\times\delta\bvec{\beta}
+\]
+Thus the pure Lorentz boost (11.111) to the frame with velocity $c(\bvec{\beta}+\delta\bvec{\beta})$ is equivalent to a boost (11.110) to a frame moving with velocity $c\bvec{\beta}$, followed by an infinitesimal Lorentz transformation consisting of a boost with velocity $c\,\Delta\bvec{\beta}$ \emph{and} a rotation $\Delta\bvec{\Omega}$.
+
+In terms of the interpretation of the moving frames as successive rest frames of the electron we do not want rotations as well as boosts. Nonrelativistic equations of motion like (11.101) can be expected to hold provided the evolution of the rest frame is described by infinitesimal boosts \emph{without} rotations. We are thus led to consider the rest-frame coordinates at time $t+\delta t$ that are given from those
+% Source PDF 577
+\origpage{552}%
+at time $t$ by the boost $A_{\text{boost}}(\Delta\bvec{\beta})$ instead of $A_T$. Denoting these coordinates by $x'''$, we have
+\[
+x'''=A_{\text{boost}}(\Delta\bvec{\beta})x'
+\]
+Using (11.117), (11.112), and (11.110) we can express $x'''$ in terms of the laboratory coordinates as
+\begin{equation}
+x'''=R(-\Delta\bvec{\Omega})A_{\text{boost}}(\bvec{\beta}+\delta\bvec{\beta})x
+\tag{11.118}
+\end{equation}
+The rest system of coordinates defined by $x'''$ is rotated by $-\Delta\bvec{\Omega}$ relative to the boosted laboratory axes $(x'')$. If a physical vector $\vect{G}$ has a (proper) time rate of change $(d\vect{G}/d\tau)$ in the rest frame, the precession of the rest-frame axes with respect to the laboratory makes the vector have a total time rate of change with respect to the laboratory axes of (11.107), with
+\begin{equation}
+\bvec{\omega}_T=-\lim_{\delta t\to0}\frac{\Delta\bvec{\Omega}}{\delta t}=\frac{\gamma^2}{\gamma+1}\,\frac{\vect{a}\times\vect{v}}{c^2}
+\tag{11.119}
+\end{equation}
+where $\vect{a}$ is the acceleration in the laboratory frame and, to be precise, $(d\vect{G}/dt)_{\text{rest frame}}=\gamma^{-1}(d\vect{G}/d\tau)_{\text{rest frame}}$.
+
+The Thomas precession is purely kinematical in origin. If a component of acceleration exists perpendicular to $\vect{v}$, for whatever reason, then there is a Thomas precession, independent of other effects such as precession of the magnetic moment in a magnetic field.
+
+For electrons in atoms the acceleration is caused by the screened Coulomb field (11.105). Thus the Thomas angular velocity is
+\begin{equation}
+\bvec{\omega}_T\simeq\frac{-1}{2c^2}\,\frac{\vect{r}\times\vect{v}}{m}\,\frac{1}{r}\,\od{V}{r}=\frac{-1}{2m^2c^2}\,\vect{L}\,\frac{1}{r}\,\od{V}{r}
+\tag{11.120}
+\end{equation}
+It is evident from (11.109) and (11.106) that the extra contribution to the energy from the Thomas precession reduces the spin-orbit coupling, yielding
+\begin{equation}
+U=-\frac{ge}{2mc}\,\vect{s}\cdot\vect{B}+\frac{(g-1)}{2m^2c^2}\,\vect{s}\cdot\vect{L}\,\frac{1}{r}\,\od{V}{r}
+\tag{11.121}
+\end{equation}
+With $g=2$ the spin-orbit interaction of (11.106) is reduced by $\tfrac{1}{2}$ (sometimes called the \emph{Thomas factor}), as required for the correct spin-orbit interaction energy of an atomic electron.
+
+In atomic nuclei the nucleons experience strong accelerations because of the specifically nuclear forces. The electromagnetic forces are comparatively weak. In an approximate way one can treat the nucleons as moving separately in a short-range, spherically symmetric, attractive, potential well, $V_N(r)$. Then each nucleon will experience in addition a spin-orbit interaction given by (11.109) with the negligible electromagnetic contribution $U'$ omitted:
+\begin{equation}
+U_N\simeq\vect{s}\cdot\bvec{\omega}_T
+\tag{11.122}
+\end{equation}
+where the acceleration in $\bvec{\omega}_T$ is determined by $V_N(r)$. The form of $\bvec{\omega}_T$ is the same as (11.120) with $V$ replaced by $V_N$. Thus the nuclear spin-orbit interaction is approximately
+\begin{equation}
+U_N\simeq-\frac{1}{2M^2c^2}\,\vect{s}\cdot\vect{L}\,\frac{1}{r}\,\od{V_N}{r}
+\tag{11.123}
+\end{equation}
+% Source PDF 578
+\origpage{553}%
+In comparing (11.123) with atomic formula (11.121) we note that both $V$ and $V_N$ are attractive (although $V_N$ is much larger), so that the signs of the spin-orbit energies are opposite. This means that in nuclei the single particle levels form ``inverted'' doublets. With a reasonable form for $V_N$, (11.123) is in qualitative agreement with the observed spin-orbit splittings in nuclei.\fn{See, for example, Section.\ 2.4c of A. Bohr and B. R. Mottelson, \emph{Nuclear Structure}, Vol.~1, W. A. Benjamin, New York (1969).}
+
+The phenomenon of Thomas precession is presented from a more sophisticated point of view in Section 11.11 where the BMT equation is discussed.
+
+\section{Invariance of Electric Charge; Covariance of Electrodynamics}
+
+The invariance in form of the equations of electrodynamics under Lorentz transformations was shown by Lorentz and Poincar\'e before the formulation of the special theory of relativity. This invariance of form or \emph{covariance} of the Maxwell and Lorentz force equations implies that the various quantities $\rho$, $\vect{J}$, $\vect{E}$, $\vect{B}$ that enter these equations transform in well-defined ways under Lorentz transformations. Then the terms of the equations can have consistent behavior under Lorentz transformations.
+
+Consider first the Lorentz force equation for a particle of charge $q$,
+\begin{equation}
+\od{\vect{p}}{t}=q\left(\vect{E}+\frac{\vect{v}}{c}\times\vect{B}\right)
+\tag{11.124}
+\end{equation}
+We know that $\vect{p}$ transforms as the space part of the 4-vector of energy and momentum,
+\[
+p^\alpha=(p_0,\vect{p})=m(U_0,\vect{U})
+\]
+where $p_0=E/c$ and $U^\alpha$ is the 4-velocity (11.36). If we use the proper time $\tau$ (11.26) instead of $t$ for differentiation, (11.124) can be written
+\begin{equation}
+\od{\vect{p}}{\tau}=\frac{q}{c}\,(U_0\vect{E}+\vect{U}\times\vect{B})
+\tag{11.125}
+\end{equation}
+The left-hand side is the space part of a 4-vector. The corresponding time component equation is the rate of change of energy of the particle (6.110):
+\begin{equation}
+\od{p_0}{\tau}=\frac{q}{c}\,\vect{U}\cdot\vect{E}
+\tag{11.126}
+\end{equation}
+If the force and energy change equations are to be Lorentz covariant, the right-hand sides must form the components of a 4-vector. They involve products of three factors, the charge $q$, the 4-velocity, and the electromagnetic fields. If the transformation properties of two of the three factors are known and Lorentz covariance is demanded, then the transformation properties of the third factor can be established.
+
+Electric charge is absolutely conserved, as far as we know. Furthermore, the magnitudes of the charges of elementary particles (and therefore of any system
+% Source PDF 579
+\origpage{554}%
+of charges) are integral multiples of the charge of the proton. In the published literature,\fn{J. G. King, \emph{Phys. Rev. Lett.} \textbf{5}, 562 (1960); V. W. Hughes, L. J. Fraser, and E. R. Carlson, \emph{Z. Phys. D-Atoms, Molecules and Clusters} \textbf{10}, 145 (1988). The latter tabulates many of the different methods and results.} it is experimentally established that the fractional difference between the magnitude of the electron's charge and the proton's charge is less than $10^{-19}$, and unpublished results of King push this limit almost two orders of magnitude further.\fn{The limits on the measured charge per molecule in units of the electronic charge for H$_2$, He, and SF$_6$ were determined as $1.8\pm5.4$, $-0.7\pm4.7$, $0\pm4.3$, respectively, all times $10^{-21}$. Private communication from J. G. King (1975).} The results of these experiments can be used to support the \emph{invariance of electric charge} under Lorentz transformations or, more concretely, the independence of the observed charge of a particle on its speed. In his experiments King searched for a residual charge remaining in a container as hydrogen or helium gas is allowed to escape. No effect was observed and a limit of less than $10^{-19}e$ was established for the net charge per molecule for both H$_2$ and He. Since the electrons in He move at speeds twice as fast as in H$_2$, the charge of the electron cannot depend significantly on its speed, at least for speeds of the order of $(0.01\text{--}0.02)c$. In the experiment of Fraser, Carlson, and Hughes an atomic beam apparatus was used in an attempt to observe electrostatic deflection of beams of ``neutral'' cesium and potassium atoms. Again, no effect was observed, and a limit of less than $3.5\times10^{-19}$ was set on the fractional difference between the charges of the proton and electron. Cesium and potassium have $Z=55$ and 19, respectively. Thus the K-shell electrons in cesium at least move with speeds of order $0.4c$. The observed neutrality of the cesium atom at the level of $10^{-18}$--$10^{-19}$ is strong evidence for the invariance of electric charge.\fn{Mentioning only the electrons is somewhat misleading. The protons and neutrons inside nuclei move with speeds of the order $(0.2\text{--}0.3)c$. Thus the helium results of King already test the invariance of charge at appreciable speeds. Of course, if one is content with invariance at the level of $10^{-10}$ for $v/c\sim10^{-3}$ the observed electrical neutrality of bulk matter when heated or cooled will suffice.}
+
+The \emph{experimental} invariance of electric charge and the requirement of Lorentz covariance of the Lorentz force equation (11.125) and (11.126) determines the Lorentz transformation properties of the electromagnetic field. For example, the requirement from (11.126) that $\vect{U}\cdot\vect{E}$ be the time component of a 4-vector establishes that the components of $\vect{E}$ are the time-space parts of a second rank tensor $F^{\alpha\beta}$, that is, $\vect{E}\cdot\vect{U}=F^{0\beta}U_\beta$. Although the explicit form of the field strength tensor $F^{\alpha\beta}$ can be found along these lines, we now proceed to examine the Maxwell equations themselves.
+
+For simplicity, we consider the microscopic Maxwell equations, without $\vect{D}$ and $\vect{H}$. We begin with the charge density $\rho(\vect{x},t)$ and current density $\vect{J}(\vect{x},t)$ and the continuity equation
+\begin{equation}
+\pd{\rho}{t}+\del\cdot\vect{J}=0
+\tag{11.127}
+\end{equation}
+From the discussion at the end of Section 11.6 and especially (11.77) it is natural to postulate that $\rho$ and $\vect{J}$ together form a 4-vector $J^\alpha$:
+\begin{equation}
+J^\alpha=(c\rho,\vect{J})
+\tag{11.128}
+\end{equation}
+% Source PDF 580
+\origpage{555}%
+Then the continuity equation (11.127) takes the obviously covariant form,
+\begin{equation}
+\partial_\alpha J^\alpha=0
+\tag{11.129}
+\end{equation}
+where the covariant differential operator $\partial_\alpha$ is given by (11.76). That $J^\alpha$ is a legitimate 4-vector follows from the invariance of electric charge: Consider a large number of elementary charges totaling $\delta q$ at rest\fn{If there is a conduction current $\vect{J}$ as well as the charge density $\rho$ in $K$, the total charge within $d^3x$ is not an invariant. See \emph{M\o ller}, Section 7.5. (His argument assumes the 4-vector character of $c\rho$ and $\vect{J}$, however.)} in a small-volume element $d^3x$ in frame $K$. They are idealized by a charge density $\rho$. The total charge $\delta q=\rho\,d^3x$ within the small-volume element is an experimental invariant; it is thus true that $\rho'\,d^3x'=\rho\,d^3x$. But the \emph{four}-dimensional volume element $d^4x=dx^0\,d^3x$ is a Lorentz invariant:
+\[
+d^4x'=\frac{\partial(x'^0,x'^1,x'^2,x'^3)}{\partial(x^0,x^1,x^2,x^3)}\,d^4x=\det A\;d^4x=d^4x
+\]
+The equality $\rho'\,d^3x'=\rho\,d^3x$ then implies that $c\rho$ transforms like $x^0$, namely, the time component of the 4-vector (11.128).
+
+In the Lorenz family of gauges the wave equations for the vector potential $\vect{A}$ and the scalar potential $\Phi$ are
+\begin{equation}
+\begin{aligned}
+\frac{1}{c^2}\,\pdd{\vect{A}}{t}-\nabla^2\vect{A}&=\frac{4\pi}{c}\,\vect{J}\\[1ex]
+\frac{1}{c^2}\,\pdd{\Phi}{t}-\nabla^2\Phi&=4\pi\rho
+\end{aligned}
+\tag{11.130}
+\end{equation}
+with the Lorenz condition,
+\begin{equation}
+\frac{1}{c}\,\pd{\Phi}{t}+\del\cdot\vect{A}=0
+\tag{11.131}
+\end{equation}
+The differential operator form in (11.130) is the invariant four-dimensional Laplacian (11.78), while the right-hand sides are the components of a 4-vector. Obviously, Lorentz covariance requires that the potentials $\Phi$ and $\vect{A}$ form a 4-vector potential,
+\begin{equation}
+A^\alpha=(\Phi,\vect{A})
+\tag{11.132}
+\end{equation}
+Then the wave equations and the Lorenz condition take on the manifestly covariant forms,
+\begin{equation}
+\begin{aligned}
+\Box A^\alpha&=\frac{4\pi}{c}\,J^\alpha\\
+\mathllap{\text{and}\hspace{9em}}&\\
+\partial_\alpha A^\alpha&=0
+\end{aligned}
+\tag{11.133}
+\end{equation}
+
+The fields $\vect{E}$ and $\vect{B}$ are expressed in terms of the potentials as
+\begin{equation}
+\begin{aligned}
+\vect{E}&=-\frac{1}{c}\,\pd{\vect{A}}{t}-\del\Phi\\
+\vect{B}&=\del\times\vect{A}
+\end{aligned}
+\tag{11.134}
+\end{equation}
+% Source PDF 581
+\origpage{556}%
+The $x$ components of $\vect{E}$ and $\vect{B}$ are explicitly
+\begin{equation}
+\begin{aligned}
+E_x&=-\frac{1}{c}\,\pd{A_x}{t}-\pd{\Phi}{x}=-(\partial^0A^1-\partial^1A^0)\\[1ex]
+B_x&=\pd{A_z}{y}-\pd{A_y}{z}=-(\partial^2A^3-\partial^3A^2)
+\end{aligned}
+\tag{11.135}
+\end{equation}
+where the second forms follow from (11.132) and $\partial^\alpha=(\partial/\partial x_0,-\del)$. These equations imply that the electric and magnetic fields, six components in all, are the elements of a \emph{second-rank, antisymmetric field-strength tensor},
+\begin{equation}
+F^{\alpha\beta}=\partial^\alpha A^\beta-\partial^\beta A^\alpha
+\tag{11.136}
+\end{equation}
+Explicitly, the field-strength tensor is, in matrix form,
+\begin{equation}
+F^{\alpha\beta}=\begin{pmatrix}
+0&-E_x&-E_y&-E_z\\
+E_x&0&-B_z&B_y\\
+E_y&B_z&0&-B_x\\
+E_z&-B_y&B_x&0
+\end{pmatrix}
+\tag{11.137}
+\end{equation}
+For reference, we record the field-strength tensor with two covariant indices,
+\begin{equation}
+F_{\alpha\beta}=g_{\alpha\gamma}F^{\gamma\delta}g_{\delta\beta}=\begin{pmatrix}
+0&E_x&E_y&E_z\\
+-E_x&0&-B_z&B_y\\
+-E_y&B_z&0&-B_x\\
+-E_z&-B_y&B_x&0
+\end{pmatrix}
+\tag{11.138}
+\end{equation}
+The elements of $F_{\alpha\beta}$ are obtained from $F^{\alpha\beta}$ by putting $\vect{E}\to-\vect{E}$. Another useful quantity is the \emph{dual field-strength tensor} $\mathcal{F}^{\alpha\beta}$. We first define the totally antisymmetric fourth-rank tensor $\epsilon^{\alpha\beta\gamma\delta}$:
+\begin{equation}
+e^{\alpha\beta\gamma\delta}=\left\{\begin{array}{@{}r@{\qquad}l@{}}
++1&\text{for $\alpha=0$, $\beta=1$, $\gamma=2$, $\delta=3$, and}\\
+&\text{any even permutation}\\
+-1&\text{for any odd permutation}\\
+0&\text{if any two indices are equal}
+\end{array}\right.
+\tag{11.139}
+\end{equation}
+Note that the nonvanishing elements all have one time and three (different) space indices and that $\epsilon_{\alpha\beta\gamma\delta}=-\epsilon^{\alpha\beta\gamma\delta}$.\ednote{The left-hand side of (11.139) is printed with an italic $e$; it is the tensor $\epsilon^{\alpha\beta\gamma\delta}$ of the text.} The tensor $\epsilon^{\alpha\beta\gamma\delta}$ is a \emph{pseudotensor} under spatial inversions. This can be seen by contracting it with four different 4-vectors and examining the space inversion properties of the resultant rotationally invariant quantity. The dual field-strength tensor is defined by
+\begin{equation}
+\mathcal{F}^{\alpha\beta}=\tfrac{1}{2}\epsilon^{\alpha\beta\gamma\delta}F_{\gamma\delta}=\begin{pmatrix}
+0&-B_x&-B_y&-B_z\\
+B_x&0&E_z&-E_y\\
+B_y&-E_z&0&E_x\\
+B_z&E_y&-E_x&0
+\end{pmatrix}
+\tag{11.140}
+\end{equation}
+The elements of the dual tensor $\mathcal{F}^{\alpha\beta}$ are obtained from $F^{\alpha\beta}$ by putting $\vect{E}\to\vect{B}$ and $\vect{B}\to-\vect{E}$ in (11.137). This is a special case of the duality transformation (6.151).
+
+To complete the demonstration of the covariance of electrodynamics we
+% Source PDF 582
+\origpage{557}%
+must write the Maxwell equations themselves in an explicitly covariant form. The inhomogeneous equations are
+\[
+\begin{aligned}
+\del\cdot\vect{E}&=4\pi\rho\\
+\del\times\vect{B}-\frac{1}{c}\,\pd{\vect{E}}{t}&=\frac{4\pi}{c}\,\vect{J}
+\end{aligned}
+\]
+In terms of $F^{\alpha\beta}$ and the 4-current $J^\alpha$ these take on the covariant form
+\begin{equation}
+\partial_\alpha F^{\alpha\beta}=\frac{4\pi}{c}\,J^\beta
+\tag{11.141}
+\end{equation}
+Similarly, the homogeneous Maxwell equations
+\[
+\del\cdot\vect{B}=0,\qquad\del\times\vect{E}+\frac{1}{c}\,\pd{\vect{B}}{t}=0
+\]
+can be written in terms of the dual field-strength tensor as
+\begin{equation}
+\partial_\alpha\mathcal{F}^{\alpha\beta}=0
+\tag{11.142}
+\end{equation}
+In terms of $F^{\alpha\beta}$, rather than $\mathcal{F}^{\alpha\beta}$, these homogeneous equations are the four equations
+\begin{equation}
+\partial_\alpha F_{\beta\gamma}+\partial_\beta F_{\gamma\alpha}+\partial_\gamma F_{\alpha\beta}=0
+\tag{11.143}
+\end{equation}
+where $\alpha$, $\beta$, $\gamma$ are any three of the integers 0, 1, 2, 3.
+
+With the definitions of $J^\alpha$ (11.128), $A^\alpha$ (11.132), and $F^{\alpha\beta}$ (11.136), together with the wave equations (11.133) or the Maxwell equations (11.141) and (11.142), the covariance of the equations of electromagnetism is established. To complete the discussion, we put the Lorentz force and rate of change of energy equations (11.125) and (11.126) in manifestly covariant form,
+\begin{equation}
+\od{p^\alpha}{\tau}=m\,\od{U^\alpha}{\tau}=\frac{q}{c}\,F^{\alpha\beta}U_\beta
+\tag{11.144}
+\end{equation}
+The covariant description of the conservation laws of a combined system of electromagnetic fields and charged particles and a covariant solution for the fields of a moving charge are deferred to Chapter 12, where a Lagrangian formulation is presented.
+
+For the macroscopic Maxwell equations it is necessary to distinguish two field-strength tensors, $F^{\alpha\beta}=(\vect{E},\vect{B})$ and $G^{\alpha\beta}=(\vect{D},\vect{H})$, where $F^{\alpha\beta}$ is given by (11.137) and $G^{\alpha\beta}$ is obtained from (11.137) by substituting $\vect{E}\to\vect{D}$ and $\vect{B}\to\vect{H}$. The covariant form of the Maxwell equations is then
+\begin{equation}
+\partial_\alpha G^{\alpha\beta}=\frac{4\pi}{c}\,J^\beta,\qquad\partial_\alpha\mathcal{F}^{\alpha\beta}=0
+\tag{11.145}
+\end{equation}
+It is clear that with the fields $(\vect{E},\vect{B})$ and $(\vect{D},\vect{H})$ transforming as antisymmetric second-rank tensors the polarization $\vect{P}$ and the negative magnetization $-\vect{M}$ form a similar second-rank tensor. With these quantities given meaning as macroscopic averages of atomic properties \emph{in the rest frame} of the medium, the electrodynamics of macroscopic matter in motion is specified. This is the basis of the electro\-%
+% Source PDF 583
+\origpage{558}%
+dynamics of Minkowski and others. For further information on this rather large and important subject, the reader can consult the literature cited at the end of the chapter.
+
+\section{Transformation of Electromagnetic Fields}
+
+Since the fields $\vect{E}$ and $\vect{B}$ are the elements of a second-rank tensor $F^{\alpha\beta}$, their values in one inertial frame $K'$ can be expressed in terms of the values in another inertial frame $K$ according to
+\begin{equation}
+F'^{\alpha\beta}=\pd{x'^\alpha}{x^\gamma}\,\pd{x'^\beta}{x^\delta}\,F^{\gamma\delta}
+\tag{11.146}
+\end{equation}
+In the matrix notation of Section 11.7 this can be written
+\begin{equation}
+F'=AF\tilde{A}
+\tag{11.147}
+\end{equation}
+where $F$ and $F'$ are $4\times4$ \emph{matrices} (11.137) and $A$ is the Lorentz transformation matrix of (11.93). For the specific Lorentz transformation (11.95), corresponding to a boost along the $x_1$ axis with speed $c\beta$ from the unprimed frame to the primed frame, the explicit equations of transformation are
+\begin{equation}
+\begin{aligned}
+E_1'&=E_1&\qquad B_1'&=B_1\\
+E_2'&=\gamma(E_2-\beta B_3)&\qquad B_2'&=\gamma(B_2+\beta E_3)\\
+E_3'&=\gamma(E_3+\beta B_2)&\qquad B_3'&=\gamma(B_3-\beta E_2)
+\end{aligned}
+\tag{11.148}
+\end{equation}
+Here and below, the subscripts 1, 2, 3 indicate ordinary Cartesian spatial components and are not covariant indices. The inverse of (11.148) is found, as usual, by interchanging primed and unprimed quantities and putting $\beta\to-\beta$. For a general Lorentz transformation from $K$ to a system $K'$ moving with velocity $\vect{v}$ relative to $K$, the transformation of the fields can be written
+\begin{equation}
+\begin{aligned}
+\vect{E}'&=\gamma(\vect{E}+\bvec{\beta}\times\vect{B})-\frac{\gamma^2}{\gamma+1}\,\bvec{\beta}(\bvec{\beta}\cdot\vect{E})\\[1ex]
+\vect{B}'&=\gamma(\vect{B}-\bvec{\beta}\times\vect{E})-\frac{\gamma^2}{\gamma+1}\,\bvec{\beta}(\bvec{\beta}\cdot\vect{B})
+\end{aligned}
+\tag{11.149}
+\end{equation}
+These are the analogs for the fields of (11.19) for the coordinates. Transformation (11.149) shows that $\vect{E}$ and $\vect{B}$ have no independent existence. A purely electric or magnetic field in one coordinate system will appear as a mixture of electric and magnetic fields in another coordinate frame. Of course certain restrictions apply (see Problem 11.14) so that, for example, a purely electrostatic field in one coordinate system cannot be transformed into a purely magnetostatic field in another. But the fields are completely interrelated, and one should properly speak of the electromagnetic field $F^{\alpha\beta}$, rather than $\vect{E}$ or $\vect{B}$ separately.
+
+If no magnetic field exists in a certain frame $K'$, as for example with one or more point charges at rest in $K'$, the inverse of (11.149) shows that in the frame $K$ the magnetic field $\vect{B}$ and electric field $\vect{E}$ are linked by the simple relation
+\begin{equation}
+\vect{B}=\bvec{\beta}\times\vect{E}
+\tag{11.150}
+\end{equation}
+% Source PDF 584
+\origpage{559}%
+Note that $\vect{E}$ is not the electrostatic field in $K'$, but that field transformed from $K'$ to $K$.
+
+As an important and illuminating example of the transformation of fields, we consider the fields seen by an observer in the system $K$ when a point charge $q$ moves by in a straight-line path with a velocity $\vect{v}$. The charge is at rest in the system $K'$, and the transformation of the fields is given by the inverse of (11.148) or (11.149). We suppose that the charge moves in the positive $x_1$ direction and that its closest distance of approach to the observer is $b$. Figure 11.8 shows a suitably chosen set of axes. The observer is at the point $P$. At $t=t'=0$ the origins of the two coordinate systems coincide and the charge $q$ is at its closest distance to the observer. In the frame $K'$ the observer's point $P$, where the fields are to be evaluated, has coordinates $x_1'=-vt'$, $x_2'=b$, $x_3'=0$, and is a distance $r'=\sqrt{b^2+(vt')^2}$ away from $q$. We will need to express $r'$ in terms of the coordinates in $K$. The only coordinate needing transformation is the time $t'=\gamma[t-(v/c^2)x_1]=\gamma t$, since $x_1=0$ for the point $P$ in the frame $K$. In the rest frame $K'$ of the charge the electric and magnetic fields at the observation point are
+\[
+\begin{aligned}
+E_1'&=-\frac{qvt'}{r'^3},&\qquad E_2'&=\frac{qb}{r'^3},&\qquad E_3'&=0\\[1ex]
+B_1'&=0,&\qquad B_2'&=0,&\qquad B_3'&=0
+\end{aligned}
+\]
+In terms of the coordinates of $K$ the nonvanishing field components are
+\begin{equation}
+E_1'=-\frac{q\gamma vt}{(b^2+\gamma^2v^2t^2)^{3/2}},\qquad E_2'=\frac{qb}{(b^2+\gamma^2v^2t^2)^{3/2}}
+\tag{11.151}
+\end{equation}
+Then, using the inverse of (11.148), we find the transformed fields in the system $K$:
+\begin{equation}
+\begin{aligned}
+E_1&=E_1'=-\frac{q\gamma vt}{(b^2+\gamma^2v^2t^2)^{3/2}}\\[1ex]
+E_2&=\gamma E_2'=\frac{\gamma qb}{(b^2+\gamma^2v^2t^2)^{3/2}}\\[1ex]
+B_3&=\gamma\beta E_2'=\beta E_2
+\end{aligned}
+\tag{11.152}
+\end{equation}
+with the other components vanishing.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-08}
+  \figcaption{11.8}{Particle of charge $q$ moving at constant velocity $\vect{v}$ passes an observation point $P$ at impact parameter $b$.}
+\end{figure}
+
+% Source PDF 585
+\origpage{560}%
+Fields (11.152) exhibit interesting behavior when the velocity of the charge approaches that of light. First of all there is observed a magnetic induction in the $x_3$ direction already displayed in (11.150). This magnetic field becomes almost equal to the transverse electric field $E_2$ as $\beta\to1$. Even at nonrelativistic velocities where $\gamma\simeq1$, this magnetic induction is equivalent to
+\[
+\vect{B}\simeq\frac{q}{c}\,\frac{\vect{v}\times\vect{r}}{r^3}
+\]
+which is just the approximate Amp\`ere--Biot--Savart expression for the magnetic field of a moving charge. At high speeds when $\gamma\gg1$ we see that the peak transverse electric field $E_2$ $(t=0)$ becomes equal to $\gamma$ times its nonrelativistic value. In the same limit, however, the duration of appreciable field strengths at the point $P$ is decreased. A measure of the time interval over which the fields are appreciable is evidently
+\begin{equation}
+\Delta t\simeq\frac{b}{\gamma v}
+\tag{11.153}
+\end{equation}
+As $\gamma$ increases, the peak fields increase in proportion, but their duration goes in inverse proportion. The time integral of the fields times $v$ is independent of velocity. Figure 11.9\emph{a} shows this behavior of the transverse electric and magnetic fields and the longitudinal electric field. For $\beta\to1$ the observer at $P$ sees nearly equal transverse and mutually perpendicular electric and magnetic fields. These are indistinguishable from the fields of a pulse of plane polarized radiation propagating in the $x_1$ direction. The extra longitudinal electric field varies rapidly from positive to negative and has zero time integral. If the observer's detecting apparatus has any significant inertia, it will not respond to this longitudinal field. Consequently for practical purposes he will see only the transverse fields. This equivalence of the fields of a relativistic charged particle and those of a pulse of electromagnetic radiation will be exploited in Chapter 15. In Problem 11.18 the fields for $\beta=1$ are given an explicit realization.
+
+The fields (11.152) and the curves of Fig.~11.9\emph{a} emphasize the time dependence of the fields at a fixed observation point. An alternative description can be given in terms of the spatial variation of the fields relative to the instantaneous \emph{present position} of the charge in the laboratory. From (11.152) we see that $E_1/E_2=-vt/b$. Reference to Fig.~11.8 shows that the electric field is thus directed along $\vect{n}$, a unit radial vector from the charge's present position to the observation point, just as for a static Coulomb field. By expressing the denominator in (11.152) in terms of $r$, the radial distance from the present position to the observer, and the angle $\psi=\cos^{-1}(\vect{n}\cdot\uvec{v})$ shown in Fig.~11.8, we obtain the electric field in terms of the charge's present position:
+\begin{equation}
+\vect{E}=\frac{q\vect{r}}{r^3\gamma^2(1-\beta^2\sin^2\psi)^{3/2}}
+\tag{11.154}
+\end{equation}
+The magnetic induction is given by (11.150). The electric field is radial, but the lines of force are isotropically distributed only for $\beta=0$. Along the direction of motion $(\psi=0,\pi)$, the field strength is down by a factor of $\gamma^{-2}$ relative to isotropy, while in the transverse directions $(\psi=\pi/2)$ it is larger by a factor of $\gamma$. This whiskbroom pattern of lines of force, shown in Fig.~11.9\emph{b}, is the spatial ``snapshot'' equivalent of the temporal behavior sketched in Fig.~11.9\emph{a}. The compres\-%
+% Source PDF 586
+\origpage{561}%
+sion of the lines of force in the transverse direction can be viewed as a consequence of the FitzGerald--Lorentz contraction.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-09}
+  \figcaption{11.9}{Fields of a uniformly moving charged particle. (\emph{a}) Fields at the observation point $P$ in Fig.~11.8 as a function of time. (\emph{b}) Lines of electric force for a particle at rest and in motion ($\gamma=3$). The field lines emanate from the \emph{present} position of the charge.}
+\end{figure}
+
+\let\fullsectionmark\sectionmark
+\renewcommand{\sectionmark}[1]{\fullsectionmark{Relativistic Equation of Motion for Spin in External Fields}}
+\section{Relativistic Equation of Motion for Spin in Uniform or Slowly Varying External Fields}
+\let\sectionmark\fullsectionmark
+
+The effects of a particle's motion on the precession of its spin have already been discussed in Section 11.8 on Thomas precession. Here we exploit the ideas of Lorentz covariance to give an alternative, more elegant discussion leading to what is known as the BMT equation of motion for the spin.\fn{Named, not after one of the New York City subway lines, but for V. Bargmann, L. Michel, and V. L. Telegdi, \emph{Phys. Rev. Lett.} \textbf{2}, 435 (1959). The equation actually has much earlier origins; Thomas published an equivalent in 1927 (\emph{op.\ cit.}); Frenkel discussed similar equations contemporaneously; Kramers considered the $g=2$ equation in the 1930s.} With the magnetic
+% Source PDF 587
+\origpage{562}%
+moment given by (11.100), the rest frame equation of motion for the spin, (11.101), is
+\begin{equation}
+\od{\vect{s}}{t'}=\frac{ge}{2mc}\,\vect{s}\times\vect{B}'
+\tag{11.155}
+\end{equation}
+where primes denote quantities defined in the rest frame and $\vect{s}$ is the spin in that frame. This equation applies to a particle of mass $m$, charge $e$, spin $\vect{s}$ and a magnetic dipole moment with Land\'e $g$ factor of $g$. It is a classical equation, but is the same as the quantum-mechanical Heisenberg equation of motion for the spin operator or, equivalently, the equation of motion for the polarization vector of the system.
+
+\subsection*{A. Covariant Equation of Motion}
+
+To obtain a relativistic generalization of (11.155) it is first necessary to generalize the spin $\vect{s}$ from a 3-vector in the particle's rest frame. There are two avenues open. One is to recall from the end of Section 11.9 that $\vect{P}$ and $-\vect{M}$ form an antisymmetric second-rank tensor. This suggests that $\bvec{\mu}$, hence $\vect{s}$, may be generalized to a second-rank tensor $S^{\alpha\beta}$. A simpler alternative is to define an axial \emph{4-vector} $S^\alpha$ in such a manner that it has only three independent components and reduces to the spin $\vect{s}$ in the particle's rest frame.\fn{The spin 4-vector $S^\alpha$ is the dual of the tensor $S^{\alpha\beta}$ in the sense that $S^\alpha=(1/2c)\epsilon^{\alpha\beta\gamma\delta}U_\beta S_{\gamma\delta}$, where $U^\alpha$ is the particle's 4-velocity.} If $S^\alpha$ denotes the components of the spin 4-vector in the inertial frame $K$, the time-component in the rest frame $K'$ is, according to (11.22),
+\[
+S'^0=\gamma(S^0-\bvec{\beta}\cdot\vect{S})=\frac{1}{c}\,U_\alpha S^\alpha
+\]
+where $U^\alpha$ is the particle's 4-velocity. We see that the vanishing of the time-component in the rest frame is imposed by the covariant constraint,
+\begin{equation}
+U_\alpha S^\alpha=0
+\tag{11.156}
+\end{equation}
+In an inertial frame where the particle's velocity is $c\bvec{\beta}$ the time component of spin is therefore not independent, but is
+\begin{equation}
+S_0=\bvec{\beta}\cdot\vect{S}
+\tag{11.157}
+\end{equation}
+It is useful to display the explicit connection between $S^\alpha$ and the rest-frame spin $\vect{s}$. Use of (11.19) or (11.22) and (11.157) yields
+\begin{equation}
+\vect{s}=\vect{S}-\frac{\gamma}{\gamma+1}\,(\bvec{\beta}\cdot\vect{S})\bvec{\beta}
+\tag{11.158}
+\end{equation}
+and the inverse expressions
+\begin{equation}
+\begin{aligned}
+\vect{S}&=\vect{s}+\frac{\gamma^2}{\gamma+1}\,(\bvec{\beta}\cdot\vect{s})\bvec{\beta}\\
+S_0&=\gamma\bvec{\beta}\cdot\vect{s}
+\end{aligned}
+\tag{11.159}
+\end{equation}
+Specification of the rest-frame 3-vector spin $\vect{s}$ determines the components of the 4-vector spin $S^\alpha$ in any inertial frame.
+
+% Source PDF 588
+\origpage{563}%
+The obvious generalization of the left-hand side of (11.155) is $dS^\alpha/d\tau$, where $\tau$ is the particle's proper time. The right-hand side must therefore be expressible as a 4-vector. We assume that the equation is linear in the spin $S^\alpha$ and the external fields $F^{\alpha\beta}$. It can also involve $U^\alpha$ and $dU^\alpha/d\tau$, the latter being linear in $F^{\alpha\beta}$ itself. Higher time derivatives are assumed absent. And of course the equation must reduce to (11.155) in the rest frame. With the building blocks $S^\alpha$, $F^{\alpha\beta}$, $U^\alpha$, $dU^\alpha/d\tau$ and the requirement of linearity in $S^\alpha$ and $F^{\alpha\beta}$, we can construct the 4-vectors,
+\[
+F^{\alpha\beta}S_\beta,\qquad(S_\lambda F^{\lambda\mu}U_\mu)U^\alpha,\qquad\left(S_\beta\,\od{U^\beta}{\tau}\right)U^\alpha
+\]
+Other possibilities, such as $F^{\alpha\beta}U_\beta(S_\lambda U^\lambda)$, $(U_\lambda F^{\lambda\mu}U_\mu)S^\alpha$, and $(S_\lambda F^{\lambda\mu}U_\mu)\,dU^\alpha/d\tau$, either vanish, are higher order in $F^{\alpha\beta}$, or reduce to multiples of the three above. The equation of motion must therefore be of the form
+\begin{equation}
+\od{S^\alpha}{\tau}=A_1F^{\alpha\beta}S_\beta+\frac{A_2}{c^2}\,(S_\lambda F^{\lambda\mu}U_\mu)U^\alpha+\frac{A_3}{c^2}\left(S_\beta\,\od{U^\beta}{\tau}\right)U^\alpha
+\tag{11.160}
+\end{equation}
+where $A_1$, $A_2$, $A_3$ are constants. The constraint equation (11.156) must hold at all times. This requires
+\[
+\od{}{\tau}\,(U_\alpha S^\alpha)=S^\alpha\,\od{U_\alpha}{\tau}+U_\alpha\,\od{S^\alpha}{\tau}=0
+\]
+hence
+\begin{equation}
+(A_1-A_2)U_\alpha F^{\alpha\beta}S_\beta+(1+A_3)S_\beta\,\od{U^\beta}{\tau}=0
+\tag{11.161}
+\end{equation}
+If nonelectromagnetic or field gradient forces are allowed, at least in principle, it is necessary that $A_1=A_2$ and $A_3=-1$. Reduction to the rest frame and comparison with (11.155) gives $A_1=ge/2mc$. Thus (11.160) becomes
+\begin{equation}
+\od{S^\alpha}{\tau}=\frac{ge}{2mc}\left[F^{\alpha\beta}S_\beta+\frac{1}{c^2}\,U^\alpha(S_\lambda F^{\lambda\mu}U_\mu)\right]-\frac{1}{c^2}\,U^\alpha\left(S_\lambda\,\od{U^\lambda}{\tau}\right)
+\tag{11.162}
+\end{equation}
+If the electromagnetic fields are uniform in space, or if gradient force terms like $\del(\bvec{\mu}\cdot\vect{B})$, (5.69), can be neglected, and there are no other appreciable forces on the particle, its translational motion is described by (11.144):
+\begin{equation}
+\od{U^\alpha}{\tau}=\frac{e}{mc}\,F^{\alpha\beta}U_\beta
+\tag{11.163}
+\end{equation}
+Then (11.162) becomes the \emph{BMT equation}:
+\begin{equation}
+\od{S^\alpha}{\tau}=\frac{e}{mc}\left[\frac{g}{2}\,F^{\alpha\beta}S_\beta+\frac{1}{c^2}\left(\frac{g}{2}-1\right)U^\alpha(S_\lambda F^{\lambda\mu}U_\mu)\right]
+\tag{11.164}
+\end{equation}
+
+\subsection*{B. Connection to the Thomas Precession}
+
+The covariant equation (11.162), or its special case (11.164), contain the Thomas precession of the spin. It occurs in the final term in (11.162), the term that was specified by the requirement (11.156) that the spin 4-vector be orthog\-%
+% Source PDF 589
+\origpage{564}%
+onal to the 4-velocity. To exhibit the Thomas precession explicitly, we consider the equation of motion for the rest-frame spin $\vect{s}$. Using the result
+\begin{equation}
+S_\lambda\,\od{U^\lambda}{\tau}=-\gamma\vect{S}\cdot\od{\vect{v}}{\tau}
+\tag{11.165}
+\end{equation}
+and (11.158) for $\vect{s}$ in terms of $\vect{S}$, we find that the equations,
+\[
+\od{\vect{S}}{\tau}=\vect{F}+\gamma^2\bvec{\beta}\left(\vect{S}\cdot\od{\bvec{\beta}}{\tau}\right)
+\]
+and
+\[
+\od{S_0}{\tau}=F_0+\gamma^2\left(\vect{S}\cdot\od{\bvec{\beta}}{\tau}\right)
+\]
+can be combined to give, after some simplification,
+\begin{equation}
+\od{\vect{s}}{\tau}=\vect{F}-\frac{\gamma\bvec{\beta}}{\gamma+1}\,F_0+\frac{\gamma^2}{\gamma+1}\left[\vect{s}\times\left(\bvec{\beta}\times\od{\bvec{\beta}}{\tau}\right)\right]
+\tag{11.166}
+\end{equation}
+In these equations $(F_0,\vect{F})$ stand for the time and space components of the terms with coefficient $(ge/2mc)$ in (11.162). Since $(F_0,\vect{F})$ form a 4-vector, with $F_0=\bvec{\beta}\cdot\vect{F}$, the first two terms in (11.166) can be recognized as the torque $\vect{F}'$ evaluated in the rest frame. Dividing both sides by $\gamma$ and using the definition (11.119) for the Thomas precession frequency, we find that (11.166) becomes
+\begin{equation}
+\od{\vect{s}}{t}=\frac{1}{\gamma}\,\vect{F}'+\bvec{\omega}_T\times\vect{s}
+\tag{11.167}
+\end{equation}
+Since $\vect{F}'$ is given by the right-hand side of (11.155), this is just (11.107) of Section 11.8.
+
+For motion in electromagnetic fields where (11.163) holds,
+\begin{equation}
+\od{\bvec{\beta}}{t}=\frac{e}{\gamma mc}\,[\vect{E}+\bvec{\beta}\times\vect{B}-\bvec{\beta}(\bvec{\beta}\cdot\vect{E})]
+\tag{11.168}
+\end{equation}
+We also have, from the transformation properties (11.149) of $\vect{B}$,
+\begin{equation}
+\frac{1}{\gamma}\,\vect{F}'=\frac{ge}{2mc}\,\vect{s}\times\left[\vect{B}-\frac{\gamma}{\gamma+1}\,(\bvec{\beta}\cdot\vect{B})\bvec{\beta}-\bvec{\beta}\times\vect{E}\right]
+\tag{11.169}
+\end{equation}
+When these expressions are inserted into (11.167), it becomes
+\begin{equation}
+\begin{aligned}
+\od{\vect{s}}{t}=\frac{e}{mc}\,\vect{s}\times\biggl[\biggl(\frac{g}{2}-1+\frac{1}{\gamma}\biggr)\vect{B}&-\biggl(\frac{g}{2}-1\biggr)\frac{\gamma}{\gamma+1}\,(\bvec{\beta}\cdot\vect{B})\bvec{\beta}\\
+&-\biggl(\frac{g}{2}-\frac{\gamma}{\gamma+1}\biggr)\bvec{\beta}\times\vect{E}\biggr]
+\end{aligned}
+\tag{11.170}
+\end{equation}
+This form of the equation of motion of the spin vector is \emph{Thomas's} equation (4.121) of 1927 (\emph{op.\ cit.}).
+
+\subsection*{C. Rate of Change of Longitudinal Polarization}
+
+As an example of the use of (11.170) we consider the rate of change of the component of spin $\vect{s}$ parallel to the velocity. This is the longitudinal polarization
+% Source PDF 590
+\origpage{565}%
+or net helicity of the particle. If $\hat{\bvec{\beta}}$ is a unit vector in the direction of $\bvec{\beta}$, the longitudinal polarization is $\hat{\bvec{\beta}}\cdot\vect{s}$. It changes in time because $\vect{s}$ changes and also $\bvec{\beta}$ changes. Explicitly, we have
+\[
+\od{}{t}\,(\hat{\bvec{\beta}}\cdot\vect{s})=\hat{\bvec{\beta}}\cdot\od{\vect{s}}{t}+\frac{1}{\beta}\,[\vect{s}-(\hat{\bvec{\beta}}\cdot\vect{s})\hat{\bvec{\beta}}]\cdot\od{\bvec{\beta}}{t}
+\]
+Using (11.168) and (11.170), this can be written, after some algebra, as
+\begin{equation}
+\od{}{t}\,(\hat{\bvec{\beta}}\cdot\vect{s})=-\frac{e}{mc}\,\vect{s}_\perp\cdot\left[\left(\frac{g}{2}-1\right)\hat{\bvec{\beta}}\times\vect{B}+\left(\frac{g\beta}{2}-\frac{1}{\beta}\right)\vect{E}\right]
+\tag{11.171}
+\end{equation}
+where $\vect{s}_\perp$ is the component of $\vect{s}$ perpendicular to the velocity.
+
+Equation (11.171) demonstrates a remarkable property of a particle with $g=2$. In a purely magnetic field, the spin precesses in such a manner that the longitudinal polarization remains constant, whatever the motion of the particle. If the particle is relativistic $(\beta\to1)$, even the presence of an electric field causes the longitudinal polarization to change only very slowly, at a rate proportional to $\gamma^{-2}$ times the electric field component perpendicular to $\vect{v}$.
+
+The electron and the muon have $g$ factors differing from the Dirac value of 2 by radiative corrections of order $\alpha/\pi=0.00232$. Because $(g-2)$ is so small, the longitudinal polarization of a beam of electrons or muons orbiting in a magnetic field changes relatively slowly. This phenomenon permits very precise measurements of the quantity $a\equiv(g-2)/2$, called the anomaly or the anomalous magnetic moment. The values of $a$ provide accurate tests of the validity of quantum electrodynamics. For muons, 100\% longitudinally polarized at birth, the change in polarization is detected by means of the characteristically asymmetric angular distribution of the decay electron from the muon relative to the direction of muon polarization. For electrons from beta decay the initial longitudinal polarization is $\pm\beta$. Its change with time is detected by changes in the asymmetry of Mott scattering $(e^-)$ or the angular distribution of the annihilation photons from positronium formed in an intense magnetic field $(e^+)$. The precision attainable by these techniques is indicated by the recent data:\fn{$e^-$, $e^+$: Van Dyck, Schwinberg, and Dehmelt, \emph{Phys. Rev. Lett.} \textbf{59}, 26 (1987); $\mu^\pm$: J. Bailey et al., \emph{Nucl. Phys. B} \textbf{150}, 1 (1979). See also the review, T. Kinoshita, ed., \emph{Quantum Electrodynamics}, World Scientific, Singapore (1990).}
+\[
+\begin{aligned}
+a(e^-)&=1\;159\;652\;188.4\;(4.3)\times10^{-12}\\
+a(e^+)&=1\;159\;652\;187.9\;(4.3)\times10^{-12}\\
+a(\mu^\pm)&=1\;165\;924\;(9)\times10^{-9}
+\end{aligned}
+\]
+These results are in good agreement with the predictions of quantum electrodynamics, as discussed in detail in the review by Kinoshita.
+
+Further elaboration of spin precession is left to the problems at the end of Chapter 12.
+
+\section{Note on Notation and Units in Relativistic Kinematics}
+
+In dealing with Lorentz transformations and relativistic kinematics, it is convenient to adopt a consistent, simple notation and set of units. We have seen that
+% Source PDF 591
+\origpage{566}%
+various powers of the velocity of light $c$ appear in the formulas of special relativity. These tend to make the formulas cumbersome, although their presence facilitates extracting nonrelativistic limits (by letting $c\to\infty$). In doing relativistic kinematics, it is customary to suppress all factors of $c$ by suitable choice of units. We adopt the convention that all momenta, energies, and masses are measured in energy units, while velocities are measured in units of the velocity of light. In particle kinematics the symbols,
+\[
+\left.\begin{array}{@{}c@{}}
+p\\[.5ex] E\\[.5ex] m\\[1.5ex] v\\[1ex]
+\end{array}\right\}
+\qquad\text{stand for}\qquad
+\left\{\begin{array}{@{}l@{}}
+cp\\[.5ex] E\\[.5ex] mc^2\\[.5ex] \dfrac{v}{c}
+\end{array}\right.
+\]
+Thus the connection between momentum and total energy is written as $E^2=p^2+m^2$, a particle's velocity is $\vect{v}=\vect{p}/E$, and so on. As energy units, the electron volt (eV), the megaelectron volt ($1\text{ MeV}=10^6$~eV), and the gigaelectron volt ($1\text{ GeV}=10^9$~eV) are convenient. One electron volt is the energy gained by a particle with electronic charge when it falls through a potential difference of one volt ($1\text{ eV}=1.602\times10^{-12}\text{ erg}=1.602\times10^{-19}$~joule).
+
+In addition to eliminating powers of $c$, it is customary to denote scalar products of 4-vectors by a centered dot between italicized symbols, with scalar products of 3-vectors denoted by a dot between boldface symbols, as usual. Thus we have
+\[
+a\cdot b\equiv a_\alpha b^\alpha=a_0b_0-\vect{a}\cdot\vect{b}
+\]
+Four-vectors may be written with or without an index. Thus conservation of energy and momentum may appear as
+\[
+P=p+q
+\]
+or
+\[
+P^\alpha=p^\alpha+q^\alpha
+\]
+
+\readings
+
+The theory of relativity has an extensive literature all its own. Perhaps the most lucid, though concise, presentation of special and general relativity is the famous 1921 encyclopedia article (brought up to date in 1956) by
+\begin{reflist}
+\item Pauli
+\end{reflist}
+\noindent
+Another authoritative book is
+\begin{reflist}
+\item M\o ller
+\end{reflist}
+\noindent
+Among the older textbooks on special relativity at the graduate level are
+\begin{reflist}
+\item Aharoni
+\item Bergmann, Chapters I--IX
+\end{reflist}
+\noindent
+and, more recently,
+\begin{reflist}
+\item Anderson, Chapters 6 and 7
+\item Barut, Chapters 1 and 2
+\item Schwartz
+\item Tonnelat, Part II
+\end{reflist}
+
+% Source PDF 592
+\origpage{567}%
+The mathematics (group theory and tensor analysis) of space-time is covered from a physicist's point of view in
+\begin{reflist}
+\item Anderson, Chapters 1--5
+\item Bergmann, Chapter V
+\item Schwartz, Chapter 5
+\end{reflist}
+
+The flavor of the original theoretical developments can be obtained by consulting the jointly collected papers of
+\begin{reflist}
+\item Einstein, Lorentz, Minkowski, and Weyl
+\end{reflist}
+\noindent
+and in the collection of reprints of
+\begin{reflist}
+\item Kilmister
+\end{reflist}
+
+A very individualistic discussion of special relativity, with extensive references and perceptive commentary, can be found in the two books by
+\begin{reflist}
+\item Arzeli\`es
+\end{reflist}
+
+The main experiments are summarized in
+\begin{reflist}
+\item M\o ller, Chapters 1 and 12
+\item Condon and Odishaw, Part 6, Chapter 8 by E. L. Hill
+\end{reflist}
+
+The barely mentioned topic of the electrodynamics of moving media is treated by
+\begin{reflist}
+\item Cullwick
+\item M\o ller, pp.~209 ff.
+\item Pauli, pp.~99 ff.
+\item Penfield and Haus
+\end{reflist}
+\noindent
+Cullwick discusses many practical situations. Be forewarned, however, about his Chapter 5 by reading his preface to the second edition.
+
+Relativistic kinematics has been relegated to the problems. Useful references in this area are
+\begin{reflist}
+\item Baldin, Gol'danskii, and Rozenthal
+\item Hagedorn
+\item Sard, Chapter 4
+\end{reflist}
+
+Another neglected subject is the appearance of rapidly moving objects. This fascinating topic illustrates how careful one must be with concepts such as the FitzGerald--Lorentz contraction. Some pertinent papers are
+\begin{reflist}
+\item R. Penrose, \emph{Proc.\ Cambridge Philos.\ Soc.}\ \textbf{55}, 137 (1959).
+\item J. Terrell, \emph{Phys.\ Rev.}\ \textbf{116}, 1041 (1959).
+\item V. F. Weisskopf, \emph{Phys.\ Today} \textbf{13}: 9, 24 (1960).
+\item M. L. Boas, \emph{Am.\ J. Phys.}\ \textbf{29}, 283 (1961).
+\item G. D. Scott and H. J. Van Driel, \emph{Am.\ J. Phys.}\ \textbf{38}, 971 (1970).
+\end{reflist}
+
+For the reader who wishes a more elementary or leisurely introduction to special relativity, there are a host of undergraduate texts, among them
+\begin{reflist}
+\item Bohm
+\item Feynman, Vol.~1, Chapters 15--17
+\item French
+\item Mermin
+\item Rindler
+\item Sard
+\item Smith
+\item Taylor and Wheeler
+\end{reflist}
+\noindent
+Sard's book is specially recommended. It is at an intermediate level and has a thorough discussion of Thomas precession and the motion of spin. Hagedorn also discusses the BMT equation in detail.
+
+Further references on specific topics can be found in the AAPT Resource Letter on
+\begin{reflist}
+\item Special Relativity SRT-1, \emph{Am.\ J. Phys.}\ \textbf{30}, 462 (1962).
+\end{reflist}
+
+% Source PDF 593
+\origpage{568}%
+\problems
+
+\begin{problemlist}
+\problem{11.1} Two equivalent inertial frames $K$ and $K'$ are such that $K'$ moves in the positive $x$ direction with speed $v$ as seen from $K$. The spatial coordinate axes in $K'$ are parallel to those in $K$ and the two origins are coincident at times $t=t'=0$.
+\begin{parts}
+\item Show that the isotropy and homogeneity of space-time and equivalence of different inertial frames (first postulate of relativity) require that the most general transformation between the space-time coordinates $(x,y,z,t)$ and $(x',y',z',t')$ is the linear transformation,
+\[
+x'=f(v^2)x-vf(v^2)t;\qquad t'=g(v^2)t-vh(v^2)x;\qquad y'=y;\qquad z'=z
+\]
+and the inverse,
+\[
+x=f(v^2)x'+vf(v^2)t';\qquad t=g(v^2)t'+vh(v^2)x';\qquad y=y';\qquad z=z'
+\]
+where $f$, $g$, and $h$ are functions of $v^2$, the structures of the $x'$ and $x$ equations are determined by the definition of the inertial frames in relative motion, and the signs in the inverse equation are a reflection of the reversal of roles of the two frames.
+\item Show that consistency of the initial transformation and its inverse require
+\[
+f=g\qquad\text{and}\qquad f^2-v^2fh=1
+\]
+\item If a physical entity has speed $u'$ parallel to the $x'$ axis in $K'$, show that its speed $u$ parallel to the $x$ axis in $K$ is
+\[
+u=\frac{u'+v}{1+vu'(h/f)}
+\]
+Using the second postulate $2'$ (universal limiting speed $C$), show that $h=f/C^2$ is required and that the Lorentz transformation of the coordinates results. The universal limiting speed $C$ is to be determined from experiment.
+\end{parts}
+
+\problem{11.2} Consider three inertial frames and coordinates $K(x,t)$, $K'(x',t')$, and $K''(x'',t'')$. Frame $K'$ moves in the $x$ direction with speed $v_1$ relative to $K$; frame $K''$ moves with speed $v_2$ relative to $K'$, and speed $v_3$ relative to $K$. By considering the group property of the transformations of Problem 11.1 (including the results of parts a and b), $(x'',t'')\to(x',t')\to(x,t)$ and $(x'',t'')\to(x,t)$ directly, show that $|h(v^2)/f(v^2)|$ is a universal constant with the dimensions of an inverse speed squared.
+
+This approach obtains the Lorentz transformation without reference to electromagnetism or the second postulate, but requires experiment to show that $h/f>0$.
+
+\medskip\noindent
+\emph{Reference:} Y. P. Terletskii, \emph{Paradoxes in the Theory of Relativity}, Plenum Press, New York (1968), pp.~17--25.
+
+\problem{11.3} Show explicitly that two successive Lorentz transformations in the same direction are equivalent to a single Lorentz transformation with a velocity
+\[
+v=\frac{v_1+v_2}{1+(v_1v_2/c^2)}
+\]
+This is an alternative way to derive the parallel-velocity addition law.
+
+\problem{11.4} A possible clock is shown in the figure. It consists of a flashtube $F$ and a photocell $P$ shielded so that each views only the mirror $M$, located a distance $d$ away, and mounted rigidly with respect to the flashtube-photocell assembly. The electronic
+% Source PDF 594
+\origpage{569}%
+innards of the box are such that when the photocell responds to a light flash from the mirror, the flashtube is triggered with a negligible delay and emits a short flash toward the mirror. The clock thus ``ticks'' once every $(2d/c)$ seconds when at rest.
+\probfig{figp11-04}{11.4}
+\begin{parts}
+\item Suppose that the clock moves with a uniform velocity $v$, perpendicular to the line from $PF$ to $M$, relative to an observer. Using the second postulate of relativity, show by explicit geometrical or algebraic construction that the observer sees the relativistic time dilatation as the clock moves by.
+\item Suppose that the clock moves with a velocity $v$ parallel to the line from $PF$ to $M$. Verify that here, too, the clock is observed to tick more slowly, by the same time dilatation factor.
+\end{parts}
+
+\problem{11.5} A coordinate system $K'$ moves with a velocity $\vect{v}$ relative to another system $K$. In $K'$ a particle has a velocity $\vect{u}'$ and an acceleration $\vect{a}'$. Find the Lorentz transformation law for accelerations, and show that in the system $K$ the components of acceleration parallel and perpendicular to $\vect{v}$ are
+\begin{align*}
+\vect{a}_\parallel&=\frac{\left(1-\dfrac{v^2}{c^2}\right)^{3/2}}{\left(1+\dfrac{\vect{v}\cdot\vect{u}'}{c^2}\right)^3}\,\vect{a}'_\parallel\\[1ex]
+\vect{a}_\perp&=\frac{\left(1-\dfrac{v^2}{c^2}\right)}{\left(1+\dfrac{\vect{v}\cdot\vect{u}'}{c^2}\right)^3}\left(\vect{a}'_\perp+\frac{\vect{v}}{c^2}\times(\vect{a}'\times\vect{u}')\right)
+\end{align*}
+
+\problem{11.6} Assume that a rocket ship leaves the earth in the year 2100. One of a set of twins born in 2080 remains on earth; the other rides in the rocket. The rocket ship is so constructed that it has an acceleration $g$ in its own rest frame (this makes the occupants feel at home). It accelerates in a straight-line path for 5 years (by its own clocks), decelerates at the same rate for 5 more years, turns around, accelerates for 5 years, decelerates for 5 years, and lands on earth. The twin in the rocket is 40 years old.
+\begin{parts}
+\item What year is it on earth?
+\item How far away from the earth did the rocket ship travel?
+\end{parts}
+
+\problem{11.7} In the reference frame $K$ two very evenly matched sprinters are lined up a distance $d$ apart on the $y$ axis for a race parallel to the $x$ axis. Two starters, one beside each
+% Source PDF 595
+\origpage{570}%
+man, will fire their starting pistols at slightly different times, giving a handicap to the better of the two runners. The time difference in $K$ is $T$.
+\begin{parts}
+\item For what range of time differences will there be a reference frame $K'$ in which there is no handicap, and for what range of time differences is there a frame $K'$ in which there is a true (not apparent) handicap?
+\item Determine explicitly the Lorentz transformation to the frame $K'$ appropriate for each of the two possibilities in part a, finding the velocity of $K'$ relative to $K$ and the space-time positions of each sprinter in $K'$.
+\end{parts}
+
+\problem{11.8}
+\begin{parts}
+\item Use the relativistic velocity addition law and the invariance of phase to discuss the Fizeau experiments on the velocity of propagation of light in moving liquids. Show that for liquid flow at a speed $v$ parallel or antiparallel to the path of the light the speed of the light, as observed in the laboratory, is given to first order in $v$ by
+\[
+u=\frac{c}{n(\omega)}\pm v\left(1-\frac{1}{n^2}+\frac{\omega}{n}\,\frac{dn(\omega)}{d\omega}\right)
+\]
+where $\omega$ is the frequency of the light in the laboratory (in the liquid and outside it) and $n(\omega)$ is the index of refraction of the liquid. Because of the extinction theorem, it is assumed that the light travels with speed $u'=c/n(\omega')$ relative to the moving liquid.
+\item Consult the paper of W. M. Macek, J. R. Schneider, and R. M. Salamon [\emph{J. Appl.\ Phys.}\ \textbf{35}, 2556 (1964)] and discuss the status of the Fizeau experiments.
+\end{parts}
+
+\problem{11.9} An infinitesimal Lorentz transformation and its inverse can be written as
+\begin{align*}
+x'^\alpha&=(g^{\alpha\beta}+\epsilon^{\alpha\beta})x_\beta\\
+x^\alpha&=(g^{\alpha\beta}+\epsilon'^{\alpha\beta})x'_\beta
+\end{align*}
+where $\epsilon^{\alpha\beta}$ and $\epsilon'^{\alpha\beta}$ are infinitesimal.
+\begin{parts}
+\item Show from the definition of the inverse that $\epsilon'^{\alpha\beta}=-\epsilon^{\alpha\beta}$.
+\item Show from the preservation of the norm that $\epsilon^{\alpha\beta}=-\epsilon^{\beta\alpha}$.
+\item By writing the transformation in terms of contravariant components on both sides of the equation, show that $\epsilon^{\alpha\beta}$ is equivalent to the matrix $L$ (11.93).
+\end{parts}
+
+\problem{11.10}
+\begin{parts}
+\item For the Lorentz boost and rotation matrices $\vect{K}$ and $\vect{S}$ show that
+\begin{align*}
+(\bvec{\epsilon}\cdot\vect{S})^3&=-\bvec{\epsilon}\cdot\vect{S}\\
+(\bvec{\epsilon}'\cdot\vect{K})^3&=\bvec{\epsilon}'\cdot\vect{K}
+\end{align*}
+where $\bvec{\epsilon}$ and $\bvec{\epsilon}'$ are any real unit 3-vectors.
+\item Use the results of part a to show that
+\[
+\exp(-\zeta\hat{\bvec{\beta}}\cdot\vect{K})=I-\hat{\bvec{\beta}}\cdot\vect{K}\sinh\zeta+(\hat{\bvec{\beta}}\cdot\vect{K})^2[\cosh\zeta-1]
+\]
+\end{parts}
+
+\problem{11.11} Two Lorentz transformations differ by an infinitesimal amount. In the notation of Section 11.7 they are represented by $A_1=e^L$, $A_2=e^{L+\delta L}$. Without using explicit matrix representations show that \emph{to first order in $\delta L$} the Lorentz transformation $A=A_2A_1^{-1}$ can be written as
+\[
+A=I+\delta L+\frac{1}{2!}\,[L,\delta L]+\frac{1}{3!}\,[L,[L,\delta L]]+\frac{1}{4!}\,[L,[L,[L,\delta L]]]+\cdots
+\]
+
+\noindent
+\emph{Hint:} The early terms can be found by brute force, but alternatively consider the Taylor series expansion in $\lambda$ of the operator $A(\lambda)=e^{\lambda(L+\delta L)}e^{-\lambda L}$ and then put $\lambda=1$.
+
+\problem{11.12}
+% Source PDF 596
+\origpage{571}%
+Apply the result of Problem 11.11 to a purely algebraic deviation of (11.116) on Thomas precession.\ednote{Printed as ``deviation''; ``derivation'' is evidently meant.}
+\begin{parts}
+\item With
+\begin{align*}
+L&=-\frac{\bvec{\beta}\cdot\vect{K}(\tanh^{-1}\beta)}{\beta}\\[1ex]
+L+\delta L&=-\frac{(\bvec{\beta}+\delta\bvec{\beta}_\parallel+\delta\bvec{\beta}_\perp)\cdot\vect{K}(\tanh^{-1}\beta')}{\beta'}
+\end{align*}
+where $\beta'=\sqrt{(\bvec{\beta}+\delta\bvec{\beta}_\parallel)^2+(\delta\bvec{\beta}_\perp)^2}$, show that
+\[
+\delta L=-\gamma^2\,\delta\bvec{\beta}_\parallel\cdot\vect{K}-\frac{\delta\bvec{\beta}_\perp\cdot\vect{K}(\tanh^{-1}\beta)}{\beta}
+\]
+\item Using the commutation relations for $\vect{K}$ and $\vect{S}$, show that
+\begin{align*}
+C_1&=[L,\delta L]=-\left(\frac{\tanh^{-1}\beta}{\beta}\right)^2(\bvec{\beta}\times\delta\bvec{\beta}_\perp)\cdot\vect{S}\\
+C_2&=[L,C_1]=(\tanh^{-1}\beta)^2\,\delta L_\perp\\
+C_3&=[L,C_2]=(\tanh^{-1}\beta)^2C_1\\
+C_4&=[L,C_3]=(\tanh^{-1}\beta)^4\,\delta L_\perp
+\end{align*}
+where $\delta L_\perp$ is the term in $\delta L$ involving $\delta\bvec{\beta}_\perp$.
+\item Sum the series of terms for $A_T=A_2A_1^{-1}$ to obtain
+\[
+A_T=I-(\gamma^2\,\delta\bvec{\beta}_\parallel+\gamma\,\delta\bvec{\beta}_\perp)\cdot\vect{K}-\frac{\gamma^2}{\gamma+1}\,(\bvec{\beta}\times\delta\bvec{\beta}_\perp)\cdot\vect{S}
+\]
+correct to first order in $\delta\bvec{\beta}$. [See D. Shelupsky, \emph{Am.\ J. Phys.}\ \textbf{35}, 650 (1967).]
+\end{parts}
+
+\problem{11.13} An infinitely long straight wire of negligible cross-sectional area is at rest and has a uniform linear charge density $q_0$ in the inertial frame $K'$. The frame $K'$ (and the wire) move with a velocity $\vect{v}$ parallel to the direction of the wire with respect to the laboratory frame $K$.
+\begin{parts}
+\item Write down the electric and magnetic fields in cylindrical coordinates in the rest frame of the wire. Using the Lorentz transformation properties of the fields, find the components of the electric and magnetic fields in the laboratory.
+\item What are the charge and current densities associated with the wire in its rest frame? In the laboratory?
+\item From the laboratory charge and current densities, calculate directly the electric and magnetic fields in the laboratory. Compare with the results of part a.
+\end{parts}
+
+\problem{11.14}
+\begin{parts}
+\item Express the Lorentz scalars $F^{\alpha\beta}F_{\alpha\beta}$, $\mathcal{F}^{\alpha\beta}F_{\alpha\beta}$, and $\mathcal{F}^{\alpha\beta}\mathcal{F}_{\alpha\beta}$ in terms of $\vect{E}$ and $\vect{B}$. Are there any other invariants quadratic in the field strengths $\vect{E}$ and $\vect{B}$?
+\item Is it possible to have an electromagnetic field that appears as a purely electric field in one inertial frame and as a purely magnetic field in some other inertial frame? What are the criteria imposed on $\vect{E}$ and $\vect{B}$ such that there is an inertial frame in which there is no electric field?
+\item For macroscopic media, $\vect{E}$, $\vect{B}$ form the field tensor $F^{\alpha\beta}$ and $\vect{D}$, $\vect{H}$ the tensor $G^{\alpha\beta}$. What further invariants can be formed? What are their explicit expressions in terms of the 3-vector fields?
+\end{parts}
+
+\problem{11.15} In a certain reference frame a static, uniform, electric field $E_0$ is parallel to the $x$ axis, and a static, uniform, magnetic induction $B_0=2E_0$ lies in the $x$-$y$ plane,
+% Source PDF 597
+\origpage{572}%
+making an angle $\theta$ with the axis. Determine the relative velocity of a reference frame in which the electric and magnetic fields are parallel. What are the fields in that frame for $\theta\ll1$ and $\theta\to(\pi/2)$?
+
+\problem{11.16} In the rest frame of a conducting medium the current density satisfies Ohm's law, $\vect{J}'=\sigma\vect{E}'$, where $\sigma$ is the conductivity and primes denote quantities in the rest frame.
+\begin{parts}
+\item Taking into account the possibility of convection current as well as conduction current, show that the covariant generalization of Ohm's law is
+\[
+J^\alpha-\frac{1}{c^2}\,(U_\beta J^\beta)U^\alpha=\frac{\sigma}{c}\,F^{\alpha\beta}U_\beta
+\]
+where $U^\alpha$ is the 4-velocity of the medium.
+\item Show that if the medium has a velocity $\vect{v}=c\bvec{\beta}$ with respect to some inertial frame that the 3-vector current in that frame is
+\[
+\vect{J}=\gamma\sigma[\vect{E}+\bvec{\beta}\times\vect{B}-\bvec{\beta}(\bvec{\beta}\cdot\vect{E})]+\rho\vect{v}
+\]
+where $\rho$ is the charge density observed in that frame.
+\item If the medium is uncharged in its rest frame ($\rho'=0$), what is the charge density and the expression for $\vect{J}$ in the frame of part b? This is the relativistic generalization of the equation $\vect{J}=\sigma(\vect{E}+\vect{v}\times\vect{B}$ (see p.~320).
+\end{parts}
+
+\problem{11.17} The electric and magnetic fields (11.152) of a charge in uniform motion can be obtained from Coulomb's law in the charge's rest frame and the fact that the field strength $F^{\alpha\beta}$ is an antisymmetric tensor of rank 2 without considering \emph{explicitly} the Lorentz transformation. The idea is the following. For a charge in uniform motion the only relevant variables are the charge's 4-velocity $U^\alpha$ and the relative coordinate $X^\alpha=x_p^\alpha-x_q^\alpha$, where $x_p^\alpha$ and $x_q^\alpha$ are the 4-vector coordinates of the observation point and the charge, respectively. The only antisymmetric tensor that can be formed is $(X^\alpha U^\beta-X^\beta U^\alpha)$. Thus the electromagnetic field $F^{\alpha\beta}$ must be this tensor multiplied by some scalar function of the possible scalar products, $X_\alpha X^\alpha$, $X_\alpha U^\alpha$, $U_\alpha U^\alpha$.
+\begin{parts}
+\item For the geometry of Fig.~11.8 the coordinates of $P$ and $q$ at a common time in $K$ can be written $x_p^\alpha=(ct,\vect{b})$, $x_q^\alpha=(ct,\vect{v}t)$, with $\vect{b}\cdot\vect{v}=0$. By considering the general form of $F^{\alpha\beta}$ in the rest frame of the charge, show that
+\[
+F^{\alpha\beta}=\frac{q}{c}\,\frac{(X^\alpha U^\beta-X^\beta U^\alpha)}{\left[\dfrac{1}{c^2}\,(U_\alpha X^\alpha)^2-X_\alpha X^\alpha\right]^{3/2}}
+\]
+Verify that this yields the expressions (11.152) in the inertial frame $K$.
+\item Repeat the calculation, using as the starting point the common-time coordinates in the rest frame, $x_p'^\alpha=(ct',\vect{b}-\vect{v}t')$ and $x_q'^\alpha=(ct',0)$. Show that
+\[
+F^{\alpha\beta}=\frac{q}{c}\,\frac{(Y^\alpha U^\beta-Y^\beta U^\alpha)}{(-Y_\alpha Y^\alpha)^{3/2}}
+\]
+where $Y'^\alpha=x_p'^\alpha-x_q'^\alpha$. Verify that the fields are the same as in part a. Note that to obtain the results of (11.152) it is necessary to use the time $t$ of the observation point $P$ in $K$ as the time parameter.
+\item Finally, consider the coordinate $x_p^\alpha=(ct,\vect{b})$ and the ``retarded-time'' coordinate $x_q^\alpha=[ct-R,\bvec{\beta}(ct-R)]$ where $R$ is the distance between $P$ and $q$ at
+% Source PDF 598
+\origpage{573}%
+the retarded time. Define the difference as $Z^\alpha=[R,\vect{b}-\bvec{\beta}(ct-R)]$. Show that in terms of $Z^\alpha$ and $U^\alpha$ the field is
+\[
+F^{\alpha\beta}=\frac{q}{c}\,\frac{(Z^\alpha U^\beta-Z^\beta U^\alpha)}{\left(\dfrac{1}{c}\,U_\alpha Z^\alpha\right)^3}
+\]
+\end{parts}
+
+\problem{11.18} The electric and magnetic fields of a particle of charge $q$ moving in a straight line with speed $v=\beta c$, given by (11.152), become more and more concentrated as $\beta\to1$, as is indicated in Fig.~11.9. Choose axes so that the charge moves along the $z$ axis in the positive direction, passing the origin at $t=0$. Let the spatial coordinates of the observation point be $(x,y,z)$ and define the transverse vector $\vect{r}_\perp$, with components $x$ and $y$. Consider the fields and the source in the limit of $\beta=1$.
+\begin{parts}
+\item Show that the fields can be written as
+\[
+\vect{E}=2q\,\frac{\vect{r}_\perp}{r_\perp^2}\,\delta(ct-z);\qquad\vect{B}=2q\,\frac{\uvec{v}\times\vect{r}_\perp}{r_\perp^2}\,\delta(ct-z)
+\]
+where $\uvec{v}$ is a unit vector in the direction of the particle's velocity.
+\item Show by substitution into the Maxwell equations that these fields are consistent with a 4-vector source density,
+\[
+J^\alpha=qcv^\alpha\delta^{(2)}(\vect{r}_\perp)\delta(ct-z)
+\]
+where the 4-vector $v^\alpha=(1,\uvec{v})$.
+\item Show that the fields of part a are derivable from either of the following 4-vector potentials,
+\[
+A^0=A^z=-2q\delta(ct-z)\ln(\lambda r_\perp);\qquad\vect{A}_\perp=0
+\]
+or
+\[
+A^0=0=A^z;\qquad\vect{A}_\perp=-2q\Theta(ct-z)\,\del_\perp\ln(\lambda r_\perp)
+\]
+where $\lambda$ is an irrelevant parameter setting the scale of the logarithm.\par
+\hspace*{1.5em}Show that the two potentials differ by a gauge transformation and find the gauge function, $\chi$.
+\end{parts}
+\medskip\noindent
+Reference: R. Jackiw, D. Kabat, and M. Ortiz, \emph{Phys.\ Lett.\ B} \textbf{277}, 148 (1992).
+
+\problem{11.19} A particle of mass $M$ and 4-momentum $P$ decays into two particles of masses $m_1$ and $m_2$.
+\begin{parts}
+\item Use the conservation of energy and momentum in the form, $p_2=P-p_1$, and the invariance of scalar products of 4-vectors to show that the total energy of the first particle in the rest frame of the decaying particle is
+\[
+E_1=\frac{M^2+m_1^2-m_2^2}{2M}
+\]
+and that $E_2$ is obtained by interchanging $m_1$ and $m_2$.
+\item Show that the \emph{kinetic energy} $T_i$ of the $i$th particle in the same frame is
+\[
+T_i=\Delta M\left(1-\frac{m_i}{M}-\frac{\Delta M}{2M}\right)
+\]
+where $\Delta M=M-m_1-m_2$ is the mass excess or $Q$ value of the process.
+\item The charged pi-meson ($M=139.6$~MeV) decays into a mu-meson ($m_1=105.7$~MeV) and a neutrino ($m_2=0$). Calculate the kinetic energies of the
+% Source PDF 599
+\origpage{574}%
+mu-meson and the neutrino in the pi-meson's rest frame. The unique kinetic energy of the muon is the signature of a two-body decay. It entered importantly in the discovery of the pi-meson in photographic emulsions by Powell and coworkers in 1947.
+\end{parts}
+
+\problem{11.20} The lambda particle ($\Lambda$) is a neutral baryon of mass $M=1115$~MeV that decays with a lifetime of $\tau=2.9\times10^{-10}$~s into a nucleon of mass $m_1\simeq939$~MeV and a pi-meson of mass $m_2\simeq140$~MeV. It was first observed in flight by its charged decay mode $\Lambda\to p+\pi^-$ in cloud chambers. The charged tracks originate from a single point and have the appearance of an inverted vee or lambda. The particles' identities and momenta can be inferred from their ranges and curvature in the magnetic field of the chamber.
+\begin{parts}
+\item Using conservation of momentum and energy and the invariance of scalar products of 4-vectors show that, if the opening angle $\theta$ between the two tracks is measured, the mass of the decaying particle can be found from the formula
+\[
+M^2=m_1^2+m_2^2+2E_1E_2-2p_1p_2\cos\theta
+\]
+where here $p_1$ and $p_2$ are the magnitudes of the 3-momenta.
+\item A lambda particle is created with a total energy of 10~GeV in a collision in the top plate of a cloud chamber. How far on the average will it travel in the chamber before decaying? What range of opening angles will occur for a 10~GeV lambda if the decay is more or less isotropic in the lambda's rest frame?
+\end{parts}
+
+\problem{11.21} If a system of mass $M$ decays or transforms at rest into a number of particles, the sum of whose masses is less than $M$ by an amount $\Delta M$,
+\begin{parts}
+\item show that the maximum kinetic energy of the $i$th particle (mass $m_i$) is
+\[
+(T_i)_{\text{max}}=\Delta M\left(1-\frac{m_i}{M}-\frac{\Delta M}{2M}\right)
+\]
+\item determine the maximum kinetic energies in MeV and also the ratios to $\Delta M$ for each of the particles in the following decays or transformations of particles at rest:
+\begin{align*}
+\mu&\to e+\nu+\bar{\nu}\\
+K^+&\to\pi^++\pi^-+\pi^+\\
+K^\pm&\to e^\pm+\pi^0+\nu\\
+K^\pm&\to\mu^\pm+\pi^0+\nu\\
+p+\bar{p}&\to2\pi^++2\pi^-+\pi^0\\
+p+\bar{p}&\to K^++K^-+3\pi^0
+\end{align*}
+\end{parts}
+
+\problem{11.22} The presence in the universe of an apparently uniform ``sea'' of blackbody radiation at a temperature of roughly 3K gives one mechanism for an upper limit on the energies of photons that have traveled an appreciable distance since their creation. Photon-photon collisions can result in the creation of a charged particle and its antiparticle (``pair creation'') if there is sufficient energy in the center of ``mass'' of the two photons. The lowest threshold and also the largest cross section occurs for an electron-positron pair.
+\begin{parts}
+\item Taking the energy of a typical 3K photon to be $E=2.5\times10^{-4}$~eV, calculate the energy for an incident photon such that there is energy just sufficient to make an electron-positron pair. For photons with energies larger than this threshold value, the cross section increases to a maximum of the order of $(e^2/mc^2)^2$ and then decreases slowly at higher energies. This interaction is one
+% Source PDF 600
+\origpage{575}%
+mechanism for the disappearance of such photons as they travel cosmological distances.
+\item There is some evidence for a diffuse x-ray background with photons having energies of several hundred electron volts or more. Beyond 1~keV the spectrum falls as $E^{-n}$ with $n\simeq1.5$. Repeat the calculation of the threshold incident energy, assuming that the energy of the photon in the ``sea'' is 500~eV.
+\end{parts}
+
+\problem{11.23} In a collision process a particle of mass $m_2$, at rest in the laboratory, is struck by a particle of mass $m_1$, momentum $\vect{p}_{\text{LAB}}$ and total energy $E_{\text{LAB}}$. In the collision the two initial particles are transformed into two others of mass $m_3$ and $m_4$. The configurations of the momentum vectors in the center of momentum (cm) frame (traditionally called the center-of-mass frame) and the laboratory frame are shown in the figure.
+\probfig{figp11-23}{11.23}
+\begin{parts}
+\item Use invariant scalar products to show that the total energy $W$ in the cm frame has its square given by
+\[
+W^2=m_1^2+m_2^2+2m_2E_{\text{LAB}}
+\]
+and that the cms 3-momentum $\vect{p}'$ is
+\[
+\vect{p}'=\frac{m_2\vect{p}_{\text{LAB}}}{W}
+\]
+\item Show that the Lorentz transformation parameters $\bvec{\beta}_{\text{cm}}$ and $\gamma_{\text{cm}}$ describing the velocity of the cm frame in the laboratory are
+\[
+\bvec{\beta}_{\text{cm}}=\frac{\vect{p}_{\text{LAB}}}{m_2+E_{\text{LAB}}},\qquad\gamma_{\text{cm}}=\frac{m_2+E_{\text{LAB}}}{W}
+\]
+\item Show that the results of parts a and b reduce in the nonrelativistic limit to the familiar expressions,
+\begin{gather*}
+W\simeq m_1+m_2+\left(\frac{m_2}{m_1+m_2}\right)\frac{p_{\text{LAB}}^2}{2m_1}\\
+\vect{p}'\simeq\left(\frac{m_2}{m_1+m_2}\right)\vect{p}_{\text{LAB}},\qquad\bvec{\beta}_{\text{cm}}\simeq\frac{\vect{p}_{\text{LAB}}}{m_1+m_2}
+\end{gather*}
+\end{parts}
+
+\problem{11.24} The threshold kinetic energy $T_{\text{th}}$ in the laboratory for a given reaction is the kinetic energy of the incident particle on a stationary target just sufficient to make the center of mass energy $W$ equal to the sum of the rest energies of the particles in the final state. Calculate the threshold kinetic energies for the following processes. Express your answers in MeV or GeV and also in units of the rest energy of the incident particle (unless it is a massless particle).
+\begin{parts}
+\item Pi-meson photoproduction, $\gamma p\to\pi^0p$
+\[
+(m_p=938.5~\text{MeV},\qquad m_{\pi^0}=135.0~\text{MeV})
+\]
+\item
+% Source PDF 601
+\origpage{576}%
+Nucleon-antinucleon pair production in nucleon-nucleon collisions, for example, $pp\to ppp\bar{p}$.
+\item Nucleon-antinucleon pair production in electron-electron collisions, $e^-e^-\to e^-e^-p\bar{p}$ and $e^+e^-\to p\bar{p}$ ($m_e=0.511$~MeV).
+\end{parts}
+
+\problem{11.25} In colliding beam machines such as the Tevatron at Fermilab or the numerous $e^+e^-$ storage rings, counterrotating relativistic beams of particles are stored and made to collide more or less head-on in one or more interaction regions. Let the particles in the two beams have masses $m_1$ and $m_2$ and momenta $p_1$ and $p_2$, respectively, and let them intersect with an angle $\theta$ between the two beams.
+\begin{parts}
+\item Show that, to order $(m/p)^2$ inclusive, the square of the total energy in the cm frame is
+\[
+W^2=4p_1p_2\cos^2\frac{\theta}{2}+(p_1+p_2)\left(\frac{m_1^2}{p_1}+\frac{m_2^2}{p_2}\right)
+\]
+\item Show that the cm inertial frame has a velocity in the laboratory given by
+\[
+\beta_{\text{cm}}=\frac{(p_1+p_2)\sin\theta/2}{(E_1+E_2)\sin\alpha}
+\]
+where
+\[
+\tan\alpha=\left(\frac{p_1+p_2}{p_1-p_2}\right)\tan\frac{\theta}{2}
+\]
+The angle $\alpha$ is defined in the figure.
+\item Check that the results of part b agree with those of Problem 11.23b.
+\item If the crossing angle is $\theta=20^\circ$ and the colliding protons have $p_1=p_2=100$ GeV/$c$, is the laboratory frame a reasonable approximation to the cm frame? Consider, for example, a proton-proton inelastic collision involving pion production and examine the collinearity of two pions produced with equal and opposite momenta of 10~GeV/$c$ in the cm frame.
+\end{parts}
+\probfig{figp11-25}{11.25}
+
+\problem{11.26} In an elastic scattering process the incident particle imparts energy to the stationary target. The energy $\Delta E$ lost by the incident particle appears as recoil kinetic energy of the target. In the notation of Problem 11.23, $m_3=m_1$ and $m_4=m_2$, while $\Delta E=T_4=E_4-m_4$.
+\begin{parts}
+\item Show that $\Delta E$ can be expressed in the following different ways,
+\begin{align*}
+\Delta E&=\frac{m_2}{W^2}\,p_{\text{LAB}}^2(1-\cos\theta')\\[1ex]
+\Delta E&=\frac{2m_2p_{\text{LAB}}^2\cos^2\theta_4}{W^2+p_{\text{LAB}}^2\sin^2\theta_4}\\[1ex]
+\Delta E&=\frac{Q^2}{2m_2}
+\end{align*}
+% Source PDF 602
+\origpage{577}%
+where $Q^2=-(p_1-p_3)^2=(\vect{p}_1-\vect{p}_3)^2-(E_1-E_3)^2$ is the Lorentz invariant momentum transfer (squared).
+\item Show that for charged particles other than electrons incident on stationary electrons ($m_1\gg m_2$) the maximum energy loss is approximately
+\[
+\Delta E_{\text{max}}\simeq2\gamma^2\beta^2m_e
+\]
+where $\gamma$ and $\beta$ are characteristic of the incident particle and $\gamma\ll(m_1/m_e)$. Give this result a simple interpretation by considering the relevant collision in the rest frame of the incident particle and then transforming back to the laboratory.
+\item For electron-electron collisions, show that the maximum energy transfer is
+\[
+\Delta E_{\text{max}}^{(e)}=(\gamma-1)m_e
+\]
+\end{parts}
+
+\problem{11.27}
+\begin{parts}
+\item A charge density $\rho'$ of zero total charge, but with a dipole moment $\vect{p}$, exists in reference frame $K'$. There is no current density in $K'$. The frame $K'$ moves with a velocity $\vect{v}=\bvec{\beta}c$ in the frame $K$. Find the charge and current densities $\rho$ and $\vect{J}$ in the frame $K$ and show that there is a magnetic dipole moment, $\vect{m}=(\vect{p}\times\bvec{\beta})/2$, correct to first order in $\beta$. What is the electric dipole moment in $K$ to the same order in $\beta$?
+\item Instead of the charge density, but no current density, in $K'$, consider no charge density, but a current density $\vect{J}'$ that has a magnetic dipole moment $\vect{m}$. Find the charge and current densities in $K$ and show that to first order in $\beta$ there is an electric dipole moment $\vect{p}=\bvec{\beta}\times\vect{m}$ in addition to the magnetic dipole moment.
+\end{parts}
+
+\problem{11.28} Revisit Problems 6.21 and 6.22 from the viewpoint of Lorentz transformations. An electric dipole instantaneously at rest at the origin in the frame $K'$ has potentials, $\Phi'=\vect{p}\cdot\vect{r}'/r'^3$, and $\vect{A}'=0$ (and thus only an electric field). The frame $K'$ moves with uniform velocity $\vect{v}=\bvec{\beta}c$ in the frame $K$.
+\begin{parts}
+\item Show that in frame $K$ to first order in $\beta$ the potentials are
+\[
+\Phi=\frac{\vect{p}\cdot\vect{R}}{R^3},\qquad\vect{A}=\bvec{\beta}\,\frac{(\vect{p}\cdot\vect{R})}{R^3}
+\]
+where $\vect{R}=\vect{x}-\vect{x}_0(t)$, with $\vect{v}=d\vect{x}_0/dt$ at time $t$.
+\item Show explicitly that the potentials in $K$ satisfy the Lorentz condition.
+\item Show that to first order in $\beta$ the electric field $\vect{E}$ in $K$ is just the electric dipole field (centered at $\vect{x}_0$), or a dipole field plus time-dependent higher multipoles, if viewed from a fixed origin, and the magnetic field is $\vect{B}=\bvec{\beta}\times\vect{E}$. Where is the effective magnetic dipole moment of Problem 6.21 or 11.27a?
+\end{parts}
+
+\problem{11.29} Instead of the electric dipole potential of Problem 11.28, consider a point magnetic moment $\vect{m}$ in the moving frame $K'$, with its potentials, $\Phi'=0$, $\vect{A}'=\vect{m}\times\vect{r}'/r'^3$ (and so only a magnetic field).
+\begin{parts}
+\item Show that to first order in $\beta$ the potentials in $K$ are
+\[
+\Phi=\frac{(\bvec{\beta}\times\vect{m})\cdot\vect{R}}{R^3},\qquad\vect{A}=\frac{(\vect{m}\times\vect{R})}{R^3}
+\]
+Note that the scalar potential is the same as the static potential of the electric dipole moment of Problem 11.27b. [But this gives only the irrotational part of the electric field.]
+\item
+% Source PDF 603
+\origpage{578}%
+Calculate the electric and magnetic fields in $K$ from the potentials and show that the electric field can be expressed alternatively as
+\begin{align*}
+\vect{E}&=\vect{E}_{\text{dipole}}(\vect{p}_{\text{eff}}=\bvec{\beta}\times\vect{m})-\vect{m}\times\frac{[3\vect{n}(\vect{n}\cdot\bvec{\beta})-\bvec{\beta}]}{R^3}\\[1ex]
+\vect{E}&=\vect{E}_{\text{dipole}}\left(\vect{p}_{\text{eff}}=\frac{\bvec{\beta}}{2}\times\vect{m}\right)+\frac{3}{2}\,\vect{n}\times\frac{[\vect{m}(\vect{n}\cdot\bvec{\beta})+\bvec{\beta}(\vect{n}\cdot\vect{m})]}{R^3}\\[1ex]
+\vect{E}&=\vect{B}\times\bvec{\beta}
+\end{align*}
+where $\vect{B}$ is the magnetic dipole field. In light of Problem 6.22, comment on the interpretation of the different forms.
+\end{parts}
+
+\problem{11.30} An isotropic linear material medium, characterized by the constitutive relations (in its rest frame $K'$), $\vect{D}'=\epsilon\vect{E}'$ and $\mu\vect{H}'=\vect{B}'$, is in uniform translation with velocity $\vect{v}$ in the inertial frame $K$. By exploiting the fact that $F_{\mu\nu}=(\vect{E},\vect{B})$ and $G_{\mu\nu}=(\vect{D},\vect{H})$ transform as second rank 4-tensors under Lorentz transformations, show that the macroscopic fields $\vect{D}$ and $\vect{H}$ are given in terms of $\vect{E}$ and $\vect{B}$ by
+\begin{align*}
+\vect{D}&=\epsilon\vect{E}+\gamma^2\left(\epsilon-\frac{1}{\mu}\right)[\beta^2\vect{E}_\perp+\bvec{\beta}\times\vect{B}]\\[1ex]
+\vect{H}&=\frac{1}{\mu}\,\vect{B}+\gamma^2\left(\epsilon-\frac{1}{\mu}\right)[-\beta^2\vect{B}_\perp+\bvec{\beta}\times\vect{E}]
+\end{align*}
+where $\vect{E}_\perp$ and $\vect{B}_\perp$ are components perpendicular to $\vect{v}$.
+
+\problem{11.31} Consider a hollow right-circular cylinder of magnetic insulator (relative permeabilities $\epsilon$ and $\mu$ and inner and outer radii $a$ and $b$) set in rotation about its axis at angular speed $\omega$ in a uniform axial magnetic field $B_0$. In 1913 the Wilsons measured the voltage difference between its inner and outer surfaces caused by a radial internal electric field. Assuming that locally the relations of Problem 11.30 hold, that the velocity $\vect{v}=\omega\rho\hat{\bvec{\phi}}$, and that there are only the field components $E_\rho$ and $B_z$, which are independent of $z$ and $\phi$, solve the equations $\del\cdot\vect{D}=0$ and $\del\times\vect{H}=0$ within the cylinder and show that the internal fields are
+\[
+E_\rho=-\frac{\mu\omega\rho B_0}{c(1-\omega^2\rho^2/c^2)}\left(1-\frac{1}{\mu\epsilon}\right);\qquad B_z=\mu B_0\left[\frac{1-\omega^2\rho^2/c^2\mu\epsilon}{1-\omega^2\rho^2/c^2}\right]
+\]
+and that for nonrelativistic motion ($\omega b/c\ll1$) the voltage difference is
+\[
+V=\frac{\mu\omega}{2c}B_0(b^2-a^2)\left(1-\frac{1}{\mu\epsilon}\right)
+\]
+This experiment was an early validation of special relativity and Minkowski's electrodynamics of material media in motion. If you are curious about how the Wilsons made a magnetic insulator, look up the paper.
+
+\medskip\noindent
+Reference: M. Wilson and H. A. Wilson, \emph{Proc.\ Roy.\ Soc.\ London} \textbf{A89}, 99--106 (1913).
+\end{problemlist}

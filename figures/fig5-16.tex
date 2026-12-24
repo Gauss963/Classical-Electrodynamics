@@ -1,0 +1,25 @@
+% B_perp and H_par are continuous; mu/mu_0 = 5.4 fixes the other components.
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small,>={Straight Barb[length=1.9mm,width=1.6mm]}]
+\fill[Shade] (103,24.5) rectangle (112,159);
+\draw[semithick] (112,24.5) -- (112,159);
+\begin{scope}[thin,->]
+\draw (48,37) -- (91.00,37.00); \draw (48,37) -- (55.96,37.00);
+\draw (48,37) -- (48.00,147.70); \draw (48,37) -- (48.00,57.50);
+\draw (146,37) -- (189.00,37.00); \draw (146,37) -- (146.00,57.50);
+\end{scope}
+\begin{scope}[line width=1pt,->]
+\draw (48,37) -- (91.00,147.70); \draw (48,37) -- (55.96,57.50);
+\draw (146,37) -- (189.00,57.50);
+\end{scope}
+\node at (71,14) {$\mu\gg\mu_0$};
+\node at (183,14) {$\mu=\mu_0$};
+\node at (45.5,29) {$\mu_0H_\perp$};
+\node at (88,29) {$B_\perp$};
+\node[left] at (47,54) {$\mu_0H_\parallel$};
+\node[right] at (56,53) {$\mu_0\vect{H}$};
+\node at (47,154.5) {$B_\parallel$};
+\node at (92,154.5) {$\vect{B}$};
+\node[right] at (188.5,37.3) {$\mu_0H_\perp^{(0)}=B_\perp^{(0)}$};
+\node at (144.5,65) {$\mu_0H_\parallel^{(0)}=B_\parallel^{(0)}$};
+\node[right] at (188.5,59) {$\vect{B}=\mu_0\vect{H}$};
+\end{tikzpicture}%

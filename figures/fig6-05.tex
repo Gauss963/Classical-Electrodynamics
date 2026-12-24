@@ -1,0 +1,39 @@
+% Figure 6.5: both charges turned about O through the same angle (33 deg); units pt, y up.
+\begin{tikzpicture}[x=1.15pt,y=1.15pt,font=\small,line cap=round]
+  \tikzset{turn/.style={line width=.6pt,-{Straight Barb[length=1.5mm,width=1.6mm]}}}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (15.2:155.3);   % q1
+  \coordinate (B) at (30.9:115.5);   % q2
+  \coordinate (A') at (48.2:155.3);
+  \coordinate (B') at (63.9:115.5);
+  \draw[semithick] (0,195) -- (0,0) -- (164,0);
+  \draw[turn] (30.9:32.8) arc[start angle=30.9,end angle=63.9,radius=32.8];
+  \draw[turn] (15.2:42) arc[start angle=15.2,end angle=48.2,radius=42];
+  \foreach \p/\q in {A/B,A'/B'} \draw[line width=.7pt,dash pattern=on 5pt off 2.5pt] (\q) -- (\p);
+  \draw[vector,line width=.7pt,shorten >=1.6pt] (O) -- (A);
+  \draw[vector,line width=.7pt,shorten >=1.6pt] (O) -- (A');
+  \draw[vector,line width=.7pt,shorten >=2.6pt] (O) -- (B);
+  \draw[vector,line width=.7pt,shorten >=2.6pt] (O) -- (B');
+  \foreach \p in {A,A'} \fill (\p) circle[radius=2pt];
+  \foreach \p in {B,B'} {
+    \fill[white] (\p) circle[radius=2.8pt];
+    \begin{scope}
+      \clip (\p) circle[radius=2.8pt];
+      \foreach \k in {-1.7,0,1.7} \draw[line width=.6pt] ([shift={(45:\k pt)}]\p) +(135:4pt) -- +(-45:4pt);
+    \end{scope}
+    \draw[line width=.8pt] (\p) circle[radius=2.8pt];
+  }
+  \node[above=1pt] at (0,195) {$y$};
+  \node[right=1pt] at (164,0) {$x$};
+  \node[below left=0pt and 0pt] at (O) {$O$};
+  \node[right=4pt] at (A) {$q_1$};
+  \node[below=5pt] at ([xshift=-1pt]A) {$\vect{x}_1$};
+  \node[above=4pt] at (B) {$q_2$};
+  \node[below=5pt] at ([xshift=1.5pt]B) {$\vect{x}_2$};
+  \node[above=3pt] at (A') {$q_1$};
+  \node[below right=-4.5pt and 1pt] at (A') {$\vect{x}'_1$};
+  \node[above=4pt] at (B') {$q_2$};
+  \node[below right=-3.5pt and 1.5pt] at (B') {$\vect{x}'_2$};
+  \path (A) -- (B) node[pos=.42,above right=-1pt and -1pt] {$R$};
+  \path (A') -- (B') node[pos=.55,above=1pt] {$R$};
+\end{tikzpicture}

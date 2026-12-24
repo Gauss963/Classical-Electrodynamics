@@ -1,0 +1,31 @@
+% Problem 6.14: circular parallel plate capacitor (radius a, separation d) with axial leads.
+% Two equal ellipses, vertical shift \dd; they cross at sin(t) = +-(\dd/2)/\ry.
+\begin{tikzpicture}[x=1.25pt,y=1.25pt,font=\small]
+  \def\rx{63.6}\def\ry{22.2}\def\dd{10}
+  \pgfmathsetmacro{\tc}{asin(.5*\dd/\ry)}
+  % rim of the gap seen from the front
+  \path[shaded region] (180+\tc:{\rx} and {\ry}) arc[start angle=180+\tc,end angle=360-\tc,x radius=\rx,y radius=\ry]
+    arc[start angle=\tc,end angle=-180-\tc,x radius=\rx,y radius=\ry]--cycle;
+  % upper plate, lower plate (back edge hidden)
+  \draw[line width=.7pt] (0,0) ellipse[x radius=\rx,y radius=\ry];
+  \draw[line width=.7pt] ($(0,-\dd)+(180-\tc:{\rx} and {\ry})$) arc[start angle=180-\tc,end angle=360+\tc,x radius=\rx,y radius=\ry];
+  \draw[line width=.6pt,dash pattern=on 6pt off 3pt] ($(0,-\dd)+(\tc:{\rx} and {\ry})$) arc[start angle=\tc,end angle=180-\tc,x radius=\rx,y radius=\ry];
+  % leads
+  \foreach \s in {-1,1}{
+    \draw[line width=.7pt] (\s,66)--(\s,5.3) to[out=-90,in={90-\s*-35}] (\s*3,1.7);
+    \draw[line width=.7pt] (\s,-76)--(\s,-32.2);
+    \draw[line width=.7pt,dash pattern=on 5.6pt off 3pt] (\s,-32.2)--(\s,-14.4) to[out=90,in={-90+\s*-35}] (\s*3,-10.4);}
+  % currents
+  \draw[axis] (-6.2,60)--(-6.2,45.7);
+  \node[left,inner sep=4pt] at (-6.2,54.2) {$I(t)$};
+  \draw[axis] (-6.2,-56.4)--(-6.2,-70.7);
+  \node[left,inner sep=4pt] at (-6.2,-62) {$I(t)$};
+  % dimension a
+  \draw[thin] (\rx,45.2)--(\rx,5);
+  \draw[thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (1,41.8)--(\rx,41.8) node[midway,fill=white,inner sep=4pt] {$a$};
+  % dimension d
+  \draw[thin] (65.6,0)--(77.4,0) (65.6,-\dd)--(77.4,-\dd);
+  \draw[axis] (74,11.2)--(74,0);
+  \draw[axis] (74,-21)--(74,-\dd);
+  \node[inner sep=0pt] at (74,-.5*\dd) {$d$};
+\end{tikzpicture}

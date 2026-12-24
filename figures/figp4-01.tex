@@ -1,0 +1,27 @@
+% Problem 4.1: (a) charges q, -q on the x and y axes; (b) charges +q, -2q, +q on the z axis.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small,line width=.7pt,line cap=round]
+  \tikzset{lab/.style={inner sep=0pt}}
+  \begin{scope}
+    \draw (0,-38.5) -- (0,41) node[lab,left=3.5pt] {$z$};
+    \draw (-37,0) -- (39.5,0) node[lab,right=3pt] {$y$};
+    \draw (42.4:30.8) -- (222.4:41.5) node[lab,below left=2pt] {$x$};
+    \foreach \p in {(18.5,0),(-18.5,0),(42.4:15.4),(222.4:15.4)} \fill \p circle[radius=2.2pt];
+    \node[lab] at (-22.3,6.6) {$-q$};   \node[lab] at (-8.4,4) {$a$};
+    \node[lab] at (7.4,17.4) {$-q$};      \node[lab] at (4.4,9.2) {$a$};
+    \node[lab] at (10.9,-3.8) {$a$};      \node[lab] at (20.6,-5) {$q$};
+    \node[lab] at (-10,-3.8) {$a$};       \node[lab] at (-9.2,-15.4) {$q$};
+    \node[font=\footnotesize\bfseries] at (0,-52) {(a)};
+  \end{scope}
+  \begin{scope}[xshift=166pt]
+    \draw (0,-38.5) -- (0,41) node[lab,left=3.5pt] {$z$};
+    \draw (-37,0) -- (39.5,0) node[lab,right=3pt] {$y$};
+    \draw (45.4:30.8) -- (225.4:35) node[lab,below left=2pt] {$x$};
+    \foreach \p in {(0,21.3),(0,0),(0,-21.3)} \fill \p circle[radius=2.2pt];
+    \node[lab,left=4pt] at (0,21.3) {$+q$};
+    \node[lab] at (-8.6,6.8) {$-2q$};
+    \node[lab,left=4pt] at (0,-21.3) {$+q$};
+    \node[lab,right=3pt] at (0,12.6) {$a$};
+    \node[lab,right=3pt] at (0,-11) {$a$};
+    \node[font=\footnotesize\bfseries] at (0,-52) {(b)};
+  \end{scope}
+\end{tikzpicture}

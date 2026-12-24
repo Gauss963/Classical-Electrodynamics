@@ -1,0 +1,24 @@
+% Figure 8.14: both sides of tan(Vx - p pi/2) = f sqrt(1/x^2 - 1).
+% The right side is drawn as (cos t, f tan t), the left side as ((90p + t)/(180V/pi), tan t).
+\begin{tikzpicture}[font=\small]
+  \def\frame{%
+    \draw[line width=.6pt] (0,5.45)--(0,0)--(1.153,0) node[right=1pt] {$x$};
+    \foreach \y in {0,...,5} \node[left=1.5pt] at (0,\y) {$\y$};
+    \foreach \y in {1,...,5} \draw[line width=.6pt] (0,\y)--++(7.6pt,0);
+    \foreach \y in {.5,1.5,...,4.5} \draw[line width=.6pt] (0,\y)--++(3.8pt,0);
+    \foreach \k in {1,...,11} \draw[line width=.6pt] (\k/10,0)--++(0,6.6pt);
+    \foreach \k in {0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1} \node[below=2pt] at (\k,0) {$\k$};
+    \draw[line width=1.2pt] plot[domain=0:79.22,samples=80,smooth] ({cos(\x)},{tan(\x)});
+    \draw[line width=1.2pt,dash pattern=on 7pt off 3pt] plot[domain=77.5:0,samples=80,smooth] ({cos(\x)},{1.04*tan(\x)});}
+  \begin{scope}[x=300pt,y=28.4pt]
+    \frame
+    \draw[line width=1.2pt] plot[domain=0:64.2,samples=60,smooth] ({\x/57.29578},{tan(\x)});
+    \node at (.557,-.87) {(\emph{a})};
+  \end{scope}
+  \begin{scope}[x=300pt,y=28.4pt,yshift=-202pt]
+    \frame
+    \foreach \p in {0,...,6}
+      \draw[line width=1.2pt] plot[domain=0:79.3,samples=60,smooth] ({(90*\p+\x)/572.9578},{tan(\x)});
+    \node at (.557,-.87) {(\emph{b})};
+  \end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,23 @@
+% Figure 8.13: slab waveguide, -a < x < a, ray at angle theta zigzagging between the surfaces.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small,line cap=butt,
+  ray/.style={line width=1.3pt},ray tip/.style={-{Stealth[length=3.2mm,width=2mm,inset=1.1mm]}}]
+  \fill[Shade!45] (0,-38.8) rectangle (187.2,38.8);
+  \fill[Shade!92!black] (0,-20) rectangle (187.2,20);
+  \draw[line width=.7pt] (0,38.8)--(0,0);
+  \draw[line width=.7pt] (0,20)--(187.2,20) (0,0)--(187.2,0) (0,-20)--(187.2,-20);
+  \coordinate (A) at (12,-20); \coordinate (T) at (69,20); \coordinate (B) at (126,-20);
+  \coordinate (E) at ($(B)!.655!(183,20)$);
+  \draw[ray,line join=round] (A)--(T)--(B)--($(B)!.6!(183,20)$);
+  \draw[ray,ray tip] ($(A)!.5!(T)$)--($(A)!.62!(T)$);
+  \draw[ray,ray tip] ($(T)!.3!(B)$)--($(T)!.42!(B)$);
+  \draw[ray,ray tip] ($(B)!.5!(E)$)--(E);
+  \node[above=2pt] at (0,38.8) {$x$};
+  \node[left=3pt] at (0,20) {$a$};
+  \node[left=3pt] at (0,-20) {$-a$};
+  \node[right=3pt] at (187.2,0) {$z$};
+  \node at (26.8,-14.6) {$\theta$};
+  \node[below=2.5pt] at (A) {$A$};
+  \node[below=2.5pt] at (B) {$B$};
+  \node at (177,30) {$n_2$};
+  \node at (177,9.8) {$n_1$};
+\end{tikzpicture}%

@@ -1,0 +1,18 @@
+% Problem 4.10: concentric conducting spheres, half the gap filled with dielectric.
+\begin{tikzpicture}[x=1.5pt,y=1.5pt,font=\small]
+  \def\a{21.2}\def\b{38.2}
+  \fill[Shade] (90:\a) -- (90:\b) arc[start angle=90,end angle=-90,radius=\b] -- (-90:\a)
+    arc[start angle=-90,end angle=90,radius=\a] -- cycle;
+  \draw[line width=.8pt] (0,0) circle[radius=\a] circle[radius=\b];
+  \draw[line width=.8pt] (90:\a) -- (90:\b) (-90:\a) -- (-90:\b);
+  \begin{scope}[thin,-{Latex[length=2mm,width=1.4mm]}]
+    \draw (0,0) -- (170:\a);
+    \draw (0,0) -- (215:\b);
+    \draw (-29,31.6) .. controls (-22,31.6) and (-15.5,25.5) .. (118.5:\a);
+    \draw (-50,3) .. controls (-45,3) and (-42,.2) .. (185.5:\b);
+  \end{scope}
+  \node at (-9,5.8) {$a$};
+  \node at (-8.6,-11.6) {$b$};
+  \node[left,inner sep=1.5pt] at (-29,31.6) {$+Q$};
+  \node[left,inner sep=1.5pt] at (-50,3) {$-Q$};
+\end{tikzpicture}

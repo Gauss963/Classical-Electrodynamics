@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.25pt,y=-1.25pt,font=\small,line cap=round,line join=round]
+  \draw[semithick] plot[domain=-83:263,samples=121] ({36+16.9*cos(\x)},{17.3+6.1*sin(\x)});
+  \draw[semithick,-{Latex[length=2mm]}] (41.22,23.10) -- (39.95,23.23);
+  \draw[semithick] plot[domain=-83:263,samples=121] ({36+16.9*cos(\x)},{123+6.1*sin(\x)});
+  \draw[semithick,-{Latex[length=2mm]}] (41.22,128.80) -- (39.95,128.93);
+  \draw[semithick] (36,8) -- (36,133);
+  \draw[semithick,-{Latex[length=2mm]}] (36,70) -- (36,76);
+  \draw[semithick] (34.2,42.9) rectangle (37.8,52.7);
+  \draw[semithick,-{Latex[length=2.2mm]},shorten >=2pt] (37.80,48.62) -- (124.2,88);
+  \draw[semithick] (36,88) -- (124.2,88);
+  \draw[semithick] (36,93.1) -| (40.8,88);
+  \draw[semithick,-{Latex[length=1.9mm]}] (36,61.6) arc[start angle=90,end angle=24.50,radius=13.8];
+  \fill (124.2,88) circle[radius=1.8pt];
+  \node[left=0pt,inner sep=2.5pt] at (19.2,17.6) {$\vect{B}$};
+  \node[left=1pt] at (34.2,47.6) {$d\vect{l}$};
+  \node[left=3pt] at (36,71) {$I$};
+  \node at (45.6,64.3) {$\theta$};
+  \node at (87,64.4) {$\vect{x}$};
+  \node[below=1pt] at (78.5,88.5) {$R$};
+  \node[right=1pt,inner sep=2pt] at (125,88.4) {$P$};
+\end{tikzpicture}%

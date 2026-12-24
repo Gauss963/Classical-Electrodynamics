@@ -1,0 +1,29 @@
+% Figure 6.2: coordinates for the nth molecule. Units pt, y downwards; all spheres have radius 25.5.
+\pgfdeclareradialshading{molecule}{\pgfpoint{-5bp}{10bp}}{%
+  gray(0bp)=(1); gray(3bp)=(.98); gray(9bp)=(.84); gray(16bp)=(.68); gray(23bp)=(.46); gray(29bp)=(.2); gray(50bp)=(.15)}
+\begin{tikzpicture}[x=1.15pt,y=-1.15pt,font=\small,
+  sphere/.style={shading=molecule,draw=black,semithick},
+  pointer/.style={line width=1.1pt,-{Straight Barb[length=2mm,width=1.8mm]}}]
+  \coordinate (O) at (110.8,194);
+  \coordinate (P) at (180.2,74);
+  \coordinate (Q) at (223.7,59.8);
+  % each molecule from back to front
+  \foreach \p in {(66.5,98.5),(78.3,139.8),(37.5,127.8),
+                  (160.7,57.8),(206,69.3),(173.5,98.9),
+                  (247.3,121.5),(268,158.6),(223.7,158.2),
+                  (155.5,216.2),(201.2,216.5),(178.5,253.3)}
+    \draw[sphere] \p circle[radius=25.5];
+  % laboratory axes and axes fixed in the molecule
+  \draw[thin] (O) -- (110.8,5) (O) -- (290,194) (O) -- (76.5,223.3);
+  \draw[thin] (P) -- (180.2,17.5) (P) -- (239,74) (P) -- (141,107.5);
+  \node[below=1pt] at (O) {$O$};
+  \node at (173,67) {$O'$};
+  \fill (Q) circle[radius=1.6];
+  \draw[pointer] (O) -- (P);
+  \draw[pointer] (O) -- (Q);
+  \draw[pointer] (P) -- (Q);
+  \node at (144,120) {$\vect{x}_n$};
+  \node at (169,136) {$\vect{x}_j$};
+  \node at (199,59.5) {$\vect{x}_{jn}$};
+  \node at (217,52.5) {$q_j$};
+\end{tikzpicture}%

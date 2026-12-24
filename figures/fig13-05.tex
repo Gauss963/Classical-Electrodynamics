@@ -1,0 +1,38 @@
+% Wavelets of radius R(1-k/6) centred on the positions vt k/6, k = 0..5; the front is tangent to all of them.
+\begin{tikzpicture}[x=1.38pt,y=-1.38pt,font=\small,line join=round,
+  dim/.style={thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}},
+  meas/.style={fill=white,inner sep=2pt}]
+\draw[thin] (73.000,106.5) circle[radius=54.500];
+\draw[thin] (77.567,106.5) circle[radius=45.417];
+\draw[thin] (82.133,106.5) circle[radius=36.333];
+\draw[thin] (86.700,106.5) circle[radius=27.250];
+\draw[thin] (91.267,106.5) circle[radius=18.167];
+\draw[thin] (95.833,106.5) circle[radius=9.083];
+\draw[thin] (236.000,106.5) circle[radius=54.500];
+\draw[thin] (249.717,106.5) circle[radius=45.417];
+\draw[thin] (263.433,106.5) circle[radius=36.333];
+\draw[thin] (277.150,106.5) circle[radius=27.250];
+\draw[thin] (290.867,106.5) circle[radius=18.167];
+\draw[thin] (304.583,106.5) circle[radius=9.083];
+\draw[construction] (73,106.5) -- (73,190);
+\draw[construction] (100.4,106.5) -- (100.4,172);
+\draw[construction] (127.5,106.5) -- (127.5,190);
+\draw[construction] (236,106.5) -- (236,195);
+\draw[construction] (290.5,106.5) -- (290.5,195);
+\draw[construction] (318.3,106.5) -- (318.3,176);
+\draw[vector] (73,106.5) -- (100.4,106.5);
+\fill (100.4,106.5) circle[radius=1.3];
+\draw[thin] (318.300,106.5) -- (217.517,17.433);
+\draw[thin] (318.300,106.5) -- (217.517,195.567);
+\draw[axis] (236,106.5) -- (289.639,45.805);
+\draw[dim] (256.5,106.5) arc[start angle=0,end angle=48.531,radius=20.5*1.38pt];
+\draw[vector] (236,106.5) -- (318.300,106.5);
+\fill (318.300,106.5) circle[radius=1.3];
+\node[inner sep=1pt] at (261,96) {$\theta_C$};
+\draw[dim] (73,167) -- node[meas] {$vt$} (100.4,167);
+\draw[dim] (73,185) -- node[meas] {$\dfrac{ct}{\sqrt{\epsilon}}$} (127.5,185);
+\draw[dim] (236,170) -- node[meas] {$vt$} (318.300,170);
+\draw[dim] (236,190) -- node[meas] {$\dfrac{ct}{\sqrt{\epsilon}}$} (290.5,190);
+\node at (74,211) {$v<c/\sqrt{\epsilon}$};
+\node at (259,211) {$v>c/\sqrt{\epsilon}$};
+\end{tikzpicture}%

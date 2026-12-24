@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,line join=round,line cap=round,
+  small tip/.style={thin,-{Straight Barb[length=1.4mm,width=1.4mm]}},
+  both tips/.style={thin,{Straight Barb[length=1.4mm,width=1.4mm]}-{Straight Barb[length=1.4mm,width=1.4mm]}},dash line/.style={thin,line cap=butt,dash pattern=on 7pt off 3.5pt}]
+  % (a)
+  \begin{scope}
+    \coordinate (A) at (52.3,87.7); \coordinate (B) at (72.5,71.7);
+    \draw[thin] (0,107)--(0,0)--(116,0);
+    \draw[thin] plot[smooth,tension=.55] coordinates {(34.5,96) (39.5,94.2) (46,91.3) (A) (62,80.8) (B) (79,64.3) (84.5,56.7)
+      (89.4,48.6) (94,39) (97.8,28.5) (100.3,18.7)};
+    \draw[thin] (0,0)--(A) (0,0)--(B);
+    \draw[vector,line width=1.3pt] (A)--(B);
+    \draw[vector,line width=1.3pt] (B)--++(18.3,-13.9);
+    \node at (69,85) {$\Delta s$};
+    \node at (56.7,74.8) {$\Delta\vect{r}$};
+    \node[anchor=west,inner sep=0pt] at (86,69) {$\uvec{k}(\vect{r})$};
+    \node at (24.6,49.5) {$\vect{r}$};
+    \node[anchor=west,inner sep=0pt] at (39,32.5) {$\vect{r}+\Delta\vect{r}$};
+    \node[above=0pt] at (0,107) {$x$};
+    \node[right=0pt] at (116,0) {$z$};
+    \node[anchor=base] at (57.5,-17.5) {(\emph{a})};
+  \end{scope}
+  % (b) the dashed line and the arrow are the tangents at the origin and at P
+  \begin{scope}[shift={(144,0)}]
+    \coordinate (P) at (62,65.7);
+    \draw[thin] (0,106.5)--(0,0)--(123,0);
+    \draw[thin] (0,0) .. controls (15.8,30.5) and (32.9,49) .. (P) .. controls (76.2,73.85) and (93.1,80.8) .. (118,82.5);
+    \draw[dash line] (7.8,15.05)--(21.5,41.5);
+    \draw[vector,line width=1.3pt] (P)--++(54.5,31.28);
+    \draw[dash line] (P)--(103.7,65.7)--(103.7,89.6);
+    \draw[thin,line cap=butt,dash pattern=on 5pt off 2.5pt] (90.3,12)--(85,1.8);
+    \draw[small tip] (85.1,2)--(84.1,.2);
+    \node at (58.5,70.2) {$P$};
+    \node at (88.5,72) {$\theta$};
+    \node[anchor=east,inner sep=0pt] at (107.5,98) {$\uvec{k}(z,\vect{x})$};
+    \node at (23,84.5) {$n(\vect{x})$};
+    \node[above=0pt] at (91.5,11.5) {$n(0)$};
+    \node[anchor=west,inner sep=0pt] at (6.5,5.7) {\footnotesize$\theta(0)$};
+    \node[above=0pt] at (0,106.5) {$x$};
+    \node[right=0pt] at (123,0) {$z$};
+    \node[anchor=base] at (62,-17.5) {(\emph{b})};
+  \end{scope}
+\end{tikzpicture}%

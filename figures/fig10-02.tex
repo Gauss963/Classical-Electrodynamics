@@ -1,0 +1,22 @@
+% Figure 10.2: (1+cos^2)/2 and Pi = (1-c^2)/(1+c^2) against c = cos(theta), which decreases to the right.
+% Units pt of the scan: 105.4 per unit of c, 141.5 per unit of the ordinate.
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small]
+  \draw[thin] (-105.4,0) rectangle (105.4,183);
+  \foreach \i in {-8,-6,-4,-2,2,4,6,8}
+    \draw[thin] (10.54*\i,0) -- ++(0,4.5) (10.54*\i,183) -- ++(0,-4.5);
+  \draw[thin] (0,0) -- (0,7.5) (0,183) -- (0,176);
+  \foreach \i in {.2,.4,.6,.8,1.2}
+    \draw[thin] (-105.4,141.5*\i) -- ++(4.5,0) (105.4,141.5*\i) -- ++(-4.5,0);
+  \draw[thin] (-105.4,141.5) -- ++(6.5,0) (105.4,141.5) -- ++(-6.5,0);
+  \draw[line width=1.5pt] plot[smooth,domain=-1:1,samples=41,variable=\c] ({105.4*\c},{141.5*(1+\c*\c)/2});
+  \draw[semithick,dash pattern=on 7pt off 3pt] plot[smooth,domain=-1:1,samples=61,variable=\c] ({105.4*\c},{141.5*(1-\c*\c)/(1+\c*\c)});
+  \node[inner sep=0pt] at (0,132.5) {$\Pi(\theta)$};
+  \node[inner sep=0pt] at (1.5,59) {$\frac12(1+\cos^2\theta)\propto\dfrac{d\sigma}{d\Omega}$};
+  \node[inner sep=0pt,anchor=east] at (-108.4,0) {$0$};
+  \node[inner sep=0pt,anchor=east] at (-108.4,141.5) {$1$};
+  \node[inner sep=0pt,anchor=north] at (-105.4,-3) {$1$};
+  \node[inner sep=0pt,anchor=north] at (0,-3) {$0$};
+  \node[inner sep=0pt,anchor=north] at (105.4,-3) {$-1$};
+  \draw[thin,-{Straight Barb[length=1.6mm,width=1.4mm]}] (0,-14.5) -- (-20,-14.5);
+  \node[inner sep=0pt,anchor=west] at (2,-14.5) {$\cos\theta$};
+\end{tikzpicture}%

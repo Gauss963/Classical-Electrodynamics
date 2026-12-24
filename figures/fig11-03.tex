@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.3pt,y=1.3pt,font=\small,line join=round,line cap=round,
+  barb/.tip={Straight Barb[length=1.6mm,width=1.5mm]},
+  along/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow[line width=.6pt]{barb}}}}}]
+  % region outside the light cone |x| = |ct|
+  \fill[Shade] (0,0)--(-55.5,55.5)--(-55.5,-55.5)--cycle;
+  \fill[Shade] (0,0)--(57,57)--(57,-57)--cycle;
+  \draw[thin] (-55.5,55.5)--(57,-57) (-55.5,-55.5)--(57,57);
+  \draw[thin] (-60.5,0)--(63.5,0) node[right=0pt] {$x$};
+  \draw[thin] (0,-57)--(0,57);
+  \node at (5,54.5) {$ct$};
+  % world line AOB
+  \draw[line width=1.1pt,along=.57] (-12.8,-56.3) .. controls (-12.8,-32) and (-7,-17.5) .. (0,0);
+  \draw[line width=1.1pt,along=.47,-barb] (0,0) .. controls (3.6,9) and (5.4,13.5) .. (5.4,19.8)
+    .. controls (5.4,27.5) and (2.9,31) .. (0,36.8) .. controls (-3,42.8) and (-6.6,49.5) .. (-7.4,57);
+  \draw[thin,-{Straight Barb[length=1.2mm,width=1.2mm]}] (-4.4,10.2)--(-.9,1.6);
+  \node at (-5.8,14.6) {$O$};
+  \node at (-18,-54.5) {$A$};
+  \node at (-13.2,54.5) {$B$};
+  \node at (20,43.8) {Future};
+  \node at (18,-40.5) {Past};
+\end{tikzpicture}%

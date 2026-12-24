@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1.4pt,y=-1.4pt,font=\small,line cap=round,line join=round,
+  rod/.style={line width=.6pt},ang/.style={thin,-{Straight Barb[length=1.5mm,width=1.4mm]}}]
+  \coordinate (O) at (76,79.8);
+  \fill[white] (73.8,42)--(73.8,78.2) arc[start angle=180,end angle=0,x radius=2.2,y radius=1.2]--(78.2,42)--cycle;
+  \fill[Shade] (75.780,42)--(75.780,79.280) -- (76.990,79.100)--(78.2,78.2)--(78.2,42)--cycle;
+  \draw[rod] (73.8,42)--(73.8,78.2) arc[start angle=180,end angle=0,x radius=2.2,y radius=1.2]--(78.2,42);
+  \draw[rod,fill=white] (76,42) ellipse[x radius=2.2,y radius=1.2];
+  \fill[white] (73.8,81.6)--(73.8,116.2) arc[start angle=180,end angle=0,x radius=2.2,y radius=1.2]--(78.2,81.6)--cycle;
+  \fill[Shade] (75.780,81.6)--(75.780,117.280) -- (76.990,117.100)--(78.2,116.2)--(78.2,81.6)--cycle;
+  \draw[rod] (73.8,81.6)--(73.8,116.2) arc[start angle=180,end angle=0,x radius=2.2,y radius=1.2]--(78.2,81.6);
+  \draw[rod,fill=white] (76,81.6) ellipse[x radius=2.2,y radius=1.2];
+  \draw[thin] (76,10)--(76,42);
+  \node[right=1pt] at (76,12) {$z$};
+  \draw[thin] (O)--(153.5,79.8) node[right=0pt] {$y$};
+  \draw[thin] (O)--(21,120.1) node[below left=-2.5pt] {$x$};
+  \draw[vector] (O)--(125,39.1);
+  \node at (128,34) {$\vect{n}$};
+  \draw[construction] (O)--(125,111.6)--(125,42);
+  \draw[construction] (44,42)--(73.3,42);
+  \draw[construction] (44,116.2)--(73.3,116.2);
+  \node[left=0pt] at (43.5,42) {$\dfrac{d}{2}$};
+  \node[left=0pt] at (43.5,118.5) {$-\dfrac{d}{2}$};
+  \draw[ang] (76,56) .. controls (82,57) and (87.5,61.2) .. (91,67.34);
+  \node at (88,55.5) {$\theta$};
+  \draw[ang] (64,88.593) .. controls (71.5,91.6) and (81.5,91.6) .. (89.5,88.561);
+  \node at (85.2,95.8) {$\phi$};
+\end{tikzpicture}%

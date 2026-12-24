@@ -1,0 +1,21 @@
+% Problem 11.25: two beams crossing at an angle theta; velocity of the cm frame.
+\begin{tikzpicture}[x=1.35pt,y=1.35pt,font=\small,
+    turn/.style={thin,-{Latex[length=1.8mm]}}]
+  \def\h{14.1}\def\al{65.8}
+  \draw[line width=.7pt] (-91,0)--(90,0) (0,36)--(0,-35.8);
+  % beams, equally inclined to the axis
+  \draw[profile] (0,0)--(180+\h:90) (0,0)--(-\h:90);
+  \draw[vector] (180+\h:55)--(180+\h:38.5);
+  \draw[vector] (-\h:58)--(-\h:41.5);
+  \node at (-45.5,-18.8) {$\vect{p}_1$};
+  \node at (40,-18.8) {$\vect{p}_2$};
+  \draw[turn] (180:64.5) arc[start angle=180,end angle=180+\h,radius=64.5];
+  \draw[turn] (0:64.5) arc[start angle=0,end angle=-\h,radius=64.5];
+  \node at (-73.2,-8) {$\theta/2$};
+  \node at (73.2,-8) {$\theta/2$};
+  % velocity of the cm frame
+  \draw[vector] (0,0)--(\al:35.6);
+  \draw[turn] (0:16) arc[start angle=0,end angle=\al,radius=16];
+  \node at (18.2,10.6) {$\alpha$};
+  \node at (20,39.5) {$\beta_{\text{cm}}$};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1.35pt,y=1.35pt,font=\small,line join=round,line cap=round,
+  small tip/.style={thin,-{Straight Barb[length=1.4mm,width=1.4mm]}},
+  both tips/.style={thin,{Straight Barb[length=1.4mm,width=1.4mm]}-{Straight Barb[length=1.4mm,width=1.4mm]}},dash line/.style={thin,line cap=butt,dash pattern=on 7pt off 3.5pt}]
+  \draw[dash line] (0,0)--(0,95.8);
+  \draw[dash line] (-15.52,0)--(-15.52,33.5);
+  \draw[dash line] (15.52,0)--(15.52,33.5);
+  \draw[thin] (-78,0)--(89.5,0);
+  % resonance curve, traced from the printed figure and made symmetric
+  \draw[profile,line width=1.3pt] plot[smooth,tension=.5] coordinates {
+  (-56.80,0.45) (-48.80,1.10) (-43.70,1.85) (-37.80,3.40) (-31.15,6.40) (-27.00,9.40) (-24.30,12.40)
+  (-22.20,15.40) (-20.50,18.40) (-19.15,21.40) (-18.00,24.40) (-17.10,27.40) (-16.35,30.40) (-15.75,33.40)
+  (-15.35,36.40) (-15.05,39.40) (-14.87,42.40) (-14.70,45.40) (-14.45,48.40) (-14.10,51.40) (-13.70,54.40)
+  (-13.20,57.40) (-12.65,60.40) (-11.90,63.40) (-11.05,66.40) (-10.00,69.40) (-8.65,72.40) (-6.60,75.40)
+  (-3.70,77.70) (0.00,78.65) (3.70,77.70) (6.60,75.40) (8.65,72.40) (10.00,69.40) (11.05,66.40)
+  (11.90,63.40) (12.65,60.40) (13.20,57.40) (13.70,54.40) (14.10,51.40) (14.45,48.40) (14.70,45.40)
+  (14.87,42.40) (15.05,39.40) (15.35,36.40) (15.75,33.40) (16.35,30.40) (17.10,27.40) (18.00,24.40)
+  (19.15,21.40) (20.50,18.40) (22.20,15.40) (24.30,12.40) (27.00,9.40) (31.15,6.40) (37.80,3.40)
+  (43.70,1.85) (48.80,1.10) (56.80,0.45)};
+  \draw[both tips] (-15.52,35.1)--(15.52,35.1);
+  % leader to the width; the curve is interrupted where the leader crosses it
+  \fill[white] (12.7,41.2) rectangle (16.6,43.7);
+  \fill (2.3,35.1) circle[radius=1.2pt];
+  \draw[thin] (2.3,35.1) .. controls (8,39.5) and (13.5,43.2) .. (19.3,43.6);
+  \node[anchor=west,inner sep=0pt] at (20.2,43) {$\omega_0/Q=\Gamma$};
+  \draw[thin] (9.7,-2.9)--(9.7,3);
+  \draw[small tip] (-8.6,-12.4) .. controls (-4.5,-11.5) and (-2.4,-6) .. (-.5,-1.2);
+  \node[anchor=east,inner sep=0pt] at (-10,-11.2) {$\omega_0+\Delta\omega$};
+  \draw[small tip] (19.2,-12.4) .. controls (15.5,-11) and (13,-7.5) .. (10.3,-3.6);
+  \node[anchor=west,inner sep=0pt] at (20.6,-12) {$\omega_0$};
+  \node[anchor=east,inner sep=0pt] at (59.3,-7) {$\omega$};
+  \draw[small tip] (61.8,-7)--(81.5,-7);
+\end{tikzpicture}%

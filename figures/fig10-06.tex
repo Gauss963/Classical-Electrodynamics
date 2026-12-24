@@ -1,0 +1,13 @@
+% Figure 10.6: plane wave and scattered wave. Units pt of the scan, origin at the centre of the sphere, y up.
+\begin{tikzpicture}[x=1.4pt,y=1.4pt,font=\small,
+  ray/.style={thin,-{Straight Barb[length=2mm,width=1.4mm]}}]
+  \foreach \x in {-113.3,-95.8,-78.3} \draw[thin] (\x,-46.8) -- (\x,46.8);
+  \foreach \y in {-32.25,-10.75,10.75,32.25} \draw[ray] (-130.5,\y) -- (-57,\y);
+  \node[align=center,inner sep=0pt] at (-145.5,0) {Incident\\wave};
+  \fill[Shade] (0,0) circle[radius=10];
+  \draw[semithick] (0,0) circle[radius=10];
+  \draw[thin,dash pattern=on 14.7pt off 3.63pt] (0,0) circle[radius=25];
+  \draw[thin,dash pattern=on 18pt off 3.11pt] (0,0) circle[radius=36];
+  \foreach \i in {0,...,9} \draw[ray] (18+36*\i:19) -- (18+36*\i:46);
+  \node[align=center,inner sep=0pt] at (46,28.5) {Scattered\\wave};
+\end{tikzpicture}%

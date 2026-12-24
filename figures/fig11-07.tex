@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.35pt,y=-1.35pt,font=\small,line join=round,line cap=round]
+  \coordinate (O) at (45.5,107.5);
+  \coordinate (B) at (130,107.5);
+  \coordinate (T) at (160.5,85);
+  \draw[thin] (O)--(45.5,16.5) node[above=1pt] {2};
+  \draw[thin] (O)--(160.5,107.5) node[right=1pt] {1};
+  \draw[thin] (O)--(17.5,129) node[left=1pt] {3};
+  \draw[vector] (O)--(T);
+  \draw[vector] (B)--(T);
+  \draw[vector] (O)--(B);
+  \node[below=2pt] at (96.5,107.5) {$\bvec{\beta}$};
+  \node[above=1pt] at (107,95) {$\bvec{\beta}+\delta\bvec{\beta}$};
+  \node[anchor=west] at (147.5,98.5) {$\delta\bvec{\beta}$};
+\end{tikzpicture}%
